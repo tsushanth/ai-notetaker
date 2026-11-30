@@ -23,6 +23,12 @@ function okRow({ params, res, started, now, source }) {
     latency_ms: Math.max(0, now() - started),
     input_tokens: Number.isFinite(res?.usage?.input_tokens) ? res.usage.input_tokens : null,
     output_tokens: Number.isFinite(res?.usage?.output_tokens) ? res.usage.output_tokens : null,
+    // Cached prompt tokens are priced differently (read 0.1x, write 1.25x), so the breaker needs them. The columns come with
+    // scripts/cost-guard-2026-11-30.sql; until it is applied LLM_CALLS_CACHE_COLUMNS stays unset and the row has the old shape.
+    ...(process.env.LLM_CALLS_CACHE_COLUMNS === '1' ? {
+      cache_read_tokens: Number.isFinite(res?.usage?.cache_read_input_tokens) ? res.usage.cache_read_input_tokens : null,
+      cache_write_tokens: Number.isFinite(res?.usage?.cache_creation_input_tokens) ? res.usage.cache_creation_input_tokens : null,
+    } : {}),
   };
 }
 

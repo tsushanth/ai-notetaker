@@ -13,6 +13,7 @@
  * A lookup that fails never blocks the user (fail open, logged): these are backstops, not the product gate.
  */
 const { logger } = require('../utils/logger');
+const costGuard = require('../services/costGuard');
 const {
   AI_FEATURE_TYPES, FEATURE_CAPS, UNINSTRUMENTED_UNIT_COST_USD, DAY_MS, getFreeTierConfig, effectiveLimit, isOverLimit
 } = require('../utils/freeTierPolicy');
@@ -71,6 +72,7 @@ function limitResponse(res, { scope, message, code = 'DAILY_LIMIT_REACHED', stat
   });
 }
 
+const positiveNumberEnv = (raw, dflt) => { const n = Number.parseFloat(String(raw ?? '').trim()); return Number.isFinite(n) && n > 0 ? n : dflt; };
 const sinceIso = (now) => new Date(now - DAY_MS).toISOString();
 
 /** Default dependencies: real Supabase. Required lazily so tests can inject fakes without any env. */
@@ -137,14 +139,14 @@ function defaultDeps() {
         if (page >= LLM_CALLS_MAX_PAGES) return Number.POSITIVE_INFINITY;
         const { data, error } = await supabaseAdmin
           .from('llm_calls')
-          .select('model, input_tokens, output_tokens')
+          .select(process.env.LLM_CALLS_CACHE_COLUMNS === '1' ? 'model, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens' : 'model, input_tokens, output_tokens')
           .eq('source', 'live')
           .eq('ok', true)
           .gte('ts', since)
           .order('ts', { ascending: true })
           .range(page * LLM_CALLS_PAGE, (page + 1) * LLM_CALLS_PAGE - 1);
         if (error) throw new Error(error.message);
-        for (const r of data || []) usd += costOf(r.model, { input_tokens: r.input_tokens, output_tokens: r.output_tokens }).usd;
+        for (const r of data || []) usd += costOf(r.model, { input_tokens: r.input_tokens, output_tokens: r.output_tokens, cache_read_input_tokens: r.cache_read_tokens, cache_creation_input_tokens: r.cache_write_tokens }).usd;
         if (!data || data.length < LLM_CALLS_PAGE) break;
       }
       for (const [type, unit] of Object.entries(UNINSTRUMENTED_UNIT_COST_USD)) {
@@ -202,6 +204,10 @@ function aiDailyLimit({ deps, window = sharedAiWindow, env = process.env } = {})
     const now = d.now();
     const base = cfg.aiGenerationsPerDay;
 
+    // Durable layer (atomic, per identity and per address, anonymous sign-ins get a smaller quota). Report mode only counts.
+    const durable = await costGuard.admit(req, 'ai_generation', { identityLimit: effectiveLimit(base, true, cfg), env, now });
+    if (!durable.allowed) return costGuard.sendDenial(res, durable);
+
     const used = await safe('ai-usage', userId, () => d.countAiUsage(userId, sinceIso(now)), 0);
     const mem = window.peek(`ai:${userId}`, effectiveLimit(base, true, cfg), now);
     let blocked = isOverLimit(used, base) || mem.used >= base;
@@ -211,6 +217,7 @@ function aiDailyLimit({ deps, window = sharedAiWindow, env = process.env } = {})
       blocked = isOverLimit(used, limit) || !mem.allowed;
     }
     if (blocked) {
+      await costGuard.releaseBooking(req, 'ai_generation', { env });
       logger.info('AI daily limit reached', { userId, used: Math.max(used, mem.used), limit });
       return limitResponse(res, {
         scope: 'ai_generations',
@@ -312,14 +319,25 @@ async function evaluateLlmBudget(userId, { deps, env = process.env, cache = shar
   const d = deps || defaultDeps();
   const cfg = getFreeTierConfig(env);
   const now = d.now();
+  const ledgerOn = costGuard.ledgerMode(env) === 'enforce';
+  if (costGuard.killSwitchOn(env)) {
+    return { code: 'TEMPORARILY_PAUSED', scope: 'kill_switch', limit: null, used: null, retryAfterSec: 600,
+      message: 'This feature is paused for a short while. Your notes and recordings are safe; please try again later.' };
+  }
   if (!cache.has || now - cache.at >= BUDGET_CACHE_MS) {
     if (!cache.inflight) {
       cache.inflight = (async () => {
-        let usd = await safe('llm-spend', userId, () => d.llmSpendUsd(sinceIso(now)), null);
-        if (usd !== null && !Number.isFinite(usd)) {
-          // Too many calls to total up. Not a verdict either way: alert, and treat as unknown.
-          try { require('../utils/failureReporter').reportCounted('llm_budget', 'LLM spend could not be totalled (too many calls in the last 24h)', {}); } catch { /* never block */ }
-          usd = null;
+        let usd;
+        if (ledgerOn) {
+          // Our own ledger (one small read per minute per machine, no paging). It does not depend on how many calls were made.
+          usd = await safe('llm-ledger', userId, async () => (await (d.ledgerUsd ? d.ledgerUsd(now) : costGuard.ledgerToday({ now }))).usd, null);
+        } else {
+          usd = await safe('llm-spend', userId, () => d.llmSpendUsd(sinceIso(now)), null);
+          if (usd !== null && !Number.isFinite(usd)) {
+            // Too many calls to total up. Not a verdict either way: alert, and treat as unknown.
+            try { require('../utils/failureReporter').reportCounted('llm_budget', 'LLM spend could not be totalled (too many calls in the last 24h)', {}); } catch { /* never block */ }
+            usd = null;
+          }
         }
         cache.at = now; cache.usd = usd; cache.has = true;
       })().finally(() => { cache.inflight = null; });
@@ -327,12 +345,26 @@ async function evaluateLlmBudget(userId, { deps, env = process.env, cache = shar
     await cache.inflight;
   }
   const usd = cache.usd;
-  if (usd === null || usd === undefined) return null;
-  if (usd >= cfg.llmBudgetAlertUsd) {
-    try { require('../utils/failureReporter').reportCounted('llm_budget', 'LLM spend over the daily alert level (last 24h)', { usd: usd.toFixed(2), alert: String(cfg.llmBudgetAlertUsd), soft: String(cfg.llmBudgetSoftUsd), hard: String(cfg.llmBudgetHardUsd) }); } catch { /* never block */ }
+  if (usd === null || usd === undefined) {
+    // Unknown spend. Report/old behaviour: fail open (the per-user caps still apply). Ledger enforce mode: the paid LLM call is refused.
+    if (ledgerOn) {
+      return { code: 'BUDGET_UNAVAILABLE', scope: 'global_llm_budget', status: 503, limit: null, used: null, retryAfterSec: 60,
+        message: 'This feature is temporarily unavailable. Your notes and recordings are safe; please try again in a minute.' };
+    }
+    return null;
   }
-  let blocked = usd >= cfg.llmBudgetHardUsd;
-  if (!blocked && usd >= cfg.llmBudgetSoftUsd) blocked = !(await safe('tier', userId, () => d.isPaid(userId), false));
+  // Account-wide cap: the provider's account spend is not readable through its API for this organisation, so the owner states the
+  // account's daily ceiling and a standing estimate of what the other products use; this product's hard level shrinks to fit.
+  const accountCap = Number(env.ACCOUNT_DAILY_BUDGET_USD);
+  const others = Number(env.ACCOUNT_OTHER_PRODUCTS_USD) || 0;
+  const accountRoom = Number.isFinite(accountCap) && accountCap > 0 ? Math.max(0, accountCap - others) : Infinity;
+  const hard = Math.min(cfg.llmBudgetHardUsd, accountRoom);
+  const soft = Math.min(cfg.llmBudgetSoftUsd, hard);
+  if (usd >= cfg.llmBudgetAlertUsd) {
+    try { require('../utils/failureReporter').reportCounted('llm_budget', 'LLM spend over the daily alert level (last 24h)', { usd: usd.toFixed(2), alert: String(cfg.llmBudgetAlertUsd), soft: String(soft), hard: String(hard) }); } catch { /* never block */ }
+  }
+  let blocked = usd >= hard;
+  if (!blocked && usd >= soft) blocked = !(await safe('tier', userId, () => d.isPaid(userId), false));
   if (!blocked) return null;
   logger.warn('Global LLM daily budget reached', { userId, usd: usd.toFixed(2) });
   return { code: 'GLOBAL_DAILY_BUDGET_REACHED', scope: 'global_llm_budget', limit: null, used: null, retryAfterSec: 3600,
@@ -383,7 +415,7 @@ async function evaluateFeatureCap(feature, userId, { deps, window, env = process
 }
 
 function sendBlock(res, block, defaultCode = 'DAILY_LIMIT_REACHED') {
-  return limitResponse(res, { scope: block.scope, message: block.message, code: block.code || defaultCode, limit: block.limit, used: block.used, retryAfterSec: block.retryAfterSec });
+  return limitResponse(res, { scope: block.scope, message: block.message, code: block.code || defaultCode, status: block.status || 429, limit: block.limit, used: block.used, retryAfterSec: block.retryAfterSec });
 }
 
 /** Middleware: global LLM budget only. `cache` is injectable for tests. */
@@ -410,8 +442,15 @@ function featureDailyCap(feature, { deps, window, env = process.env, cache } = {
       const budget = await evaluateLlmBudget(userId, { deps, env, cache });
       if (budget) return sendBlock(res, budget);
     }
+    // Durable layer: an atomic booking per identity and per address, a per-feature and a global dollar booking, the kill switch.
+    // LLM features fail closed (enforce mode) when the store cannot be asked; text-to-speech fails open.
+    const spec = FEATURE_CAPS[feature];
+    const cfg = getFreeTierConfig(env);
+    const identityLimit = spec.proLimitKey ? cfg[spec.proLimitKey] : effectiveLimit(cfg[spec.limitKey], true, cfg);
+    const durable = await costGuard.admit(req, feature, { identityLimit, failClosed: !!spec.llm, spends: !!spec.llm, env, now: deps ? deps.now() : Date.now() });
+    if (!durable.allowed) return costGuard.sendDenial(res, durable);
     const block = await evaluateFeatureCap(feature, userId, { deps, window, env });
-    if (block) return sendBlock(res, block);
+    if (block) { await costGuard.releaseBooking(req, feature, { env }); return sendBlock(res, block); }
     next();
   };
 }
@@ -448,6 +487,12 @@ function meetingBotGuard({ deps, window = featureWindow('meeting'), env = proces
     const d = deps || defaultDeps();
     const cfg = getFreeTierConfig(env);
     const now = d.now();
+    // Durable layer: sessions per identity and per address, the day's dollar bookings, and a monthly cap on hours per person (the
+    // bot costs about $0.50 per hour; the daily numbers alone allow 10 hours a day, about 300 hours a month, for one account).
+    const monthlyHours = positiveNumberEnv(env.PRO_MEETING_HOURS_PER_MONTH, 100);
+    const monthly = { limit: Math.round(monthlyHours * 1000), amount: Math.round(cfg.meetingAssumedHours * 1000) };
+    const durable = await costGuard.admit(req, 'meeting_bot', { identityLimit: cfg.meetingSessionsPerDayPro, failClosed: true, spends: true, env, monthly, now });
+    if (!durable.allowed) return costGuard.sendDenial(res, durable);
     const rows = await safe('meetings', userId, () => d.recentMeetings(userId, sinceIso(now)), []);
     const live = rows.filter((r) => !['failed', 'cancelled'].includes(String(r.status)));
     const sessions = live.length;
@@ -469,6 +514,7 @@ function meetingBotGuard({ deps, window = featureWindow('meeting'), env = proces
     let hit = check(false);
     if (hit && await safe('tier', userId, () => d.isPaid(userId), false)) hit = check(true);
     if (hit) {
+      await costGuard.releaseBooking(req, 'meeting_bot', { env, monthly, now });
       logger.info('Meeting bot daily limit reached', { userId, scope: hit.scope, used: hit.used, limit: hit.limit });
       return sendBlock(res, hit);
     }

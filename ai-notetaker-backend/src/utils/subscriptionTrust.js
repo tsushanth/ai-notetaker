@@ -8,7 +8,9 @@
  * visible and can be activated by the store's own message. Nobody loses access they already have: a request that only
  * repeats it is accepted, and it cannot extend or change it. A client may always end its own access.
  *
- * SUBSCRIPTION_VERIFY_MODE=log restores the old behaviour (accept and count), for an emergency only.
+ * SUBSCRIPTION_VERIFY_MODE=auto enforces once the Play key is present (until then Android stays in log mode).
+ * SUBSCRIPTION_VERIFY_MODE=log accepts and counts (and records, per account, whether enforcement WOULD have refused it: see
+ * metadata.would_refuse on the subscription row). Enforcement is the default when the variable is unset.
  * SUBSCRIPTION_VERIFY_ENFORCE_PLATFORMS (default "android,ios") narrows enforcement.
  */
 const crypto = require('crypto');
@@ -16,9 +18,30 @@ const crypto = require('crypto');
 const PLATFORMS = ['android', 'ios']; // web subscriptions are written by the Stripe webhook, never by a client
 
 function trustConfig(env = process.env) {
-  const mode = String(env.SUBSCRIPTION_VERIFY_MODE || '').trim().toLowerCase() === 'log' ? 'log' : 'enforce';
+  const raw = String(env.SUBSCRIPTION_VERIFY_MODE || '').trim().toLowerCase();
+  const mode = raw === 'log' ? 'log' : 'enforce';
   const enforced = String(env.SUBSCRIPTION_VERIFY_ENFORCE_PLATFORMS || PLATFORMS.join(',')).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
-  return { mode, enforced };
+  return { mode, enforced, auto: raw === 'auto' };
+}
+
+/**
+ * The configuration actually applied to a request. SUBSCRIPTION_VERIFY_MODE=auto is the safe transition value: it enforces like
+ * the default, except that Android stays in log mode until the server can ask Google Play (GOOGLE_PLAY_SERVICE_ACCOUNT_JSON is
+ * set). Without that rule, enforcing earlier would hold every real purchase as pending. The downgrade is reported in `downgraded`
+ * (and counted on each Android claim), never silent. With the default (unset) or 'enforce' nothing is downgraded, as before.
+ */
+function effectiveConfig(config, { playConfigured }) {
+  if (!config.auto || config.mode !== 'enforce' || playConfigured || !config.enforced.includes('android')) return { ...config, downgraded: null };
+  return { ...config, enforced: config.enforced.filter((p) => p !== 'android'), downgraded: 'android_play_not_configured' };
+}
+
+/**
+ * Report-only preview: would this request be refused if enforcement were on for its platform? Used in log mode so the owner can
+ * see, from the data, who would be affected before switching enforcement on.
+ */
+function wouldRefuse(input) {
+  const strict = { mode: 'enforce', enforced: PLATFORMS };
+  return decide({ ...input, config: strict }).action === 'refuse';
 }
 
 const tokenHash = (token) => crypto.createHash('sha256').update(String(token)).digest('hex');
@@ -81,4 +104,4 @@ function held(existing) {
   };
 }
 
-module.exports = { decide, trustConfig, tokenHash, alreadyHas, PLATFORMS };
+module.exports = { decide, trustConfig, effectiveConfig, wouldRefuse, tokenHash, alreadyHas, PLATFORMS };

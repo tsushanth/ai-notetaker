@@ -10,6 +10,7 @@ const { loginLimiters, resetRequestLimiters, passwordUpdateLimiters } = require(
 const passwordReset = require('../services/passwordReset');
 const { signupAppMetadata, noteSignup } = require('../services/outreachAttribution');
 const { reportCounted } = require('../utils/failureReporter');
+const costGuard = require('../services/costGuard');
 
 // The one shared admin client (service role). It is also the client /health inspects, so a regression that makes it act
 // as a user is visible there.
@@ -51,6 +52,11 @@ router.post('/register', async (req, res) => {
             error: 'Password must be at least 6 characters'
         });
     }
+
+    // One address may open only so many accounts a day (REGISTER_PER_ADDRESS_PER_DAY, default 20; report mode only counts):
+    // every account has its own daily quotas, so unlimited sign-ups would make the per-account caps meaningless.
+    const perAddress = await costGuard.admitAddress(req, 'register', { limit: Math.max(1, Number.parseInt(process.env.REGISTER_PER_ADDRESS_PER_DAY, 10) || 20) });
+    if (!perAddress.allowed) return costGuard.sendDenial(res, perAddress);
 
     try {
         // Create user with Supabase Auth

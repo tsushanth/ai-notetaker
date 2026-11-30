@@ -41,7 +41,8 @@ test('emergency switch: log mode accepts as before and claims no verification', 
   process.env.SUBSCRIPTION_VERIFY_MODE = 'log';
   assert.equal((await sync(body())).status, 200);
   assert.equal(h.db.subscriptions[0].status, 'active');
-  assert.equal(h.db.subscriptions[0].metadata, undefined);
+  assert.equal(h.db.subscriptions[0].metadata.verified, undefined, 'log mode claims no verification');
+  assert.equal(h.db.subscriptions[0].metadata.would_refuse, true, 'but records that enforcement would have refused it');
   assert.equal(asked.length, 0);
 });
 

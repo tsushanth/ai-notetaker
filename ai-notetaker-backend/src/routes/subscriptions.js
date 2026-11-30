@@ -8,7 +8,7 @@ const { createClient } = require('@supabase/supabase-js');
 const { logger } = require('../utils/logger');
 const { reportFailure, reportCounted } = require('../utils/failureReporter');
 const playVerify = require('../utils/playVerify');
-const { decide, trustConfig, tokenHash, alreadyHas, PLATFORMS } = require('../utils/subscriptionTrust');
+const { decide, effectiveConfig, wouldRefuse, trustConfig, tokenHash, alreadyHas, PLATFORMS } = require('../utils/subscriptionTrust');
 const { verifyAppleJws, AppleSignatureError } = require('../utils/appleJws');
 const { cronAuth } = require('../middleware/cronAuth');
 const { adminOnly } = require('../middleware/adminOnly');
@@ -126,7 +126,11 @@ router.post('/sync', authenticate, asyncHandler(async (req, res) => {
     const verification = platform === 'android' && purchaseToken && grants
       ? await playVerify.verifySubscription({ purchaseToken, productId })
       : null;
-    const trust = decide({ platform, status, productId, existing, verification, config: trustConfig() });
+    const config = effectiveConfig(trustConfig(), { playConfigured: playVerify.isConfigured() });
+    if (config.downgraded && grants && platform === 'android') countTrust('enforcement waiting for the Play key', platform, config.downgraded);
+    const trust = decide({ platform, status, productId, existing, verification, config });
+    // Log mode: remember, on the account's own row, that enforcement would have refused this claim (read-only report; no effect on access).
+    const preview = trust.action === 'accept' && !trust.verified && grants && wouldRefuse({ platform, status, productId, existing, verification });
     if (trust.action === 'refuse') {
       logger.warn('Subscription sync refused', { userId, productId, platform, reason: trust.reason });
       reportRefused(platform, trust.reason);
@@ -169,7 +173,10 @@ router.post('/sync', authenticate, asyncHandler(async (req, res) => {
         play_state: verification.state,
         play_expires_at: verification.expiresAt
       };
-    } else if (grants && existing?.metadata?.verified && !expirationDate) {
+    } else if (preview) {
+      subscriptionData.metadata = { ...existing?.metadata, would_refuse: true, would_refuse_at: new Date().toISOString(), would_refuse_reason: String(trust.reason).slice(0, 40) };
+    }
+    if (!trust.verified && grants && existing?.metadata?.verified && !expirationDate) {
       // An unverified refresh must not erase an end date the store gave us.
       subscriptionData.current_period_end = existing.current_period_end ?? null;
     }

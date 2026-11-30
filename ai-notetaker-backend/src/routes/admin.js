@@ -79,4 +79,49 @@ router.get('/overview', async (req, res) => {
   });
 });
 
+// Read-only: how the stored subscriptions stand against store verification. Counts only (no ids, emails or tokens).
+// `heldOnTrust` = rows that grant access today without a store check; `wouldRefuse` = new claims logged while SUBSCRIPTION_VERIFY_MODE=log
+// that enforcement would have held back.
+router.get('/subscription-trust', async (req, res) => {
+  try {
+    const rows = await fetchAll(supabaseAdmin, 'subscriptions', 'platform,status,is_trial,current_period_end,metadata');
+    const now = Date.now();
+    const out = {};
+    for (const r of rows) {
+      const grants = ['active', 'grace_period'].includes(r.status) || (r.status === 'cancelled' && Date.parse(r.current_period_end) > now);
+      const k = `${r.platform}:${r.status}`;
+      const o = (out[k] = out[k] || { rows: 0, verified: 0, heldOnTrust: 0, wouldRefuse: 0 });
+      o.rows += 1;
+      if (r.metadata?.verified) o.verified += 1;
+      else if (grants) o.heldOnTrust += 1;
+      if (r.metadata?.would_refuse) o.wouldRefuse += 1;
+    }
+    const { trustConfig, effectiveConfig } = require('../utils/subscriptionTrust');
+    const cfg = effectiveConfig(trustConfig(), { playConfigured: require('../utils/playVerify').isConfigured() });
+    res.set('Cache-Control', 'no-store').json({ success: true, data: { mode: cfg.mode, enforcedPlatforms: cfg.enforced, downgraded: cfg.downgraded, playConfigured: require('../utils/playVerify').isConfigured(), byPlatformStatus: out } });
+  } catch (e) {
+    logger.error('admin subscription-trust failed', { error: e.message });
+    res.status(500).json({ success: false, error: 'Could not load subscription trust' });
+  }
+});
+
+// Read-only spend visibility: the guard's modes and counters, today's counters by prefix (id:<feature>: / ip:<feature>: / usd:) and
+// today's model spend from our own ledger by kind. Identities appear as stored (user ids, hashed address labels).
+router.get('/cost', async (req, res) => {
+  try {
+    const cg = require('../services/costGuard');
+    const day = cg.utcDay();
+    const prefix = typeof req.query.prefix === 'string' ? req.query.prefix.slice(0, 60) : 'usd:';
+    const [counters, ledger] = await Promise.allSettled([cg.getStore().get(day, prefix), cg.ledgerToday()]);
+    res.set('Cache-Control', 'no-store').json({ success: true, data: {
+      day, guardMode: cg.guardMode(), ledgerMode: cg.ledgerMode(), killSwitch: cg.killSwitchOn(), stats: cg.stats,
+      counters: counters.status === 'fulfilled' ? counters.value : { error: 'unavailable' },
+      ledger: ledger.status === 'fulfilled' ? { usd: ledger.value.usd, rows: ledger.value.rows } : { error: 'unavailable' },
+    } });
+  } catch (e) {
+    logger.error('admin cost failed', { error: e.message });
+    res.status(500).json({ success: false, error: 'Could not load cost data' });
+  }
+});
+
 module.exports = router;

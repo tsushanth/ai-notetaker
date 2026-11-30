@@ -10,7 +10,7 @@
 //   llm.record({ model, usage: json.usage, feature: 'chat' });    // for raw fetch / axios callers
 //
 // Reporting never throws and never delays a request: rows are batched in memory and sent every 30 s.
-// Version: llm-usage 1
+// Version: llm-usage 1 (+ optional onRecord hook, added locally)
 
 const { AsyncLocalStorage } = require('node:async_hooks');
 
@@ -102,6 +102,10 @@ function createLlmUsage(opts) {
   /** Record one finished call. `usage` is the API response's usage object. Safe to call from anywhere; never throws. */
   function record({ model, usage, feature, ok = true } = {}) {
     try { if (enabled) { add(model, featureName(feature), ok, usage); schedule(); } } catch (e) { log('llm-usage record failed: ' + (e && e.message)); }
+    // Optional local hook (a spend ledger in the app's own database), independent of central reporting being enabled.
+    if (typeof opts.onRecord === 'function') {
+      try { opts.onRecord({ model, usage, feature: featureName(feature), ok, usd: ok ? costOf(model, usage).usd : 0 }); } catch (e) { log('llm-usage onRecord failed: ' + (e && e.message)); }
+    }
   }
 
   function schedule() {

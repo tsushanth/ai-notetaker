@@ -18,7 +18,9 @@ try {
 
 // Fleet-wide spend accounting: tokens and dollars per feature, reported to the central Worker (see utils/llmUsage.js).
 const { createLlmUsage } = require('../utils/llmUsage');
-const llmUsage = createLlmUsage({ app: 'scribeai', log: (m) => console.warn(`[llm-usage] ${m}`) });
+// Every finished call (SDK client and the direct HTTP callers that report through llmUsage.record) also goes to our own spend ledger
+// (services/costGuard.js), which the daily breaker can read. Off when LLM_LEDGER_MODE=off.
+const llmUsage = createLlmUsage({ app: 'scribeai', log: (m) => console.warn(`[llm-usage] ${m}`), onRecord: (r) => require('../services/costGuard').recordSpend(r) });
 llmUsage.instrument(anthropic);
 
 // Model configurations

@@ -6,13 +6,15 @@ const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
 const { resolveNoteId } = require('./welcomeNote');
 const { getLanguageInstruction } = require('../utils/languages');
+const promptCache = require('../utils/promptCache');
+const resultCache = require('./resultCache');
 const { StructuredOutputError, parseQuiz, parseFlashcards, parseMindMap, salvageMindMap, requestStructured, enoughOf } = require('../utils/aiOutput');
 
 /**
  * Maximum characters to send to AI (approximately 100K tokens = ~400K chars)
  * GPT-4's context is 128K tokens, we leave room for system prompts and response
  */
-const MAX_CONTENT_CHARS = 350000;
+const MAX_CONTENT_CHARS = promptCache.maxContentChars(350000); // AI_MAX_CONTENT_CHARS lowers it (not below 10,000)
 
 /**
  * Truncate content to fit within token limits
@@ -73,8 +75,10 @@ Answer questions based on these notes. Be concise, clear, and educational.${getL
       ];
 
       // Add conversation history
-      if (conversationHistory && conversationHistory.length > 0) {
-        conversationHistory.forEach(msg => {
+      // The client supplies the history: bound it (CHAT_HISTORY_MAX_MESSAGES / CHAT_HISTORY_MAX_CHARS) so one request cannot send megabytes.
+      const history = promptCache.boundedHistory(conversationHistory);
+      if (history.length > 0) {
+        history.forEach(msg => {
           messages.push({
             role: msg.isUser ? 'user' : 'assistant',
             content: msg.text
@@ -94,7 +98,7 @@ Answer questions based on these notes. Be concise, clear, and educational.${getL
 
       const completion = await anthropic.messages.create({
         model: MODELS.GPT4_MINI,
-        system: systemContent,
+        system: promptCache.cachedSystem(systemContent), // PROMPT_CACHE=chat|all: same text, marked cacheable (note + fixed instructions)
         messages: userMessages,
         temperature: 0.7,
         max_tokens: 1024
@@ -210,20 +214,30 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
         long: 'in a detailed, comprehensive summary'
       };
 
-      const prompt = `Please provide a ${length} summary of the following content ${lengthInstructions[length]}:\n\n${truncateContent(note.content)}`;
+      const content = truncateContent(note.content);
+      const prompt = `Please provide a ${length} summary of the following content ${lengthInstructions[length]}:\n\n${content}`;
+      const system = `You are a helpful assistant that creates clear, concise summaries of educational content.${getLanguageInstruction(language)}`;
+      const maxTokens = length === 'long' ? 1000 : length === 'medium' ? 500 : 200;
 
-      const completion = await anthropic.messages.create({
-        model: MODELS.GPT4_MINI,
-        system: `You are a helpful assistant that creates clear, concise summaries of educational content.${getLanguageInstruction(language)}`,
-        messages: [
-          {
-            role: 'user',
-            content: prompt
-          }
-        ],
-        temperature: 0.7,
-        max_tokens: length === 'long' ? 1000 : length === 'medium' ? 500 : 200
-      });
+      // Same note, same length, same language, same model: the stored result (RESULT_CACHE=on serves it; report mode only counts).
+      const cacheKey = resultCache.keyFor('summary', ['v1', MODELS.GPT4_MINI, length, language, content]);
+      const hit = await resultCache.lookup(cacheKey);
+
+      let completion;
+      if (hit && typeof hit.summary === 'string') {
+        completion = { content: [{ text: hit.summary }], usage: { input_tokens: 0, output_tokens: 0 } };
+      } else {
+        // PROMPT_CACHE=all puts the note first (cacheable, shared by short / medium / long) and the instruction after it.
+        const split = promptCache.cachedUser(`Here is the content to summarize:\n\n${content}`, `Please provide a ${length} summary ${lengthInstructions[length]} of the content above.`);
+        completion = await anthropic.messages.create({
+          model: MODELS.GPT4_MINI,
+          system,
+          messages: [{ role: 'user', content: split || prompt }],
+          temperature: 0.7,
+          max_tokens: maxTokens
+        });
+        await resultCache.store(cacheKey, 'summary', { summary: completion.content[0].text });
+      }
 
       const summary = completion.content[0].text;
 

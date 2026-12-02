@@ -35,8 +35,8 @@ android {
         applicationId = "com.kreativekoala.scribeai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 93
-        versionName = "58.32"
+        versionCode = 94
+        versionName = "58.33"
 
         // 16KB page size support
         ndk {

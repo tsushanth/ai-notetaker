@@ -1,0 +1,1 @@
+Paste or share a YouTube link to get a summary. Home now starts with "Paste a YouTube link", offers "Summarize this video" when you have just copied one, and ScribeAI appears when you tap Share in the YouTube app. YouTube errors now say what actually went wrong, and notes in other languages can be read aloud by your phone's own voice.

@@ -25,9 +25,9 @@ router.use(authenticate);
  * PROTECTED: Requires subscription or trial, with usage limits for free tier
  */
 router.post('/chat', checkUsageLimits('chat'), validate('chatWithNote'), asyncHandler(async (req, res) => {
-  const { note_id, question, conversation_history, language } = req.validatedBody;
+  const { note_id, question, conversation_history, language, language_source } = req.validatedBody;
 
-  const response = await aiService.chatWithNote(req.userId, note_id, question, conversation_history, language);
+  const response = await aiService.chatWithNote(req.userId, note_id, question, conversation_history, language, language_source, req.headers['accept-language']);
 
   // Record usage for free tier tracking
   await recordUsage(req.userId, 'chat', { note_id });
@@ -46,9 +46,10 @@ router.post('/chat', checkUsageLimits('chat'), validate('chatWithNote'), asyncHa
  */
 router.get('/suggestions/:note_id', requireSubscription, featureDailyCap('suggestions'), asyncHandler(async (req, res) => {
   const { note_id } = req.params;
-  const { language = 'english' } = req.query;
+  // Unvalidated query values never reach the prompt: the resolver only accepts names on the supported list.
+  const { language, language_source } = req.query;
 
-  const response = await aiService.generateChatSuggestions(req.userId, note_id, language);
+  const response = await aiService.generateChatSuggestions(req.userId, note_id, language, language_source === 'user' ? 'user' : undefined, req.headers['accept-language']);
 
   res.json({
     success: true,
@@ -64,7 +65,8 @@ router.get('/suggestions/:note_id', requireSubscription, featureDailyCap('sugges
  * PROTECTED: Requires subscription or trial, with usage limits for free tier
  */
 router.post('/summary', checkUsageLimits('summary'), validate('generateAIContent'), asyncHandler(async (req, res) => {
-  const { note_id, options } = req.validatedBody;
+  const { note_id } = req.validatedBody;
+  const options = { ...req.validatedBody.options, ui_locale: req.headers['accept-language'] }; // UI language: last resort when the note gives no language
 
   const summary = await aiService.generateSummary(req.userId, note_id, options);
 
@@ -86,7 +88,8 @@ router.post('/summary', checkUsageLimits('summary'), validate('generateAIContent
  * PROTECTED: Requires subscription or trial, with usage limits for free tier
  */
 router.post('/quiz', checkUsageLimits('quiz'), validate('generateAIContent'), asyncHandler(async (req, res) => {
-  const { note_id, options } = req.validatedBody;
+  const { note_id } = req.validatedBody;
+  const options = { ...req.validatedBody.options, ui_locale: req.headers['accept-language'] }; // UI language: last resort when the note gives no language
 
   // Count the attempt before generating: a reply the model fails to produce still cost model calls, so it must use up the cap.
   await recordUsage(req.userId, 'quiz', { note_id });
@@ -107,7 +110,8 @@ router.post('/quiz', checkUsageLimits('quiz'), validate('generateAIContent'), as
  * PROTECTED: Requires subscription or trial, with usage limits for free tier
  */
 router.post('/flashcards', checkUsageLimits('flashcards'), validate('generateAIContent'), asyncHandler(async (req, res) => {
-  const { note_id, options } = req.validatedBody;
+  const { note_id } = req.validatedBody;
+  const options = { ...req.validatedBody.options, ui_locale: req.headers['accept-language'] }; // UI language: last resort when the note gives no language
 
   // Count the attempt before generating: a reply the model fails to produce still cost model calls, so it must use up the cap.
   await recordUsage(req.userId, 'flashcards', { note_id });
@@ -131,7 +135,8 @@ router.post('/flashcards', checkUsageLimits('flashcards'), validate('generateAIC
  * PROTECTED: Same paywall as /podcast (subscription or trial).
  */
 router.post('/podcast/script', requireProFeature('podcast'), featureDailyCap('podcast'), validate('generateAIContent'), asyncHandler(async (req, res) => {
-  const { note_id, options } = req.validatedBody;
+  const { note_id } = req.validatedBody;
+  const options = { ...req.validatedBody.options, ui_locale: req.headers['accept-language'] }; // UI language: last resort when the note gives no language
 
   logger.info('Starting script-only podcast generation', {
     userId: req.userId,
@@ -174,7 +179,8 @@ router.post('/podcast/script', requireProFeature('podcast'), featureDailyCap('po
  * PROTECTED: Requires active subscription or trial (NO free tier access)
  */
 router.post('/podcast', requireProFeature('podcast'), featureDailyCap('podcast'), validate('generateAIContent'), asyncHandler(async (req, res) => {
-  const { note_id, options } = req.validatedBody;
+  const { note_id } = req.validatedBody;
+  const options = { ...req.validatedBody.options, ui_locale: req.headers['accept-language'] }; // UI language: last resort when the note gives no language
 
   logger.info('Starting async podcast generation', {
     userId: req.userId,
@@ -413,7 +419,8 @@ router.get('/podcast/:id/audio', requireSubscription, asyncHandler(async (req, r
  * PROTECTED: Requires subscription or trial, with usage limits for free tier
  */
 router.post('/mindmap', checkUsageLimits('mindmap'), validate('generateAIContent'), asyncHandler(async (req, res) => {
-  const { note_id, options } = req.validatedBody;
+  const { note_id } = req.validatedBody;
+  const options = { ...req.validatedBody.options, ui_locale: req.headers['accept-language'] }; // UI language: last resort when the note gives no language
 
   // Count the attempt before generating: a reply the model fails to produce still cost model calls, so it must use up the cap.
   await recordUsage(req.userId, 'mindmap', { note_id });
@@ -434,7 +441,8 @@ router.post('/mindmap', checkUsageLimits('mindmap'), validate('generateAIContent
  * PROTECTED: Requires subscription or trial, with usage limits for free tier
  */
 router.post('/diagram', checkUsageLimits('diagram'), validate('generateAIContent'), asyncHandler(async (req, res) => {
-  const { note_id, options } = req.validatedBody;
+  const { note_id } = req.validatedBody;
+  const options = { ...req.validatedBody.options, ui_locale: req.headers['accept-language'] }; // UI language: last resort when the note gives no language
 
   const diagram = await aiService.generateDiagram(req.userId, note_id, options);
 
@@ -455,7 +463,8 @@ router.post('/diagram', checkUsageLimits('diagram'), validate('generateAIContent
  * PROTECTED: Requires active subscription (premium feature due to DALL-E cost)
  */
 router.post('/infographic', requireProFeature('infographic'), featureDailyCap('infographic'), validate('generateAIContent'), asyncHandler(async (req, res) => {
-  const { note_id, options } = req.validatedBody;
+  const { note_id } = req.validatedBody;
+  const options = { ...req.validatedBody.options, ui_locale: req.headers['accept-language'] }; // UI language: last resort when the note gives no language
 
   logger.info('Starting infographic generation', {
     userId: req.userId,

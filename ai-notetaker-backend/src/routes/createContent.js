@@ -4,6 +4,7 @@ const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { hasStandardAccess } = require('../middleware/subscription');
+const { sourceLanguageRule } = require('../utils/outputLanguage');
 const noteService = require('../services/noteService');
 const { logger } = require('../utils/logger');
 const axios = require('axios');
@@ -50,7 +51,7 @@ DESIGN RULES:
 - Dark theme: background #0a0a0b, text #ffffff, accent #9333ea, cards #111111
 - Mobile-first, max-width 600px, centered
 - Clean, polished, minimal UI with rounded cards
-- Inline CSS and JS only (no external dependencies)`;
+- Inline CSS and JS only (no external dependencies)${sourceLanguageRule(content, { hint: note.metadata?.transcript_language, except: 'If the user request asks for another language, use that one.' })}`;
 
     const userMessage = `Here is the note content:
 

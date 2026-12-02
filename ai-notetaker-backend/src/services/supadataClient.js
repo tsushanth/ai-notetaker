@@ -50,12 +50,17 @@ function createSupadataClient({ apiKey = process.env.SUPADATA_API_KEY, fetchImpl
   }
 
   return {
-    /** mode 'native' (existing captions) or 'generate' (speech to text). Resolves { content, lang, billed } or { jobId, billed }. */
-    async transcript(videoId, mode) {
+    /**
+     * mode 'native' (existing captions) or 'generate' (speech to text). Resolves { content, lang, availableLangs, billed } or { jobId, billed }.
+     * `lang` (native only) asks for the caption track in that language. Without it the vendor picks a track itself and for a video with
+     * several tracks that was an English one even when the video is spoken in Polish (the track then comes back labelled "none").
+     */
+    async transcript(videoId, mode, { lang } = {}) {
       const params = new URLSearchParams({ url: videoUrlFor(videoId), text: 'true', mode });
+      if (lang && mode === 'native' && /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/.test(lang)) params.set('lang', lang);
       const { status, data, billed } = await get(`/transcript?${params}`, mode === 'generate' ? GENERATE_TIMEOUT_MS : NATIVE_TIMEOUT_MS);
       if (status === 202 || data.jobId) return { jobId: String(data.jobId), billed };
-      return { content: asText(data.content), lang: data.lang || null, billed };
+      return { content: asText(data.content), lang: data.lang || null, availableLangs: Array.isArray(data.availableLangs) ? data.availableLangs.map(String) : [], billed };
     },
     /** Waits for an asynchronous transcript. Resolves { content, lang }. */
     async pollJob(jobId, { intervalMs = 3000, timeoutMs = 10 * 60_000 } = {}) {
@@ -63,7 +68,7 @@ function createSupadataClient({ apiKey = process.env.SUPADATA_API_KEY, fetchImpl
       for (;;) {
         // The job has already been paid for, whatever happens to a status request.
         const { data } = await get(`/transcript/${encodeURIComponent(jobId)}`, 20_000).catch((e) => { e.billed = null; throw e; });
-        if (data.status === 'completed') return { content: asText(data.result?.content ?? data.content), lang: data.result?.lang || data.lang || null };
+        if (data.status === 'completed') return { content: asText(data.result?.content ?? data.content), lang: data.result?.lang || data.lang || null, availableLangs: data.result?.availableLangs || data.availableLangs || [] };
         if (data.status === 'failed') throw new SupadataError(data.error?.error || 'job-failed', 'job failed');
         if (Date.now() + intervalMs > until) throw new SupadataError('job-timeout', 'job still running');
         await sleep(intervalMs);

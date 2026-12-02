@@ -1,5 +1,6 @@
 const { anthropic, MODELS, llmUsage } = require('../config/openai');
 const { labelMethods } = require('../utils/llmFeatures');
+const { sourceLanguageRule } = require('../utils/outputLanguage');
 const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
@@ -46,7 +47,7 @@ ${note.content}`;
 
       const completion = await anthropic.messages.create({
         model: MODELS.GPT4_MINI,
-        system: 'You are an expert podcast scriptwriter who creates engaging, well-paced audio content.',
+        system: `You are an expert podcast scriptwriter who creates engaging, well-paced audio content.${sourceLanguageRule(note.content)}`,
         messages: [
           {
             role: 'user',

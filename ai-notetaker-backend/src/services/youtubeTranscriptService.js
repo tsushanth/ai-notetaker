@@ -4,6 +4,7 @@ const { TranscriptError } = require('../utils/transcriptError');
 const { createSupadataClient } = require('./supadataClient');
 const { createTranscriptGeneration } = require('./transcriptGeneration');
 const noteService = require('./noteService');
+const { detectLanguage, decodeEntities, normalizeHint } = require('../utils/languageDetect');
 
 // Released Android apps stop waiting after 60 seconds, so an answer goes out before that.
 const RESPONSE_BUDGET_MS = 50_000;
@@ -49,9 +50,13 @@ class YouTubeTranscriptService {
 
       logger.info('Processing YouTube video', { userId, videoId });
 
-      const save = async (content, source, lang) => {
-        // Get video info
-        const videoInfo = await this.getVideoInfo(videoId);
+      // The video's own title is the best cheap clue to the language it is spoken in (see getCaptions). One lookup, kept for the note.
+      let infoLookup;
+      const getInfo = () => (infoLookup ||= this.getVideoInfo(videoId));
+      const save = async (rawContent, source, vendorLang, extra = {}) => {
+        const videoInfo = await getInfo();
+        // Caption files carry HTML entities (&amp;#39;); the note should read as text.
+        const content = decodeEntities(rawContent);
         return noteService.createNote(userId, {
           title: title || videoInfo.title || `YouTube Video ${videoId}`,
           content,
@@ -62,7 +67,9 @@ class YouTubeTranscriptService {
             channel: videoInfo.author_name,
             thumbnail: videoInfo.thumbnail_url,
             transcript_source: source,
-            transcript_language: lang || 'auto',
+            // The language the text really is in (detected), else the vendor's label, never 'auto'/'none' when there is text to read.
+            transcript_language: this.languageOf(content, vendorLang),
+            ...extra,
             segment_count: 1
           }
         });
@@ -88,12 +95,12 @@ class YouTubeTranscriptService {
       const saved = await this.generator().savedNote(userId, videoId);
       if (saved) return answer(saved, 'supadata_generated');
 
-      const native = await this.getCaptions(videoId, Math.max(1000, began + budgetMs - Date.now()));
+      const native = await this.getCaptions(videoId, Math.max(1000, began + budgetMs - Date.now()), { title: (await getInfo()).title });
       if (!native) {
         logger.info('YouTube video has no captions', { userId, videoId });
         return await waitForGeneration();
       }
-      return answer(await save(native.content, 'supadata_native', native.lang), 'supadata_native');
+      return answer(await save(native.content, 'supadata_native', native.lang, native.mismatch ? { caption_language_mismatch: native.mismatch } : {}), 'supadata_native');
 
     } catch (error) {
       logger.error('Error processing YouTube video', {
@@ -112,13 +119,43 @@ class YouTubeTranscriptService {
     }
   }
 
-  /** The video's own captions: { content, lang }, or null when it has none. */
-  async getCaptions(videoId, pollTimeoutMs = RESPONSE_BUDGET_MS) {
-    try {
-      let result = await this.client().transcript(videoId, 'native');
+  /** ISO code of the text's language, else the vendor's label when it is a real code, else 'auto'. */
+  languageOf(text, vendorLang) {
+    const found = detectLanguage(text, { hint: vendorLang });
+    return found.code || normalizeHint(vendorLang) || 'auto';
+  }
+
+  /**
+   * The video's own captions: { content, lang, mismatch? }, or null when it has none.
+   *
+   * With no language asked for, the vendor picks a track itself, and for a video with several tracks it hands back an English one
+   * (labelled "none") even when the video is spoken in Polish. So: if the text that came back is English while the video's title is
+   * clearly in another language, ask once more for the track in the title's language. If that track does not exist the English text is
+   * kept (a note beats no note) and `mismatch` carries the language that was wanted. Never changes a track that already matches.
+   */
+  async getCaptions(videoId, pollTimeoutMs = RESPONSE_BUDGET_MS, { title } = {}) {
+    const began = Date.now();
+    const fetchTrack = async (lang) => {
+      let result = await this.client().transcript(videoId, 'native', lang ? { lang } : undefined);
       // Long videos are answered with a job to poll.
-      if (result.jobId) result = await this.client().pollJob(result.jobId, { intervalMs: 2000, timeoutMs: pollTimeoutMs });
+      if (result.jobId) result = await this.client().pollJob(result.jobId, { intervalMs: 2000, timeoutMs: Math.max(1000, pollTimeoutMs - (Date.now() - began)) });
       return result.content && result.content.trim() ? result : null;
+    };
+    try {
+      const first = await fetchTrack();
+      if (!first) return null;
+      const spoken = this.spokenLanguageFromTitle(title);
+      const heard = detectLanguage(first.content, { hint: first.lang });
+      if (!spoken || spoken === 'en' || heard.code !== 'en') return first;
+
+      logger.info('YouTube captions are English but the title is not: asking for the title language', { videoId, spoken, vendorLang: first.lang, availableLangs: first.availableLangs });
+      let second = null;
+      try { second = await fetchTrack(spoken); } catch (error) {
+        logger.warn('Caption track in the video language could not be fetched, keeping the first', { videoId, spoken, code: error.code });
+      }
+      const got = second && detectLanguage(second.content, { hint: second.lang });
+      if (got && got.code === spoken) return second;
+      return { ...first, mismatch: spoken };
     } catch (error) {
       if (error.code === 'transcript-unavailable') return null;
       logger.error('Supadata captions request failed', { videoId, code: error.code, error: error.message });
@@ -128,13 +165,19 @@ class YouTubeTranscriptService {
     }
   }
 
+  /** ISO code of the language the title is written in, or null when the title is too short or unclear to tell. */
+  spokenLanguageFromTitle(title) {
+    const found = detectLanguage(title);
+    return found.code && found.confidence >= 0.7 && found.letters >= 12 ? found.code : null;
+  }
+
   /**
    * Get video info using YouTube oEmbed API
    */
   async getVideoInfo(videoId) {
     try {
       const url = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`;
-      const response = await fetch(url);
+      const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
 
       if (!response.ok) {
         throw new Error('Failed to fetch video info');

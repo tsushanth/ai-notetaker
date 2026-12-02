@@ -2,6 +2,7 @@ const { anthropic, MODELS, llmUsage } = require('../config/openai');
 const { labelMethods } = require('../utils/llmFeatures');
 const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
+const { sourceLanguageRule } = require('../utils/outputLanguage');
 
 /**
  * Maximum characters to format at once
@@ -80,7 +81,7 @@ IMPORTANT:
 • Use white space generously between sections
 • The output will be displayed on mobile, so keep lines readable
 
-OUTPUT: Return ONLY the formatted markdown content. No explanations or meta-commentary.`;
+OUTPUT: Return ONLY the formatted markdown content. No explanations or meta-commentary.${sourceLanguageRule(rawContent) || '\n\nKeep the notes in the language they are written in; write the section headings in that language too. Never translate.'}`;
 
       const completion = await anthropic.messages.create({
         model: MODELS.GPT4_MINI,

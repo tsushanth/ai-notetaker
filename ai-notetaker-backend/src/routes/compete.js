@@ -5,6 +5,7 @@ const { authenticate, optionalAuth } = require('../middleware/auth');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { hasStandardAccess } = require('../middleware/subscription');
 const { supabaseAdmin } = require('../config/supabase');
+const { sourceLanguageRule } = require('../utils/outputLanguage');
 const noteService = require('../services/noteService');
 const { logger } = require('../utils/logger');
 const axios = require('axios');
@@ -65,7 +66,7 @@ ${typeInstructions[challengeType] || typeInstructions.quiz}
 10. Include a "Share Challenge" button on the results screen that calls: window.ScribeCompete.shareChallenge()
 11. Show question number progress (e.g., "3 of 10")
 
-CRITICAL: Your ENTIRE response must be ONLY the HTML page, starting with <!DOCTYPE html> and ending with </html>. No text before or after.`;
+CRITICAL: Your ENTIRE response must be ONLY the HTML page, starting with <!DOCTYPE html> and ending with </html>. No text before or after.${sourceLanguageRule(content, { hint: note.metadata?.transcript_language })}`;
 
   const anthropicResponse = await axios.post('https://api.anthropic.com/v1/messages', {
     model: 'claude-sonnet-4-6',

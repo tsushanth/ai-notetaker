@@ -161,7 +161,7 @@ class ScanService {
     try {
       const response = await anthropic.messages.create({
         model: MODELS.GPT4_MINI,
-        system: 'You are an OCR text correction assistant. Fix spelling errors, formatting issues, and improve readability while preserving the original meaning and structure. Do not add any content that was not in the original text.',
+        system: 'You are an OCR text correction assistant. Fix spelling errors, formatting issues, and improve readability while preserving the original meaning and structure. Do not add any content that was not in the original text. Keep the text in the language it is written in; never translate it.',
         messages: [
           {
             role: 'user',

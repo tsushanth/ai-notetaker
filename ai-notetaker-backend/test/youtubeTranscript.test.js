@@ -19,7 +19,7 @@ const URL_ = 'https://youtu.be/abcDEF12_-3';
 const ON = { YOUTUBE_GENERATE_ENABLED: 'true' };
 const noCaptions = () => { throw new SupadataError('transcript-unavailable', null, { status: 206, billed: 1 }); };
 
-function setup({ env = ON, captions = noCaptions, generate = async () => ({ content: 'spoken words here', lang: 'pl', billed: 10 }), seconds = 300, balance = { used: 100, max: 30000 }, reserve, ledger = {}, poll } = {}) {
+function setup({ env = ON, captions = noCaptions, generate = async () => ({ content: 'Dzisiaj mówimy o tym, jak działa pamięć w ludzkim mózgu.', lang: 'pl', billed: 10 }), seconds = 300, balance = { used: 100, max: 30000 }, reserve, ledger = {}, poll } = {}) {
   const calls = [];
   const rows = [];
   const supadata = {
@@ -273,6 +273,6 @@ test('billing: refused requests are free, server errors and job status errors ar
 test('a job result is read from either shape', async () => {
   for (const body of [{ status: 'completed', content: 'a b', lang: 'en' }, { status: 'completed', result: { content: [{ text: 'a' }, { text: 'b' }], lang: 'en' } }]) {
     const client = createSupadataClient({ apiKey: 'k', fetchImpl: async () => answer(200, body) });
-    assert.deepEqual(await client.pollJob('j'), { content: 'a b', lang: 'en' });
+    assert.deepEqual(await client.pollJob('j'), { content: 'a b', lang: 'en', availableLangs: [] });
   }
 });

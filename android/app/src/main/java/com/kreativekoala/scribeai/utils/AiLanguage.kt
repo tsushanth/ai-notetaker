@@ -80,6 +80,18 @@ object AiLanguage {
         return resolved
     }
 
+    /**
+     * What the AI requests send as `language`. The server follows the language of the note (the video, the document) unless the person
+     * chose one: "auto" until they pick a language in the dialog, then that language. English is sent as "english_explicit" so a
+     * deliberate English choice is not mistaken for the untouched default (the server treats a bare "english" as the default).
+     */
+    fun requestValue(stored: String?): String {
+        val choice = stored?.takeIf { name -> ALL.any { it.first == name } } ?: return "auto"
+        return if (choice == DEFAULT) "english_explicit" else choice
+    }
+
+    fun forRequest(prefs: SharedPreferences): String = requestValue(prefs.getString(PREF_KEY, null))
+
     /** Name for the dialog in the app's language, with the language's own name when it differs: "Spanish (Español)". */
     fun displayName(tag: String, uiLocale: Locale = Locale.getDefault()): String {
         // The three Chinese choices differ by script and region, which the platform's names blur, so they use their own names.

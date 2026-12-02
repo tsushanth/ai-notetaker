@@ -95,6 +95,11 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 - Verified live: `/health` healthy, `/health/ready` 200, unauthenticated note request 401, running source files match `origin/main` (119 files under `src/`), `feature_health` shows `GET /api/notes/:id` 15 of 15. NOT verified live: a signed-in request for the welcome note (covered by the test).
 - Rollback: `flyctl releases rollback 56 -a ai-notetaker-backend`.
 
+## 2026-12-01 Android 58.32 (versionCode 93): raised from 50% to 100% on Google Play production
+- Raised on the owner's go (Play Developer API edit: 58.32 (93) set to completed with no userFraction, validated, committed). Play read back: production 58.32 (93) `completed`; 58.31 (92) is no longer on the track. Same AAB and tag `play/58.32-93` as the entry below.
+- Basis, at about 31 h at 50%: no Play error cluster on 93 (the only crash cluster in 14 days is on 91, 1 report); own failure reporter on 58.32: the two crash events are the same "Unable to start activity" signatures already seen on 58.30 and 58.31, the rest are sign-in and cancelled-job failures seen on earlier versions; the installed 58.32 launched on a Pixel 9 Pro with no FATAL and no ANR. NOT available: Play crash and ANR rates (Play withholds them at this volume) and the bulk reports (end 2026-11-27); the 24-48 h review above was therefore a no-new-signal review, not a rate comparison.
+- Rollback: Play cannot lower a completed release; a problem now needs a fix release (58.33).
+
 ## 2026-11-25 Android 58.32 (versionCode 93), Play production, staged 20%
 - Tag `play/58.32-93` = `main` at `f65f650` (#96, version bump on top of `fbf81dd`). The AAB was built from exactly this commit in a clean detached worktree.
 - Play read back after commit: production 58.32 (93) `inProgress` userFraction 0.2, 58.31 (92) `completed`; beta, alpha and internal moved to 93 `completed` (the internal draft "58.29 (declaration)" vc90 is left in place). Uploaded with the Play edit API.

@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">De e-mail om je wachtwoord te herstellen kon niet worden verzonden. Probeer het later opnieuw.</string>
     <string name="tts_still_generating">De audio wordt nog gemaakt. Probeer het over een minuut opnieuw.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Vat een YouTube-video samen</string>
+    <string name="front_door_subtitle">Plak een link, of tik in de YouTube-app op Delen en kies ScribeAI.</string>
+    <string name="front_door_paste_button">YouTube-link plakken</string>
+    <string name="front_door_summarize_button">Video samenvatten</string>
+    <string name="front_door_clipboard_found">Je hebt een YouTube-link gekopieerd</string>
+    <string name="front_door_other_ways">Of begin met</string>
+    <string name="front_door_no_link_on_clipboard">Kopieer eerst een YouTube-link (Delen, dan Link kopiëren).</string>
+    <string name="youtube_share_not_a_link">Dit is geen link naar een YouTube-video. Deel een video vanuit de YouTube-app.</string>
 </resources>

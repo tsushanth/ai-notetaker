@@ -280,4 +280,13 @@
     <string name="pro_nothing_to_restore">Δεν βρέθηκε ενεργή συνδρομή</string>
     <string name="error_reset_email_failed">Δεν ήταν δυνατή η αποστολή του email επαναφοράς. Δοκιμάστε ξανά αργότερα.</string>
     <string name="tts_still_generating">Ο ήχος ετοιμάζεται ακόμη. Δοκιμάστε ξανά σε ένα λεπτό.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Περίληψη βίντεο YouTube</string>
+    <string name="front_door_subtitle">Επικολλήστε έναν σύνδεσμο ή πατήστε Κοινοποίηση στην εφαρμογή YouTube και επιλέξτε ScribeAI.</string>
+    <string name="front_door_paste_button">Επικόλληση συνδέσμου YouTube</string>
+    <string name="front_door_summarize_button">Περίληψη αυτού του βίντεο</string>
+    <string name="front_door_clipboard_found">Αντιγράψατε έναν σύνδεσμο YouTube</string>
+    <string name="front_door_other_ways">Ή ξεκινήστε με</string>
+    <string name="front_door_no_link_on_clipboard">Αντιγράψτε πρώτα έναν σύνδεσμο YouTube (Κοινοποίηση, μετά Αντιγραφή συνδέσμου).</string>
+    <string name="youtube_share_not_a_link">Αυτός δεν είναι σύνδεσμος βίντεο YouTube. Κοινοποιήστε ένα βίντεο από την εφαρμογή YouTube.</string>
 </resources>

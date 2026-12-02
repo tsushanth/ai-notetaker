@@ -47,6 +47,7 @@ import com.kreativekoala.scribeai.viewmodel.NoteUiState
 import com.kreativekoala.scribeai.viewmodel.NoteViewModel
 import java.text.SimpleDateFormat
 import java.util.*
+import com.kreativekoala.scribeai.ui.components.YouTubeFrontDoor
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.FeatureFlags
 import com.kreativekoala.scribeai.utils.SubscriptionManager
@@ -102,6 +103,11 @@ fun HomeScreen(
 
     LaunchedEffect(subscriptionState) {
         isSubscribed = subscriptionState is SubscriptionManager.SubscriptionState.Subscribed
+    }
+
+    // Events saved while signed out (share-sheet opens, onboarding) are only sent once there is a token.
+    LaunchedEffect(authToken != null) {
+        if (authToken != null) AnalyticsService.flushPendingEvents()
     }
 
     // Load notes when screen appears - use getFreshToken for network calls
@@ -332,10 +338,23 @@ fun HomeScreen(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
             )
 
-            // Quick create: the four things people do most, one tap from Home
+            // Front door: most people come to summarize a YouTube video, so that is the first thing on Home.
+            YouTubeFrontDoor(
+                notesCount = (uiState as? NoteUiState.Success)?.totalNotes,
+                signedIn = authToken != null,
+                onOpenYouTube = { requestCreate(onYouTube) }
+            )
+            Spacer(Modifier.height(14.dp))
+
+            // Everything else is secondary: recording or upload, documents, scanning
+            Text(
+                stringResource(R.string.front_door_other_ways),
+                fontSize = 13.sp,
+                color = TextSecondary,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
+            )
             QuickCreateRow(
                 onRecord = { requestCreate(onRecordAudio) },
-                onYouTube = { requestCreate(onYouTube) },
                 onDocument = { requestCreate(onUploadDocument) },
                 onScan = { requestCreate(onScanDocument) }
             )
@@ -734,7 +753,6 @@ private fun sourceAccent(sourceType: String?): Color = when (sourceType) {
 @Composable
 private fun QuickCreateRow(
     onRecord: () -> Unit,
-    onYouTube: () -> Unit,
     onDocument: () -> Unit,
     onScan: () -> Unit,
     modifier: Modifier = Modifier
@@ -745,7 +763,6 @@ private fun QuickCreateRow(
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         TurboChip(Icons.Default.Mic, stringResource(R.string.record_or_upload), Purple80, onRecord)
-        TurboChip(Icons.Default.VideoLibrary, stringResource(R.string.youtube_video), AccentRed, onYouTube)
         TurboChip(Icons.Default.Description, stringResource(R.string.upload_document), Purple40, onDocument)
         TurboChip(Icons.Default.CameraAlt, stringResource(R.string.scan_text), AccentGreen, onScan)
     }

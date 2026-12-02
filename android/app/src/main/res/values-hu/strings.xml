@@ -280,4 +280,13 @@
     <string name="pro_nothing_to_restore">Nem található aktív előfizetés</string>
     <string name="error_reset_email_failed">A jelszó-visszaállító e-mailt nem sikerült elküldeni. Próbáld újra később.</string>
     <string name="tts_still_generating">A hang még készül. Próbáld újra egy perc múlva.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">YouTube-videó összefoglalása</string>
+    <string name="front_door_subtitle">Illessz be egy linket, vagy koppints a Megosztás elemre a YouTube alkalmazásban, és válaszd a ScribeAI lehetőséget.</string>
+    <string name="front_door_paste_button">YouTube-link beillesztése</string>
+    <string name="front_door_summarize_button">Videó összefoglalása</string>
+    <string name="front_door_clipboard_found">Kimásoltál egy YouTube-linket</string>
+    <string name="front_door_other_ways">Vagy kezdj ezzel</string>
+    <string name="front_door_no_link_on_clipboard">Először másolj ki egy YouTube-linket (Megosztás, majd Link másolása).</string>
+    <string name="youtube_share_not_a_link">Ez nem YouTube-videólink. Oszd meg a videót a YouTube alkalmazásból.</string>
 </resources>

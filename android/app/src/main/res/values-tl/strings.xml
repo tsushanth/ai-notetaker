@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">Hindi maipadala ang email sa pag-reset. Pakisubukan muli mamaya.</string>
     <string name="tts_still_generating">Inihahanda pa ang audio. Subukan muli pagkalipas ng isang minuto.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Ibuod ang isang video sa YouTube</string>
+    <string name="front_door_subtitle">I-paste ang link, o i-tap ang Ibahagi sa YouTube app at piliin ang ScribeAI.</string>
+    <string name="front_door_paste_button">I-paste ang link ng YouTube</string>
+    <string name="front_door_summarize_button">Ibuod ang video na ito</string>
+    <string name="front_door_clipboard_found">Nakopya mo ang isang link ng YouTube</string>
+    <string name="front_door_other_ways">O magsimula sa</string>
+    <string name="front_door_no_link_on_clipboard">Kopyahin muna ang link ng YouTube (I-share, tapos Kopyahin ang link).</string>
+    <string name="youtube_share_not_a_link">Hindi iyan link ng video sa YouTube. Magbahagi ng video mula sa YouTube app.</string>
 </resources>

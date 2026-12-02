@@ -340,4 +340,13 @@
     <string name="tab_podcast">Подкаст</string>
     <string name="error_reset_email_failed">Не удалось отправить письмо для сброса пароля. Повторите попытку позже.</string>
     <string name="tts_still_generating">Аудио ещё готовится. Повторите попытку через минуту.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Краткое содержание видео с YouTube</string>
+    <string name="front_door_subtitle">Вставьте ссылку или нажмите Поделиться в приложении YouTube и выберите ScribeAI.</string>
+    <string name="front_door_paste_button">Вставить ссылку на YouTube</string>
+    <string name="front_door_summarize_button">Пересказать видео</string>
+    <string name="front_door_clipboard_found">Вы скопировали ссылку на YouTube</string>
+    <string name="front_door_other_ways">Или начните с</string>
+    <string name="front_door_no_link_on_clipboard">Сначала скопируйте ссылку на видео YouTube (Поделиться, затем Копировать ссылку).</string>
+    <string name="youtube_share_not_a_link">Это не ссылка на видео YouTube. Поделитесь видео из приложения YouTube.</string>
 </resources>

@@ -340,4 +340,13 @@
     <string name="tab_podcast">播客</string>
     <string name="error_reset_email_failed">无法发送重置邮件。请稍后再试。</string>
     <string name="tts_still_generating">音频仍在准备中。请一分钟后再试。</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">总结 YouTube 视频</string>
+    <string name="front_door_subtitle">粘贴链接，或在 YouTube 应用中点按分享，然后选择 ScribeAI。</string>
+    <string name="front_door_paste_button">粘贴 YouTube 链接</string>
+    <string name="front_door_summarize_button">总结此视频</string>
+    <string name="front_door_clipboard_found">你已复制一个 YouTube 链接</string>
+    <string name="front_door_other_ways">或从以下方式开始</string>
+    <string name="front_door_no_link_on_clipboard">请先复制 YouTube 链接(分享,然后复制链接)。</string>
+    <string name="youtube_share_not_a_link">这不是 YouTube 视频链接。请从 YouTube 应用分享视频。</string>
 </resources>

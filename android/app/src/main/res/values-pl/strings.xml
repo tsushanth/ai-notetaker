@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">Nie udało się wysłać e-maila do resetowania hasła. Spróbuj ponownie później.</string>
     <string name="tts_still_generating">Nagranie jest jeszcze przygotowywane. Spróbuj ponownie za minutę.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Streść film z YouTube</string>
+    <string name="front_door_subtitle">Wklej link lub w aplikacji YouTube kliknij Udostępnij i wybierz ScribeAI.</string>
+    <string name="front_door_paste_button">Wklej link do YouTube</string>
+    <string name="front_door_summarize_button">Streść ten film</string>
+    <string name="front_door_clipboard_found">Skopiowano link do YouTube</string>
+    <string name="front_door_other_ways">Lub zacznij od</string>
+    <string name="front_door_no_link_on_clipboard">Najpierw skopiuj link do YouTube (Udostępnij, potem Kopiuj link).</string>
+    <string name="youtube_share_not_a_link">To nie jest link do filmu w YouTube. Udostępnij film z aplikacji YouTube.</string>
 </resources>

@@ -340,4 +340,13 @@
     <string name="tab_podcast">팟캐스트</string>
     <string name="error_reset_email_failed">재설정 이메일을 보내지 못했습니다. 나중에 다시 시도해 주세요.</string>
     <string name="tts_still_generating">오디오를 아직 준비하고 있습니다. 1분 후에 다시 시도해 주세요.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">YouTube 동영상 요약하기</string>
+    <string name="front_door_subtitle">링크를 붙여넣거나 YouTube 앱에서 공유를 탭한 후 ScribeAI를 선택하세요.</string>
+    <string name="front_door_paste_button">YouTube 링크 붙여넣기</string>
+    <string name="front_door_summarize_button">이 동영상 요약하기</string>
+    <string name="front_door_clipboard_found">YouTube 링크를 복사했습니다</string>
+    <string name="front_door_other_ways">다른 방법으로 시작</string>
+    <string name="front_door_no_link_on_clipboard">먼저 YouTube 링크를 복사하세요(공유, 링크 복사 순서).</string>
+    <string name="youtube_share_not_a_link">YouTube 동영상 링크가 아닙니다. YouTube 앱에서 동영상을 공유하세요.</string>
 </resources>

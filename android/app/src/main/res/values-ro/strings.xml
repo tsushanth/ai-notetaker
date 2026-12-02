@@ -280,4 +280,13 @@
     <string name="pro_nothing_to_restore">Nu a fost găsit niciun abonament activ</string>
     <string name="error_reset_email_failed">Nu am putut trimite e-mailul de resetare. Încearcă din nou mai târziu.</string>
     <string name="tts_still_generating">Audio este încă în pregătire. Încearcă din nou peste un minut.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Rezumă un videoclip YouTube</string>
+    <string name="front_door_subtitle">Lipește un link sau, în aplicația YouTube, atinge Distribuie și alege ScribeAI.</string>
+    <string name="front_door_paste_button">Lipește linkul YouTube</string>
+    <string name="front_door_summarize_button">Rezumă videoclipul</string>
+    <string name="front_door_clipboard_found">Ai copiat un link YouTube</string>
+    <string name="front_door_other_ways">Sau începe cu</string>
+    <string name="front_door_no_link_on_clipboard">Copiază mai întâi un link YouTube (Distribuie, apoi Copiază linkul).</string>
+    <string name="youtube_share_not_a_link">Acesta nu este un link către un videoclip YouTube. Distribuie un videoclip din aplicația YouTube.</string>
 </resources>

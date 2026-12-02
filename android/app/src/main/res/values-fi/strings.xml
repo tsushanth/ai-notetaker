@@ -280,4 +280,13 @@
     <string name="pro_nothing_to_restore">Aktiivista tilausta ei löytynyt</string>
     <string name="error_reset_email_failed">Palautusviestin lähettäminen ei onnistunut. Yritä myöhemmin uudelleen.</string>
     <string name="tts_still_generating">Ääntä valmistellaan vielä. Yritä uudelleen minuutin kuluttua.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Tiivistä YouTube-video</string>
+    <string name="front_door_subtitle">Liitä linkki tai napauta YouTube-sovelluksessa Jaa ja valitse ScribeAI.</string>
+    <string name="front_door_paste_button">Liitä YouTube-linkki</string>
+    <string name="front_door_summarize_button">Tiivistä tämä video</string>
+    <string name="front_door_clipboard_found">Kopioit YouTube-linkin</string>
+    <string name="front_door_other_ways">Tai aloita näin</string>
+    <string name="front_door_no_link_on_clipboard">Kopioi ensin YouTube-linkki (Jaa, sitten Kopioi linkki).</string>
+    <string name="youtube_share_not_a_link">Tämä ei ole YouTube-videon linkki. Jaa video YouTube-sovelluksesta.</string>
 </resources>

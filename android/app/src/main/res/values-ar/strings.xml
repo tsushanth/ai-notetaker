@@ -340,4 +340,13 @@
     <string name="tab_podcast">بودكاست</string>
     <string name="error_reset_email_failed">تعذّر إرسال رسالة إعادة التعيين. يُرجى المحاولة لاحقًا.</string>
     <string name="tts_still_generating">لا يزال الصوت قيد التجهيز. حاول مرة أخرى بعد دقيقة.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">لخّص فيديو YouTube</string>
+    <string name="front_door_subtitle">الصق رابطًا، أو اضغط على مشاركة في تطبيق YouTube واختر ScribeAI.</string>
+    <string name="front_door_paste_button">الصق رابط YouTube</string>
+    <string name="front_door_summarize_button">لخّص هذا الفيديو</string>
+    <string name="front_door_clipboard_found">لقد نسخت رابط YouTube</string>
+    <string name="front_door_other_ways">أو ابدأ بـ</string>
+    <string name="front_door_no_link_on_clipboard">انسخ رابط YouTube أولاً (مشاركة ثم نسخ الرابط).</string>
+    <string name="youtube_share_not_a_link">هذا ليس رابط فيديو على YouTube. شارك فيديو من تطبيق YouTube.</string>
 </resources>

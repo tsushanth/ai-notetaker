@@ -13,6 +13,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.kreativekoala.scribeai.ui.screens.*
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.kreativekoala.scribeai.data.local.ScribeDatabase
 import com.kreativekoala.scribeai.onboarding.OnboardingManager
 import com.kreativekoala.scribeai.onboarding.OnboardingScreen
+import com.kreativekoala.scribeai.utils.IncomingYouTubeLink
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import com.kreativekoala.scribeai.viewmodel.NoteDetailState
 import com.kreativekoala.scribeai.ui.components.ReviewPromptDialog
@@ -103,6 +105,21 @@ fun AppNavigation(
                 Log.d("AppNavigation", "Syncing onboarding preferences to backend")
                 onboardingManager.syncPreferencesToBackend(token)
             }
+        }
+    }
+
+    // A YouTube link waiting from the share sheet or the Home front door opens the YouTube screen, which starts the
+    // summary. It waits while the person is signed out or still in onboarding, sign-up or a recording.
+    val pendingLink by IncomingYouTubeLink.pending.collectAsState()
+    val signedInToken by authManager.authToken.collectAsState()
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    LaunchedEffect(pendingLink, signedInToken, currentRoute) {
+        val waiting = pendingLink
+        val blocked = setOf(
+            Screen.Onboarding.route, Screen.Login.route, Screen.SignUp.route, Screen.Recording.route, Screen.YouTube.route
+        )
+        if (waiting != null && signedInToken != null && currentRoute != null && currentRoute !in blocked) {
+            navController.navigate(Screen.YouTube.route) { launchSingleTop = true }
         }
     }
 

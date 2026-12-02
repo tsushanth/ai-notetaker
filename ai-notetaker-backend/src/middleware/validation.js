@@ -34,7 +34,9 @@ const schemas = {
       num_cards: Joi.number().min(1).max(100),
       count: Joi.number().min(1).max(100), // Alias for num_cards (iOS uses this)
       style: Joi.string(), // Allow any style - different content types have different valid styles
-      language: Joi.string().valid(...SUPPORTED_LANGUAGES).default('english'),
+      // No default: an absent language means "follow the source" (utils/outputLanguage.js). 'auto' says it explicitly.
+      language: Joi.string().valid(...SUPPORTED_LANGUAGES, 'auto', 'english_explicit'),
+      language_source: Joi.string().valid('user', 'default'),
       generate_audio: Joi.boolean(),
       duration: Joi.string().valid('short', 'medium', 'long'),
       voice: Joi.string(),
@@ -55,7 +57,8 @@ const schemas = {
   chatWithNote: Joi.object({
     note_id: Joi.string().uuid().required(),
     question: Joi.string().min(1).max(1000).required(),
-    language: Joi.string().valid(...SUPPORTED_LANGUAGES).default('english'),
+    language: Joi.string().valid(...SUPPORTED_LANGUAGES, 'auto', 'english_explicit'),
+    language_source: Joi.string().valid('user', 'default'),
     conversation_history: Joi.array().items(
       Joi.object({
         text: Joi.string().required(),

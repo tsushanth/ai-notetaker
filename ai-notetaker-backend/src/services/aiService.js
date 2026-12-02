@@ -5,7 +5,7 @@ const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
 const { resolveNoteId } = require('./welcomeNote');
-const { getLanguageInstruction } = require('../utils/languages');
+const { resolveOutputLanguage } = require('../utils/outputLanguage');
 const promptCache = require('../utils/promptCache');
 const resultCache = require('./resultCache');
 const { StructuredOutputError, parseQuiz, parseFlashcards, parseMindMap, salvageMindMap, requestStructured, enoughOf } = require('../utils/aiOutput');
@@ -51,10 +51,15 @@ const structuredFailure = (what) => new AppError(`We couldn't generate ${what} f
 
 class AIService {
 
+  /** The language the answer is written in (explicit choice > source content > UI locale > English); see utils/outputLanguage.js. */
+  outputLanguage(note, language, languageSource, uiLocale) {
+    return resolveOutputLanguage({ requested: language, source: languageSource, content: note?.content, hint: note?.metadata?.transcript_language, uiLocale });
+  }
+
   /**
    * Chat with note content
    */
-  async chatWithNote(userId, noteId, question, conversationHistory = [], language = 'english') {
+  async chatWithNote(userId, noteId, question, conversationHistory = [], language, languageSource, uiLocale) {
     try {
       // Get note content
       const note = await noteService.getNoteById(userId, noteId);
@@ -70,7 +75,7 @@ class AIService {
 
 ${truncateContent(note.content)}
 
-Answer questions based on these notes. Be concise, clear, and educational.${getLanguageInstruction(language)}`
+Answer questions based on these notes. Be concise, clear, and educational.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`
         }
       ];
 
@@ -125,7 +130,7 @@ Answer questions based on these notes. Be concise, clear, and educational.${getL
   /**
    * Generate chat suggestions based on note content
    */
-  async generateChatSuggestions(userId, noteId, language = 'english') {
+  async generateChatSuggestions(userId, noteId, language, languageSource, uiLocale) {
     try {
       logger.info('Generating chat suggestions', { userId, noteId, language });
 
@@ -147,7 +152,7 @@ Answer questions based on these notes. Be concise, clear, and educational.${getL
 - Help deepen understanding
 - Range from basic comprehension to analytical thinking
 
-Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "Question 2?", "Question 3?"]${getLanguageInstruction(language)}`,
+Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "Question 2?", "Question 3?"]${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
         messages: [
           {
             role: 'user',
@@ -199,7 +204,7 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
    * Generate summary from note content
    */
   async generateSummary(userId, noteId, options = {}) {
-    const { length = 'medium', language = 'english' } = options;
+    const { length = 'medium', language, language_source: languageSource, ui_locale: uiLocale } = options;
 
     try {
       // Get note content
@@ -216,11 +221,13 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
 
       const content = truncateContent(note.content);
       const prompt = `Please provide a ${length} summary of the following content ${lengthInstructions[length]}:\n\n${content}`;
-      const system = `You are a helpful assistant that creates clear, concise summaries of educational content.${getLanguageInstruction(language)}`;
+      const outLang = this.outputLanguage(note, language, languageSource, uiLocale);
+      const system = `You are a helpful assistant that creates clear, concise summaries of educational content.${outLang.instruction}`;
       const maxTokens = length === 'long' ? 1000 : length === 'medium' ? 500 : 200;
 
-      // Same note, same length, same language, same model: the stored result (RESULT_CACHE=on serves it; report mode only counts).
-      const cacheKey = resultCache.keyFor('summary', ['v1', MODELS.GPT4_MINI, length, language, content]);
+      // Same note, same length, same OUTPUT language (the one resolved above, not the raw request value: "auto" and "english" can both
+      // end up Polish), same model: the stored result (RESULT_CACHE=on serves it; report mode only counts). v2: v1 keys held the raw value.
+      const cacheKey = resultCache.keyFor('summary', ['v2', MODELS.GPT4_MINI, length, outLang.key, outLang.instruction, content]);
       const hit = await resultCache.lookup(cacheKey);
 
       let completion;
@@ -245,13 +252,14 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
       const aiContent = await this.saveAIContent(noteId, 'summary', {
         summary,
         length,
+        language: outLang.key,
         model: MODELS.GPT4_MINI
       });
 
       // Log usage
       await this.logUsage(userId, 'summary', completion.usage);
 
-      logger.info('Summary generated', { userId, noteId, length });
+      logger.info('Summary generated', { userId, noteId, length, outputLanguage: outLang.key, languageReason: outLang.reason });
 
       return {
         id: aiContent.id,
@@ -270,7 +278,7 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
    * Generate quiz questions from note content
    */
   async generateQuiz(userId, noteId, options = {}) {
-    const { difficulty = 'medium', num_questions = 5, language = 'english' } = options;
+    const { difficulty = 'medium', num_questions = 5, language, language_source: languageSource, ui_locale: uiLocale } = options;
 
     logger.info('Generating quiz', { userId, noteId, difficulty, num_questions, language });
 
@@ -302,7 +310,7 @@ ${truncateContent(note.content)}`;
         isComplete: enoughOf(num_questions),
         request: ({ strictNote, maxTokens }) => anthropic.messages.create({
           model: MODELS.GPT4_MINI,
-          system: `You are an expert educator who creates engaging, educational quiz questions. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON.${getLanguageInstruction(language)}`,
+          system: `You are an expert educator who creates engaging, educational quiz questions. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
           messages: [{ role: 'user', content: prompt + strictNote }],
           temperature: 0.8,
           max_tokens: maxTokens
@@ -348,7 +356,7 @@ ${truncateContent(note.content)}`;
    */
   async generateFlashcards(userId, noteId, options = {}) {
     // Support both 'num_cards' and 'count' for backwards compatibility
-    const { num_cards, count, language = 'english' } = options;
+    const { num_cards, count, language, language_source: languageSource, ui_locale: uiLocale } = options;
     const cardCount = num_cards || count || 10;
 
     logger.info('Generating flashcards', { userId, noteId, options, num_cards, count, cardCount });
@@ -380,7 +388,7 @@ ${truncateContent(note.content)}`;
         isComplete: enoughOf(cardCount),
         request: ({ strictNote, maxTokens: budget }) => anthropic.messages.create({
           model: MODELS.GPT4_MINI,
-          system: `You are an expert educator who creates effective flashcards for studying. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON. You MUST create exactly ${cardCount} flashcards - no more, no less.${getLanguageInstruction(language)}`,
+          system: `You are an expert educator who creates effective flashcards for studying. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON. You MUST create exactly ${cardCount} flashcards - no more, no less.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
           messages: [{ role: 'user', content: prompt + strictNote }],
           temperature: 0.7,
           max_tokens: budget
@@ -424,7 +432,7 @@ ${truncateContent(note.content)}`;
    * Returns a structured JSON mind map with nodes and connections
    */
   async generateMindMap(userId, noteId, options = {}) {
-    const { language = 'english', includeExploration = true } = options;
+    const { language, language_source: languageSource, ui_locale: uiLocale, includeExploration = true } = options;
 
     try {
       // The app sends its built-in welcome note under a fixed id; this user's copy is stored under another one.
@@ -483,7 +491,7 @@ ${truncateContent(note.content)}`;
         salvage: salvageMindMap,
         request: ({ strictNote, maxTokens }) => anthropic.messages.create({
           model: MODELS.GPT4_MINI,
-          system: `You are an expert educator who creates clear, visually organized mind maps for studying. Create hierarchical structures that help visual learners understand and remember content. Always respond with valid JSON only: a single JSON object, no markdown fences and no text outside the JSON.${getLanguageInstruction(language)}`,
+          system: `You are an expert educator who creates clear, visually organized mind maps for studying. Create hierarchical structures that help visual learners understand and remember content. Always respond with valid JSON only: a single JSON object, no markdown fences and no text outside the JSON.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
           messages: [{ role: 'user', content: prompt + strictNote }],
           temperature: 0.7,
           max_tokens: maxTokens
@@ -525,7 +533,7 @@ ${truncateContent(note.content)}`;
    * Generate visual learning diagram in Mermaid format
    */
   async generateDiagram(userId, noteId, options = {}) {
-    const { style = 'flowchart', language = 'english' } = options;
+    const { style = 'flowchart', language, language_source: languageSource, ui_locale: uiLocale } = options;
 
     try {
       const note = await noteService.getNoteById(userId, noteId);
@@ -542,7 +550,7 @@ ${note.content.substring(0, 3000)}`; // Limit content length
 
       const completion = await anthropic.messages.create({
         model: MODELS.GPT4_MINI,
-        system: `You are an expert at creating educational diagrams using Mermaid syntax. Return only valid Mermaid syntax.${getLanguageInstruction(language)}`,
+        system: `You are an expert at creating educational diagrams using Mermaid syntax. Return only valid Mermaid syntax.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
         messages: [
           {
             role: 'user',
@@ -611,7 +619,9 @@ ${note.content.substring(0, 3000)}`; // Limit content length
       generate_audio = true,
       voice = 'nova',
       gender = 'female',  // 'female', 'male', or 'mixed' - determines voice pair for hosts
-      language = 'english'
+      language,
+      language_source: languageSource,
+      ui_locale: uiLocale
     } = options;
 
     try {
@@ -672,7 +682,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
 
       const completion = await anthropic.messages.create({
         model: MODELS.GPT4_MINI,
-        system: `You are an expert podcast scriptwriter who creates engaging, natural-sounding podcast scripts. Write dialogue that sounds authentic and conversational.${getLanguageInstruction(language)}`,
+        system: `You are an expert podcast scriptwriter who creates engaging, natural-sounding podcast scripts. Write dialogue that sounds authentic and conversational.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
         messages: [
           {
             role: 'user',
@@ -771,7 +781,9 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
       generate_audio = true,
       voice = 'nova',
       gender = 'female',
-      language = 'english'
+      language,
+      language_source: languageSource,
+      ui_locale: uiLocale
     } = options;
 
     try {
@@ -832,7 +844,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
 
       const completion = await anthropic.messages.create({
         model: MODELS.GPT4_MINI,
-        system: `You are an expert podcast scriptwriter who creates engaging, natural-sounding podcast scripts. Write dialogue that sounds authentic and conversational.${getLanguageInstruction(language)}`,
+        system: `You are an expert podcast scriptwriter who creates engaging, natural-sounding podcast scripts. Write dialogue that sounds authentic and conversational.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
         messages: [
           {
             role: 'user',
@@ -939,7 +951,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
    * Creates a visually rich infographic summarizing key concepts
    */
   async generateInfographic(userId, noteId, options = {}) {
-    const { style = 'modern', language = 'english' } = options;
+    const { style = 'modern', language, language_source: languageSource, ui_locale: uiLocale } = options;
 
     try {
       const note = await noteService.getNoteById(userId, noteId);
@@ -964,7 +976,7 @@ ${truncateContent(note.content, 8000)}`;
 
       const extractionCompletion = await anthropic.messages.create({
         model: MODELS.GPT4_MINI,
-        system: `You are an expert at distilling complex information into clear, visual-friendly summaries for infographics. Extract only the most impactful information. Always respond with valid JSON only. Do not include any text outside the JSON object.${getLanguageInstruction(language)}`,
+        system: `You are an expert at distilling complex information into clear, visual-friendly summaries for infographics. Extract only the most impactful information. Always respond with valid JSON only. Do not include any text outside the JSON object.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
         messages: [
           {
             role: 'user',

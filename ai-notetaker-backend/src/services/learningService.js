@@ -3,6 +3,7 @@ const { llmUsage } = require('../config/openai');
 const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
+const { sourceLanguageRule } = require('../utils/outputLanguage');
 const axios = require('axios');
 
 const HETZNER_WORKER_URL = process.env.LEARNING_WORKER_URL || 'http://178.156.231.255:3457';
@@ -373,7 +374,7 @@ CRITICAL JS SYNTAX RULES (your last attempt broke because of this — read caref
 9. ${masteryScore < 0.4 && totalLessonsCompleted > 2 ? 'Student is struggling. Switch to a more engaging format. Try gamification, storytelling, or visual aids.' : ''}
 10. End with a "Next Lesson" button that calls: window.ScribeAI.nextLesson()
 
-RESPOND WITH ONLY THE JSON OBJECT. NO OTHER TEXT.`;
+RESPOND WITH ONLY THE JSON OBJECT. NO OTHER TEXT.${sourceLanguageRule(sourceContent)}`;
   }
 
   _parseLessonOutput(output, lessonNumber, ctx = {}) {

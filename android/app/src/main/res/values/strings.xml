@@ -342,4 +342,13 @@
     <string name="pro_nothing_to_restore">No active subscription found</string>
     <string name="error_reset_email_failed">We could not send the reset email. Please try again later.</string>
     <string name="tts_still_generating">The audio is still being prepared. Try again in a minute.</string>
+    <!-- YouTube front door (paste or share a link first) -->
+    <string name="front_door_title">Summarize a YouTube video</string>
+    <string name="front_door_subtitle">Paste a link, or tap Share in the YouTube app and choose ScribeAI.</string>
+    <string name="front_door_paste_button">Paste a YouTube link</string>
+    <string name="front_door_summarize_button">Summarize this video</string>
+    <string name="front_door_clipboard_found">You copied a YouTube link</string>
+    <string name="front_door_other_ways">Or start with</string>
+    <string name="front_door_no_link_on_clipboard">Copy a YouTube link first (Share, then Copy link).</string>
+    <string name="youtube_share_not_a_link">That is not a YouTube video link. Share a video from the YouTube app.</string>
 </resources>

@@ -280,4 +280,13 @@
     <string name="pro_nothing_to_restore">Активної підписки не знайдено</string>
     <string name="error_reset_email_failed">Не вдалося надіслати лист для скидання пароля. Спробуйте пізніше.</string>
     <string name="tts_still_generating">Аудіо ще готується. Спробуйте знову за хвилину.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Підсумок відео з YouTube</string>
+    <string name="front_door_subtitle">Вставте посилання або натисніть Поділитися в застосунку YouTube і виберіть ScribeAI.</string>
+    <string name="front_door_paste_button">Вставити посилання на YouTube</string>
+    <string name="front_door_summarize_button">Підсумувати відео</string>
+    <string name="front_door_clipboard_found">Ви скопіювали посилання на YouTube</string>
+    <string name="front_door_other_ways">Або почніть із</string>
+    <string name="front_door_no_link_on_clipboard">Спочатку скопіюйте посилання на YouTube (Поділитися, потім Копіювати посилання).</string>
+    <string name="youtube_share_not_a_link">Це не посилання на відео YouTube. Поділіться відео із застосунку YouTube.</string>
 </resources>

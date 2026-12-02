@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">Không thể gửi email đặt lại mật khẩu. Vui lòng thử lại sau.</string>
     <string name="tts_still_generating">Âm thanh vẫn đang được chuẩn bị. Hãy thử lại sau một phút.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Tóm tắt video YouTube</string>
+    <string name="front_door_subtitle">Dán đường liên kết, hoặc nhấn Chia sẻ trong ứng dụng YouTube và chọn ScribeAI.</string>
+    <string name="front_door_paste_button">Dán liên kết YouTube</string>
+    <string name="front_door_summarize_button">Tóm tắt video này</string>
+    <string name="front_door_clipboard_found">Bạn đã sao chép một liên kết YouTube</string>
+    <string name="front_door_other_ways">Hoặc bắt đầu với</string>
+    <string name="front_door_no_link_on_clipboard">Hãy sao chép liên kết YouTube trước (Chia sẻ, rồi Sao chép đường liên kết).</string>
+    <string name="youtube_share_not_a_link">Đây không phải liên kết video YouTube. Hãy chia sẻ video từ ứng dụng YouTube.</string>
 </resources>

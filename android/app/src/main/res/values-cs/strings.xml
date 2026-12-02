@@ -280,4 +280,13 @@
     <string name="pro_nothing_to_restore">Nebylo nalezeno žádné aktivní předplatné</string>
     <string name="error_reset_email_failed">E-mail pro obnovení hesla se nepodařilo odeslat. Zkuste to prosím později.</string>
     <string name="tts_still_generating">Zvuk se stále připravuje. Zkuste to znovu za minutu.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Shrňte video z YouTube</string>
+    <string name="front_door_subtitle">Vložte odkaz, nebo v aplikaci YouTube klepněte na Sdílet a vyberte ScribeAI.</string>
+    <string name="front_door_paste_button">Vložit odkaz z YouTube</string>
+    <string name="front_door_summarize_button">Shrnout toto video</string>
+    <string name="front_door_clipboard_found">Zkopírovali jste odkaz z YouTube</string>
+    <string name="front_door_other_ways">Nebo začněte takto</string>
+    <string name="front_door_no_link_on_clipboard">Nejdřív zkopírujte odkaz z YouTube (Sdílet, pak Kopírovat odkaz).</string>
+    <string name="youtube_share_not_a_link">Toto není odkaz na video z YouTube. Sdílejte video z aplikace YouTube.</string>
 </resources>

@@ -340,4 +340,13 @@
     <string name="tab_podcast">พอดแคสต์</string>
     <string name="error_reset_email_failed">ไม่สามารถส่งอีเมลรีเซ็ตได้ โปรดลองอีกครั้งในภายหลัง</string>
     <string name="tts_still_generating">กำลังเตรียมเสียงอยู่ โปรดลองอีกครั้งในอีกหนึ่งนาที</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">สรุปวิดีโอ YouTube</string>
+    <string name="front_door_subtitle">วางลิงก์ หรือแตะแชร์ในแอป YouTube แล้วเลือก ScribeAI</string>
+    <string name="front_door_paste_button">วางลิงก์ YouTube</string>
+    <string name="front_door_summarize_button">สรุปวิดีโอนี้</string>
+    <string name="front_door_clipboard_found">คุณคัดลอกลิงก์ YouTube ไว้แล้ว</string>
+    <string name="front_door_other_ways">หรือเริ่มด้วย</string>
+    <string name="front_door_no_link_on_clipboard">คัดลอกลิงก์ YouTube ก่อน (แชร์ แล้วคัดลอกลิงก์)</string>
+    <string name="youtube_share_not_a_link">นี่ไม่ใช่ลิงก์วิดีโอ YouTube โปรดแชร์วิดีโอจากแอป YouTube</string>
 </resources>

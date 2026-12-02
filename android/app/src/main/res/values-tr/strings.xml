@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">Sıfırlama e-postası gönderilemedi. Lütfen daha sonra tekrar deneyin.</string>
     <string name="tts_still_generating">Ses hâlâ hazırlanıyor. Bir dakika sonra tekrar deneyin.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Bir YouTube videosunu özetle</string>
+    <string name="front_door_subtitle">Bir bağlantı yapıştırın veya YouTube uygulamasında Paylaş\'a dokunup ScribeAI\'ı seçin.</string>
+    <string name="front_door_paste_button">YouTube bağlantısını yapıştır</string>
+    <string name="front_door_summarize_button">Bu videoyu özetle</string>
+    <string name="front_door_clipboard_found">Bir YouTube bağlantısı kopyaladınız</string>
+    <string name="front_door_other_ways">Veya şununla başlayın</string>
+    <string name="front_door_no_link_on_clipboard">Önce bir YouTube bağlantısı kopyalayın (Paylaş, sonra Bağlantıyı kopyala).</string>
+    <string name="youtube_share_not_a_link">Bu bir YouTube video bağlantısı değil. YouTube uygulamasından bir video paylaşın.</string>
 </resources>

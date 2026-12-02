@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">Non è stato possibile inviare l\'e-mail di reimpostazione. Riprova più tardi.</string>
     <string name="tts_still_generating">L\'audio è ancora in preparazione. Riprova tra un minuto.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Riassumi un video di YouTube</string>
+    <string name="front_door_subtitle">Incolla un link oppure tocca Condividi nell\'app YouTube e scegli ScribeAI.</string>
+    <string name="front_door_paste_button">Incolla link di YouTube</string>
+    <string name="front_door_summarize_button">Riassumi questo video</string>
+    <string name="front_door_clipboard_found">Hai copiato un link di YouTube</string>
+    <string name="front_door_other_ways">Oppure inizia con</string>
+    <string name="front_door_no_link_on_clipboard">Prima copia un link di YouTube (Condividi, poi Copia link).</string>
+    <string name="youtube_share_not_a_link">Questo non è un link di un video di YouTube. Condividi un video dall\'app YouTube.</string>
 </resources>

@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">Email pengaturan ulang tidak dapat dikirim. Silakan coba lagi nanti.</string>
     <string name="tts_still_generating">Audio masih disiapkan. Coba lagi sebentar lagi.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Ringkas video YouTube</string>
+    <string name="front_door_subtitle">Tempel link, atau ketuk Bagikan di aplikasi YouTube lalu pilih ScribeAI.</string>
+    <string name="front_door_paste_button">Tempel link YouTube</string>
+    <string name="front_door_summarize_button">Ringkas video ini</string>
+    <string name="front_door_clipboard_found">Anda menyalin link YouTube</string>
+    <string name="front_door_other_ways">Atau mulai dengan</string>
+    <string name="front_door_no_link_on_clipboard">Salin tautan YouTube dulu (Bagikan, lalu Salin link).</string>
+    <string name="youtube_share_not_a_link">Itu bukan link video YouTube. Bagikan video dari aplikasi YouTube.</string>
 </resources>

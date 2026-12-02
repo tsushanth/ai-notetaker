@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">E-mel tetapan semula tidak dapat dihantar. Sila cuba lagi kemudian.</string>
     <string name="tts_still_generating">Audio masih disediakan. Cuba lagi sebentar lagi.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Ringkaskan video YouTube</string>
+    <string name="front_door_subtitle">Tampal pautan, atau ketik Kongsi dalam apl YouTube dan pilih ScribeAI.</string>
+    <string name="front_door_paste_button">Tampal pautan YouTube</string>
+    <string name="front_door_summarize_button">Ringkaskan video ini</string>
+    <string name="front_door_clipboard_found">Anda telah menyalin pautan YouTube</string>
+    <string name="front_door_other_ways">Atau mulakan dengan</string>
+    <string name="front_door_no_link_on_clipboard">Salin pautan YouTube dahulu (Kongsi, kemudian Salin pautan).</string>
+    <string name="youtube_share_not_a_link">Itu bukan pautan video YouTube. Kongsi video daripada apl YouTube.</string>
 </resources>

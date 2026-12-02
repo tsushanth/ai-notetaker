@@ -43,6 +43,8 @@ object AnalyticsService {
         const val SESSION_COUNT = "analytics_session_count"
         const val TOTAL_APP_TIME = "analytics_total_app_time"
         const val LAST_SESSION_DATE = "analytics_last_session_date"
+        const val FIRST_NOTE_SOURCE = "analytics_first_note_source"
+        const val FIRST_YOUTUBE_ENTRY = "analytics_first_youtube_entry"
     }
 
     /**
@@ -73,6 +75,13 @@ object AnalyticsService {
         NOTE_DELETED("note_deleted"),
         CONTENT_UPLOADED("content_uploaded"),
         YOUTUBE_PROCESSED("youtube_processed"),
+
+        // YouTube front door (Home hero card, clipboard link, Android share target)
+        YOUTUBE_FRONT_DOOR_IMPRESSION("youtube_front_door_impression"),
+        YOUTUBE_LINK_PASTED("youtube_link_pasted"),
+        YOUTUBE_SHARE_TARGET_OPEN("youtube_share_target_open"),
+        YOUTUBE_SUMMARY_CREATED("youtube_summary_created"),
+        YOUTUBE_FIRST_SUMMARY("youtube_first_summary"),
         RECORDING_STARTED("recording_started"),
         RECORDING_PROCESSED("recording_processed"),
         PDF_PROCESSED("pdf_processed"),
@@ -471,12 +480,20 @@ object AnalyticsService {
     // MARK: - Content Events
 
     fun trackNoteCreated(sourceType: String) {
+        if (prefs?.getString(Keys.FIRST_NOTE_SOURCE, null) == null) {
+            prefs?.edit()?.putString(Keys.FIRST_NOTE_SOURCE, sourceType)?.apply()
+        }
         track(Event.NOTE_CREATED, mapOf("source_type" to sourceType))
         trackReachedValue("note_$sourceType")
     }
 
-    fun trackYoutubeProcessed() {
-        track(Event.YOUTUBE_PROCESSED)
+    /** How the link in the summary now being made got to the YouTube screen (one of IncomingYouTubeLink.SOURCE_*). */
+    @Volatile private var youtubeEntry: String = IncomingYouTubeLink.SOURCE_MANUAL
+
+    /** On the tap that starts a summary. [entry] says which door the link came through. */
+    fun trackYoutubeProcessed(entry: String = IncomingYouTubeLink.SOURCE_MANUAL) {
+        youtubeEntry = entry
+        track(Event.YOUTUBE_PROCESSED, mapOf("entry_source" to entry) + sessionProps())
     }
 
     /** How a YouTube link ended: null = the note was made. `youtube_processed` is logged earlier, on the tap. */
@@ -485,12 +502,60 @@ object AnalyticsService {
             "youtube_result",
             buildMap {
                 put("ok", failure == null)
+                put("entry_source", youtubeEntry)
                 failure?.let {
                     put("code", it.code)
                     it.status?.let { status -> put("status", status) }
                 }
             },
         )
+    }
+
+    // MARK: - YouTube front door events (never carry the link itself)
+
+    /** Session number and whether this is the person's first session, so first-session conversion can be cut. */
+    private fun sessionProps(): Map<String, Any> = mapOf(
+        "session_number" to totalSessionCount,
+        "is_first_session" to (totalSessionCount <= 1)
+    )
+
+    /** The front-door card was shown on Home. [state] is "paste" or "clipboard_link". */
+    fun trackFrontDoorImpression(state: String, notesCount: Int) {
+        track(Event.YOUTUBE_FRONT_DOOR_IMPRESSION, mapOf(
+            "state" to state,
+            "has_notes" to (notesCount > 0)
+        ) + sessionProps())
+    }
+
+    /** A link was pasted or read from the clipboard. [where]: front_door, clipboard_card or input_screen. */
+    fun trackYoutubeLinkPasted(where: String, valid: Boolean) {
+        track(Event.YOUTUBE_LINK_PASTED, mapOf(
+            "where" to where,
+            "valid" to valid
+        ) + sessionProps())
+    }
+
+    /** The app was opened from the system Share sheet with text. [kind] is null when no YouTube link was in it. */
+    fun trackYoutubeShareTargetOpen(kind: YouTubeLink.Kind?, fromApp: String?, signedIn: Boolean) {
+        track(Event.YOUTUBE_SHARE_TARGET_OPEN, buildMap {
+            put("valid", kind != null)
+            kind?.let { put("kind", it.analyticsName) }
+            fromApp?.let { put("from_app", it) }
+            put("signed_in", signedIn)
+            putAll(sessionProps())
+        })
+    }
+
+    /** A YouTube summary was made. The first one per install also sends `youtube_first_summary`. */
+    fun trackYoutubeSummaryCreated(entry: String) {
+        val props = mapOf("entry_source" to entry) + sessionProps()
+        track(Event.YOUTUBE_SUMMARY_CREATED, props)
+        if (prefs?.getString(Keys.FIRST_YOUTUBE_ENTRY, null) == null) {
+            prefs?.edit()?.putString(Keys.FIRST_YOUTUBE_ENTRY, entry)?.apply()
+            track(Event.YOUTUBE_FIRST_SUMMARY, props + mapOf(
+                "first_note_is_youtube" to (prefs?.getString(Keys.FIRST_NOTE_SOURCE, null) == "youtube")
+            ))
+        }
     }
 
     fun trackRecordingStarted() {
@@ -721,10 +786,13 @@ object AnalyticsService {
             putLong(Keys.LAST_SESSION_DATE, System.currentTimeMillis())
         }?.apply()
 
-        track(Event.SESSION_START, mapOf(
-            "session_number" to sessionNumber,
-            "days_since_install" to daysSinceInstall
-        ))
+        // first_note_source / first_youtube_entry let day-1 and day-7 return be cut for YouTube-first users.
+        track(Event.SESSION_START, buildMap {
+            put("session_number", sessionNumber)
+            put("days_since_install", daysSinceInstall)
+            prefs?.getString(Keys.FIRST_NOTE_SOURCE, null)?.let { put("first_note_source", it) }
+            prefs?.getString(Keys.FIRST_YOUTUBE_ENTRY, null)?.let { put("first_youtube_entry", it) }
+        })
 
         if (BuildConfig.DEBUG) {
             Log.d(TAG, "📊 Session #$sessionNumber started")

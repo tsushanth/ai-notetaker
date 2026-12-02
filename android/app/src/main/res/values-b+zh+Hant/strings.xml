@@ -340,4 +340,13 @@
     <string name="tab_podcast">播客</string>
     <string name="error_reset_email_failed">無法傳送重設郵件。請稍後再試。</string>
     <string name="tts_still_generating">音訊仍在準備中。請一分鐘後再試。</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">摘要 YouTube 影片</string>
+    <string name="front_door_subtitle">貼上連結,或在 YouTube 應用程式中點選「分享」,然後選擇 ScribeAI。</string>
+    <string name="front_door_paste_button">貼上 YouTube 連結</string>
+    <string name="front_door_summarize_button">摘要這部影片</string>
+    <string name="front_door_clipboard_found">你已複製 YouTube 連結</string>
+    <string name="front_door_other_ways">或從這裡開始</string>
+    <string name="front_door_no_link_on_clipboard">請先複製 YouTube 連結(分享,然後複製連結)。</string>
+    <string name="youtube_share_not_a_link">這不是 YouTube 影片連結。請從 YouTube 應用程式分享影片。</string>
 </resources>

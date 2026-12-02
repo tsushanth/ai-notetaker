@@ -280,4 +280,13 @@
     <string name="pro_nothing_to_restore">Ingen aktiv prenumeration hittades</string>
     <string name="error_reset_email_failed">Det gick inte att skicka e-postmeddelandet för återställning. Försök igen senare.</string>
     <string name="tts_still_generating">Ljudet förbereds fortfarande. Försök igen om en minut.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">Sammanfatta en YouTube-video</string>
+    <string name="front_door_subtitle">Klistra in en länk, eller tryck på Dela i YouTube-appen och välj ScribeAI.</string>
+    <string name="front_door_paste_button">Klistra in YouTube-länk</string>
+    <string name="front_door_summarize_button">Sammanfatta videon</string>
+    <string name="front_door_clipboard_found">Du har kopierat en YouTube-länk</string>
+    <string name="front_door_other_ways">Eller börja med</string>
+    <string name="front_door_no_link_on_clipboard">Kopiera först en YouTube-länk (Dela, sedan Kopiera länk).</string>
+    <string name="youtube_share_not_a_link">Det där är inte en länk till en YouTube-video. Dela en video från YouTube-appen.</string>
 </resources>

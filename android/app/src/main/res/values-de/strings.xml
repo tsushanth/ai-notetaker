@@ -340,4 +340,13 @@
     <string name="tab_podcast">Podcast</string>
     <string name="error_reset_email_failed">Die E-Mail zum Zurücksetzen konnte nicht gesendet werden. Bitte versuche es später erneut.</string>
     <string name="tts_still_generating">Das Audio wird noch erstellt. Versuche es in einer Minute erneut.</string>
+    <!-- YouTube front door (machine-translated, needs native review) -->
+    <string name="front_door_title">YouTube-Video zusammenfassen</string>
+    <string name="front_door_subtitle">Füge einen Link ein oder tippe in der YouTube-App auf Teilen und wähle ScribeAI.</string>
+    <string name="front_door_paste_button">YouTube-Link einfügen</string>
+    <string name="front_door_summarize_button">Video zusammenfassen</string>
+    <string name="front_door_clipboard_found">Du hast einen YouTube-Link kopiert</string>
+    <string name="front_door_other_ways">Oder starte mit</string>
+    <string name="front_door_no_link_on_clipboard">Kopiere zuerst einen YouTube-Link (Teilen, dann Link kopieren).</string>
+    <string name="youtube_share_not_a_link">Das ist kein YouTube-Videolink. Teile ein Video aus der YouTube-App.</string>
 </resources>

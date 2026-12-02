@@ -1,7 +1,9 @@
 package com.kreativekoala.scribeai
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -35,6 +37,8 @@ import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.utils.ErrorReportingService
 import com.kreativekoala.scribeai.utils.FirebaseAnalyticsHelper
 import com.kreativekoala.scribeai.utils.InAppReviewHelper
+import com.kreativekoala.scribeai.utils.IncomingYouTubeLink
+import com.kreativekoala.scribeai.utils.YouTubeLink
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import com.kreativekoala.scribeai.utils.ThemeManager
 import com.kreativekoala.scribeai.utils.TutorialManager
@@ -61,6 +65,13 @@ class MainActivity : AppCompatActivity() {
         // Initialize analytics service and track app launch
         AnalyticsService.initialize(applicationContext, authManager)
         AnalyticsService.trackAppLaunch()
+
+        // A YouTube link saved before the app was killed (shared by someone still signing up) is picked up again here;
+        // a link in the Intent that started us is read once, never again after a rotation or from Recents.
+        IncomingYouTubeLink.restore(applicationContext)
+        if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
+            handleSharedText(intent)
+        }
 
         // Initialize in-app review helper
         InAppReviewHelper.initialize(applicationContext)
@@ -126,6 +137,34 @@ class MainActivity : AppCompatActivity() {
 
                 }
             }
+        }
+    }
+
+    // The app is already open (singleTop) and the YouTube app shared another link into it.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleSharedText(intent)
+    }
+
+    /**
+     * Android share-sheet target: the YouTube app's Share sends the link as text/plain (youtu.be, watch and
+     * shorts links, usually with the title in front). A YouTube link is queued for the YouTube screen, which starts
+     * the summary once the person is signed in; any other text just gets a short explanation.
+     */
+    private fun handleSharedText(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_SEND || intent.type?.startsWith("text/") != true) return
+        val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)
+        val match = YouTubeLink.find(text)
+        // referrer is android-app://<package> when the sharing app is known; only the package name is sent.
+        val fromApp = runCatching { referrer?.takeIf { it.scheme == "android-app" }?.host }.getOrNull()
+        AnalyticsService.trackYoutubeShareTargetOpen(match?.kind, fromApp, signedIn = authManager.authToken.value != null)
+        // Handled: a second delivery of the same Intent (for example from Recents) must not start it again.
+        intent.action = null
+        if (match != null) {
+            IncomingYouTubeLink.offer(applicationContext, match.url, IncomingYouTubeLink.SOURCE_SHARE)
+        } else {
+            Toast.makeText(this, R.string.youtube_share_not_a_link, Toast.LENGTH_LONG).show()
         }
     }
 

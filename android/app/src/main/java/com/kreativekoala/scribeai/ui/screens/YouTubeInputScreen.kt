@@ -27,6 +27,8 @@ import com.kreativekoala.scribeai.ui.components.*
 import com.kreativekoala.scribeai.ui.theme.*
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.AuthManager
+import com.kreativekoala.scribeai.utils.IncomingYouTubeLink
+import com.kreativekoala.scribeai.utils.YouTubeLink
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import com.kreativekoala.scribeai.utils.VideoFailure
 import com.kreativekoala.scribeai.viewmodel.NoteViewModel
@@ -44,6 +46,8 @@ fun YouTubeInputScreen(
     subscriptionManager: SubscriptionManager
 ) {
     var youtubeUrl by remember { mutableStateOf("") }
+    // Which door the link came through (share sheet, clipboard card, front-door paste, or typed here).
+    var entrySource by remember { mutableStateOf(IncomingYouTubeLink.SOURCE_MANUAL) }
     var showTranscriptInfo by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
@@ -82,6 +86,114 @@ fun YouTubeInputScreen(
         return
     }
 
+    // Starts a summary for [url]. [entry] is which door the link came through, for the measurement events.
+    fun startGeneration(url: String, entry: String) {
+        pending = false
+        if (url.isBlank()) {
+            processingState = ProcessingState.Error("Please enter a YouTube URL")
+            return
+        }
+
+        if (!isValidYouTubeUrl(url)) {
+            AnalyticsService.trackYoutubeResult(
+                VideoFailure("refused_in_app", textRes = R.string.error_youtube_link)
+            )
+            processingState = ProcessingState.Error(
+                "Please enter a valid YouTube URL.\n\n" +
+                "Supported formats:\n" +
+                "• youtube.com/watch?v=...\n" +
+                "• youtu.be/...\n" +
+                "• youtube.com/shorts/..."
+            )
+            return
+        }
+
+        val currentToken = authToken
+        if (currentToken == null || authManager.isTokenExpired(currentToken)) {
+            processingState = ProcessingState.Error("Session expired. Please log in again.")
+            // Keep the link so it starts after sign-in instead of being lost.
+            IncomingYouTubeLink.offer(context, url, entry)
+            coroutineScope.launch {
+                authManager.clearAuth()
+                delay(1000)
+                onNavigateToLogin()
+            }
+            return
+        }
+
+        // Track analytics
+        AnalyticsService.trackYoutubeProcessed(entry)
+
+        // Initialize processing
+        processingSteps = createYouTubeProcessingSteps(context)
+        currentStepIndex = 0
+        uploadComplete = false
+        processingState = ProcessingState.Processing(
+            steps = processingSteps,
+            currentIndex = 0,
+            uploadComplete = false
+        )
+
+        // Start processing
+        coroutineScope.launch {
+            // Step 1: Sending URL - set to in progress
+            processingSteps = updateStepInList(processingSteps, 0, StepStatus.IN_PROGRESS)
+            currentStepIndex = 0
+            processingState = ProcessingState.Processing(processingSteps, 0, false)
+
+            viewModel.processVideoUrl(
+                token = currentToken,
+                url = url,
+                onSuccess = {
+                    coroutineScope.launch {
+                        // Complete step 1
+                        processingSteps = updateStepInList(processingSteps, 0, StepStatus.COMPLETED)
+                        uploadComplete = true
+                        processingState = ProcessingState.Processing(processingSteps, 0, true)
+
+                        // Animate through remaining steps
+                        for (i in 1 until processingSteps.size) {
+                            delay(800)
+                            processingSteps = updateStepInList(processingSteps, i, StepStatus.IN_PROGRESS)
+                            currentStepIndex = i
+                            processingState = ProcessingState.Processing(processingSteps, i, true)
+
+                            delay(600)
+                            processingSteps = updateStepInList(processingSteps, i, StepStatus.COMPLETED)
+                            processingState = ProcessingState.Processing(processingSteps, i, true)
+                        }
+
+                        // Show success
+                        delay(300)
+                        processingState = ProcessingState.Success()
+                        AnalyticsService.trackNoteCreated("youtube")
+                        AnalyticsService.trackYoutubeSummaryCreated(entry)
+                    }
+                },
+                onError = { failure ->
+                    val message = failure.message { id, args -> context.getString(id, *args) }
+                    processingState = ProcessingState.Error(message)
+                    pending = failure.isPending
+                    if (!failure.isPending) {
+                        AnalyticsService.trackProcessingError("youtube", failure.serverMessage ?: failure.code)
+                    }
+                }
+            )
+        }
+    }
+
+    // A link waiting from the share sheet or the Home front door: show it and start right away.
+    val pendingLink by IncomingYouTubeLink.pending.collectAsState()
+    LaunchedEffect(pendingLink, authToken) {
+        val waiting = pendingLink
+        if (waiting != null && authToken != null && processingState is ProcessingState.Idle) {
+            IncomingYouTubeLink.consume(context)
+            youtubeUrl = waiting.url
+            entrySource = waiting.source
+            startGeneration(waiting.url, waiting.source)
+        }
+    }
+
     Scaffold(
         topBar = {
             if (processingState is ProcessingState.Idle) {
@@ -117,103 +229,18 @@ fun YouTubeInputScreen(
                         youtubeUrl = youtubeUrl,
                         onUrlChange = { youtubeUrl = it },
                         onPasteFromClipboard = {
+                            // Runs on the tap, so the clipboard read is a user gesture.
                             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                             val clipData = clipboard.primaryClip
                             if (clipData != null && clipData.itemCount > 0) {
-                                youtubeUrl = clipData.getItemAt(0).text?.toString() ?: ""
+                                val text = clipData.getItemAt(0).text?.toString() ?: ""
+                                // A copied share text holds a title as well as the link: keep just the link.
+                                val link = YouTubeLink.find(text)
+                                youtubeUrl = link?.url ?: text
+                                AnalyticsService.trackYoutubeLinkPasted("input_screen", valid = link != null)
                             }
                         },
-                        onGenerateNotes = {
-                            pending = false
-                            if (youtubeUrl.isBlank()) {
-                                processingState = ProcessingState.Error("Please enter a YouTube URL")
-                                return@YouTubeInputContent
-                            }
-
-                            if (!isValidYouTubeUrl(youtubeUrl)) {
-                                AnalyticsService.trackYoutubeResult(
-                                    VideoFailure("refused_in_app", textRes = R.string.error_youtube_link)
-                                )
-                                processingState = ProcessingState.Error(
-                                    "Please enter a valid YouTube URL.\n\n" +
-                                    "Supported formats:\n" +
-                                    "• youtube.com/watch?v=...\n" +
-                                    "• youtu.be/...\n" +
-                                    "• youtube.com/shorts/..."
-                                )
-                                return@YouTubeInputContent
-                            }
-
-                            val currentToken = authToken
-                            if (currentToken == null || authManager.isTokenExpired(currentToken)) {
-                                processingState = ProcessingState.Error("Session expired. Please log in again.")
-                                coroutineScope.launch {
-                                    authManager.clearAuth()
-                                    delay(1000)
-                                    onNavigateToLogin()
-                                }
-                                return@YouTubeInputContent
-                            }
-
-                            // Track analytics
-                            AnalyticsService.trackYoutubeProcessed()
-
-                            // Initialize processing
-                            processingSteps = createYouTubeProcessingSteps(context)
-                            currentStepIndex = 0
-                            uploadComplete = false
-                            processingState = ProcessingState.Processing(
-                                steps = processingSteps,
-                                currentIndex = 0,
-                                uploadComplete = false
-                            )
-
-                            // Start processing
-                            coroutineScope.launch {
-                                // Step 1: Sending URL - set to in progress
-                                processingSteps = updateStepInList(processingSteps, 0, StepStatus.IN_PROGRESS)
-                                currentStepIndex = 0
-                                processingState = ProcessingState.Processing(processingSteps, 0, false)
-
-                                viewModel.processVideoUrl(
-                                    token = currentToken,
-                                    url = youtubeUrl,
-                                    onSuccess = {
-                                        coroutineScope.launch {
-                                            // Complete step 1
-                                            processingSteps = updateStepInList(processingSteps, 0, StepStatus.COMPLETED)
-                                            uploadComplete = true
-                                            processingState = ProcessingState.Processing(processingSteps, 0, true)
-
-                                            // Animate through remaining steps
-                                            for (i in 1 until processingSteps.size) {
-                                                delay(800)
-                                                processingSteps = updateStepInList(processingSteps, i, StepStatus.IN_PROGRESS)
-                                                currentStepIndex = i
-                                                processingState = ProcessingState.Processing(processingSteps, i, true)
-
-                                                delay(600)
-                                                processingSteps = updateStepInList(processingSteps, i, StepStatus.COMPLETED)
-                                                processingState = ProcessingState.Processing(processingSteps, i, true)
-                                            }
-
-                                            // Show success
-                                            delay(300)
-                                            processingState = ProcessingState.Success()
-                                            AnalyticsService.trackNoteCreated("youtube")
-                                        }
-                                    },
-                                    onError = { failure ->
-                                        val message = failure.message { id, args -> context.getString(id, *args) }
-                                        processingState = ProcessingState.Error(message)
-                                        pending = failure.isPending
-                                        if (!failure.isPending) {
-                                            AnalyticsService.trackProcessingError("youtube", failure.serverMessage ?: failure.code)
-                                        }
-                                    }
-                                )
-                            }
-                        }
+                        onGenerateNotes = { startGeneration(youtubeUrl, entrySource) }
                     )
                 }
 

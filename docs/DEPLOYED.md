@@ -4,8 +4,16 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v29 | `registry.fly.io/scribe-ai-web:deployment-01M8A8X995H1PXV5HBG5CE0HMV` | `origin/main` at `2d02b97` (#90; `web-app/` tree `b3184d97a4226a3b8620c0f7462b4c4985d6d74c` identical to main) | 2026-11-25 (UTC) |
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v30 | `registry.fly.io/scribe-ai-web:deployment-01M8WRASN69R82H9DPN49DZ0Y6` | `origin/main` at `95a3825` (#126; `web-app/` tree `ebbaa7dd80d6478e04c8900efcec2eac475c444d` identical to main) | 2026-12-03 (UTC) |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v68 (secret change only: `LLM_CALLS_CACHE_COLUMNS=1`, same image as v67, 2026-12-02 17:01 UTC) | `registry.fly.io/ai-notetaker-backend:deployment-01M8TE9BVJBZHT8K5PNVPHCFC1` | `origin/main` at `5c2c2eb` (#118; `ai-notetaker-backend/` tree `c5ab7c4e9e60b48723c075bdc3ecd722233a63ec`; running `src/` identical, 131 files, sha256 `a85812ac670d3732b8486dc84452a8caab849049e5d5d0ca7ecd115534549504`) | 2026-12-02 (UTC) |
+
+## 2026-12-02 Web v30: FlashTube-alternative page /flashtube-alternative (#126)
+- Release v30 (v29 before), `flyctl deploy --remote-only` from a clean detached worktree of `origin/main` at `95a3825` (01:30 UTC 2026-12-03 = 17:30 PT 12-02); deployed `web-app/` tree equals main's (`ebbaa7dd...`). The only `web-app/` difference from the v29 tree is this change: new page `src/app/(marketing)/flashtube-alternative/page.tsx`, `playUrlWithCampaign()` in `lib/playLinks.ts`, one sitemap entry, `test/flashtubeAlt.test.ts`.
+- Page: factual copy, only features verified in the app/backend (YouTube link and share target, notes/summary/chat in the language of the video since backend v67, chat, quizzes, flashcards, mind map, Android and web). FlashTube is named only in the title/meta, intro, one neutral sentence, FAQ and a not-affiliated line; never in store metadata. Play buttons carry `referrer=utm_source%3Dweb%26utm_medium%3Dalt-page%26utm_campaign%3Dflashtube-alt`.
+- Statement "FlashTube's Android app is no longer listed on Google Play." verified by live request 2026-12-03 01:29 UTC (2026-12-02 17:29 PT): Play `id=com.eternalbeam.videosummary` 404 for gl=US and gl=FR, control `id=com.kreativekoala.scribeai` 200. Re-check before editing the page; drop the sentence if Play serves the app again.
+- Verified live: `/flashtube-alternative` 200, title, canonical, Open Graph and Twitter tags, two JSON-LD blocks (SoftwareApplication, FAQPage), both Play hrefs carry the tags and the tagged Play URL answers 200, `/sitemap.xml` lists the page, `/` 200, Gaugemint script present (footer), headless Chrome render screenshot read. Tests before merge: 124 pass, 0 fail; `next build` clean.
+- NOT verified: Play Console acquisition attribution for `flashtube-alt` (shows after real installs, Play lags days). Visits: Gaugemint `/flashtube-alternative` page views.
+- Rollback: `flyctl releases rollback 29 -a scribe-ai-web`.
 
 ## 2026-12-02 Android 58.33 (94): raised from 5% to 100% on Google Play production
 - Raised on the owner's go on 2026-12-02 ("just test on my phone and go 100 on all"; the 48 h floors waived by the owner). Play read back after the commit: production 58.33 (94) completed, 58.32 (93) replaced. AAB sha256 prefix `b2ee63850adc5a65`, tag `play/58.33-94`.

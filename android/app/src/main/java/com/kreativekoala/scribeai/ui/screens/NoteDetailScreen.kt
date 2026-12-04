@@ -116,7 +116,8 @@ fun NoteDetailScreen(
     val authToken by authManager.authToken.collectAsState(initial = null)
     val context = LocalContext.current
     val sharedPrefs = context.getSharedPreferences("scribe_prefs", Context.MODE_PRIVATE)
-    val preferredLanguage = AiLanguage.preferred(context, sharedPrefs)
+    // "auto" until the person picks a language: the server then writes in the language of the note (see AiLanguage.requestValue).
+    val preferredLanguage = AiLanguage.forRequest(sharedPrefs)
     val scope = rememberCoroutineScope()
 
     // Menu and dialog state

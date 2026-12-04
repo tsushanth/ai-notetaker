@@ -5,7 +5,12 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v30 | `registry.fly.io/scribe-ai-web:deployment-01M8WRASN69R82H9DPN49DZ0Y6` | `origin/main` at `95a3825` (#126; `web-app/` tree `ebbaa7dd80d6478e04c8900efcec2eac475c444d` identical to main) | 2026-12-03 (UTC) |
-| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v68 (secret change only: `LLM_CALLS_CACHE_COLUMNS=1`, same image as v67, 2026-12-02 17:01 UTC) | `registry.fly.io/ai-notetaker-backend:deployment-01M8TE9BVJBZHT8K5PNVPHCFC1` | `origin/main` at `5c2c2eb` (#118; `ai-notetaker-backend/` tree `c5ab7c4e9e60b48723c075bdc3ecd722233a63ec`; running `src/` identical, 131 files, sha256 `a85812ac670d3732b8486dc84452a8caab849049e5d5d0ca7ecd115534549504`) | 2026-12-02 (UTC) |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v69 (secret settings only, same image as v68, 2026-12-04 22:15 UTC) | `registry.fly.io/ai-notetaker-backend:deployment-01M8TE9BVJBZHT8K5PNVPHCFC1` | `origin/main` at `c3285ea` (`ai-notetaker-backend/` tree `c5ab7c4e9e60b48723c075bdc3ecd722233a63ec`, unchanged since `5c2c2eb`) | 2026-12-04 (UTC) |
+
+## 2026-12-04 Backend v69: secret settings only
+- `LEARNING_WORKER_SECRET` set to a new random value (owner laptop Keychain, item `ai-notetaker-learning-worker-secret`). `LEARNING_WORKER_URL` removed (declared in code, never used). No code change, same image.
+- Verified after the release: `/health` 200, `/api/config/features` 200, the machine holds the new value.
+- Rollback: `flyctl releases rollback` does not restore secrets. Set `LEARNING_WORKER_SECRET` again with `flyctl secrets import -a ai-notetaker-backend` (value on stdin). The removed URL setting needs no restore.
 
 ## 2026-12-02 Web v30: FlashTube-alternative page /flashtube-alternative (#126)
 - Release v30 (v29 before), `flyctl deploy --remote-only` from a clean detached worktree of `origin/main` at `95a3825` (01:30 UTC 2026-12-03 = 17:30 PT 12-02); deployed `web-app/` tree equals main's (`ebbaa7dd...`). The only `web-app/` difference from the v29 tree is this change: new page `src/app/(marketing)/flashtube-alternative/page.tsx`, `playUrlWithCampaign()` in `lib/playLinks.ts`, one sitemap entry, `test/flashtubeAlt.test.ts`.

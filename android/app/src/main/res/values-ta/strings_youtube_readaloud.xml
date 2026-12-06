@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">அந்த இணைப்பைப் படிக்க முடியவில்லை. அது YouTube வீடியோ இணைப்பா எனச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="youtube_pending_title">டிரான்ஸ்கிரிப்ட் இன்னும் எழுதப்படுகிறது</string>
+    <string name="readaloud_phone_non_english">இந்தக் குறிப்பு ஆங்கிலத்தில் இல்லை, எனவே உங்கள் ஃபோனின் சொந்தக் குரல் இதைப் படிக்கும்.</string>
+    <string name="readaloud_phone_offline">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள், எனவே உங்கள் ஃபோனின் சொந்தக் குரல் இந்தக் குறிப்பைப் படிக்கும்.</string>
+    <string name="readaloud_phone_no_voice">இந்த மொழிக்கான குரல் உங்கள் ஃபோனில் இல்லை. உங்கள் ஃபோனின் டெக்ஸ்ட்-டு-ஸ்பீச் அமைப்புகளில் ஒன்றைச் சேர்க்கலாம்.</string>
+    <string name="readaloud_phone_failed">உங்கள் ஃபோனின் குரலால் இந்தக் குறிப்பைப் படிக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+</resources>

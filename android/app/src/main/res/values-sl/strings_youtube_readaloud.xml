@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Povezave ni bilo mogoče prebrati. Preverite, ali je povezava do videoposnetka YouTube, in poskusite znova.</string>
+    <string name="youtube_pending_title">Prepis se še piše</string>
+    <string name="readaloud_phone_non_english">Ta beležka ni v angleščini, zato jo bere glas vašega telefona.</string>
+    <string name="readaloud_phone_offline">Niste povezani v splet, zato to beležko bere glas vašega telefona.</string>
+    <string name="readaloud_phone_no_voice">Vaš telefon nima glasu za ta jezik. Dodate ga lahko v nastavitvah pretvorbe besedila v govor v telefonu.</string>
+    <string name="readaloud_phone_failed">Glas vašega telefona te beležke ni mogel prebrati. Poskusite znova.</string>
+</resources>

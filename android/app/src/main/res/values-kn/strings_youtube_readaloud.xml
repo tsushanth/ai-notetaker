@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">ಆ ಲಿಂಕ್ ಅನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅದು YouTube ವೀಡಿಯೊ ಲಿಂಕ್ ಎಂದು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="youtube_pending_title">ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಇನ್ನೂ ಬರೆಯಲಾಗುತ್ತಿದೆ</string>
+    <string name="readaloud_phone_non_english">ಈ ಟಿಪ್ಪಣಿ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಫೋನ್‌ನ ಸ್ವಂತ ಧ್ವನಿ ಇದನ್ನು ಓದುತ್ತದೆ.</string>
+    <string name="readaloud_phone_offline">ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಫೋನ್‌ನ ಸ್ವಂತ ಧ್ವನಿ ಈ ಟಿಪ್ಪಣಿಯನ್ನು ಓದುತ್ತದೆ.</string>
+    <string name="readaloud_phone_no_voice">ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಈ ಭಾಷೆಗೆ ಧ್ವನಿ ಇಲ್ಲ. ನಿಮ್ಮ ಫೋನ್‌ನ ಪಠ್ಯದಿಂದ-ಭಾಷಣ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಒಂದನ್ನು ಸೇರಿಸಬಹುದು.</string>
+    <string name="readaloud_phone_failed">ನಿಮ್ಮ ಫೋನ್‌ನ ಧ್ವನಿಗೆ ಈ ಟಿಪ್ಪಣಿಯನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Šo saiti nevarēja nolasīt. Pārbaudiet, vai tā ir YouTube videoklipa saite, un mēģiniet vēlreiz.</string>
+    <string name="youtube_pending_title">Transkripts vēl tiek veidots</string>
+    <string name="readaloud_phone_non_english">Šī piezīme nav angļu valodā, tāpēc to nolasa jūsu tālruņa balss.</string>
+    <string name="readaloud_phone_offline">Jūs esat bezsaistē, tāpēc šo piezīmi nolasa jūsu tālruņa balss.</string>
+    <string name="readaloud_phone_no_voice">Jūsu tālrunī šai valodai nav balss. Varat pievienot to tālruņa teksta pārveides runā iestatījumos.</string>
+    <string name="readaloud_phone_failed">Tālruņa balss nevarēja nolasīt šo piezīmi. Lūdzu, mēģiniet vēlreiz.</string>
+</resources>

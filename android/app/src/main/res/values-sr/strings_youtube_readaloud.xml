@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Овај линк се не може прочитати. Проверите да ли је то линк YouTube видеа и покушајте поново.</string>
+    <string name="youtube_pending_title">Транскрипт се још пише</string>
+    <string name="readaloud_phone_non_english">Ова белешка није на енглеском, па је чита глас вашег телефона.</string>
+    <string name="readaloud_phone_offline">Нисте на мрежи, па ову белешку чита глас вашег телефона.</string>
+    <string name="readaloud_phone_no_voice">Ваш телефон нема глас за овај језик. Можете га додати у подешавањима за претварање текста у говор на телефону.</string>
+    <string name="readaloud_phone_failed">Глас вашег телефона није могао да прочита ову белешку. Покушајте поново.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Връзката не можа да бъде прочетена. Проверете дали е връзка към видеоклип в YouTube и опитайте отново.</string>
+    <string name="youtube_pending_title">Транскрипцията все още се изготвя</string>
+    <string name="readaloud_phone_non_english">Тази бележка не е на английски, затова се чете от собствения глас на телефона ви.</string>
+    <string name="readaloud_phone_offline">Нямате връзка с интернет, затова бележката се чете от собствения глас на телефона ви.</string>
+    <string name="readaloud_phone_no_voice">Телефонът ви няма глас за този език. Можете да добавите такъв в настройките за преобразуване на текст в говор на телефона си.</string>
+    <string name="readaloud_phone_failed">Гласът на телефона ви не можа да прочете тази бележка. Опитайте отново.</string>
+</resources>

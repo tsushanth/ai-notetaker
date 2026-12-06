@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Lenken kunne ikke leses. Kontroller at det er en YouTube-videolenke, og prøv igjen.</string>
+    <string name="youtube_pending_title">Skriver fortsatt transkripsjonen</string>
+    <string name="readaloud_phone_non_english">Dette notatet er ikke på engelsk, så telefonens egen stemme leser det opp.</string>
+    <string name="readaloud_phone_offline">Du er frakoblet, så telefonens egen stemme leser opp dette notatet.</string>
+    <string name="readaloud_phone_no_voice">Telefonen din har ingen stemme for dette språket. Du kan legge til en i telefonens innstillinger for tekst-til-tale.</string>
+    <string name="readaloud_phone_failed">Telefonens stemme kunne ikke lese opp dette notatet. Prøv igjen.</string>
+</resources>

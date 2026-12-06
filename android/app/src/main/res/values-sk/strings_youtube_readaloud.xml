@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Tento odkaz sa nepodarilo prečítať. Skontrolujte, či ide o odkaz na video na YouTube, a skúste to znova.</string>
+    <string name="youtube_pending_title">Prepis sa ešte vytvára</string>
+    <string name="readaloud_phone_non_english">Táto poznámka nie je v angličtine, preto ju číta vlastný hlas vášho telefónu.</string>
+    <string name="readaloud_phone_offline">Ste offline, preto túto poznámku číta vlastný hlas vášho telefónu.</string>
+    <string name="readaloud_phone_no_voice">Váš telefón nemá hlas pre tento jazyk. Môžete ho pridať v nastaveniach prevodu textu na reč vo vašom telefóne.</string>
+    <string name="readaloud_phone_failed">Hlas vášho telefónu nedokázal prečítať túto poznámku. Skúste to prosím znova.</string>
+</resources>

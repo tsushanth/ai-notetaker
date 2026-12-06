@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">No s\'ha pogut llegir aquest enllaç. Comprova que sigui un enllaç d\'un vídeo de YouTube i torna-ho a provar.</string>
+    <string name="youtube_pending_title">Encara s\'està escrivint la transcripció</string>
+    <string name="readaloud_phone_non_english">Aquesta nota no està en anglès, així que la llegeix la veu del teu telèfon.</string>
+    <string name="readaloud_phone_offline">No tens connexió, així que la veu del teu telèfon llegeix aquesta nota.</string>
+    <string name="readaloud_phone_no_voice">El teu telèfon no té cap veu per a aquest idioma. Pots afegir-ne una a la configuració de síntesi de veu del telèfon.</string>
+    <string name="readaloud_phone_failed">La veu del teu telèfon no ha pogut llegir aquesta nota. Torna-ho a provar.</string>
+</resources>

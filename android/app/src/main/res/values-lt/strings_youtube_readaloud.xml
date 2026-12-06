@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Nepavyko perskaityti šios nuorodos. Patikrinkite, ar tai YouTube vaizdo įrašo nuoroda, ir bandykite dar kartą.</string>
+    <string name="youtube_pending_title">Transkripcija dar rašoma</string>
+    <string name="readaloud_phone_non_english">Šis užrašas nėra anglų kalba, todėl jį skaito paties telefono balsas.</string>
+    <string name="readaloud_phone_offline">Esate neprisijungę, todėl šį užrašą skaito paties telefono balsas.</string>
+    <string name="readaloud_phone_no_voice">Jūsų telefone nėra šios kalbos balso. Jį galite pridėti telefono teksto į kalbą nustatymuose.</string>
+    <string name="readaloud_phone_failed">Telefono balsui nepavyko perskaityti šio užrašo. Bandykite dar kartą.</string>
+</resources>

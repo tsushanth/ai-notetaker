@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { SITE_URL, sharedNoteCtaUrl } from '../src/lib/site.ts';
+import { SITE_URL, sharedNoteCtaUrl, sharedNoteMetadata } from '../src/lib/site.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -50,4 +50,14 @@ test('public files carry no App Store link and the sitemap is declared', () => {
 test('next.config sets the baseline security headers', () => {
   const cfg = readFileSync(join(here, '..', 'next.config.ts'), 'utf8');
   for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy']) assert.ok(cfg.includes(h), h);
+});
+
+test('a shared note gets its own title, a self canonical and noindex', () => {
+  const m = sharedNoteMetadata('abc123', '  Biology week 3 ');
+  assert.equal(m.title, 'Biology week 3 | Scribe AI');
+  assert.equal(m.alternates.canonical, 'https://scribeai.online/shared/abc123');
+  assert.deepEqual(m.robots, { index: false, follow: false });
+  assert.equal(m.openGraph.title, m.title);
+  assert.equal(sharedNoteMetadata('abc123', null).title, 'Shared note | Scribe AI');
+  assert.equal(sharedNoteMetadata('a/b', 'x').alternates.canonical, 'https://scribeai.online/shared/a%2Fb');
 });

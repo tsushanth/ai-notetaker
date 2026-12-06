@@ -35,8 +35,8 @@ android {
         applicationId = "com.kreativekoala.scribeai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 94
-        versionName = "58.33"
+        versionCode = 95
+        versionName = "58.34"
 
         // 16KB page size support
         ndk {
@@ -89,6 +89,14 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    // Keep every language in the bundle so the per-app language setting (Android 13+) can switch to a language other than
+    // the phone's languages without falling back to English. With language splits on, Play delivers only the phone's languages.
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     buildFeatures {

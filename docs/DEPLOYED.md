@@ -4,8 +4,15 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v30 | `registry.fly.io/scribe-ai-web:deployment-01M8WRASN69R82H9DPN49DZ0Y6` | `origin/main` at `95a3825` (#126; `web-app/` tree `ebbaa7dd80d6478e04c8900efcec2eac475c444d` identical to main) | 2026-12-03 (UTC) |
-| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v69 (secret settings only, same image as v68, 2026-12-04 22:15 UTC) | `registry.fly.io/ai-notetaker-backend:deployment-01M8TE9BVJBZHT8K5PNVPHCFC1` | `origin/main` at `c3285ea` (`ai-notetaker-backend/` tree `c5ab7c4e9e60b48723c075bdc3ecd722233a63ec`, unchanged since `5c2c2eb`) | 2026-12-04 (UTC) |
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v31 | `registry.fly.io/scribe-ai-web:deployment-01M96Q20575RP6WB3QX00X2AB6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:20 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-06 Shared notes: own preview title, noindex, preview fetch not a view (PR #132, main `f13f0f5`)
+- Owner: "approve the scribeai patch and deploy it". Backend v70, web v31, both `flyctl deploy --remote-only` from a clean detached worktree of origin/main; backend first. No secret or fly.toml change. Previous images for rollback: backend `registry.fly.io/ai-notetaker-backend:deployment-01M8TE9BVJBZHT8K5PNVPHCFC1` (v69), web `registry.fly.io/scribe-ai-web:deployment-01M8WRASN69R82H9DPN49DZ0Y6` (v30).
+- Change: `/shared/<token>` gets its own tab and preview title ("<note title> | Scribe AI", fallback "Shared note | Scribe AI"), `noindex, nofollow`, a self canonical; the web server's preview fetch uses `?preview=1` and is not counted as a view. Share links, tags (`utm_source=share`, header|footer|expired) and domain (scribeai.online) are unchanged.
+- Tests: web 125/125, `next build` ok, backend 787 of 788; the one failure (`costGuard.test.js` "a booking is handed back when the existing per-user cap refuses afterwards") fails the same on untouched origin/main.
+- Verified live with a fresh throwaway share (anonymous session, removed after): page 200; title "Share link test (delete me) | Scribe AI"; robots noindex, nofollow; og:title and canonical set; view count 1 after a normal fetch and still 1 after two `?preview=1` fetches. Share revoked, note and account deleted, the link then answers "not found or link has expired".
+- Not done: preview picture (og:image), none exists; no Slack/Notion paste check.
 
 ## 2026-12-06 Android 58.34 (95): 20 more languages, Play internal track only (tag `play/58.34-95`)
 - 20 more app languages (he, da, nb, bg, hr, sk, sl, sr (Cyrillic), lt, lv, ca, bn, ta, te, mr, gu, kn, ml, fa, sw), all machine translated and without native-speaker review (#129); listed in `locales_config.xml`. `bundle { language { enableSplit = false } }` added (#130) so every language is in the bundle and a language picked in the per-app language setting is not delivered as English (language splits were on before). The app has no in-app language picker and the AI output-language list (`AiLanguage`) is separate and untouched.

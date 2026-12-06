@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Linket kunne ikke læses. Tjek, at det er et link til en YouTube-video, og prøv igen.</string>
+    <string name="youtube_pending_title">Udskriften er stadig under udarbejdelse</string>
+    <string name="readaloud_phone_non_english">Denne note er ikke på engelsk, så den læses op af din telefons egen stemme.</string>
+    <string name="readaloud_phone_offline">Du er offline, så denne note læses op af din telefons egen stemme.</string>
+    <string name="readaloud_phone_no_voice">Din telefon har ingen stemme til dette sprog. Du kan tilføje en i telefonens indstillinger for tekst til tale.</string>
+    <string name="readaloud_phone_failed">Din telefons stemme kunne ikke læse denne note op. Prøv igen.</string>
+</resources>

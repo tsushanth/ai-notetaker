@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">ఆ లింక్‌ను చదవలేకపోయాము. అది YouTube వీడియో లింక్ అని సరిచూసి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="youtube_pending_title">ఇంకా ట్రాన్స్‌క్రిప్ట్ రాస్తోంది</string>
+    <string name="readaloud_phone_non_english">ఈ నోట్ ఆంగ్లంలో లేదు, కాబట్టి మీ ఫోన్ స్వంత వాయిస్ దీన్ని చదువుతుంది.</string>
+    <string name="readaloud_phone_offline">మీరు ఆఫ్‌లైన్‌లో ఉన్నారు, కాబట్టి మీ ఫోన్ స్వంత వాయిస్ ఈ నోట్‌ను చదువుతుంది.</string>
+    <string name="readaloud_phone_no_voice">మీ ఫోన్‌లో ఈ భాషకు వాయిస్ లేదు. మీ ఫోన్ టెక్స్ట్-టు-స్పీచ్ సెట్టింగ్‌లలో ఒకదాన్ని జోడించవచ్చు.</string>
+    <string name="readaloud_phone_failed">మీ ఫోన్ వాయిస్ ఈ నోట్‌ను చదవలేకపోయింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+</resources>

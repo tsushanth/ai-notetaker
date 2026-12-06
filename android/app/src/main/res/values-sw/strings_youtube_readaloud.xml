@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Kiungo hicho hakikuweza kusomwa. Hakikisha ni kiungo cha video ya YouTube kisha ujaribu tena.</string>
+    <string name="youtube_pending_title">Bado inaandika nakala ya maneno</string>
+    <string name="readaloud_phone_non_english">Noti hii haiko kwa Kiingereza, kwa hiyo sauti ya simu yako inaisoma.</string>
+    <string name="readaloud_phone_offline">Uko nje ya mtandao, kwa hiyo sauti ya simu yako inasoma noti hii.</string>
+    <string name="readaloud_phone_no_voice">Simu yako haina sauti ya lugha hii. Unaweza kuongeza moja kwenye mipangilio ya maandishi-hadi-usemi ya simu yako.</string>
+    <string name="readaloud_phone_failed">Sauti ya simu yako haikuweza kusoma noti hii. Tafadhali jaribu tena.</string>
+</resources>

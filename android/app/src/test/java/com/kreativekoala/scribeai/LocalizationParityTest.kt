@@ -61,7 +61,7 @@ class LocalizationParityTest {
         val q = dirName.removePrefix("values-")
         if (q.startsWith("b+")) return q.removePrefix("b+").replace("+", "-")
         val t = q.replace("-r", "-")
-        return if (t == "in") "id" else t
+        return when (t) { "in" -> "id"; "iw" -> "he"; else -> t }
     }
 
     private val specifier = Regex("%(?:(\\d+)\\$)?[-#+ 0,(]*\\d*(?:\\.\\d+)?([a-zA-Z%])")
@@ -91,7 +91,10 @@ class LocalizationParityTest {
         "it" to setOf("one", "many", "other"),
         "pt-BR" to setOf("one", "many", "other"), "pt" to setOf("one", "many", "other"), "cs" to setOf("one", "few", "many", "other"),
         "ja" to setOf("other"), "ko" to setOf("other"), "zh-CN" to setOf("other"), "zh-TW" to setOf("other"), "zh-HK" to setOf("other"), "zh-Hant" to setOf("other"),
-        "th" to setOf("other"), "vi" to setOf("other"), "id" to setOf("other"), "ms" to setOf("other")
+        "th" to setOf("other"), "vi" to setOf("other"), "id" to setOf("other"), "ms" to setOf("other"),
+        "he" to setOf("one", "two", "many", "other"), "hr" to setOf("one", "few", "other"), "sr" to setOf("one", "few", "other"),
+        "sk" to setOf("one", "few", "many", "other"), "lt" to setOf("one", "few", "many", "other"),
+        "sl" to setOf("one", "two", "few", "other"), "lv" to setOf("zero", "one", "other"), "ca" to setOf("one", "many", "other")
     )
 
     @Test fun localesConfigListsExactlyTheShippedLanguages() {

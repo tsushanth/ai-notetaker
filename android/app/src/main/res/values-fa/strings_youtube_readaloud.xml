@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">این پیوند خوانده نشد. بررسی کنید که پیوند یک ویدیوی YouTube باشد و دوباره امتحان کنید.</string>
+    <string name="youtube_pending_title">هنوز در حال نوشتن رونوشت</string>
+    <string name="readaloud_phone_non_english">این یادداشت انگلیسی نیست، بنابراین صدای خود گوشی آن را می‌خواند.</string>
+    <string name="readaloud_phone_offline">شما آفلاین هستید، بنابراین صدای خود گوشی این یادداشت را می‌خواند.</string>
+    <string name="readaloud_phone_no_voice">گوشی شما برای این زبان صدایی ندارد. می‌توانید در تنظیمات تبدیل متن به گفتار گوشی یکی اضافه کنید.</string>
+    <string name="readaloud_phone_failed">صدای گوشی نتوانست این یادداشت را بخواند. لطفاً دوباره امتحان کنید.</string>
+</resources>

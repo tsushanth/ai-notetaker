@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Ta se poveznica ne može pročitati. Provjerite je li to poveznica na YouTube video i pokušajte ponovno.</string>
+    <string name="youtube_pending_title">Transkript se još piše</string>
+    <string name="readaloud_phone_non_english">Ova bilješka nije na engleskom, pa je čita glas vašeg telefona.</string>
+    <string name="readaloud_phone_offline">Niste na mreži, pa ovu bilješku čita glas vašeg telefona.</string>
+    <string name="readaloud_phone_no_voice">Vaš telefon nema glas za ovaj jezik. Možete ga dodati u postavkama pretvaranja teksta u govor na telefonu.</string>
+    <string name="readaloud_phone_failed">Glas vašeg telefona nije mogao pročitati ovu bilješku. Pokušajte ponovno.</string>
+</resources>

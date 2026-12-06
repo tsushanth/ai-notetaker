@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">ആ ലിങ്ക് വായിക്കാനായില്ല. ഇത് YouTube വീഡിയോ ലിങ്കാണെന്ന് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="youtube_pending_title">ട്രാൻസ്ക്രിപ്റ്റ് ഇപ്പോഴും തയ്യാറാക്കുകയാണ്</string>
+    <string name="readaloud_phone_non_english">ഈ നോട്ട് ഇംഗ്ലീഷിൽ അല്ലാത്തതിനാൽ നിങ്ങളുടെ ഫോണിന്റെ സ്വന്തം ശബ്ദത്തിലാണ് ഇത് വായിക്കുന്നത്.</string>
+    <string name="readaloud_phone_offline">നിങ്ങൾ ഓഫ്‌ലൈനിൽ ആയതിനാൽ നിങ്ങളുടെ ഫോണിന്റെ സ്വന്തം ശബ്ദത്തിലാണ് ഈ നോട്ട് വായിക്കുന്നത്.</string>
+    <string name="readaloud_phone_no_voice">നിങ്ങളുടെ ഫോണിൽ ഈ ഭാഷയ്ക്കുള്ള ശബ്ദമില്ല. ഫോണിന്റെ ടെക്സ്റ്റ്-ടു-സ്പീച്ച് ക്രമീകരണങ്ങളിൽ ഒന്ന് ചേർക്കാം.</string>
+    <string name="readaloud_phone_failed">നിങ്ങളുടെ ഫോണിന്റെ ശബ്ദത്തിന് ഈ നോട്ട് വായിക്കാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+</resources>

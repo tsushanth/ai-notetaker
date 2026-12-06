@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">לא ניתן היה לקרוא את הקישור. ודאו שזה קישור לסרטון YouTube ונסו שוב.</string>
+    <string name="youtube_pending_title">התמלול עדיין בכתיבה</string>
+    <string name="readaloud_phone_non_english">ההערה הזו אינה באנגלית, ולכן הקול של הטלפון שלכם מקריא אותה.</string>
+    <string name="readaloud_phone_offline">אתם לא מחוברים, ולכן הקול של הטלפון שלכם מקריא את ההערה הזו.</string>
+    <string name="readaloud_phone_no_voice">בטלפון שלכם אין קול לשפה הזו. אפשר להוסיף קול בהגדרות הטקסט לדיבור של הטלפון.</string>
+    <string name="readaloud_phone_failed">הקול של הטלפון שלכם לא הצליח להקריא את ההערה הזו. נסו שוב.</string>
+</resources>

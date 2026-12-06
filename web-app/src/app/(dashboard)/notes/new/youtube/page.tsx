@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
 import { notesApi, limitAwareMessage } from '@/lib/api';
 import ProcessingSteps from '@/components/ProcessingSteps';
+import { parseYoutubeDeepLink } from '@/lib/youtubeLink';
 import {
   ArrowLeft,
   Youtube,
@@ -21,6 +22,21 @@ export default function YoutubeNotePage() {
   const [url, setUrl] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fromLink, setFromLink] = useState(false);
+
+  // A link from outside (the browser extension) arrives as ?url=<video link>. It only FILLS the box: the person still presses
+  // Generate Notes, so opening a link never starts a note (and never spends the daily allowance) by itself.
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get('url');
+    if (raw === null) return;
+    const clean = parseYoutubeDeepLink(raw);
+    if (clean) {
+      setUrl(clean);
+      setFromLink(true);
+    } else {
+      setError('That link is not a single YouTube video. Paste the video link below.');
+    }
+  }, []);
 
   const isValidYoutubeUrl = (url: string): boolean => {
     const patterns = [
@@ -82,6 +98,12 @@ export default function YoutubeNotePage() {
         </div>
       </div>
 
+      {fromLink && !error && (
+        <p role="status" className="p-4 mb-6 rounded-lg border border-[var(--border)] bg-[var(--card-background)] text-sm">
+          We filled in the video link from your browser. Check it, then press Generate Notes.
+        </p>
+      )}
+
       {/* Error Message */}
       {error && (
         <div className="flex items-center gap-3 p-4 mb-6 bg-[var(--accent-red)]/10 border border-[var(--accent-red)]/20 rounded-lg">
@@ -114,6 +136,7 @@ export default function YoutubeNotePage() {
               onChange={(e) => {
                 setUrl(e.target.value);
                 setError(null);
+                setFromLink(false);
               }}
               placeholder="https://youtube.com/watch?v=..."
               className="input pl-12 pr-20"

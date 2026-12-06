@@ -140,7 +140,7 @@ export default function LoginPage() {
 
           <p className="text-center text-sm text-[var(--text-secondary)] mt-8">
             New here?{' '}
-            <Link href="/signup" className="text-[var(--accent-purple-light)] hover:underline">
+            <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : '/signup'} className="text-[var(--accent-purple-light)] hover:underline">
               Create an account
             </Link>
           </p>

@@ -4,8 +4,14 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v31 | `registry.fly.io/scribe-ai-web:deployment-01M96Q20575RP6WB3QX00X2AB6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:20 UTC |
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-06 Web: YouTube note page reads ?url= (PR #134, main `14953dc`)
+- Owner: "yes, 0001 and 0002" from the ScribeAI YouTube extension build. Web v32 only (`flyctl deploy --remote-only` from a clean detached worktree of origin/main); backend unchanged (v70). Rollback image: `registry.fly.io/scribe-ai-web:deployment-01M96Q20575RP6WB3QX00X2AB6` (v31).
+- Change: `/notes/new/youtube?url=<video link>` fills the box with the cleaned single-video link and shows "We filled in the video link from your browser. Check it, then press Generate Notes." It never submits by itself, so it cannot use the daily allowance; a link that is not a single YouTube video shows an error and an empty box. The auth guard keeps the query string through sign-in, and sign-in/sign-up links carry `?next=` so a new account lands back on the page.
+- Tests: web 129/129, `next build` ok; the agent's 5/5 browser checks ran against a local build. One new eslint error (setState in effect on the signup page, same pattern as existing files).
+- Verified live: the page answers 200 with a `?url=` query. NOT verified live: that a signed-out visitor's sign-in brings the link back (client-side redirect; only checked on the local build).
 
 ## 2026-12-06 Shared notes: own preview title, noindex, preview fetch not a view (PR #132, main `f13f0f5`)
 - Owner: "approve the scribeai patch and deploy it". Backend v70, web v31, both `flyctl deploy --remote-only` from a clean detached worktree of origin/main; backend first. No secret or fly.toml change. Previous images for rollback: backend `registry.fly.io/ai-notetaker-backend:deployment-01M8TE9BVJBZHT8K5PNVPHCFC1` (v69), web `registry.fly.io/scribe-ai-web:deployment-01M8WRASN69R82H9DPN49DZ0Y6` (v30).

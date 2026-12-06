@@ -27,7 +27,8 @@ export default function AuthGuard({ children }: AuthGuardProps) {
 
   useEffect(() => {
     if (isClient && !isLoading && !isAuthenticated) {
-      router.push(loginUrl(pathname));
+      // Keep the query string (for example ?url= on /notes/new/youtube) so signing in brings the person back to what they asked for.
+      router.push(loginUrl(pathname + window.location.search));
     }
   }, [isClient, isLoading, isAuthenticated, router, pathname]);
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
@@ -9,6 +9,7 @@ import { Loader2 } from 'lucide-react';
 import { STUDY_FORMATS } from '@/lib/studyFormats';
 import { reportWebFailure } from '@/components/WebFailureReporter';
 import { isUnexpectedSignInFailure } from '@/lib/reportable';
+import { safeNext } from '@/lib/session';
 import GoogleSignInButton, { GOOGLE_UNAVAILABLE_MESSAGE } from '@/components/GoogleSignInButton';
 
 
@@ -17,10 +18,19 @@ export default function SignupPage() {
   const { login, isAuthenticated } = useAuthStore();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [next, setNext] = useState<string | null>(null);
+
+  // ?next= says where to go after signing up (same-site paths only), the same as on the sign-in page.
+  const nextRef = useRef<string | null>(null);
+  useEffect(() => {
+    const n = safeNext(new URLSearchParams(window.location.search).get('next'));
+    nextRef.current = n;
+    setNext(n);
+  }, []);
 
   useEffect(() => {
     if (isAuthenticated) {
-      router.push('/notes');
+      router.push(nextRef.current || '/notes');
     }
   }, [isAuthenticated, router]);
 
@@ -30,7 +40,7 @@ export default function SignupPage() {
     try {
       const result = await authApi.loginWithGoogle(idToken);
       login(result.user as any, result.token);
-      router.push('/notes');
+      router.push(nextRef.current || '/notes');
     } catch (err) {
       if (isUnexpectedSignInFailure(err)) reportWebFailure('Sign In with Google', err);
       setError(err instanceof Error ? err.message : 'Google login failed');
@@ -71,7 +81,7 @@ export default function SignupPage() {
 
           <p className="text-center text-sm text-[var(--text-secondary)] mt-8">
             Already have an account?{' '}
-            <Link href="/login" className="text-[var(--accent-purple-light)] hover:underline">
+            <Link href={next ? `/login?next=${encodeURIComponent(next)}` : '/login'} className="text-[var(--accent-purple-light)] hover:underline">
               Sign in
             </Link>
           </p>

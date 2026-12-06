@@ -76,7 +76,7 @@ class ShareService {
   /**
    * Get a shared note by its token (public — no auth required)
    */
-  async getSharedNote(shareToken) {
+  async getSharedNote(shareToken, { countView = true } = {}) {
     const { data: share, error } = await supabaseAdmin
       .from('shared_notes')
       .select(`
@@ -107,10 +107,12 @@ class ShareService {
     }
 
     // Increment view count
-    await supabaseAdmin
-      .from('shared_notes')
-      .update({ view_count: (share.view_count || 0) + 1 })
-      .eq('id', share.id);
+    if (countView) {
+      await supabaseAdmin
+        .from('shared_notes')
+        .update({ view_count: (share.view_count || 0) + 1 })
+        .eq('id', share.id);
+    }
 
     return {
       note: {
@@ -122,7 +124,7 @@ class ShareService {
         createdAt: note.created_at
       },
       share: {
-        viewCount: (share.view_count || 0) + 1,
+        viewCount: (share.view_count || 0) + (countView ? 1 : 0),
         createdAt: share.created_at,
         allowComments: share.allow_comments
       }

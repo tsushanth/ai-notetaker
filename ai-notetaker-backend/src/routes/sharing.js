@@ -74,7 +74,8 @@ router.post('/:noteId/share', authenticate, rejectLocalOnlyNote('noteId'), async
 // ============================================
 router.get('/shared/:token', asyncHandler(async (req, res) => {
   const { token } = req.params;
-  const result = await shareService.getSharedNote(token);
+  // preview=1 is sent by the web server when it only needs the title for link-preview tags; it must not count as a view.
+  const result = await shareService.getSharedNote(token, { countView: req.query.preview !== '1' });
   res.json({ success: true, data: result });
 }));
 

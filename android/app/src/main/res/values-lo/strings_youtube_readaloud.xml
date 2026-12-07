@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">ບໍ່ສາມາດອ່ານລິ້ງນັ້ນໄດ້. ກວດເບິ່ງວ່າເປັນລິ້ງວິດີໂອ YouTube ແລ້ວລອງໃໝ່ອີກ.</string>
+    <string name="youtube_pending_title">ກຳລັງຂຽນຖອດຄວາມຢູ່</string>
+    <string name="readaloud_phone_non_english">ບັນທຶກນີ້ບໍ່ແມ່ນພາສາອັງກິດ, ສະນັ້ນສຽງຂອງໂທລະສັບຈະອ່ານໃຫ້ຟັງ.</string>
+    <string name="readaloud_phone_offline">ທ່ານອອບລາຍຢູ່, ສະນັ້ນສຽງຂອງໂທລະສັບຈະອ່ານບັນທຶກນີ້ໃຫ້ຟັງ.</string>
+    <string name="readaloud_phone_no_voice">ໂທລະສັບຂອງທ່ານບໍ່ມີສຽງສຳລັບພາສານີ້. ທ່ານສາມາດເພີ່ມໄດ້ໃນການຕັ້ງຄ່າປ່ຽນຂໍ້ຄວາມເປັນສຽງເວົ້າຂອງໂທລະສັບ.</string>
+    <string name="readaloud_phone_failed">ສຽງຂອງໂທລະສັບບໍ່ສາມາດອ່ານບັນທຶກນີ້ໄດ້. ກະລຸນາລອງໃໝ່ອີກ.</string>
+</resources>

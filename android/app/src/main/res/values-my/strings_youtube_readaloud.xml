@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">ထိုလင့်ခ်ကို ဖတ်မရပါ။ YouTube ဗီဒီယိုလင့်ခ် ဟုတ်မဟုတ် စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="youtube_pending_title">စာသားမှတ်တမ်းကို ဆက်လက်ရေးသားနေဆဲဖြစ်သည်</string>
+    <string name="readaloud_phone_non_english">ဤမှတ်စုသည် အင်္ဂလိပ်ဘာသာ မဟုတ်သဖြင့် သင့်ဖုန်း၏ ကိုယ်ပိုင်အသံဖြင့် ဖတ်ပေးပါမည်။</string>
+    <string name="readaloud_phone_offline">သင်သည် အော့ဖ်လိုင်း ဖြစ်နေသဖြင့် သင့်ဖုန်း၏ ကိုယ်ပိုင်အသံဖြင့် ဤမှတ်စုကို ဖတ်ပေးပါမည်။</string>
+    <string name="readaloud_phone_no_voice">သင့်ဖုန်းတွင် ဤဘာသာစကားအတွက် အသံ မရှိပါ။ ဖုန်း၏ စာသားမှ စကားပြောပြောင်းခြင်း ဆက်တင်များတွင် ထည့်နိုင်ပါသည်။</string>
+    <string name="readaloud_phone_failed">သင့်ဖုန်း၏ အသံဖြင့် ဤမှတ်စုကို မဖတ်နိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+</resources>

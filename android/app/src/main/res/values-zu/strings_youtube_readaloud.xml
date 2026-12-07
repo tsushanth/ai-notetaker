@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Isixhumanisi asikwazanga ukufundwa. Qinisekisa ukuthi iyisixhumanisi sevidiyo ye-YouTube bese uzama futhi.</string>
+    <string name="youtube_pending_title">Isalokhu ibhala umbhalo ogcwele</string>
+    <string name="readaloud_phone_non_english">Leli nothi alikho ngesiNgisi, ngakho izwi lefoni yakho uqobo liyalifunda.</string>
+    <string name="readaloud_phone_offline">Awuxhumekile ku-inthanethi, ngakho izwi lefoni yakho uqobo liyalifunda leli nothi.</string>
+    <string name="readaloud_phone_no_voice">Ifoni yakho ayinalo izwi lalolu limi. Ungalengeza kumasethingi okubhalwa-kube-yinkulumo efoni yakho.</string>
+    <string name="readaloud_phone_failed">Izwi lefoni yakho alikwazanga ukulifunda leli nothi. Sicela uzame futhi.</string>
+</resources>

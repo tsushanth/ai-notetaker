@@ -86,15 +86,17 @@ fun YouTubeInputScreen(
         return
     }
 
-    // Starts a summary for [url]. [entry] is which door the link came through, for the measurement events.
-    fun startGeneration(url: String, entry: String) {
+    // Starts a summary for the video link in [rawUrl]. [entry] is which door the link came through, for the measurement events.
+    fun startGeneration(rawUrl: String, entry: String) {
         pending = false
-        if (url.isBlank()) {
+        if (rawUrl.isBlank()) {
             processingState = ProcessingState.Error("Please enter a YouTube URL")
             return
         }
 
-        if (!isValidYouTubeUrl(url)) {
+        // Send only the video link itself (no title text, trailing punctuation), or refuse on the device.
+        val url = normalizeYouTubeUrl(rawUrl)
+        if (url == null) {
             AnalyticsService.trackYoutubeResult(
                 VideoFailure("refused_in_app", textRes = R.string.error_youtube_link)
             )
@@ -492,14 +494,8 @@ private fun updateStepInList(
     }
 }
 
-fun isValidYouTubeUrl(url: String): Boolean {
-    val youtubePatterns = listOf(
-        "youtube.com/watch",
-        "youtu.be/",
-        "youtube.com/embed/",
-        "youtube.com/v/",
-        "youtube.com/shorts/",
-        "youtube.com/live/"
-    )
-    return youtubePatterns.any { url.contains(it, ignoreCase = true) }
-}
+// Same rules as the share sheet and clipboard: there must be a real 11-character video id.
+fun isValidYouTubeUrl(url: String): Boolean = YouTubeLink.isVideoLink(url)
+
+/** The video link found in [text] (an https URL without surrounding text), or null if there is none. */
+fun normalizeYouTubeUrl(text: String): String? = YouTubeLink.find(text)?.url

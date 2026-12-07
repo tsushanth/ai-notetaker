@@ -153,18 +153,18 @@ fun YouTubeInputScreen(
 
                         // Animate through remaining steps
                         for (i in 1 until processingSteps.size) {
-                            delay(800)
+                            delay(YouTubeSuccessAnimation.STEP_IN_PROGRESS_MS)
                             processingSteps = updateStepInList(processingSteps, i, StepStatus.IN_PROGRESS)
                             currentStepIndex = i
                             processingState = ProcessingState.Processing(processingSteps, i, true)
 
-                            delay(600)
+                            delay(YouTubeSuccessAnimation.STEP_COMPLETED_MS)
                             processingSteps = updateStepInList(processingSteps, i, StepStatus.COMPLETED)
                             processingState = ProcessingState.Processing(processingSteps, i, true)
                         }
 
                         // Show success
-                        delay(300)
+                        delay(YouTubeSuccessAnimation.FINAL_PAUSE_MS)
                         processingState = ProcessingState.Success()
                         AnalyticsService.trackNoteCreated("youtube")
                         AnalyticsService.trackYoutubeSummaryCreated(entry)
@@ -461,6 +461,20 @@ private fun YouTubeInputContent(
 }
 
 // Helper functions
+
+/**
+ * Timing of the step animation played after the server has already returned the note.
+ * Kept short so the result isn't held back; every step still visibly ticks to completed.
+ */
+internal object YouTubeSuccessAnimation {
+    const val STEP_IN_PROGRESS_MS = 120L
+    const val STEP_COMPLETED_MS = 120L
+    const val FINAL_PAUSE_MS = 150L
+
+    /** Total delay from server response to Success, for a list of [stepCount] steps. */
+    fun totalDelayMs(stepCount: Int): Long =
+        (stepCount - 1).coerceAtLeast(0) * (STEP_IN_PROGRESS_MS + STEP_COMPLETED_MS) + FINAL_PAUSE_MS
+}
 
 private fun createYouTubeProcessingSteps(context: android.content.Context): List<ProcessingStep> {
     return YouTubeProcessingStep.entries.map { step ->

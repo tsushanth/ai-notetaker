@@ -164,7 +164,7 @@
     <string name="note_toast_generating_pdf">PDF তৈরি হচ্ছে...</string>
     <string name="note_toast_generating_doc">ডকুমেন্ট তৈরি হচ্ছে...</string>
     <string name="note_toast_exporting_drive">Google Drive-এ এক্সপোর্ট হচ্ছে...</string>
-    <string name="note_toast_voice_unavailable">ভয়েস ইনপুট उपलब्ध নয়</string>
+    <string name="note_toast_voice_unavailable">ভয়েস ইনপুট উপলব্ধ নেই</string>
     <string name="note_toast_opening_image">ছবি খোলা হচ্ছে...</string>
     <string name="note_share_chooser_pdf">PDF শেয়ার করুন</string>
     <string name="note_share_chooser_doc">ডকুমেন্ট শেয়ার করুন</string>

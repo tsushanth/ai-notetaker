@@ -67,7 +67,7 @@ fun YouTubeInputScreen(
     LaunchedEffect(authToken) {
         delay(500)
         if (authToken == null) {
-            processingState = ProcessingState.Error("Please log in to continue")
+            processingState = ProcessingState.Error(context.getString(R.string.error_please_login))
             delay(1500)
             onNavigateToLogin()
         }
@@ -90,7 +90,7 @@ fun YouTubeInputScreen(
     fun startGeneration(url: String, entry: String) {
         pending = false
         if (url.isBlank()) {
-            processingState = ProcessingState.Error("Please enter a YouTube URL")
+            processingState = ProcessingState.Error(context.getString(R.string.invalid_youtube_url))
             return
         }
 
@@ -98,19 +98,13 @@ fun YouTubeInputScreen(
             AnalyticsService.trackYoutubeResult(
                 VideoFailure("refused_in_app", textRes = R.string.error_youtube_link)
             )
-            processingState = ProcessingState.Error(
-                "Please enter a valid YouTube URL.\n\n" +
-                "Supported formats:\n" +
-                "• youtube.com/watch?v=...\n" +
-                "• youtu.be/...\n" +
-                "• youtube.com/shorts/..."
-            )
+            processingState = ProcessingState.Error(context.getString(R.string.error_youtube_link))
             return
         }
 
         val currentToken = authToken
         if (currentToken == null || authManager.isTokenExpired(currentToken)) {
-            processingState = ProcessingState.Error("Session expired. Please log in again.")
+            processingState = ProcessingState.Error(context.getString(R.string.error_session_expired))
             // Keep the link so it starts after sign-in instead of being lost.
             IncomingYouTubeLink.offer(context, url, entry)
             coroutineScope.launch {

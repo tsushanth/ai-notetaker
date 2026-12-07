@@ -94,7 +94,8 @@ class LocalizationParityTest {
         "th" to setOf("other"), "vi" to setOf("other"), "id" to setOf("other"), "ms" to setOf("other"),
         "he" to setOf("one", "two", "many", "other"), "hr" to setOf("one", "few", "other"), "sr" to setOf("one", "few", "other"),
         "sk" to setOf("one", "few", "many", "other"), "lt" to setOf("one", "few", "many", "other"),
-        "sl" to setOf("one", "two", "few", "other"), "lv" to setOf("zero", "one", "other"), "ca" to setOf("one", "many", "other")
+        "sl" to setOf("one", "two", "few", "other"), "lv" to setOf("zero", "one", "other"), "ca" to setOf("one", "many", "other"),
+        "be" to setOf("one", "few", "many", "other"), "bs" to setOf("one", "few", "other")
     )
 
     @Test fun localesConfigListsExactlyTheShippedLanguages() {

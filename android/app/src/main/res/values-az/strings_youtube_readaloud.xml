@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Bu keçid oxuna bilmədi. Onun YouTube video keçidi olduğunu yoxlayın və yenidən cəhd edin.</string>
+    <string name="youtube_pending_title">Transkript hələ yazılır</string>
+    <string name="readaloud_phone_non_english">Bu qeyd ingilis dilində deyil, ona görə telefonunuzun öz səsi onu oxuyur.</string>
+    <string name="readaloud_phone_offline">Siz oflaynsınız, ona görə telefonunuzun öz səsi bu qeydi oxuyur.</string>
+    <string name="readaloud_phone_no_voice">Telefonunuzda bu dil üçün səs yoxdur. Telefonunuzun mətnin nitqə çevrilməsi ayarlarından əlavə edə bilərsiniz.</string>
+    <string name="readaloud_phone_failed">Telefonunuzun səsi bu qeydi oxuya bilmədi. Lütfən, yenidən cəhd edin.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Врската не можеше да се прочита. Проверете дали е врска до YouTube видео и обидете се повторно.</string>
+    <string name="youtube_pending_title">Транскриптот сè уште се пишува</string>
+    <string name="readaloud_phone_non_english">Оваа белешка не е на англиски, па ја чита гласот на вашиот телефон.</string>
+    <string name="readaloud_phone_offline">Не сте поврзани на интернет, па ја чита гласот на вашиот телефон.</string>
+    <string name="readaloud_phone_no_voice">Вашиот телефон нема глас за овој јазик. Можете да додадете во поставките за текст во говор на телефонот.</string>
+    <string name="readaloud_phone_failed">Гласот на вашиот телефон не можеше да ја прочита оваа белешка. Обидете се повторно.</string>
+</resources>

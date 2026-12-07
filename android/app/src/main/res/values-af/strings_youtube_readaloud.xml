@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Daardie skakel kon nie gelees word nie. Maak seker dit is \'n YouTube-videoskakel en probeer weer.</string>
+    <string name="youtube_pending_title">Skryf nog die transkripsie</string>
+    <string name="readaloud_phone_non_english">Hierdie nota is nie in Engels nie, so jou foon se eie stem lees dit.</string>
+    <string name="readaloud_phone_offline">Jy is aflyn, so jou foon se eie stem lees hierdie nota.</string>
+    <string name="readaloud_phone_no_voice">Jou foon het nie \'n stem vir hierdie taal nie. Jy kan een byvoeg in jou foon se teks-na-spraak-instellings.</string>
+    <string name="readaloud_phone_failed">Jou foon se stem kon nie hierdie nota lees nie. Probeer asseblief weer.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">त्यो लिंक पढ्न सकिएन। यो YouTube भिडियोको लिंक हो कि जाँच गरी फेरि प्रयास गर्नुहोस्।</string>
+    <string name="youtube_pending_title">ट्रान्सक्रिप्ट अझै तयार हुँदैछ</string>
+    <string name="readaloud_phone_non_english">यो नोट अंग्रेजीमा नभएकाले तपाईंको फोनको आफ्नै आवाजले पढ्छ।</string>
+    <string name="readaloud_phone_offline">तपाईं अफलाइन हुनुहुन्छ, त्यसैले तपाईंको फोनको आफ्नै आवाजले यो नोट पढ्छ।</string>
+    <string name="readaloud_phone_no_voice">तपाईंको फोनमा यो भाषाको आवाज छैन। तपाईं फोनको टेक्स्ट-टु-स्पिच सेटिङमा गएर थप्न सक्नुहुन्छ।</string>
+    <string name="readaloud_phone_failed">तपाईंको फोनको आवाजले यो नोट पढ्न सकेन। कृपया फेरि प्रयास गर्नुहोस्।</string>
+</resources>

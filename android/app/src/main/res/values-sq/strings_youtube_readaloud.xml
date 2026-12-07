@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Lidhja nuk mund të lexohej. Kontrolloni që është lidhje e një videoje në YouTube dhe provoni përsëri.</string>
+    <string name="youtube_pending_title">Transkriptimi po shkruhet ende</string>
+    <string name="readaloud_phone_non_english">Ky shënim nuk është në anglisht, ndaj e lexon zëri i vetë telefonit tuaj.</string>
+    <string name="readaloud_phone_offline">Jeni jashtë linje, ndaj këtë shënim e lexon zëri i vetë telefonit tuaj.</string>
+    <string name="readaloud_phone_no_voice">Telefoni juaj nuk ka zë për këtë gjuhë. Mund të shtoni një te cilësimet e sintezës së të folurit të telefonit.</string>
+    <string name="readaloud_phone_failed">Zëri i telefonit tuaj nuk mundi ta lexonte këtë shënim. Provoni përsëri.</string>
+</resources>

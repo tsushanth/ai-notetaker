@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Энэ холбоосыг уншиж чадсангүй. YouTube видеоны холбоос мөн эсэхийг шалгаад дахин оролдоно уу.</string>
+    <string name="youtube_pending_title">Транскриптийг бичсээр байна</string>
+    <string name="readaloud_phone_non_english">Энэ тэмдэглэл англи хэл дээр биш тул таны утасны дуу хоолой уншина.</string>
+    <string name="readaloud_phone_offline">Та офлайн байгаа тул таны утасны дуу хоолой энэ тэмдэглэлийг уншина.</string>
+    <string name="readaloud_phone_no_voice">Таны утсанд энэ хэлний дуу хоолой алга. Утасныхаа текстээс яриа болгох тохиргооноос нэмж болно.</string>
+    <string name="readaloud_phone_failed">Утасны дуу хоолой энэ тэмдэглэлийг уншиж чадсангүй. Дахин оролдоно уу.</string>
+</resources>

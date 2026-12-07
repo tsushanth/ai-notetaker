@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">ያ አገናኝ ሊነበብ አልቻለም። የYouTube ቪዲዮ አገናኝ መሆኑን ያረጋግጡና እንደገና ይሞክሩ።</string>
+    <string name="youtube_pending_title">ጽሑፉን አሁንም በመጻፍ ላይ ነው</string>
+    <string name="readaloud_phone_non_english">ይህ ማስታወሻ በእንግሊዝኛ ስላልሆነ የስልክዎ ራሱ ድምፅ ያነብበዋል።</string>
+    <string name="readaloud_phone_offline">ከመስመር ውጭ ስለሆኑ የስልክዎ ራሱ ድምፅ ይህን ማስታወሻ ያነባል።</string>
+    <string name="readaloud_phone_no_voice">ስልክዎ ለዚህ ቋንቋ ድምፅ የለውም። በስልክዎ የጽሑፍ-ወደ-ንግግር ቅንብሮች ውስጥ አንድ ማከል ይችላሉ።</string>
+    <string name="readaloud_phone_failed">የስልክዎ ድምፅ ይህን ማስታወሻ ማንበብ አልቻለም። እባክዎ እንደገና ይሞክሩ።</string>
+</resources>

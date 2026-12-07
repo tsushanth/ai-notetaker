@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">មិនអាចអានតំណនោះបានទេ។ សូមពិនិត្យថាវាជាតំណវីដេអូ YouTube ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="youtube_pending_title">កំពុងសរសេរប្រតិចារិកនៅឡើយ</string>
+    <string name="readaloud_phone_non_english">កំណត់ចំណាំនេះមិនមែនជាភាសាអង់គ្លេសទេ ដូច្នេះសំឡេងរបស់ទូរសព្ទអ្នកនឹងអានវា។</string>
+    <string name="readaloud_phone_offline">អ្នកកំពុងនៅក្រៅបណ្តាញ ដូច្នេះសំឡេងរបស់ទូរសព្ទអ្នកនឹងអានកំណត់ចំណាំនេះ។</string>
+    <string name="readaloud_phone_no_voice">ទូរសព្ទរបស់អ្នកមិនមានសំឡេងសម្រាប់ភាសានេះទេ។ អ្នកអាចបន្ថែមមួយបានក្នុងការកំណត់អត្ថបទទៅជាសំឡេងរបស់ទូរសព្ទអ្នក។</string>
+    <string name="readaloud_phone_failed">សំឡេងរបស់ទូរសព្ទអ្នកមិនអាចអានកំណត់ចំណាំនេះបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+</resources>

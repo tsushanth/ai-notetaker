@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Havolani o\'qib bo\'lmadi. Bu YouTube video havolasi ekanini tekshirib, qayta urinib ko\'ring.</string>
+    <string name="youtube_pending_title">Transkripsiya hali yozilmoqda</string>
+    <string name="readaloud_phone_non_english">Bu qayd ingliz tilida emas, shuning uchun uni telefoningizning o\'z ovozi o\'qiydi.</string>
+    <string name="readaloud_phone_offline">Siz oflaynsiz, shuning uchun bu qaydni telefoningizning o\'z ovozi o\'qiydi.</string>
+    <string name="readaloud_phone_no_voice">Telefoningizda bu til uchun ovoz yo\'q. Uni telefoningizning matndan nutqqa sozlamalarida qo\'shishingiz mumkin.</string>
+    <string name="readaloud_phone_failed">Telefoningiz ovozi bu qaydni o\'qiy olmadi. Qayta urinib ko\'ring.</string>
+</resources>

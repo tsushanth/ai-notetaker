@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">ამ ბმულის წაკითხვა ვერ მოხერხდა. დარწმუნდით, რომ ეს YouTube ვიდეოს ბმულია და სცადეთ ხელახლა.</string>
+    <string name="youtube_pending_title">ტრანსკრიპტი ჯერ კიდევ იწერება</string>
+    <string name="readaloud_phone_non_english">ეს ჩანაწერი ინგლისურ ენაზე არ არის, ამიტომ მას თქვენი ტელეფონის საკუთარი ხმა კითხულობს.</string>
+    <string name="readaloud_phone_offline">ოფლაინ ხართ, ამიტომ ამ ჩანაწერს თქვენი ტელეფონის საკუთარი ხმა კითხულობს.</string>
+    <string name="readaloud_phone_no_voice">თქვენს ტელეფონს ამ ენისთვის ხმა არ აქვს. შეგიძლიათ დაამატოთ ტელეფონის ტექსტიდან მეტყველების პარამეტრებში.</string>
+    <string name="readaloud_phone_failed">თქვენი ტელეფონის ხმამ ამ ჩანაწერის წაკითხვა ვერ შეძლო. გთხოვთ, სცადოთ ხელახლა.</string>
+</resources>

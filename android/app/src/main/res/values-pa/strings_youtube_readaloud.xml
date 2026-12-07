@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">ਇਹ ਲਿੰਕ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਹ YouTube ਵੀਡੀਓ ਦਾ ਲਿੰਕ ਹੈ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="youtube_pending_title">ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਅਜੇ ਲਿਖੀ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="readaloud_phone_non_english">ਇਹ ਨੋਟ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀ ਆਪਣੀ ਆਵਾਜ਼ ਇਸਨੂੰ ਪੜ੍ਹਦੀ ਹੈ।</string>
+    <string name="readaloud_phone_offline">ਤੁਸੀਂ ਆਫਲਾਈਨ ਹੋ, ਇਸ ਲਈ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀ ਆਪਣੀ ਆਵਾਜ਼ ਇਹ ਨੋਟ ਪੜ੍ਹਦੀ ਹੈ।</string>
+    <string name="readaloud_phone_no_voice">ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਇਸ ਭਾਸ਼ਾ ਲਈ ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ ਹੈ। ਤੁਸੀਂ ਆਪਣੇ ਫ਼ੋਨ ਦੀਆਂ ਟੈਕਸਟ-ਟੂ-ਸਪੀਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇੱਕ ਜੋੜ ਸਕਦੇ ਹੋ।</string>
+    <string name="readaloud_phone_failed">ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀ ਆਵਾਜ਼ ਇਹ ਨੋਟ ਨਹੀਂ ਪੜ੍ਹ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

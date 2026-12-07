@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Ezin izan da esteka irakurri. Egiaztatu YouTube bideo baten esteka dela eta saiatu berriro.</string>
+    <string name="youtube_pending_title">Transkripzioa idazten oraindik</string>
+    <string name="readaloud_phone_non_english">Ohar hau ez dago ingelesez, beraz telefonoaren ahotsak irakurriko du.</string>
+    <string name="readaloud_phone_offline">Lineaz kanpo zaude, beraz telefonoaren ahotsak irakurriko du ohar hau.</string>
+    <string name="readaloud_phone_no_voice">Zure telefonoak ez du hizkuntza honetarako ahotsik. Bat gehi dezakezu telefonoaren testua-ahots bihurtzeko ezarpenetan.</string>
+    <string name="readaloud_phone_failed">Telefonoaren ahotsak ezin izan du ohar hau irakurri. Saiatu berriro.</string>
+</resources>

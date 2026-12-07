@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Seda linki ei õnnestunud lugeda. Veendu, et see on YouTube\'i video link, ja proovi uuesti.</string>
+    <string name="youtube_pending_title">Transkriptsiooni koostamine käib veel</string>
+    <string name="readaloud_phone_non_english">See märge ei ole inglise keeles, seega loeb seda su telefoni enda hääl.</string>
+    <string name="readaloud_phone_offline">Oled võrguühenduseta, seega loeb seda märget su telefoni enda hääl.</string>
+    <string name="readaloud_phone_no_voice">Sinu telefonis pole selle keele jaoks häält. Saad selle lisada telefoni teksti kõneks teisendamise seadetes.</string>
+    <string name="readaloud_phone_failed">Telefoni hääl ei suutnud seda märget lugeda. Proovi uuesti.</string>
+</resources>

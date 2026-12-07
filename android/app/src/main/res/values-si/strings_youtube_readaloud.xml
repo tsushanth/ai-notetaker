@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">එම සබැඳිය කියවීමට නොහැකි විය. එය YouTube වීඩියෝ සබැඳියක්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="youtube_pending_title">පිටපත තවමත් ලියමින් පවතී</string>
+    <string name="readaloud_phone_non_english">මෙම සටහන ඉංග්‍රීසියෙන් නොවන බැවින්, ඔබේ දුරකථනයේම හඬින් එය කියවයි.</string>
+    <string name="readaloud_phone_offline">ඔබ නොබැඳි බැවින්, ඔබේ දුරකථනයේම හඬින් මෙම සටහන කියවයි.</string>
+    <string name="readaloud_phone_no_voice">ඔබේ දුරකථනයේ මෙම භාෂාව සඳහා හඬක් නැත. ඔබට එය දුරකථනයේ text-to-speech සැකසුම් වලින් එක් කළ හැක.</string>
+    <string name="readaloud_phone_failed">ඔබේ දුරකථනයේ හඬට මෙම සටහන කියවීමට නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+</resources>

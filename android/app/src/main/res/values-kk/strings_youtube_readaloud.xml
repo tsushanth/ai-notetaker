@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Бұл сілтемені оқу мүмкін болмады. Оның YouTube бейнесіне сілтеме екенін тексеріп, қайталап көріңіз.</string>
+    <string name="youtube_pending_title">Транскрипт әлі жазылуда</string>
+    <string name="readaloud_phone_non_english">Бұл жазба ағылшын тілінде емес, сондықтан оны телефонның өз дауысы оқиды.</string>
+    <string name="readaloud_phone_offline">Сіз офлайнсыз, сондықтан бұл жазбаны телефонның өз дауысы оқиды.</string>
+    <string name="readaloud_phone_no_voice">Телефоныңызда бұл тілге арналған дауыс жоқ. Оны телефонның мәтінді дыбыстау параметрлерінен қосуға болады.</string>
+    <string name="readaloud_phone_failed">Телефонның дауысы бұл жазбаны оқи алмады. Қайталап көріңіз.</string>
+</resources>

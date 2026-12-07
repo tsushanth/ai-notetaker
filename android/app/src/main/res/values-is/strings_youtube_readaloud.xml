@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Ekki tókst að lesa þennan tengil. Athugaðu hvort hann sé tengill á YouTube myndband og reyndu aftur.</string>
+    <string name="youtube_pending_title">Enn verið að skrifa afritið</string>
+    <string name="readaloud_phone_non_english">Þessi minnismiði er ekki á ensku, þannig að rödd símans les hann.</string>
+    <string name="readaloud_phone_offline">Þú ert ekki nettengd(ur), þannig að rödd símans les þennan minnismiða.</string>
+    <string name="readaloud_phone_no_voice">Síminn þinn er ekki með rödd fyrir þetta tungumál. Þú getur bætt einni við í stillingum símans fyrir texta í tal.</string>
+    <string name="readaloud_phone_failed">Rödd símans gat ekki lesið þennan minnismiða. Reyndu aftur.</string>
+</resources>

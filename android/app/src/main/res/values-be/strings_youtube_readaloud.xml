@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Не ўдалося прачытаць гэтую спасылку. Праверце, што гэта спасылка на відэа YouTube, і паспрабуйце яшчэ раз.</string>
+    <string name="youtube_pending_title">Транскрыпцыя яшчэ ствараецца</string>
+    <string name="readaloud_phone_non_english">Гэтая нататка не на англійскай мове, таму яе чытае ўласны голас вашага тэлефона.</string>
+    <string name="readaloud_phone_offline">Вы па-за сецівам, таму гэту нататку чытае ўласны голас вашага тэлефона.</string>
+    <string name="readaloud_phone_no_voice">У вашым тэлефоне няма голасу для гэтай мовы. Дадаць яго можна ў наладах сінтэзу маўлення на тэлефоне.</string>
+    <string name="readaloud_phone_failed">Голас вашага тэлефона не змог прачытаць гэтую нататку. Паспрабуйце яшчэ раз.</string>
+</resources>

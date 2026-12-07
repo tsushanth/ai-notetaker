@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Հղումը չհաջողվեց կարդալ։ Համոզվեք, որ այն YouTube տեսանյութի հղում է, և կրկին փորձեք։</string>
+    <string name="youtube_pending_title">Տառադարձությունը դեռ պատրաստվում է</string>
+    <string name="readaloud_phone_non_english">Այս նշումը անգլերեն չէ, ուստի այն կարդում է ձեր հեռախոսի սեփական ձայնը։</string>
+    <string name="readaloud_phone_offline">Դուք օֆլայն եք, ուստի այս նշումը կարդում է ձեր հեռախոսի սեփական ձայնը։</string>
+    <string name="readaloud_phone_no_voice">Ձեր հեռախոսում այս լեզվի համար ձայն չկա։ Այն կարող եք ավելացնել հեռախոսի տեքստի հնչեցման կարգավորումներում։</string>
+    <string name="readaloud_phone_failed">Հեռախոսի ձայնը չկարողացավ կարդալ այս նշումը։ Խնդրում ենք կրկին փորձել։</string>
+</resources>

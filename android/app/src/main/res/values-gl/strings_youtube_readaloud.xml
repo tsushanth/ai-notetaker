@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_youtube_link">Non se puido ler esa ligazón. Comproba que sexa unha ligazón dun vídeo de YouTube e téntao de novo.</string>
+    <string name="youtube_pending_title">Aínda se está escribindo a transcrición</string>
+    <string name="readaloud_phone_non_english">Esta nota non está en inglés, así que a le a voz propia do teu teléfono.</string>
+    <string name="readaloud_phone_offline">Non tes conexión, así que a voz propia do teu teléfono le esta nota.</string>
+    <string name="readaloud_phone_no_voice">O teu teléfono non ten voz para este idioma. Podes engadir unha nos axustes de texto a voz do teléfono.</string>
+    <string name="readaloud_phone_failed">A voz do teu teléfono non puido ler esta nota. Téntao de novo.</string>
+</resources>

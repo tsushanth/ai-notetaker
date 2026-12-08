@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play in-app update prompt. Machine-translated, not reviewed by native speakers. -->
+<resources>
+    <string name="update_ready_message">అప్‌డేట్ సిద్ధంగా ఉంది</string>
+    <string name="update_restart_action">రీస్టార్ట్</string>
+</resources>

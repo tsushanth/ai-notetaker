@@ -1,5 +1,6 @@
 package com.kreativekoala.scribeai.ui.screens
 
+import com.kreativekoala.scribeai.update.UpdateInterruptGuard
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import android.Manifest
 import android.content.pm.PackageManager
@@ -100,6 +101,14 @@ fun RecordingScreen(
     var audioFile by remember { mutableStateOf<File?>(null) }
     var mediaRecorder by remember { mutableStateOf<MediaRecorder?>(null) }
     var recordingTitle by remember { mutableStateOf("") }
+
+    // No Play update prompt while a recording, review or upload/transcription is in progress.
+    UpdateInterruptGuard.HoldWhile(
+        screenState is RecordingScreenState.Recording ||
+            screenState is RecordingScreenState.Paused ||
+            screenState is RecordingScreenState.ReviewingRecording ||
+            screenState is RecordingScreenState.Processing
+    )
 
     // Permission handling
     var hasPermission by remember {

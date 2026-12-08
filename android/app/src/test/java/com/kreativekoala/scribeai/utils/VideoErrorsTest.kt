@@ -119,4 +119,14 @@ class VideoErrorsTest {
         // The words shown to the person are unchanged.
         assertEquals("You have reached today's limit of 10 uploads. You can try again in about 5 hours.", f.serverMessage)
     }
+
+    @Test fun aVideoThatCanNeverWorkIsToldApartFromOneThatMightLater() {
+        for ((status, code) in listOf(422 to "NO_CAPTIONS_TOO_LONG", 404 to "NO_CAPTIONS_UNAVAILABLE", 404 to "NO_TRANSCRIPT", 404 to "VIDEO_UNAVAILABLE", 404 to "NO_SPEECH")) {
+            assertTrue(code, VideoErrors.fromResponse(status, body("x", code)).isPermanentForLink)
+        }
+        for ((status, code) in listOf(503 to "TRANSCRIPT_SERVICE_ERROR", 502 to "TRANSCRIPT_FAILED", 409 to "TRANSCRIPT_PENDING", 429 to "DAILY_LIMIT_REACHED")) {
+            assertFalse(code, VideoErrors.fromResponse(status, body("x", code)).isPermanentForLink)
+        }
+        assertFalse(VideoErrors.fromException(SocketTimeoutException("t")).isPermanentForLink)
+    }
 }

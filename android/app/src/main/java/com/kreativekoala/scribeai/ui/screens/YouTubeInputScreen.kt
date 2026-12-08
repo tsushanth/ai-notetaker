@@ -60,6 +60,8 @@ fun YouTubeInputScreen(
     var uploadComplete by remember { mutableStateOf(false) }
     // The last "error" is the server saying it is still writing the transcript.
     var pending by remember { mutableStateOf(false) }
+    // The failure now on the error screen, so the buttons can fit it (a video that can never work, or a used-up allowance).
+    var lastFailure by remember { mutableStateOf<VideoFailure?>(null) }
 
     val authToken by authManager.authToken.collectAsState()
 
@@ -67,7 +69,7 @@ fun YouTubeInputScreen(
     LaunchedEffect(authToken) {
         delay(500)
         if (authToken == null) {
-            processingState = ProcessingState.Error("Please log in to continue")
+            processingState = ProcessingState.Error(context.getString(R.string.error_please_login))
             delay(1500)
             onNavigateToLogin()
         }
@@ -89,8 +91,9 @@ fun YouTubeInputScreen(
     // Starts a summary for the video link in [rawUrl]. [entry] is which door the link came through, for the measurement events.
     fun startGeneration(rawUrl: String, entry: String) {
         pending = false
+        lastFailure = null
         if (rawUrl.isBlank()) {
-            processingState = ProcessingState.Error("Please enter a YouTube URL")
+            processingState = ProcessingState.Error(context.getString(R.string.invalid_youtube_url))
             return
         }
 
@@ -101,19 +104,13 @@ fun YouTubeInputScreen(
             AnalyticsService.trackYoutubeResult(
                 VideoFailure("refused_in_app", textRes = R.string.error_youtube_link)
             )
-            processingState = ProcessingState.Error(
-                "Please enter a valid YouTube URL.\n\n" +
-                "Supported formats:\n" +
-                "• youtube.com/watch?v=...\n" +
-                "• youtu.be/...\n" +
-                "• youtube.com/shorts/..."
-            )
+            processingState = ProcessingState.Error(context.getString(R.string.error_youtube_link))
             return
         }
 
         val currentToken = authToken
         if (currentToken == null || authManager.isTokenExpired(currentToken)) {
-            processingState = ProcessingState.Error("Session expired. Please log in again.")
+            processingState = ProcessingState.Error(context.getString(R.string.error_session_expired))
             // Keep the link so it starts after sign-in instead of being lost.
             IncomingYouTubeLink.offer(context, url, entry)
             coroutineScope.launch {
@@ -177,6 +174,7 @@ fun YouTubeInputScreen(
                     val message = failure.message { id, args -> context.getString(id, *args) }
                     processingState = ProcessingState.Error(message)
                     pending = failure.isPending
+                    lastFailure = failure
                     if (!failure.isPending) {
                         AnalyticsService.trackProcessingError("youtube", failure.serverMessage ?: failure.code)
                     }
@@ -276,12 +274,19 @@ fun YouTubeInputScreen(
                 }
 
                 is ProcessingState.Error -> {
+                    val failed = lastFailure
                     ProcessingErrorView(
                         message = state.message,
                         title = stringResource(
                             if (pending) R.string.youtube_pending_title else R.string.something_went_wrong
                         ),
+                        // DRAFT wording. The same link cannot work (no captions, too long, private) or nothing can be sent until the
+                        // allowance resets: do not offer "Try Again", which only spent another try on the same answer.
+                        showRetry = failed?.isCap != true,
+                        retryLabel = if (failed?.isPermanentForLink == true) stringResource(R.string.failure_try_another_video) else null,
                         onRetry = {
+                            if (failed?.isPermanentForLink == true) youtubeUrl = ""
+                            lastFailure = null
                             processingState = ProcessingState.Idle
                             processingSteps = createYouTubeProcessingSteps(context)
                             currentStepIndex = 0

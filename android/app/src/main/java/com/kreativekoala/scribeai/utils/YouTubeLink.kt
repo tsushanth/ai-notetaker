@@ -23,14 +23,18 @@ object YouTubeLink {
     data class Match(val url: String, val kind: Kind)
 
     private const val ID = "[A-Za-z0-9_-]{11}"
+    private const val SHORT_HOST = "(?:www\\.)?youtu\\.be"
     private const val HOST = "(?:(?:www|m|music)\\.)?(?:youtube\\.com|youtube-nocookie\\.com)"
 
     // The URL runs to the next whitespace; punctuation that belongs to the sentence is trimmed afterwards.
+    // Only plain ASCII belongs to a link: a full stop, ellipsis or space from another script (Devanagari "।", CJK "。", "…",
+    // a no-break or zero-width space) ends it. Otherwise it would be sent to the server, which refuses it as "not a valid URL".
     private val candidate = Regex(
-        "(?<![A-Za-z0-9.@_-])(?:https?://)?(?:$HOST|youtu\\.be)/[^\\s<>\"']+",
+        "(?<![A-Za-z0-9.@_-])(?:https?://)?(?:$HOST|$SHORT_HOST)/[\\x21-\\x7E&&[^<>\"']]+",
         RegexOption.IGNORE_CASE
     )
-    private val shortLink = Regex("^(?:https?://)?youtu\\.be/($ID)(?![A-Za-z0-9_-])", RegexOption.IGNORE_CASE)
+    private val noCookieHost = Regex("^(https?://)(?:www\\.)?youtube-nocookie\\.com", RegexOption.IGNORE_CASE)
+    private val shortLink = Regex("^(?:https?://)?$SHORT_HOST/($ID)(?![A-Za-z0-9_-])", RegexOption.IGNORE_CASE)
     private val watch = Regex("^(?:https?://)?$HOST/watch\\?(?:[^#\\s]*&)?v=($ID)(?![A-Za-z0-9_-])", RegexOption.IGNORE_CASE)
     private val pathForms = mapOf(
         Kind.SHORTS to Regex("^(?:https?://)?$HOST/shorts/($ID)(?![A-Za-z0-9_-])", RegexOption.IGNORE_CASE),
@@ -44,7 +48,9 @@ object YouTubeLink {
         for (m in candidate.findAll(text)) {
             val raw = m.value.trimEnd('.', ',', ';', ':', '!', '?', ')', ']', '}', '>')
             val kind = kindOf(raw) ?: continue
-            val url = if (raw.startsWith("http", ignoreCase = true)) raw else "https://$raw"
+            val url = (if (raw.startsWith("http", ignoreCase = true)) raw else "https://$raw")
+                // The server accepts only youtube.com, youtu.be and m.youtube.com hosts: the privacy-friendly embed host is the same video.
+                .replace(noCookieHost, "$1www.youtube.com")
             return Match(url, kind)
         }
         return null

@@ -31,6 +31,9 @@ data class VideoFailure(
     /** A usage allowance (daily, monthly, address or global) is what stopped this request. */
     val isCap: Boolean get() = VideoErrors.isCapReason(reason)
 
+    /** This link can never work (no captions, too long to transcribe, private or missing): asking again gets the same answer. */
+    val isPermanentForLink: Boolean get() = reason in setOf("no_captions_too_long", "no_captions", "no_transcript", "video_unavailable")
+
     /** Not a failure: the server is still writing the transcript and will save the note itself. */
     val isPending: Boolean get() = code == VideoErrors.PENDING
 

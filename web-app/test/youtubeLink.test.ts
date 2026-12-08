@@ -52,3 +52,30 @@ test('the sign-in redirect can carry the whole deep link and still be accepted a
   const back = new URLSearchParams(loginUrl(here).split('?')[1]).get('next');
   assert.equal(parseYoutubeDeepLink(new URLSearchParams(back!.split('?')[1]).get('url')), CANON);
 });
+
+import { findYoutubeVideoLink } from '../src/lib/youtubeLink.ts';
+
+test('a link is found inside share text, with spaces, brackets and trailing punctuation', () => {
+  for (const raw of [
+    `How to learn fast https://youtu.be/${ID}?si=abc`,
+    `How to learn fast\nhttps://youtu.be/${ID}`,
+    `  ${CANON}  `,
+    `<${CANON}>`,
+    `(see ${CANON}).`,
+    `${CANON}।`,
+    `${CANON} check this out`,
+    `https://m.youtube.com/shorts/${ID}`,
+    `https://music.youtube.com/watch?v=${ID}`,
+    `https://www.youtube.com/live/${ID}`,
+    `youtu.be/${ID}`,
+    `https://example.com/page https://youtu.be/${ID}`,
+  ]) assert.equal(findYoutubeVideoLink(raw), CANON, raw);
+});
+
+test('text without exactly a video link finds nothing', () => {
+  for (const raw of [
+    '', '   ', 'just words', `https://www.youtube.com/@channel`, `https://www.youtube.com/playlist?list=PL1234567890A`,
+    `https://vimeo.com/123456789`, `https://www.youtube.com/watch?v=short`, ID,
+  ]) assert.equal(findYoutubeVideoLink(raw), null, raw);
+  assert.equal(findYoutubeVideoLink(null), null);
+});

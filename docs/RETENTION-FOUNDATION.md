@@ -31,10 +31,22 @@ the feature at their next fetch (at most about 30 minutes while open, next launc
 they cannot reach the server.
 
 **Local testing on a debug build** (release builds ignore this, tested): write
-`/data/data/com.kreativekoala.scribeai/shared_prefs/retention_flag_overrides.xml` with `run-as`:
+`/data/data/com.kreativekoala.scribeai/shared_prefs/retention_flag_overrides.xml`. The app's data folder cannot be
+written directly, and a one-line `run-as ... sh -c "echo ..."` fails on quoting, so push the file to a shared folder
+first and copy it in with `run-as` (this is the version verified on a Pixel 9 Pro):
 
-    adb shell run-as com.kreativekoala.scribeai sh -c "mkdir -p shared_prefs && echo \"<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><boolean name='retention_library' value='true'/></map>\" > shared_prefs/retention_flag_overrides.xml"
-    # restart the app. value='false' forces a flag off, deleting the file removes all overrides.
+    # 1. create retention_flag_overrides.xml on your computer with this content:
+    #    <?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><boolean name="retention_library" value="true" /></map>
+    adb push retention_flag_overrides.xml /data/local/tmp/
+    adb shell "run-as com.kreativekoala.scribeai cp /data/local/tmp/retention_flag_overrides.xml shared_prefs/"
+    adb shell am force-stop com.kreativekoala.scribeai   # then open the app again
+
+    # remove all overrides again:
+    adb shell "run-as com.kreativekoala.scribeai rm shared_prefs/retention_flag_overrides.xml"
+    adb shell rm /data/local/tmp/retention_flag_overrides.xml
+
+`value="false"` forces a flag off. Use one `<boolean>` line per flag (`retention_channel_follow`, `retention_library`,
+`retention_save_queue`, `retention_share_card`).
 
 Read in code: `RetentionFlags.isEnabled(RetentionFlag.LIBRARY)`; in Compose `val on by RetentionFlags.enabled.collectAsState()`.
 Gate the entry point of your feature on it, and re-check before doing background work.

@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
@@ -57,7 +59,8 @@ fun NotificationSettingsDialog(onDismiss: () -> Unit) {
         icon = { Icon(Icons.Default.Notifications, contentDescription = null, tint = Purple80) },
         title = { Text(stringResource(R.string.menu_notifications_suggestions)) },
         text = {
-            Column {
+            // scrolls: in landscape or with large text the rows do not fit
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 SwitchRow(
                     label = stringResource(R.string.rt_settings_master),
                     help = stringResource(R.string.rt_settings_master_help),

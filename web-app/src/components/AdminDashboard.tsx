@@ -11,6 +11,7 @@ import LlmPanel from './admin/LlmPanel';
 import ReporterPanel, { type Reporter } from './admin/ReporterPanel';
 import LlmSpendPanel from './admin/LlmSpendPanel';
 import GaugemintPanel from './admin/GaugemintPanel';
+import RetentionPanel from './admin/RetentionPanel';
 import { DOT, Dot, Section, ago } from './admin/ui';
 
 const API_BASE = 'https://ai-notetaker-backend.fly.dev';
@@ -111,6 +112,7 @@ export default function AdminDashboard({ token }: { token: string }) {
 
           {ov.llm ? <LlmPanel llm={ov.llm} token={token} apiBase={API_BASE} onChanged={load} /> : <Section title="LLM health (Claude)"><p className="text-sm text-[var(--text-muted)]">Health data is unavailable. Check that the llm_calls table exists and the backend is running the monitor.</p></Section>}
           {ov.stats ? <ProductPanel s={ov.stats} /> : <Section title="People and usage"><p className="text-sm text-[var(--text-muted)]">Product numbers could not be loaded.</p></Section>}
+          <RetentionPanel token={token} apiBase={API_BASE} />
           <GaugemintPanel token={token} />
         </>
       )}

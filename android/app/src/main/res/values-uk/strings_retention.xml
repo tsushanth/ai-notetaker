@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Сповіщення та пропозиції</string>
+    <string name="rt_settings_master">Дозволити сповіщення та пропозиції</string>
+    <string name="rt_settings_master_help">Вимкніть, щоб зупинити всі параметри нижче.</string>
+    <string name="rt_settings_source_follow">Нові відео з каналів, на які я підписаний</string>
+    <string name="rt_settings_source_digest">Дайджест збережених відео</string>
+    <string name="rt_settings_limits">Ви отримуватимете не більше одного сповіщення на день і жодного між 21:00 та 08:00.</string>
+    <string name="rt_settings_permission_missing">Сповіщення для цього застосунку ще не дозволено на вашому телефоні. Ми запитаємо дозвіл, коли функція його потребуватиме.</string>
+    <string name="rt_channel_follow_name">Нові відео з каналів, на які ви підписані</string>
+    <string name="rt_channel_follow_desc">Короткі підсумки нових відео з каналів, на які ви підписані</string>
+    <string name="rt_channel_digest_name">Дайджест збережених відео</string>
+    <string name="rt_channel_digest_desc">Короткі нагадування про відео, які ви зберегли для перегляду пізніше</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">বিজ্ঞপ্তি ও পরামর্শ</string>
+    <string name="rt_settings_master">বিজ্ঞপ্তি ও পরামর্শের অনুমতি দিন</string>
+    <string name="rt_settings_master_help">নিচের সব বিকল্প বন্ধ করতে এটি বন্ধ করুন।</string>
+    <string name="rt_settings_source_follow">আমার অনুসরণ করা চ্যানেলের নতুন ভিডিও</string>
+    <string name="rt_settings_source_digest">পরে দেখার জন্য সংরক্ষিত ভিডিওর সারসংক্ষেপ</string>
+    <string name="rt_settings_limits">আপনি দিনে সর্বোচ্চ একটি বিজ্ঞপ্তি পাবেন, এবং রাত ৯টা থেকে সকাল ৮টা পর্যন্ত কোনোটিই পাবেন না।</string>
+    <string name="rt_settings_permission_missing">আপনার ফোনে এই অ্যাপের জন্য বিজ্ঞপ্তি এখনও অনুমোদিত নয়। কোনো বৈশিষ্ট্যের জন্য প্রয়োজন হলে আপনাকে জিজ্ঞেস করা হবে।</string>
+    <string name="rt_channel_follow_name">অনুসরণ করা চ্যানেলের নতুন ভিডিও</string>
+    <string name="rt_channel_follow_desc">আপনি যে চ্যানেলগুলো অনুসরণ করেন, সেগুলোর নতুন ভিডিওর সারসংক্ষেপ</string>
+    <string name="rt_channel_digest_name">পরে দেখার জন্য সারসংক্ষেপ</string>
+    <string name="rt_channel_digest_desc">পরে পড়ার জন্য আপনার সংরক্ষিত ভিডিওগুলোর একটি সংক্ষিপ্ত অনুস্মারক</string>
+</resources>

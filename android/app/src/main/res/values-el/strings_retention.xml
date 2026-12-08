@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Ειδοποιήσεις και προτάσεις</string>
+    <string name="rt_settings_master">Να επιτρέπονται οι ειδοποιήσεις και οι προτάσεις</string>
+    <string name="rt_settings_master_help">Απενεργοποιήστε το για να σταματήσουν όλες οι παρακάτω επιλογές.</string>
+    <string name="rt_settings_source_follow">Νέα βίντεο από κανάλια που ακολουθώ</string>
+    <string name="rt_settings_source_digest">Σύνοψη αποθηκευμένων βίντεο</string>
+    <string name="rt_settings_limits">Μπορείτε να λαμβάνετε το πολύ μία ειδοποίηση την ημέρα, και καμία μεταξύ 9 μ.μ. και 8 π.μ.</string>
+    <string name="rt_settings_permission_missing">Οι ειδοποιήσεις δεν επιτρέπονται ακόμη για αυτή την εφαρμογή στο τηλέφωνό σας. Θα σας ζητηθεί όταν μια λειτουργία τις χρειαστεί.</string>
+    <string name="rt_channel_follow_name">Νέα βίντεο από κανάλια που ακολουθείτε</string>
+    <string name="rt_channel_follow_desc">Συνόψεις νέων βίντεο από κανάλια που ακολουθείτε</string>
+    <string name="rt_channel_digest_name">Σύνοψη αποθηκευμένων βίντεο</string>
+    <string name="rt_channel_digest_desc">Μια σύντομη υπενθύμιση των βίντεο που αποθηκεύσατε για να τα δείτε αργότερα</string>
+</resources>

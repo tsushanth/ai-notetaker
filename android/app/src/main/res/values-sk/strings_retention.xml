@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Upozornenia a odporúčania</string>
+    <string name="rt_settings_master">Povoliť upozornenia a odporúčania</string>
+    <string name="rt_settings_master_help">Vypnutím zastavíte všetky možnosti nižšie.</string>
+    <string name="rt_settings_source_follow">Nové videá z kanálov, ktoré sledujem</string>
+    <string name="rt_settings_source_digest">Súhrn uložených videí</string>
+    <string name="rt_settings_limits">Najviac jedno upozornenie denne a žiadne medzi 21:00 a 8:00.</string>
+    <string name="rt_settings_permission_missing">Upozornenia pre túto aplikáciu ešte nie sú v telefóne povolené. Keď ich funkcia bude potrebovať, opýtame sa vás.</string>
+    <string name="rt_channel_follow_name">Nové videá z sledovaných kanálov</string>
+    <string name="rt_channel_follow_desc">Súhrny nových videí z kanálov, ktoré sledujete</string>
+    <string name="rt_channel_digest_name">Súhrn uložených videí</string>
+    <string name="rt_channel_digest_desc">Krátka pripomienka videí, ktoré ste si uložili na neskoršie pozretie</string>
+</resources>

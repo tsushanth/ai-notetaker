@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಸಲಹೆಗಳು</string>
+    <string name="rt_settings_master">ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಸಲಹೆಗಳಿಗೆ ಅನುಮತಿ ನೀಡಿ</string>
+    <string name="rt_settings_master_help">ಕೆಳಗಿನ ಎಲ್ಲಾ ಆಯ್ಕೆಗಳನ್ನು ನಿಲ್ಲಿಸಲು ಇದನ್ನು ಆಫ್ ಮಾಡಿ.</string>
+    <string name="rt_settings_source_follow">ನಾನು ಅನುಸರಿಸುವ ಚಾನೆಲ್‌ಗಳ ಹೊಸ ವೀಡಿಯೊಗಳು</string>
+    <string name="rt_settings_source_digest">ನಂತರಕ್ಕೆ ಉಳಿಸಿದವುಗಳ ಸಾರಾಂಶ</string>
+    <string name="rt_settings_limits">ನೀವು ದಿನಕ್ಕೆ ಗರಿಷ್ಠ ಒಂದು ಅಧಿಸೂಚನೆ ಪಡೆಯುತ್ತೀರಿ, ಮತ್ತು ರಾತ್ರಿ 9 ಗಂಟೆಯಿಂದ ಬೆಳಿಗ್ಗೆ 8 ಗಂಟೆಯ ನಡುವೆ ಯಾವುದೂ ಇರುವುದಿಲ್ಲ.</string>
+    <string name="rt_settings_permission_missing">ಈ ಆ್ಯಪ್‌ಗೆ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಇನ್ನೂ ಅಧಿಸೂಚನೆಗಳಿಗೆ ಅನುಮತಿ ಇಲ್ಲ. ಒಂದು ವೈಶಿಷ್ಟ್ಯಕ್ಕೆ ಅವು ಬೇಕಾದಾಗ ನಿಮ್ಮನ್ನು ಕೇಳಲಾಗುತ್ತದೆ.</string>
+    <string name="rt_channel_follow_name">ಅನುಸರಿಸುವ ಚಾನೆಲ್‌ಗಳ ಹೊಸ ವೀಡಿಯೊಗಳು</string>
+    <string name="rt_channel_follow_desc">ನೀವು ಅನುಸರಿಸುವ ಚಾನೆಲ್‌ಗಳ ಹೊಸ ವೀಡಿಯೊಗಳ ಸಾರಾಂಶಗಳು</string>
+    <string name="rt_channel_digest_name">ನಂತರಕ್ಕೆ ಉಳಿಸಿದವುಗಳ ಸಾರಾಂಶ</string>
+    <string name="rt_channel_digest_desc">ನಂತರ ಓದಲು ನೀವು ಉಳಿಸಿದ ವೀಡಿಯೊಗಳ ಒಂದು ಸಣ್ಣ ಜ್ಞಾಪನೆ</string>
+</resources>

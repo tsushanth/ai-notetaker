@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Kennisgewings en voorstelle</string>
+    <string name="rt_settings_master">Laat kennisgewings en voorstelle toe</string>
+    <string name="rt_settings_master_help">Skakel dit af om al die opsies hieronder te stop.</string>
+    <string name="rt_settings_source_follow">Nuwe video\'s van kanale wat ek volg</string>
+    <string name="rt_settings_source_digest">Opsomming van video\'s wat ek gestoor het</string>
+    <string name="rt_settings_limits">Jy kry hoogstens een kennisgewing per dag, en geen tussen 21:00 en 08:00 nie.</string>
+    <string name="rt_settings_permission_missing">Kennisgewings is nog nie vir hierdie app op jou foon toegelaat nie. Jy sal gevra word wanneer \'n kenmerk dit nodig het.</string>
+    <string name="rt_channel_follow_name">Nuwe video\'s van gevolgde kanale</string>
+    <string name="rt_channel_follow_desc">Opsommings van nuwe video\'s van kanale wat jy volg</string>
+    <string name="rt_channel_digest_name">Opsomming van gestoorde video\'s</string>
+    <string name="rt_channel_digest_desc">\'n Kort herinnering aan die video\'s wat jy gestoor het om later te lees</string>
+</resources>

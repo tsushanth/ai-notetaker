@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Njoftimet dhe sugjerimet</string>
+    <string name="rt_settings_master">Lejo njoftimet dhe sugjerimet</string>
+    <string name="rt_settings_master_help">Çaktivizoje për të ndaluar të gjitha opsionet e mëposhtme.</string>
+    <string name="rt_settings_source_follow">Video të reja nga kanalet që ndjek</string>
+    <string name="rt_settings_source_digest">Përmbledhja e ruajtur për më vonë</string>
+    <string name="rt_settings_limits">Merr të shumtën një njoftim në ditë, dhe asnjë ndërmjet orës 21:00 dhe 08:00.</string>
+    <string name="rt_settings_permission_missing">Njoftimet nuk janë lejuar ende për këtë aplikacion në telefonin tënd. Do të pyetesh kur një funksion t\'i nevojitet.</string>
+    <string name="rt_channel_follow_name">Video të reja nga kanalet e ndjekura</string>
+    <string name="rt_channel_follow_desc">Përmbledhje të videove të reja nga kanalet që ndjek</string>
+    <string name="rt_channel_digest_name">Përmbledhja e ruajtur për më vonë</string>
+    <string name="rt_channel_digest_desc">Një kujtesë e shkurtër për videot që ke ruajtur për t\'i lexuar më vonë</string>
+</resources>

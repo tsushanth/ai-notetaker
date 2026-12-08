@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">सूचनाएँ और सुझाव</string>
+    <string name="rt_settings_master">सूचनाएँ और सुझाव चालू करें</string>
+    <string name="rt_settings_master_help">नीचे दिए सभी विकल्प बंद करने के लिए इसे बंद करें।</string>
+    <string name="rt_settings_source_follow">मेरे फ़ॉलो किए चैनलों के नए वीडियो</string>
+    <string name="rt_settings_source_digest">बाद में देखने के लिए सहेजे गए वीडियो का डाइजेस्ट</string>
+    <string name="rt_settings_limits">आपको दिन में अधिकतम एक सूचना मिलेगी, और रात 9 बजे से सुबह 8 बजे के बीच कोई सूचना नहीं मिलेगी।</string>
+    <string name="rt_settings_permission_missing">आपके फ़ोन पर इस ऐप के लिए सूचनाओं की अनुमति अभी नहीं है। जब किसी सुविधा को इनकी ज़रूरत होगी, तब आपसे अनुमति माँगी जाएगी।</string>
+    <string name="rt_channel_follow_name">फ़ॉलो किए चैनलों के नए वीडियो</string>
+    <string name="rt_channel_follow_desc">आपके फ़ॉलो किए चैनलों के नए वीडियो का सारांश</string>
+    <string name="rt_channel_digest_name">बाद में देखने के लिए सहेजे वीडियो का डाइजेस्ट</string>
+    <string name="rt_channel_digest_desc">आपके बाद में देखने के लिए सहेजे वीडियो की एक छोटी याद दिलाने वाली सूची</string>
+</resources>

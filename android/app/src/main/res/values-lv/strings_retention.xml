@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Paziņojumi un ieteikumi</string>
+    <string name="rt_settings_master">Atļaut paziņojumus un ieteikumus</string>
+    <string name="rt_settings_master_help">Izslēdziet, lai apturētu visas tālāk esošās iespējas.</string>
+    <string name="rt_settings_source_follow">Jaunas video no kanāliem, kuriem sekoju</string>
+    <string name="rt_settings_source_digest">Saglabāto video kopsavilkums</string>
+    <string name="rt_settings_limits">Vienā dienā var saņemt ne vairāk kā vienu paziņojumu, un neviens netiek sūtīts no plkst. 21:00 līdz 8:00.</string>
+    <string name="rt_settings_permission_missing">Šai lietotnei tālrunī vēl nav atļauts rādīt paziņojumus. Jums tiks jautāts, kad kāda funkcija tos pieprasīs.</string>
+    <string name="rt_channel_follow_name">Jaunas video no sekotajiem kanāliem</string>
+    <string name="rt_channel_follow_desc">Jaunu video kopsavilkumi no kanāliem, kuriem sekojat</string>
+    <string name="rt_channel_digest_name">Saglabāto video kopsavilkums</string>
+    <string name="rt_channel_digest_desc">Īss atgādinājums par video, ko saglabājāt vēlākai skatīšanai</string>
+</resources>

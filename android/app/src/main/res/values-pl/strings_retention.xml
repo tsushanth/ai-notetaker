@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Powiadomienia i sugestie</string>
+    <string name="rt_settings_master">Zezwalaj na powiadomienia i sugestie</string>
+    <string name="rt_settings_master_help">Wyłącz, aby zatrzymać wszystkie poniższe opcje.</string>
+    <string name="rt_settings_source_follow">Nowe filmy z obserwowanych kanałów</string>
+    <string name="rt_settings_source_digest">Podsumowanie zapisanych na później</string>
+    <string name="rt_settings_limits">Dostajesz najwyżej jedno powiadomienie dziennie i żadnego między 21:00 a 8:00.</string>
+    <string name="rt_settings_permission_missing">Powiadomienia dla tej aplikacji nie są jeszcze dozwolone w Twoim telefonie. Zapytamy, gdy funkcja będzie ich potrzebować.</string>
+    <string name="rt_channel_follow_name">Nowe filmy z obserwowanych kanałów</string>
+    <string name="rt_channel_follow_desc">Podsumowania nowych filmów z kanałów, które obserwujesz</string>
+    <string name="rt_channel_digest_name">Podsumowanie zapisanych na później</string>
+    <string name="rt_channel_digest_desc">Krótkie przypomnienie o filmach, które zapisano do obejrzenia później</string>
+</resources>

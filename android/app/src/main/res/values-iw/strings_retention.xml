@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">התראות והצעות</string>
+    <string name="rt_settings_master">אפשר התראות והצעות</string>
+    <string name="rt_settings_master_help">כבה אפשרות זו כדי להפסיק את כל האפשרויות שלהלן.</string>
+    <string name="rt_settings_source_follow">סרטונים חדשים מערוצים שאני עוקב אחריהם</string>
+    <string name="rt_settings_source_digest">סיכום הסרטונים ששמרתי לאחר כך</string>
+    <string name="rt_settings_limits">תקבל לכל היותר התראה אחת ביום, ואף אחת בין 21:00 ל-08:00.</string>
+    <string name="rt_settings_permission_missing">התראות עדיין לא מותרות לאפליקציה הזו בטלפון שלך. נבקש ממך כשתכונה תצטרך אותן.</string>
+    <string name="rt_channel_follow_name">סרטונים חדשים מערוצים במעקב</string>
+    <string name="rt_channel_follow_desc">סיכומים של סרטונים חדשים מערוצים שאתה עוקב אחריהם</string>
+    <string name="rt_channel_digest_name">סיכום הסרטונים ששמרתי לאחר כך</string>
+    <string name="rt_channel_digest_desc">תזכורת קצרה לסרטונים ששמרת לקריאה מאוחרת יותר</string>
+</resources>

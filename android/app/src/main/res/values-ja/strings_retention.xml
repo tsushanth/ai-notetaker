@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">通知とおすすめ</string>
+    <string name="rt_settings_master">通知とおすすめを許可</string>
+    <string name="rt_settings_master_help">オフにすると、以下のすべての設定が停止します。</string>
+    <string name="rt_settings_source_follow">フォロー中のチャンネルの新しい動画</string>
+    <string name="rt_settings_source_digest">後で見る動画のダイジェスト</string>
+    <string name="rt_settings_limits">通知は1日に最大1件までで、午後9時から午前8時の間は届きません。</string>
+    <string name="rt_settings_permission_missing">このアプリの通知はまだスマホで許可されていません。機能で必要になったときに確認されます。</string>
+    <string name="rt_channel_follow_name">フォロー中チャンネルの新しい動画</string>
+    <string name="rt_channel_follow_desc">フォローしているチャンネルの新しい動画の要約</string>
+    <string name="rt_channel_digest_name">後で見る動画のダイジェスト</string>
+    <string name="rt_channel_digest_desc">後で見るために保存した動画の短いリマインダー</string>
+</resources>

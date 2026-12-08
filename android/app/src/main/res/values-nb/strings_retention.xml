@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Varsler og forslag</string>
+    <string name="rt_settings_master">Tillat varsler og forslag</string>
+    <string name="rt_settings_master_help">Slå av for å stoppe alle alternativene under.</string>
+    <string name="rt_settings_source_follow">Nye videoer fra kanaler jeg følger</string>
+    <string name="rt_settings_source_digest">Oversikt over lagrede videoer</string>
+    <string name="rt_settings_limits">Du får høyst ett varsel om dagen, og ingen mellom 21:00 og 08:00.</string>
+    <string name="rt_settings_permission_missing">Varsler er ikke tillatt for denne appen på telefonen din ennå. Du blir spurt når en funksjon trenger dem.</string>
+    <string name="rt_channel_follow_name">Nye videoer fra kanaler du følger</string>
+    <string name="rt_channel_follow_desc">Oppsummeringer av nye videoer fra kanaler du følger</string>
+    <string name="rt_channel_digest_name">Oversikt over lagrede videoer</string>
+    <string name="rt_channel_digest_desc">En kort påminnelse om videoene du lagret for å se senere</string>
+</resources>

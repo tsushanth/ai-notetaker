@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">ማሳወቂያዎች እና ጥቆማዎች</string>
+    <string name="rt_settings_master">ማሳወቂያዎችና ጥቆማዎችን ፍቀድ</string>
+    <string name="rt_settings_master_help">ከታች ያሉትን አማራጮች ሁሉ ለማቆም ይህን ያጥፉ።</string>
+    <string name="rt_settings_source_follow">የምከተላቸው ቻናሎች አዳዲስ ቪዲዮዎች</string>
+    <string name="rt_settings_source_digest">ለኋላ ያስቀመጥኳቸው ማጠቃለያ</string>
+    <string name="rt_settings_limits">በቀን ቢበዛ አንድ ማሳወቂያ ይደርስዎታል፤ ከምሽቱ 3:00 (9 PM) እስከ ጠዋቱ 2:00 (8 AM) ምንም ማሳወቂያ አይደርስዎትም።</string>
+    <string name="rt_settings_permission_missing">ለዚህ መተግበሪያ በስልክዎ ላይ ማሳወቂያዎች እስካሁን አልተፈቀዱም። አንድ ባህሪ ሲፈልጋቸው ፈቃድ ይጠየቃሉ።</string>
+    <string name="rt_channel_follow_name">ከተከተልኳቸው ቻናሎች አዳዲስ ቪዲዮዎች</string>
+    <string name="rt_channel_follow_desc">ከምትከተሏቸው ቻናሎች የአዳዲስ ቪዲዮዎች ማጠቃለያዎች</string>
+    <string name="rt_channel_digest_name">ለኋላ ያስቀመጥኳቸው ማጠቃለያ</string>
+    <string name="rt_channel_digest_desc">ለኋላ ለማንበብ ያስቀመጧቸው ቪዲዮዎች አጭር ማስታወሻ</string>
+</resources>

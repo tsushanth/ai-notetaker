@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">ਸੂਚਨਾਵਾਂ ਅਤੇ ਸੁਝਾਅ</string>
+    <string name="rt_settings_master">ਸੂਚਨਾਵਾਂ ਅਤੇ ਸੁਝਾਅ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="rt_settings_master_help">ਹੇਠਾਂ ਦਿੱਤੇ ਸਾਰੇ ਵਿਕਲਪ ਰੋਕਣ ਲਈ ਇਹ ਬੰਦ ਕਰੋ।</string>
+    <string name="rt_settings_source_follow">ਮੇਰੇ ਫ਼ਾਲੋ ਕੀਤੇ ਚੈਨਲਾਂ ਦੀਆਂ ਨਵੀਆਂ ਵੀਡੀਓ</string>
+    <string name="rt_settings_source_digest">ਬਾਅਦ ਲਈ ਸੰਭਾਲੀਆਂ ਵੀਡੀਓ ਦਾ ਡਾਇਜੈਸਟ</string>
+    <string name="rt_settings_limits">ਤੁਹਾਨੂੰ ਇੱਕ ਦਿਨ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਸੂਚਨਾ ਮਿਲਦੀ ਹੈ, ਅਤੇ ਰਾਤ 9 ਵਜੇ ਤੋਂ ਸਵੇਰੇ 8 ਵਜੇ ਦੇ ਵਿਚਕਾਰ ਕੋਈ ਸੂਚਨਾ ਨਹੀਂ ਮਿਲਦੀ।</string>
+    <string name="rt_settings_permission_missing">ਇਸ ਐਪ ਲਈ ਤੁਹਾਡੇ ਫ਼ੋਨ \'ਤੇ ਅਜੇ ਸੂਚਨਾਵਾਂ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ। ਜਦੋਂ ਕੋਈ ਫ਼ੀਚਰ ਇਨ੍ਹਾਂ ਦੀ ਲੋੜ ਪਵੇਗਾ, ਤਾਂ ਤੁਹਾਡੇ ਤੋਂ ਪੁੱਛਿਆ ਜਾਵੇਗਾ।</string>
+    <string name="rt_channel_follow_name">ਫ਼ਾਲੋ ਕੀਤੇ ਚੈਨਲਾਂ ਦੀਆਂ ਨਵੀਆਂ ਵੀਡੀਓ</string>
+    <string name="rt_channel_follow_desc">ਤੁਹਾਡੇ ਫ਼ਾਲੋ ਕੀਤੇ ਚੈਨਲਾਂ ਦੀਆਂ ਨਵੀਆਂ ਵੀਡੀਓ ਦੇ ਸਾਰ</string>
+    <string name="rt_channel_digest_name">ਬਾਅਦ ਲਈ ਸੰਭਾਲੀਆਂ ਵੀਡੀਓ ਦਾ ਡਾਇਜੈਸਟ</string>
+    <string name="rt_channel_digest_desc">ਬਾਅਦ ਵਿੱਚ ਪੜ੍ਹਨ ਲਈ ਸੰਭਾਲੀਆਂ ਵੀਡੀਓ ਦੀ ਛੋਟੀ ਯਾਦ-ਦਹਾਨੀ</string>
+</resources>

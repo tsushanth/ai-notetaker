@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">ການແຈ້ງເຕືອນ ແລະ ຄຳແນະນຳ</string>
+    <string name="rt_settings_master">ອະນຸຍາດໃຫ້ແຈ້ງເຕືອນ ແລະ ຄຳແນະນຳ</string>
+    <string name="rt_settings_master_help">ປິດອັນນີ້ເພື່ອຢຸດທຸກຕົວເລືອກຂ້າງລຸ່ມ.</string>
+    <string name="rt_settings_source_follow">ວິດີໂອໃໝ່ຈາກຊ່ອງທີ່ຂ້ອຍຕິດຕາມ</string>
+    <string name="rt_settings_source_digest">ສະຫຼຸບວິດີໂອທີ່ບັນທຶກໄວ້ເພື່ອດູພາຍຫຼັງ</string>
+    <string name="rt_settings_limits">ທ່ານຈະໄດ້ຮັບການແຈ້ງເຕືອນບໍ່ເກີນ 1 ຄັ້ງຕໍ່ມື້, ແລະ ຈະບໍ່ມີການແຈ້ງເຕືອນລະຫວ່າງ 9 ໂມງແລງ ຫາ 8 ໂມງເຊົ້າ.</string>
+    <string name="rt_settings_permission_missing">ແອັບນີ້ຍັງບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ສົ່ງການແຈ້ງເຕືອນໃນໂທລະສັບຂອງທ່ານ. ແອັບຈະຖາມເມື່ອຟີເຈີເຫຼົ່ານີ້ຕ້ອງການມັນ.</string>
+    <string name="rt_channel_follow_name">ວິດີໂອໃໝ່ຈາກຊ່ອງທີ່ຕິດຕາມ</string>
+    <string name="rt_channel_follow_desc">ສະຫຼຸບວິດີໂອໃໝ່ຈາກຊ່ອງທີ່ທ່ານຕິດຕາມ</string>
+    <string name="rt_channel_digest_name">ສະຫຼຸບວິດີໂອທີ່ບັນທຶກໄວ້</string>
+    <string name="rt_channel_digest_desc">ການເຕືອນສັ້ນໆກ່ຽວກັບວິດີໂອທີ່ທ່ານບັນທຶກໄວ້ເພື່ອດູພາຍຫຼັງ</string>
+</resources>

@@ -10,6 +10,14 @@
  *   create        FEATURE_CREATE           /api/create and the /create page
  *   compete       FEATURE_COMPETE          /api/compete and the /compete and /compete-create pages
  *
+ * Retention features (Android only, client-side: the server gates nothing, it only tells the app). Same rule, off unless set:
+ *   retention_channel_follow   FEATURE_RETENTION_CHANNEL_FOLLOW   follow YouTube channels, new-video summaries
+ *   retention_library          FEATURE_RETENTION_LIBRARY          searchable library, ask across the library
+ *   retention_save_queue       FEATURE_RETENTION_SAVE_QUEUE       save-for-later queue and digest
+ *   retention_share_card       FEATURE_RETENTION_SHARE_CARD       shareable summary cards
+ * Kill switch: unset the variable (or set it to 0) and restart; apps read the new answer at their next launch or within
+ * 30 minutes of being opened, and treat an answer older than 24 hours as off. See docs/RETENTION-FOUNDATION.md at the repo root.
+ *
  * To switch one on: `flyctl secrets set FEATURE_LEARN=1 -a ai-notetaker-backend` (or [env] in fly.toml). Values read
  * as on: 1, true, on, yes. The environment is read at request time, so tests and a restart both see changes.
  */
@@ -18,6 +26,10 @@ const FLAG_ENV = Object.freeze({
   learn: 'FEATURE_LEARN',
   create: 'FEATURE_CREATE',
   compete: 'FEATURE_COMPETE',
+  retention_channel_follow: 'FEATURE_RETENTION_CHANNEL_FOLLOW',
+  retention_library: 'FEATURE_RETENTION_LIBRARY',
+  retention_save_queue: 'FEATURE_RETENTION_SAVE_QUEUE',
+  retention_share_card: 'FEATURE_RETENTION_SHARE_CARD',
 });
 
 const DISABLED_PAGE = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'

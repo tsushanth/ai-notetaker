@@ -317,6 +317,7 @@ app.listen(PORT, () => {
   require('./services/recordingReconciler').startRecordingReconciler();
   require('./services/meetingSweeper').startMeetingSweeper();
   require('./services/featureHealth').startFeatureHealth();
+  require('./services/retentionHealth').startRetentionHealth();
   require('./services/llmMonitor').startProbe({ log: (m) => console.warn(`[llm-monitor] ${m}`) });
 });
 

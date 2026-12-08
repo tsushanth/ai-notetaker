@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Notifikationer og forslag</string>
+    <string name="rt_settings_master">Tillad notifikationer og forslag</string>
+    <string name="rt_settings_master_help">Slå dette fra for at stoppe alle indstillingerne nedenfor.</string>
+    <string name="rt_settings_source_follow">Nye videoer fra kanaler, jeg følger</string>
+    <string name="rt_settings_source_digest">Oversigt over gemte videoer</string>
+    <string name="rt_settings_limits">Du får højst én notifikation om dagen, og ingen mellem kl. 21 og kl. 8.</string>
+    <string name="rt_settings_permission_missing">Notifikationer er endnu ikke tilladt for denne app på din telefon. Du bliver spurgt, når en funktion har brug for dem.</string>
+    <string name="rt_channel_follow_name">Nye videoer fra fulgte kanaler</string>
+    <string name="rt_channel_follow_desc">Resuméer af nye videoer fra kanaler, du følger</string>
+    <string name="rt_channel_digest_name">Oversigt over gemte videoer</string>
+    <string name="rt_channel_digest_desc">En kort påmindelse om de videoer, du har gemt til senere</string>
+</resources>

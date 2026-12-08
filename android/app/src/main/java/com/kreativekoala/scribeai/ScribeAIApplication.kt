@@ -25,6 +25,7 @@ class ScribeAIApplication : Application() {
         PromoCodeManager.init(this)
         VoipService.init(applicationContext)
         FeatureFlags.load(applicationContext)
+        com.kreativekoala.scribeai.retention.RetentionFlags.load(applicationContext)
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { FeatureFlags.refresh(applicationContext) }
     }
 

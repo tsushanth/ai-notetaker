@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Mga notification at suhestiyon</string>
+    <string name="rt_settings_master">Payagan ang mga notification at suhestiyon</string>
+    <string name="rt_settings_master_help">I-off ito para ihinto ang lahat ng opsyon sa ibaba.</string>
+    <string name="rt_settings_source_follow">Mga bagong video mula sa mga channel na sinusundan ko</string>
+    <string name="rt_settings_source_digest">Buod ng mga naka-save para basahin mamaya</string>
+    <string name="rt_settings_limits">Hanggang isang notification lang kada araw, at walang notification mula 9 PM hanggang 8 AM.</string>
+    <string name="rt_settings_permission_missing">Hindi pa pinapayagan ang mga notification para sa app na ito sa iyong telepono. Tatanungin ka kapag kailangan ito ng isang feature.</string>
+    <string name="rt_channel_follow_name">Mga bagong video mula sa sinusundang channel</string>
+    <string name="rt_channel_follow_desc">Mga buod ng mga bagong video mula sa mga channel na sinusundan mo</string>
+    <string name="rt_channel_digest_name">Buod ng mga naka-save para basahin mamaya</string>
+    <string name="rt_channel_digest_desc">Maikling paalala tungkol sa mga video na sinave mo para basahin mamaya</string>
+</resources>

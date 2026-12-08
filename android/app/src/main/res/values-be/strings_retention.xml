@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Апавяшчэнні і прапановы</string>
+    <string name="rt_settings_master">Дазволіць апавяшчэнні і прапановы</string>
+    <string name="rt_settings_master_help">Выключыце, каб адключыць усе параметры ніжэй.</string>
+    <string name="rt_settings_source_follow">Новыя відэа з каналаў, на якія я падпісаны</string>
+    <string name="rt_settings_source_digest">Зводка захаваных на потым</string>
+    <string name="rt_settings_limits">Вы атрымаеце не больш за адно апавяшчэнне на дзень і ніводнага з 21:00 да 8:00.</string>
+    <string name="rt_settings_permission_missing">Апавяшчэнні для гэтай праграмы на вашым тэлефоне пакуль не дазволеныя. Вас запытаюць, калі функцыя будзе патрабаваць іх.</string>
+    <string name="rt_channel_follow_name">Новыя відэа з падпісаных каналаў</string>
+    <string name="rt_channel_follow_desc">Кароткія зводкі новых відэа з каналаў, на якія вы падпісаны</string>
+    <string name="rt_channel_digest_name">Зводка захаваных на потым</string>
+    <string name="rt_channel_digest_desc">Кароткае нагадванне пра відэа, якія вы захавалі для прагляду пазней</string>
+</resources>

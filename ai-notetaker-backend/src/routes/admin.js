@@ -51,6 +51,20 @@ router.get('/stats', async (req, res) => {
   }
 });
 
+// Cohort return (day 1 / 2 / 7 by install week, app version and design era) and the per-feature panels for the rt_ events.
+// Read-only, counts only (no ids, emails or note text). See services/retentionMetrics.js for the definitions.
+router.get('/retention', async (req, res) => {
+  try {
+    const { loadRetention } = require('../services/retentionMetrics');
+    const { evaluate } = require('../services/retentionHealth');
+    const data = await loadRetention({ db: supabaseAdmin, days: clamp(req.query.days, 7, 90, 42), fetchAll });
+    res.set('Cache-Control', 'no-store').json({ success: true, data: { ...data, failing: evaluate(data.features) } });
+  } catch (e) {
+    logger.error('admin retention failed', { error: e.message });
+    res.status(500).json({ success: false, error: 'Could not load retention data' });
+  }
+});
+
 // One call for the page: product usage, LLM health, system checks and what needs attention.
 router.get('/overview', async (req, res) => {
   const days = clamp(req.query.days, 7, 90, 30);

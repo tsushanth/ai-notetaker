@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">ការជូនដំណឹង និងការណែនាំ</string>
+    <string name="rt_settings_master">អនុញ្ញាតឱ្យមានការជូនដំណឹង និងការណែនាំ</string>
+    <string name="rt_settings_master_help">បិទមុខងារនេះដើម្បីបញ្ឈប់ជម្រើសទាំងអស់ខាងក្រោម។</string>
+    <string name="rt_settings_source_follow">វីដេអូថ្មីពីឆានែលដែលខ្ញុំតាមដាន</string>
+    <string name="rt_settings_source_digest">សេចក្តីសង្ខេបវីដេអូដែលបានរក្សាទុកមើលពេលក្រោយ</string>
+    <string name="rt_settings_limits">អ្នកទទួលបានការជូនដំណឹងច្រើនបំផុតមួយដងក្នុងមួយថ្ងៃ ហើយគ្មានការជូនដំណឹងចាប់ពីម៉ោង ៩ យប់ ដល់ ម៉ោង ៨ ព្រឹកទេ។</string>
+    <string name="rt_settings_permission_missing">ការជូនដំណឹងមិនទាន់ត្រូវបានអនុញ្ញាតសម្រាប់កម្មវិធីនេះនៅលើទូរស័ព្ទរបស់អ្នកនៅឡើយទេ។ នឹងមានសំណួរសុំសិទ្ធិនៅពេលមុខងារត្រូវការ។</string>
+    <string name="rt_channel_follow_name">វីដេអូថ្មីពីឆានែលដែលតាមដាន</string>
+    <string name="rt_channel_follow_desc">សេចក្តីសង្ខេបនៃវីដេអូថ្មីពីឆានែលដែលអ្នកតាមដាន</string>
+    <string name="rt_channel_digest_name">សេចក្តីសង្ខេបវីដេអូដែលបានរក្សាទុក</string>
+    <string name="rt_channel_digest_desc">ការរំលឹកខ្លីអំពីវីដេអូដែលអ្នកបានរក្សាទុកដើម្បីមើលពេលក្រោយ</string>
+</resources>

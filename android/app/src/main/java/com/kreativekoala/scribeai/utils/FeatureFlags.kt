@@ -3,6 +3,7 @@ package com.kreativekoala.scribeai.utils
 import android.content.Context
 import com.google.gson.JsonParser
 import com.kreativekoala.scribeai.data.api.RetrofitClient
+import com.kreativekoala.scribeai.retention.RetentionFlags
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -58,7 +59,9 @@ object FeatureFlags {
         try {
             val response = RetrofitClient.apiService.getFeatureFlags()
             if (!response.isSuccessful) return@withContext
-            val values = parse(response.body()?.string())
+            val bodyText = response.body()?.string()
+            val values = parse(bodyText)
+            RetentionFlags.record(context, bodyText) // retention features: stored with the time, fail closed when stale
             _flags.value = values
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
                 .putBoolean(KEY_PHONE, values.phoneCalls).putBoolean(KEY_LEARN, values.learn)

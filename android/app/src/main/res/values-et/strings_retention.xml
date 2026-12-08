@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Teavitused ja soovitused</string>
+    <string name="rt_settings_master">Luba teavitused ja soovitused</string>
+    <string name="rt_settings_master_help">Lülita see välja, et peatada kõik allpool olevad valikud.</string>
+    <string name="rt_settings_source_follow">Uued videod jälgitavatelt kanalitelt</string>
+    <string name="rt_settings_source_digest">Hiljem vaatamiseks salvestatud kokkuvõte</string>
+    <string name="rt_settings_limits">Saad kuni ühe teavituse päevas ning mitte kunagi kella 21 ja 8 vahel.</string>
+    <string name="rt_settings_permission_missing">Teavitused pole selle rakenduse jaoks sinu telefonis veel lubatud. Sinult küsitakse luba, kui mõni funktsioon neid vajab.</string>
+    <string name="rt_channel_follow_name">Uued videod jälgitud kanalitelt</string>
+    <string name="rt_channel_follow_desc">Kokkuvõtted jälgitud kanalite uutest videotest</string>
+    <string name="rt_channel_digest_name">Hiljem vaatamiseks salvestatud kokkuvõte</string>
+    <string name="rt_channel_digest_desc">Lühike meeldetuletus videotest, mille salvestasid hilisemaks vaatamiseks</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">الإشعارات والاقتراحات</string>
+    <string name="rt_settings_master">السماح بالإشعارات والاقتراحات</string>
+    <string name="rt_settings_master_help">أوقف هذا الخيار لإيقاف جميع الخيارات أدناه.</string>
+    <string name="rt_settings_source_follow">فيديوهات جديدة من القنوات التي أتابعها</string>
+    <string name="rt_settings_source_digest">ملخص المحفوظات للمشاهدة لاحقًا</string>
+    <string name="rt_settings_limits">تصلك إشعار واحد على الأكثر في اليوم، ولا إشعارات بين 9 مساءً و8 صباحًا.</string>
+    <string name="rt_settings_permission_missing">الإشعارات غير مسموحة لهذا التطبيق على هاتفك حتى الآن. سيُطلب منك الإذن عندما تحتاج ميزة إليه.</string>
+    <string name="rt_channel_follow_name">فيديوهات جديدة من القنوات المتابَعة</string>
+    <string name="rt_channel_follow_desc">ملخصات لفيديوهات جديدة من القنوات التي تتابعها</string>
+    <string name="rt_channel_digest_name">ملخص المحفوظات للمشاهدة لاحقًا</string>
+    <string name="rt_channel_digest_desc">تذكير موجز بالفيديوهات التي حفظتها لمشاهدتها لاحقًا</string>
+</resources>

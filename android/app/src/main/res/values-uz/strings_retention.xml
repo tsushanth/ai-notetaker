@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Bildirishnomalar va tavsiyalar</string>
+    <string name="rt_settings_master">Bildirishnomalar va tavsiyalarga ruxsat berish</string>
+    <string name="rt_settings_master_help">Quyidagi barcha sozlamalarni to‘xtatish uchun buni o‘chiring.</string>
+    <string name="rt_settings_source_follow">Obuna bo‘lgan kanallardan yangi videolar</string>
+    <string name="rt_settings_source_digest">Keyinroq ko‘rish uchun saqlanganlar xulosasi</string>
+    <string name="rt_settings_limits">Kuniga ko‘pi bilan bitta bildirishnoma olasiz va soat 21:00 dan 08:00 gacha bildirishnoma kelmaydi.</string>
+    <string name="rt_settings_permission_missing">Telefoningizda bu ilova uchun bildirishnomalarga hali ruxsat berilmagan. Funksiya ularni talab qilganda sizdan so‘raladi.</string>
+    <string name="rt_channel_follow_name">Obuna bo‘lgan kanallardan yangi videolar</string>
+    <string name="rt_channel_follow_desc">Siz obuna bo‘lgan kanallardagi yangi videolarning qisqacha xulosalari</string>
+    <string name="rt_channel_digest_name">Keyinroq ko‘rish uchun saqlanganlar xulosasi</string>
+    <string name="rt_channel_digest_desc">Keyinroq o‘qish uchun saqlagan videolaringiz haqida qisqa eslatma</string>
+</resources>

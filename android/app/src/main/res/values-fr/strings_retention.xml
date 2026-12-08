@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Notifications et suggestions</string>
+    <string name="rt_settings_master">Autoriser les notifications et suggestions</string>
+    <string name="rt_settings_master_help">Désactivez cette option pour arrêter toutes les options ci-dessous.</string>
+    <string name="rt_settings_source_follow">Nouvelles vidéos des chaînes que je suis</string>
+    <string name="rt_settings_source_digest">Récapitulatif des vidéos à voir plus tard</string>
+    <string name="rt_settings_limits">Vous recevez au maximum une notification par jour, et aucune entre 21 h et 8 h.</string>
+    <string name="rt_settings_permission_missing">Les notifications ne sont pas encore autorisées pour cette application sur votre téléphone. Vous serez invité à les autoriser lorsqu\'une fonctionnalité en aura besoin.</string>
+    <string name="rt_channel_follow_name">Nouvelles vidéos des chaînes suivies</string>
+    <string name="rt_channel_follow_desc">Résumés des nouvelles vidéos des chaînes que vous suivez</string>
+    <string name="rt_channel_digest_name">Récapitulatif des vidéos à voir plus tard</string>
+    <string name="rt_channel_digest_desc">Un bref rappel des vidéos que vous avez enregistrées pour les regarder plus tard</string>
+</resources>

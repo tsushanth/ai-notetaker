@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Thông báo và gợi ý</string>
+    <string name="rt_settings_master">Cho phép thông báo và gợi ý</string>
+    <string name="rt_settings_master_help">Tắt tùy chọn này để dừng tất cả các mục bên dưới.</string>
+    <string name="rt_settings_source_follow">Video mới từ các kênh tôi theo dõi</string>
+    <string name="rt_settings_source_digest">Bản tóm tắt video đã lưu để xem sau</string>
+    <string name="rt_settings_limits">Bạn chỉ nhận tối đa một thông báo mỗi ngày và không nhận thông báo nào từ 21:00 đến 08:00.</string>
+    <string name="rt_settings_permission_missing">Ứng dụng này chưa được phép gửi thông báo trên điện thoại của bạn. Bạn sẽ được hỏi khi một tính năng cần đến thông báo.</string>
+    <string name="rt_channel_follow_name">Video mới từ các kênh đã theo dõi</string>
+    <string name="rt_channel_follow_desc">Tóm tắt video mới từ các kênh bạn theo dõi</string>
+    <string name="rt_channel_digest_name">Bản tóm tắt video đã lưu để xem sau</string>
+    <string name="rt_channel_digest_desc">Lời nhắc ngắn về các video bạn đã lưu để xem sau</string>
+</resources>

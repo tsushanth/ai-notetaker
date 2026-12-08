@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">通知及建議</string>
+    <string name="rt_settings_master">允許通知及建議</string>
+    <string name="rt_settings_master_help">關閉此選項即可停止以下所有項目。</string>
+    <string name="rt_settings_source_follow">我關注頻道的新影片</string>
+    <string name="rt_settings_source_digest">稍後觀看精選摘要</string>
+    <string name="rt_settings_limits">每日最多只會收到一則通知，晚上 9 時至早上 8 時之間不會收到通知。</string>
+    <string name="rt_settings_permission_missing">你的手機尚未允許此應用程式發送通知。功能需要通知時，系統會再次詢問你。</string>
+    <string name="rt_channel_follow_name">關注頻道的新影片</string>
+    <string name="rt_channel_follow_desc">你關注的頻道有新影片時，為你提供影片摘要</string>
+    <string name="rt_channel_digest_name">稍後觀看精選摘要</string>
+    <string name="rt_channel_digest_desc">簡短提醒你稍後想看的影片</string>
+</resources>

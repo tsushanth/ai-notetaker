@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Notificări și sugestii</string>
+    <string name="rt_settings_master">Permite notificări și sugestii</string>
+    <string name="rt_settings_master_help">Dezactivează pentru a opri toate opțiunile de mai jos.</string>
+    <string name="rt_settings_source_follow">Videoclipuri noi de la canalele urmărite</string>
+    <string name="rt_settings_source_digest">Rezumat al videoclipurilor salvate</string>
+    <string name="rt_settings_limits">Primești cel mult o notificare pe zi și niciuna între 21:00 și 08:00.</string>
+    <string name="rt_settings_permission_missing">Notificările nu sunt permise încă pentru această aplicație pe telefonul tău. Vei fi întrebat când o funcție are nevoie de ele.</string>
+    <string name="rt_channel_follow_name">Videoclipuri noi de la canalele urmărite</string>
+    <string name="rt_channel_follow_desc">Rezumate ale videoclipurilor noi de la canalele pe care le urmărești</string>
+    <string name="rt_channel_digest_name">Rezumat al videoclipurilor salvate</string>
+    <string name="rt_channel_digest_desc">Un scurt memento al videoclipurilor pe care le-ai salvat pentru mai târziu</string>
+</resources>

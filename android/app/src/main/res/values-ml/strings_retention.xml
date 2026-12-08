@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">അറിയിപ്പുകളും നിർദ്ദേശങ്ങളും</string>
+    <string name="rt_settings_master">അറിയിപ്പുകളും നിർദ്ദേശങ്ങളും അനുവദിക്കുക</string>
+    <string name="rt_settings_master_help">താഴെയുള്ള എല്ലാ ഓപ്ഷനുകളും നിർത്താൻ ഇത് ഓഫ് ചെയ്യുക.</string>
+    <string name="rt_settings_source_follow">ഞാൻ പിന്തുടരുന്ന ചാനലുകളിലെ പുതിയ വീഡിയോകൾ</string>
+    <string name="rt_settings_source_digest">പിന്നീടായി സേവ് ചെയ്തവയുടെ ഡൈജസ്റ്റ്</string>
+    <string name="rt_settings_limits">ഒരു ദിവസം പരമാവധി ഒരു അറിയിപ്പ് മാത്രമേ ലഭിക്കൂ, രാത്രി 9 മണി മുതൽ രാവിലെ 8 മണി വരെ അറിയിപ്പുകളൊന്നും ലഭിക്കില്ല.</string>
+    <string name="rt_settings_permission_missing">നിങ്ങളുടെ ഫോണിൽ ഈ ആപ്പിന് അറിയിപ്പുകൾ അനുവദിച്ചിട്ടില്ല. ഒരു ഫീച്ചറിന് അവ ആവശ്യമാകുമ്പോൾ ചോദിക്കും.</string>
+    <string name="rt_channel_follow_name">പിന്തുടരുന്ന ചാനലുകളിലെ പുതിയ വീഡിയോകൾ</string>
+    <string name="rt_channel_follow_desc">നിങ്ങൾ പിന്തുടരുന്ന ചാനലുകളിലെ പുതിയ വീഡിയോകളുടെ സംഗ്രഹങ്ങൾ</string>
+    <string name="rt_channel_digest_name">പിന്നീടായി സേവ് ചെയ്തവയുടെ ഡൈജസ്റ്റ്</string>
+    <string name="rt_channel_digest_desc">പിന്നീട് വായിക്കാനായി നിങ്ങൾ സേവ് ചെയ്ത വീഡിയോകളുടെ ചെറിയ ഓർമ്മപ്പെടുത്തൽ</string>
+</resources>

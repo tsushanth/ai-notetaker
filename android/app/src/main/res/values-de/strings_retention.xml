@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Benachrichtigungen und Vorschläge</string>
+    <string name="rt_settings_master">Benachrichtigungen und Vorschläge erlauben</string>
+    <string name="rt_settings_master_help">Schalte dies aus, um alle unten stehenden Optionen zu deaktivieren.</string>
+    <string name="rt_settings_source_follow">Neue Videos von Kanälen, denen ich folge</string>
+    <string name="rt_settings_source_digest">Übersicht der gespeicherten Videos</string>
+    <string name="rt_settings_limits">Du erhältst höchstens eine Benachrichtigung am Tag, und zwischen 21 Uhr und 8 Uhr gar keine.</string>
+    <string name="rt_settings_permission_missing">Benachrichtigungen sind für diese App auf deinem Telefon noch nicht erlaubt. Du wirst gefragt, wenn eine Funktion sie benötigt.</string>
+    <string name="rt_channel_follow_name">Neue Videos von gefolgten Kanälen</string>
+    <string name="rt_channel_follow_desc">Zusammenfassungen neuer Videos von Kanälen, denen du folgst</string>
+    <string name="rt_channel_digest_name">Übersicht der gespeicherten Videos</string>
+    <string name="rt_channel_digest_desc">Eine kurze Erinnerung an die Videos, die du zum späteren Ansehen gespeichert hast</string>
+</resources>

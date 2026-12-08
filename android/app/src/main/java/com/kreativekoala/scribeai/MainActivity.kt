@@ -31,6 +31,8 @@ import kotlinx.coroutines.launch
 import com.kreativekoala.scribeai.data.local.NoteCacheRepository
 import com.kreativekoala.scribeai.data.local.ScribeDatabase
 import com.kreativekoala.scribeai.navigation.AppNavigation
+import com.kreativekoala.scribeai.retention.NotificationBudget
+import com.kreativekoala.scribeai.retention.RetentionFlags
 import com.kreativekoala.scribeai.ui.theme.AINotetakerTheme
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.AuthManager
@@ -71,6 +73,7 @@ class MainActivity : AppCompatActivity() {
         IncomingYouTubeLink.restore(applicationContext)
         if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
             handleSharedText(intent)
+            NotificationBudget.onAppIntent(intent) // a retention notification was tapped: resets that source's back-off
         }
 
         // Initialize in-app review helper
@@ -145,6 +148,7 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleSharedText(intent)
+        NotificationBudget.onAppIntent(intent)
     }
 
     /**
@@ -171,6 +175,8 @@ class MainActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         AnalyticsService.startSession()
+        // Kill switches reach people who keep the app open: ask again at most every 30 minutes (no request otherwise).
+        lifecycleScope.launch { RetentionFlags.refreshIfDue(applicationContext) }
     }
 
     override fun onStop() {

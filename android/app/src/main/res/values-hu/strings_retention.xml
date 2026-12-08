@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Értesítések és javaslatok</string>
+    <string name="rt_settings_master">Értesítések és javaslatok engedélyezése</string>
+    <string name="rt_settings_master_help">Kikapcsolással leállíthatod az alábbi összes beállítást.</string>
+    <string name="rt_settings_source_follow">Új videók a követett csatornáktól</string>
+    <string name="rt_settings_source_digest">Későbbre mentett videók összefoglalója</string>
+    <string name="rt_settings_limits">Naponta legfeljebb egy értesítést kapsz, 21:00 és 8:00 között pedig egyet sem.</string>
+    <string name="rt_settings_permission_missing">Az értesítések még nincsenek engedélyezve ehhez az alkalmazáshoz a telefonodon. Amikor egy funkciónak szüksége van rájuk, megkérdezzük.</string>
+    <string name="rt_channel_follow_name">Új videók a követett csatornákról</string>
+    <string name="rt_channel_follow_desc">Követett csatornáid új videóinak összefoglalói</string>
+    <string name="rt_channel_digest_name">Későbbre mentett videók összefoglalója</string>
+    <string name="rt_channel_digest_desc">Rövid emlékeztető a későbbi megtekintésre mentett videóidról</string>
+</resources>

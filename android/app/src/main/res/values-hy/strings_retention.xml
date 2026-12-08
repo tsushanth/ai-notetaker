@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Ծանուցումներ և առաջարկներ</string>
+    <string name="rt_settings_master">Թույլատրել ծանուցումներ և առաջարկներ</string>
+    <string name="rt_settings_master_help">Անջատեք սա՝ ստորև բոլոր տարբերակները դադարեցնելու համար:</string>
+    <string name="rt_settings_source_follow">Նոր տեսանյութեր այն ալիքներից, որոնց հետևում եմ</string>
+    <string name="rt_settings_source_digest">Հետագայում դիտելու համար պահածների ամփոփում</string>
+    <string name="rt_settings_limits">Օրական ամենաշատը մեկ ծանուցում կստանաք, և ոչ մի ծանուցում՝ երեկոյան 9-ից առավոտյան 8-ը:</string>
+    <string name="rt_settings_permission_missing">Ձեր հեռախոսում այս հավելվածի համար ծանուցումները դեռ թույլատրված չեն: Երբ որևէ գործառույթ դրանց կարիք ունենա, ձեզ կհարցնենք:</string>
+    <string name="rt_channel_follow_name">Նոր տեսանյութեր հետևվող ալիքներից</string>
+    <string name="rt_channel_follow_desc">Ձեր հետևած ալիքների նոր տեսանյութերի ամփոփումներ</string>
+    <string name="rt_channel_digest_name">Հետագայում դիտելու համար պահածների ամփոփում</string>
+    <string name="rt_channel_digest_desc">Հետագայում կարդալու համար պահված տեսանյութերի կարճ հիշեցում</string>
+</resources>

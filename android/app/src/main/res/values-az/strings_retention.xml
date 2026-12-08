@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Bildirişlər və təkliflər</string>
+    <string name="rt_settings_master">Bildirişlərə və təkliflərə icazə ver</string>
+    <string name="rt_settings_master_help">Aşağıdakı bütün seçimləri dayandırmaq üçün bunu söndürün.</string>
+    <string name="rt_settings_source_follow">İzlədiyim kanalların yeni videoları</string>
+    <string name="rt_settings_source_digest">Sonraya saxladıqlarımın xülasəsi</string>
+    <string name="rt_settings_limits">Gündə ən çox bir bildiriş alırsınız və saat 21:00 ilə 08:00 arasında heç bir bildiriş gəlmir.</string>
+    <string name="rt_settings_permission_missing">Bu tətbiq üçün telefonunuzda bildirişlərə hələ icazə verilməyib. Bir funksiya bildirişlərə ehtiyac duyduqda sizdən soruşulacaq.</string>
+    <string name="rt_channel_follow_name">İzlədiyim kanalların yeni videoları</string>
+    <string name="rt_channel_follow_desc">İzlədiyiniz kanalların yeni videolarının xülasələri</string>
+    <string name="rt_channel_digest_name">Sonraya saxladıqlarımın xülasəsi</string>
+    <string name="rt_channel_digest_desc">Sonra oxumaq üçün saxladığınız videoların qısa xatırlatması</string>
+</resources>

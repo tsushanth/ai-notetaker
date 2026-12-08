@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Oznámení a doporučení</string>
+    <string name="rt_settings_master">Povolit oznámení a doporučení</string>
+    <string name="rt_settings_master_help">Vypnutím zastavíte všechny níže uvedené možnosti.</string>
+    <string name="rt_settings_source_follow">Nová videa od odebíraných kanálů</string>
+    <string name="rt_settings_source_digest">Přehled uložených videí</string>
+    <string name="rt_settings_limits">Dostanete nejvýše jedno oznámení denně a žádné mezi 21:00 a 8:00.</string>
+    <string name="rt_settings_permission_missing">Oznámení pro tuto aplikaci ve vašem telefonu zatím nejsou povolena. Až je nějaká funkce bude potřebovat, zeptáme se vás.</string>
+    <string name="rt_channel_follow_name">Nová videa z odebíraných kanálů</string>
+    <string name="rt_channel_follow_desc">Shrnutí nových videí z kanálů, které odebíráte</string>
+    <string name="rt_channel_digest_name">Přehled uložených videí</string>
+    <string name="rt_channel_digest_desc">Krátká připomínka videí, která jste si uložili na později</string>
+</resources>

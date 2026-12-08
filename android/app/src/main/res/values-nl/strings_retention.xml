@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Meldingen en suggesties</string>
+    <string name="rt_settings_master">Meldingen en suggesties toestaan</string>
+    <string name="rt_settings_master_help">Zet dit uit om alle onderstaande opties te stoppen.</string>
+    <string name="rt_settings_source_follow">Nieuwe video\'s van kanalen die ik volg</string>
+    <string name="rt_settings_source_digest">Overzicht van bewaarde video\'s</string>
+    <string name="rt_settings_limits">Je krijgt hooguit één melding per dag, en niets tussen 21:00 en 08:00.</string>
+    <string name="rt_settings_permission_missing">Meldingen zijn nog niet toegestaan voor deze app op je telefoon. Je wordt gevraagd wanneer een functie ze nodig heeft.</string>
+    <string name="rt_channel_follow_name">Nieuwe video\'s van gevolgde kanalen</string>
+    <string name="rt_channel_follow_desc">Samenvattingen van nieuwe video\'s van kanalen die je volgt</string>
+    <string name="rt_channel_digest_name">Overzicht van bewaarde video\'s</string>
+    <string name="rt_channel_digest_desc">Een korte herinnering aan de video\'s die je hebt bewaard om later te bekijken</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Izaziso nezincomo</string>
+    <string name="rt_settings_master">Vumela izaziso nezincomo</string>
+    <string name="rt_settings_master_help">Vala lokhu ukuze umise zonke izinketho ezingaphansi.</string>
+    <string name="rt_settings_source_follow">Amavidiyo amasha avela kumachanel engiwalandelayo</string>
+    <string name="rt_settings_source_digest">Isifinyezo sezividiyo ozigcinele kamuva</string>
+    <string name="rt_settings_limits">Uthola isaziso esisodwa kuphela ngosuku, futhi azikho kusukela ngo-9 ebusuku kuya ku-8 ekuseni.</string>
+    <string name="rt_settings_permission_missing">Izaziso azikavunyelwa le app esefonini yakho. Uzobuzwa uma isici sizidinga.</string>
+    <string name="rt_channel_follow_name">Amavidiyo amasha avela kumachanel alandelwayo</string>
+    <string name="rt_channel_follow_desc">Izifinyezo zamavidiyo amasha avela kumachanel ozilandelayo</string>
+    <string name="rt_channel_digest_name">Isifinyezo sezividiyo ozigcinele kamuva</string>
+    <string name="rt_channel_digest_desc">Isikhumbuzo esifushane sezividiyo ozigcinele ukuze uzifunde kamuva</string>
+</resources>

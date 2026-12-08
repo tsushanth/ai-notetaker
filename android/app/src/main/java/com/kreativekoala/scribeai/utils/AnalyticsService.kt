@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.os.Build
 import android.util.Log
 import com.kreativekoala.scribeai.BuildConfig
+import com.kreativekoala.scribeai.retention.CoreEvents
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -494,10 +495,12 @@ object AnalyticsService {
     fun trackYoutubeProcessed(entry: String = IncomingYouTubeLink.SOURCE_MANUAL) {
         youtubeEntry = entry
         track(Event.YOUTUBE_PROCESSED, mapOf("entry_source" to entry) + sessionProps())
+        trackEvent(CoreEvents.SUMMARY_STARTED, CoreEvents.summaryStartedProps("youtube", entry))
     }
 
     /** How a YouTube link ended: null = the note was made. `youtube_processed` is logged earlier, on the tap. */
     fun trackYoutubeResult(failure: VideoFailure?) {
+        trackSummaryOutcome(failure)
         trackEvent(
             "youtube_result",
             buildMap {
@@ -509,6 +512,20 @@ object AnalyticsService {
                 }
             },
         )
+    }
+
+    /**
+     * The core summary events (summary_completed / summary_failed / summary_pending), sent next to `youtube_result`.
+     * A link refused on the phone before anything was sent never started, so it gets none (see CoreEvents).
+     */
+    private fun trackSummaryOutcome(failure: VideoFailure?) {
+        val entry = youtubeEntry
+        when {
+            failure == null -> trackEvent(CoreEvents.SUMMARY_COMPLETED, CoreEvents.summaryCompletedProps("youtube", entry))
+            failure.code == "refused_in_app" -> Unit
+            failure.isPending -> trackEvent(CoreEvents.SUMMARY_PENDING, CoreEvents.summaryCompletedProps("youtube", entry))
+            else -> trackEvent(CoreEvents.SUMMARY_FAILED, CoreEvents.summaryFailedProps("youtube", entry, failure.code, failure.status))
+        }
     }
 
     // MARK: - YouTube front door events (never carry the link itself)
@@ -780,6 +797,7 @@ object AnalyticsService {
      */
     fun startSession() {
         sessionStartTime = System.currentTimeMillis()
+        val previousOpenMs = prefs?.getLong(Keys.LAST_SESSION_DATE, 0L) ?: 0L
         val sessionNumber = (prefs?.getInt(Keys.SESSION_COUNT, 0) ?: 0) + 1
         prefs?.edit()?.apply {
             putInt(Keys.SESSION_COUNT, sessionNumber)
@@ -793,6 +811,10 @@ object AnalyticsService {
             prefs?.getString(Keys.FIRST_NOTE_SOURCE, null)?.let { put("first_note_source", it) }
             prefs?.getString(Keys.FIRST_YOUTUBE_ENTRY, null)?.let { put("first_youtube_entry", it) }
         })
+
+        trackEvent(CoreEvents.APP_OPEN, CoreEvents.appOpenProps(
+            sessionNumber, prefs?.getLong(Keys.INSTALL_DATE, 0L) ?: 0L, previousOpenMs, System.currentTimeMillis()
+        ))
 
         if (BuildConfig.DEBUG) {
             Log.d(TAG, "📊 Session #$sessionNumber started")

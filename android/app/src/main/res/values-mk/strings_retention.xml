@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Известувања и предлози</string>
+    <string name="rt_settings_master">Дозволи известувања и предлози</string>
+    <string name="rt_settings_master_help">Исклучете за да ги запрете сите опции подолу.</string>
+    <string name="rt_settings_source_follow">Нови видеа од канали што ги следам</string>
+    <string name="rt_settings_source_digest">Преглед на зачувани за подоцна</string>
+    <string name="rt_settings_limits">Најмногу едно известување на ден, и ниедно помеѓу 21:00 и 08:00.</string>
+    <string name="rt_settings_permission_missing">Известувањата за оваа апликација сè уште не се дозволени на вашиот телефон. Ќе ве прашаме кога ќе ни бидат потребни за некоја функција.</string>
+    <string name="rt_channel_follow_name">Нови видеа од следени канали</string>
+    <string name="rt_channel_follow_desc">Резимеа на нови видеа од канали што ги следите</string>
+    <string name="rt_channel_digest_name">Преглед на зачувани за подоцна</string>
+    <string name="rt_channel_digest_desc">Кратка потсетка за видеата што ги зачувавте за подоцнежно гледање</string>
+</resources>

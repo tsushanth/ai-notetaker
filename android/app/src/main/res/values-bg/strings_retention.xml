@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Известия и предложения</string>
+    <string name="rt_settings_master">Разреши известия и предложения</string>
+    <string name="rt_settings_master_help">Изключи това, за да спреш всички опции по-долу.</string>
+    <string name="rt_settings_source_follow">Нови видеа от канали, които следвам</string>
+    <string name="rt_settings_source_digest">Обобщение на запазените за по-късно</string>
+    <string name="rt_settings_limits">Получаваш най-много едно известие на ден и никакви между 21:00 и 8:00.</string>
+    <string name="rt_settings_permission_missing">Известията за това приложение все още не са разрешени на телефона ти. Ще те попитаме, когато функция ги изисква.</string>
+    <string name="rt_channel_follow_name">Нови видеа от следвани канали</string>
+    <string name="rt_channel_follow_desc">Обобщения на нови видеа от канали, които следваш</string>
+    <string name="rt_channel_digest_name">Обобщение на запазените за по-късно</string>
+    <string name="rt_channel_digest_desc">Кратко напомняне за видеата, които си запазил за по-късно</string>
+</resources>

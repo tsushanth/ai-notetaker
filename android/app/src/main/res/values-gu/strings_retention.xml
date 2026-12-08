@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">સૂચનાઓ અને સૂચનો</string>
+    <string name="rt_settings_master">સૂચનાઓ અને સૂચનોને મંજૂરી આપો</string>
+    <string name="rt_settings_master_help">નીચેના બધા વિકલ્પો બંધ કરવા માટે આને બંધ કરો.</string>
+    <string name="rt_settings_source_follow">હું જે ચૅનલોને અનુસરું છું તેના નવા વિડિઓ</string>
+    <string name="rt_settings_source_digest">પછી વાંચવા માટે સાચવેલાનો ડાયજેસ્ટ</string>
+    <string name="rt_settings_limits">તમને દિવસમાં વધુમાં વધુ એક સૂચના મળશે, અને રાત્રે 9 વાગ્યે થી સવારે 8 વાગ્યા સુધી કોઈ સૂચના નહીં મળે.</string>
+    <string name="rt_settings_permission_missing">તમારા ફોનમાં આ ઍપ માટે સૂચનાઓની મંજૂરી હજી આપવામાં આવી નથી. જ્યારે કોઈ સુવિધાને તેની જરૂર પડશે ત્યારે તમને પૂછવામાં આવશે.</string>
+    <string name="rt_channel_follow_name">અનુસરેલી ચૅનલોના નવા વિડિઓ</string>
+    <string name="rt_channel_follow_desc">તમે અનુસરો છો તે ચૅનલોના નવા વિડિઓનો સારાંશ</string>
+    <string name="rt_channel_digest_name">પછી વાંચવા માટે સાચવેલાનો ડાયજેસ્ટ</string>
+    <string name="rt_channel_digest_desc">પછી જોવા માટે તમે સાચવેલા વિડિઓની ટૂંકી યાદ</string>
+</resources>

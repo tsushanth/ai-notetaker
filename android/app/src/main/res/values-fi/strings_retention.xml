@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Ilmoitukset ja suositukset</string>
+    <string name="rt_settings_master">Salli ilmoitukset ja suositukset</string>
+    <string name="rt_settings_master_help">Poista tämä käytöstä, jos haluat pysäyttää kaikki alla olevat vaihtoehdot.</string>
+    <string name="rt_settings_source_follow">Uudet videot seuraamiltasi kanavilta</string>
+    <string name="rt_settings_source_digest">Myöhemmin katsottavaksi tallennettujen koonti</string>
+    <string name="rt_settings_limits">Saat enintään yhden ilmoituksen päivässä, etkä yhtään klo 21 ja klo 8 välillä.</string>
+    <string name="rt_settings_permission_missing">Ilmoitukset eivät ole vielä sallittuja tässä sovelluksessa puhelimessasi. Sinulta kysytään, kun jokin ominaisuus tarvitsee niitä.</string>
+    <string name="rt_channel_follow_name">Uudet videot seuratuilta kanavilta</string>
+    <string name="rt_channel_follow_desc">Yhteenvedot seuraamiesi kanavien uusista videoista</string>
+    <string name="rt_channel_digest_name">Myöhemmin katsottavaksi tallennettujen koonti</string>
+    <string name="rt_channel_digest_desc">Lyhyt muistutus videoista, jotka tallensit myöhempää katselua varten</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">การแจ้งเตือนและคำแนะนำ</string>
+    <string name="rt_settings_master">อนุญาตการแจ้งเตือนและคำแนะนำ</string>
+    <string name="rt_settings_master_help">ปิดการตั้งค่านี้เพื่อหยุดการแจ้งเตือนทั้งหมดด้านล่าง</string>
+    <string name="rt_settings_source_follow">วิดีโอใหม่จากช่องที่ฉันติดตาม</string>
+    <string name="rt_settings_source_digest">สรุปรายการที่บันทึกไว้ดูภายหลัง</string>
+    <string name="rt_settings_limits">คุณจะได้รับการแจ้งเตือนไม่เกินวันละหนึ่งครั้ง และจะไม่มีการแจ้งเตือนระหว่าง 21:00 น. ถึง 08:00 น.</string>
+    <string name="rt_settings_permission_missing">แอปนี้ยังไม่ได้รับอนุญาตให้ส่งการแจ้งเตือนบนโทรศัพท์ของคุณ ระบบจะขอสิทธิ์เมื่อฟีเจอร์ใดต้องใช้การแจ้งเตือน</string>
+    <string name="rt_channel_follow_name">วิดีโอใหม่จากช่องที่ติดตาม</string>
+    <string name="rt_channel_follow_desc">สรุปวิดีโอใหม่จากช่องที่คุณติดตาม</string>
+    <string name="rt_channel_digest_name">สรุปรายการที่บันทึกไว้ดูภายหลัง</string>
+    <string name="rt_channel_digest_desc">การเตือนสั้น ๆ เกี่ยวกับวิดีโอที่คุณบันทึกไว้เพื่อดูภายหลัง</string>
+</resources>

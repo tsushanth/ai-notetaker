@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Хабарламалар мен ұсыныстар</string>
+    <string name="rt_settings_master">Хабарламалар мен ұсыныстарға рұқсат беру</string>
+    <string name="rt_settings_master_help">Төмендегі барлық опцияларды тоқтату үшін мұны өшіріңіз.</string>
+    <string name="rt_settings_source_follow">Жазылған арналардан жаңа бейнелер</string>
+    <string name="rt_settings_source_digest">Кейінге сақталған бейнелер дайджесті</string>
+    <string name="rt_settings_limits">Күніне ең көбі бір хабарлама аласыз, ал сағат 21:00-ден 08:00-ге дейін хабарлама келмейді.</string>
+    <string name="rt_settings_permission_missing">Телефонында бұл қолданба үшін хабарламаларға рұқсат әлі берілмеген. Мүмкіндік оларды қажет еткенде сұралады.</string>
+    <string name="rt_channel_follow_name">Жазылған арналардан жаңа бейнелер</string>
+    <string name="rt_channel_follow_desc">Сіз жазылған арналардың жаңа бейнелерінің қысқаша мазмұны</string>
+    <string name="rt_channel_digest_name">Кейінге сақталған бейнелер дайджесті</string>
+    <string name="rt_channel_digest_desc">Кейінке оқуға сақтаған бейнелеріңіздің қысқа еske салғышы</string>
+</resources>

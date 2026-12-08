@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">నోటిఫికేషన్‌లు &amp; సూచనలు</string>
+    <string name="rt_settings_master">నోటిఫికేషన్‌లు &amp; సూచనలను అనుమతించు</string>
+    <string name="rt_settings_master_help">కింద ఉన్న అన్ని ఎంపికలను ఆపడానికి దీన్ని ఆఫ్ చేయండి.</string>
+    <string name="rt_settings_source_follow">నేను అనుసరించే ఛానెళ్ల నుండి కొత్త వీడియోలు</string>
+    <string name="rt_settings_source_digest">తర్వాత చూడటానికి సేవ్ చేసిన వీడియోల సారాంశం</string>
+    <string name="rt_settings_limits">రోజుకు గరిష్టంగా ఒక నోటిఫికేషన్ మాత్రమే వస్తుంది, రాత్రి 9 గంటల నుండి ఉదయం 8 గంటల వరకు ఏదీ రాదు.</string>
+    <string name="rt_settings_permission_missing">ఈ యాప్‌కు మీ ఫోన్‌లో ఇంకా నోటిఫికేషన్‌లకు అనుమతి లేదు. ఏదైనా ఫీచర్‌కు అవి అవసరమైనప్పుడు మిమ్మల్ని అడుగుతాము.</string>
+    <string name="rt_channel_follow_name">అనుసరించే ఛానెళ్ల నుండి కొత్త వీడియోలు</string>
+    <string name="rt_channel_follow_desc">మీరు అనుసరించే ఛానెళ్ల నుండి కొత్త వీడియోల సారాంశాలు</string>
+    <string name="rt_channel_digest_name">తర్వాత చూడటానికి సేవ్ చేసిన వీడియోల సారాంశం</string>
+    <string name="rt_channel_digest_desc">తర్వాత చూడటానికి మీరు సేవ్ చేసిన వీడియోల చిన్న రిమైండర్</string>
+</resources>

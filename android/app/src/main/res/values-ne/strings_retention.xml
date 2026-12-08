@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">सूचना र सुझावहरू</string>
+    <string name="rt_settings_master">सूचना र सुझावहरूलाई अनुमति दिनुहोस्</string>
+    <string name="rt_settings_master_help">तलका सबै विकल्पहरू रोक्न यो बन्द गर्नुहोस्।</string>
+    <string name="rt_settings_source_follow">मैले फलो गरेका च्यानलहरूका नयाँ भिडियोहरू</string>
+    <string name="rt_settings_source_digest">पछिको लागि बचत गरिएकाको सारांश</string>
+    <string name="rt_settings_limits">तपाईंले दिनमा बढीमा एउटा सूचना पाउनुहुन्छ, र राति ९ बजेदेखि बिहान ८ बजेसम्म कुनै सूचना आउँदैन।</string>
+    <string name="rt_settings_permission_missing">यो एपलाई तपाईंको फोनमा अहिलेसम्म सूचना पठाउने अनुमति छैन। कुनै सुविधालाई सूचना चाहिँदा तपाईंलाई सोधिनेछ।</string>
+    <string name="rt_channel_follow_name">फलो गरिएका च्यानलहरूका नयाँ भिडियो</string>
+    <string name="rt_channel_follow_desc">तपाईंले फलो गरेका च्यानलहरूका नयाँ भिडियोहरूको सारांश</string>
+    <string name="rt_channel_digest_name">पछिको लागि बचत गरिएकाको सारांश</string>
+    <string name="rt_channel_digest_desc">पछि पढ्नका लागि बचत गरेका भिडियोहरूको छोटो सम्झना</string>
+</resources>

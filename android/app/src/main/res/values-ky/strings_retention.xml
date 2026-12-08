@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Билдирмелер жана сунуштар</string>
+    <string name="rt_settings_master">Билдирмелерге жана сунуштарга уруксат берүү</string>
+    <string name="rt_settings_master_help">Бул жөндөөнү өчүрсөңүз, төмөндөгү бардык варианттар токтойт.</string>
+    <string name="rt_settings_source_follow">Жазылган каналдардын жаңы видеолору</string>
+    <string name="rt_settings_source_digest">Кийин көрүү үчүн сакталгандардын дайджести</string>
+    <string name="rt_settings_limits">Күнүнө эң көбү менен бир билдирме келет жана кечки 21:00 менен эртең мененки 08:00 ортосунда эч нерсе келбейт.</string>
+    <string name="rt_settings_permission_missing">Бул колдонмого телефонуңузда билдирмелерге уруксат берилген эмес. Функция аларды талап кылганда сизден суралат.</string>
+    <string name="rt_channel_follow_name">Жазылган каналдардын жаңы видеолору</string>
+    <string name="rt_channel_follow_desc">Сиз жазылган каналдардын жаңы видеолорунун кыскача мазмуну</string>
+    <string name="rt_channel_digest_name">Кийин көрүү үчүн сакталгандардын дайджести</string>
+    <string name="rt_channel_digest_desc">Кийин көрүү үчүн сакталган видеолоруңуз жөнүндө кыска эскертме</string>
+</resources>

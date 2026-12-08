@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Pemberitahuan dan cadangan</string>
+    <string name="rt_settings_master">Benarkan pemberitahuan dan cadangan</string>
+    <string name="rt_settings_master_help">Matikan untuk menghentikan semua pilihan di bawah.</string>
+    <string name="rt_settings_source_follow">Video baharu daripada saluran yang saya ikuti</string>
+    <string name="rt_settings_source_digest">Ringkasan video simpanan</string>
+    <string name="rt_settings_limits">Anda akan menerima paling banyak satu pemberitahuan sehari, dan tiada langsung antara 9 malam hingga 8 pagi.</string>
+    <string name="rt_settings_permission_missing">Pemberitahuan belum dibenarkan untuk aplikasi ini pada telefon anda. Anda akan ditanya apabila satu ciri memerlukannya.</string>
+    <string name="rt_channel_follow_name">Video baharu daripada saluran yang diikuti</string>
+    <string name="rt_channel_follow_desc">Ringkasan video baharu daripada saluran yang anda ikuti</string>
+    <string name="rt_channel_digest_name">Ringkasan video simpanan</string>
+    <string name="rt_channel_digest_desc">Peringatan ringkas tentang video yang anda simpan untuk dibaca kemudian</string>
+</resources>

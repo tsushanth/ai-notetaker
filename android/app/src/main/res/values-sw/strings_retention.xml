@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Arifa na mapendekezo</string>
+    <string name="rt_settings_master">Ruhusu arifa na mapendekezo</string>
+    <string name="rt_settings_master_help">Zima hii ili kusimamisha chaguo zote hapa chini.</string>
+    <string name="rt_settings_source_follow">Video mpya kutoka kwenye chaneli ninazofuata</string>
+    <string name="rt_settings_source_digest">Muhtasari wa vilivyohifadhiwa kwa baadaye</string>
+    <string name="rt_settings_limits">Utapokea arifa isiyozidi moja kwa siku, na hakuna kati ya saa 3 usiku na saa 2 asubuhi.</string>
+    <string name="rt_settings_permission_missing">Arifa bado hazijaruhusiwa kwa programu hii kwenye simu yako. Utaulizwa wakati kipengele kinapohitaji arifa.</string>
+    <string name="rt_channel_follow_name">Video mpya kutoka chaneli zilizofuatwa</string>
+    <string name="rt_channel_follow_desc">Muhtasari wa video mpya kutoka chaneli unazofuata</string>
+    <string name="rt_channel_digest_name">Muhtasari wa vilivyohifadhiwa kwa baadaye</string>
+    <string name="rt_channel_digest_desc">Kikumbusho kifupi cha video ulizohifadhi ili kuzisoma baadaye</string>
+</resources>

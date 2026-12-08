@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Aviseringar och förslag</string>
+    <string name="rt_settings_master">Tillåt aviseringar och förslag</string>
+    <string name="rt_settings_master_help">Stäng av detta för att stoppa alla alternativ nedan.</string>
+    <string name="rt_settings_source_follow">Nya videor från kanaler jag följer</string>
+    <string name="rt_settings_source_digest">Sammanfattning av sparade videor</string>
+    <string name="rt_settings_limits">Du får högst en avisering per dag, och inga mellan 21:00 och 08:00.</string>
+    <string name="rt_settings_permission_missing">Aviseringar är ännu inte tillåtna för den här appen på din telefon. Du kommer att få frågan när en funktion behöver dem.</string>
+    <string name="rt_channel_follow_name">Nya videor från följda kanaler</string>
+    <string name="rt_channel_follow_desc">Sammanfattningar av nya videor från kanaler du följer</string>
+    <string name="rt_channel_digest_name">Sammanfattning av sparade videor</string>
+    <string name="rt_channel_digest_desc">En kort påminnelse om videor du sparade för att titta på senare</string>
+</resources>

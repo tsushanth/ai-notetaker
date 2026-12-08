@@ -10,6 +10,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Declared so a retention feature can ask for it in context (never at first run); the app sends no notification
+         unless a feature flag is on, the person allows it and NotificationBudget grants it. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Advertising ID for TikTok attribution -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />

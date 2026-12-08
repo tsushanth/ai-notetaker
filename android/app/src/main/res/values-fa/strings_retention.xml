@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">اعلان‌ها و پیشنهادها</string>
+    <string name="rt_settings_master">فعال‌کردن اعلان‌ها و پیشنهادها</string>
+    <string name="rt_settings_master_help">برای توقف همه گزینه‌های زیر، این گزینه را خاموش کنید.</string>
+    <string name="rt_settings_source_follow">ویدیوهای جدید از کانال‌هایی که دنبال می‌کنم</string>
+    <string name="rt_settings_source_digest">خلاصه ویدیوهای ذخیره‌شده برای بعد</string>
+    <string name="rt_settings_limits">حداکثر یک اعلان در روز دریافت می‌کنید و بین ۹ شب تا ۸ صبح هیچ اعلانی ارسال نمی‌شود.</string>
+    <string name="rt_settings_permission_missing">اعلان‌ها هنوز برای این برنامه در گوشی شما مجاز نیستند. وقتی یکی از امکانات به اعلان‌ها نیاز داشته باشد، از شما پرسیده می‌شود.</string>
+    <string name="rt_channel_follow_name">ویدیوهای جدید کانال‌های دنبال‌شده</string>
+    <string name="rt_channel_follow_desc">خلاصه ویدیوهای جدید کانال‌هایی که دنبال می‌کنید</string>
+    <string name="rt_channel_digest_name">خلاصه ویدیوهای ذخیره‌شده برای بعد</string>
+    <string name="rt_channel_digest_desc">یادآوری کوتاه از ویدیوهایی که برای خواندن بعدی ذخیره کرده‌اید</string>
+</resources>

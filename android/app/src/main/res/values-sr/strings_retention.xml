@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Obaveštenja i predlozi</string>
+    <string name="rt_settings_master">Dozvoli obaveštenja i predloge</string>
+    <string name="rt_settings_master_help">Isključite ovo da biste zaustavili sve opcije ispod.</string>
+    <string name="rt_settings_source_follow">Novi video snimci sa kanala koje pratim</string>
+    <string name="rt_settings_source_digest">Pregled sačuvanih za kasnije</string>
+    <string name="rt_settings_limits">Dobijate najviše jedno obaveštenje dnevno i nijedno između 21:00 i 08:00.</string>
+    <string name="rt_settings_permission_missing">Obaveštenja za ovu aplikaciju još nisu dozvoljena na vašem telefonu. Pitaćemo vas kada neka funkcija bude zahtevala obaveštenja.</string>
+    <string name="rt_channel_follow_name">Novi video snimci sa praćenih kanala</string>
+    <string name="rt_channel_follow_desc">Sažeci novih video snimaka sa kanala koje pratite</string>
+    <string name="rt_channel_digest_name">Pregled sačuvanih za kasnije</string>
+    <string name="rt_channel_digest_desc">Kratak podsetnik na video snimke koje ste sačuvali za kasnije gledanje</string>
+</resources>

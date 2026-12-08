@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Jakinarazpenak eta iradokizunak</string>
+    <string name="rt_settings_master">Baimendu jakinarazpenak eta iradokizunak</string>
+    <string name="rt_settings_master_help">Desaktibatu hau beheko aukera guztiak geldiarazteko.</string>
+    <string name="rt_settings_source_follow">Jarraitzen ditudan kanaletako bideo berriak</string>
+    <string name="rt_settings_source_digest">Geroago ikusteko gordetakoen laburpena</string>
+    <string name="rt_settings_limits">Egunean gehienez jakinarazpen bat jasoko duzu, eta ez 21:00etatik 08:00etara bitartean.</string>
+    <string name="rt_settings_permission_missing">Aplikazio honek oraindik ez du jakinarazpenak bidaltzeko baimenik telefonoan. Funtzio batek behar dituenean galdetuko zaizu.</string>
+    <string name="rt_channel_follow_name">Jarraitutako kanaletako bideo berriak</string>
+    <string name="rt_channel_follow_desc">Jarraitzen dituzun kanaletako bideo berrien laburpenak</string>
+    <string name="rt_channel_digest_name">Geroago ikusteko gordetakoen laburpena</string>
+    <string name="rt_channel_digest_desc">Geroago ikusteko gorde dituzun bideoen oroigarri labur bat</string>
+</resources>

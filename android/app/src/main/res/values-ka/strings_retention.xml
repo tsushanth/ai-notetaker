@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">შეტყობინებები და რჩევები</string>
+    <string name="rt_settings_master">შეტყობინებებისა და რჩევების დაშვება</string>
+    <string name="rt_settings_master_help">გამორთეთ ეს, რომ ქვემოთ მოცემული ყველა ვარიანტი შეჩერდეს.</string>
+    <string name="rt_settings_source_follow">ახალი ვიდეოები არხებიდან, რომლებსაც ვუწერები</string>
+    <string name="rt_settings_source_digest">შენახული ვიდეოების შეჯამება</string>
+    <string name="rt_settings_limits">დღეში მაქსიმუმ ერთ შეტყობინებას მიიღებთ და არცერთს 21:00-სა და 08:00-ს შორის.</string>
+    <string name="rt_settings_permission_missing">თქვენს ტელეფონში ამ აპისთვის შეტყობინებები ჯერ არ არის ნებადართული. მოგეთხოვებათ მათი დაშვება, როცა რომელიმე ფუნქცია მათ საჭიროებს.</string>
+    <string name="rt_channel_follow_name">ახალი ვიდეოები გამოწერილი არხებიდან</string>
+    <string name="rt_channel_follow_desc">თქვენს მიერ გამოწერილი არხების ახალი ვიდეოების შეჯამებები</string>
+    <string name="rt_channel_digest_name">შენახული ვიდეოების შეჯამება</string>
+    <string name="rt_channel_digest_desc">მოკლე შეხსენება ვიდეოებზე, რომლებიც მოგვიანებით სანახავად შეინახეთ</string>
+</resources>

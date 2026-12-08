@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Notificações e sugestões</string>
+    <string name="rt_settings_master">Permitir notificações e sugestões</string>
+    <string name="rt_settings_master_help">Desative para parar todas as opções abaixo.</string>
+    <string name="rt_settings_source_follow">Novos vídeos de canais que sigo</string>
+    <string name="rt_settings_source_digest">Resumo dos guardados para mais tarde</string>
+    <string name="rt_settings_limits">Recebe no máximo uma notificação por dia e nenhuma entre as 21h e as 8h.</string>
+    <string name="rt_settings_permission_missing">Ainda não são permitidas notificações para esta app no telemóvel. Vamos perguntar quando uma funcionalidade precisar delas.</string>
+    <string name="rt_channel_follow_name">Novos vídeos de canais seguidos</string>
+    <string name="rt_channel_follow_desc">Resumos de novos vídeos dos canais que segues</string>
+    <string name="rt_channel_digest_name">Resumo dos guardados para mais tarde</string>
+    <string name="rt_channel_digest_desc">Um lembrete curto dos vídeos que guardaste para ver mais tarde</string>
+</resources>

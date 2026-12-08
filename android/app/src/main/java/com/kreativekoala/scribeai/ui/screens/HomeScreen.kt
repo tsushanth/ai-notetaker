@@ -38,6 +38,9 @@ import com.kreativekoala.scribeai.data.repository.AccountRepository
 import com.kreativekoala.scribeai.ui.components.DeleteAccountRetentionDialog
 import com.kreativekoala.scribeai.ui.components.SignOutRetentionDialog
 import com.kreativekoala.scribeai.ui.components.ThemeSelectionDialog
+import com.kreativekoala.scribeai.ui.components.NotificationSettingsDialog
+import com.kreativekoala.scribeai.retention.NotificationBudget
+import com.kreativekoala.scribeai.retention.RetentionFlags
 import com.kreativekoala.scribeai.utils.LegalLinks
 import com.kreativekoala.scribeai.ui.components.TurboChip
 import com.kreativekoala.scribeai.ui.components.turboLip
@@ -77,6 +80,9 @@ fun HomeScreen(
     var showDeleteAccountDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
+    var showNotificationSettings by remember { mutableStateOf(false) }
+    // Empty (so nothing below is shown) until a retention feature flag that can notify is on and fresh.
+    val retentionFlagsOn by RetentionFlags.enabled.collectAsState()
 
     // Retention dialog state
     var userStats by remember { mutableStateOf<UserStats?>(null) }
@@ -230,6 +236,20 @@ fun HomeScreen(
                             }
                         )
                         HorizontalDivider()
+
+                        if (retentionFlagsOn.isNotEmpty() && NotificationBudget.visibleSources().isNotEmpty()) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.menu_notifications_suggestions)) },
+                                onClick = {
+                                    showMenu = false
+                                    showNotificationSettings = true
+                                },
+                                leadingIcon = {
+                                    Icon(Icons.Default.Notifications, contentDescription = null, tint = Purple80)
+                                }
+                            )
+                            HorizontalDivider()
+                        }
 
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.menu_privacy_policy)) },
@@ -731,6 +751,10 @@ fun HomeScreen(
                 }
             }
         )
+    }
+
+    if (showNotificationSettings) {
+        NotificationSettingsDialog(onDismiss = { showNotificationSettings = false })
     }
 
     // Theme Selection Dialog

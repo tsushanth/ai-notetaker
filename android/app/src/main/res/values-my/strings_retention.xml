@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">အသိပေးချက်များနှင့် အကြံပြုချက်များ</string>
+    <string name="rt_settings_master">အသိပေးချက်နှင့် အကြံပြုချက်များကို ခွင့်ပြုမည်</string>
+    <string name="rt_settings_master_help">အောက်ပါရွေးချယ်စရာအားလုံးကို ရပ်ရန် ဤအရာကို ပိတ်ပါ။</string>
+    <string name="rt_settings_source_follow">ကျွန်ုပ် စောင့်ကြည့်သော ချန်နယ်များမှ ဗီဒီယိုအသစ်များ</string>
+    <string name="rt_settings_source_digest">နောက်မှကြည့်ရန် သိမ်းထားသော အကျဉ်းချုပ်</string>
+    <string name="rt_settings_limits">တစ်ရက်လျှင် အသိပေးချက် အများဆုံး တစ်ခုသာ ရရှိမည်ဖြစ်ပြီး ည ၉ နာရီမှ မနက် ၈ နာရီအတွင်း အသိပေးချက် လုံးဝ မရှိပါ။</string>
+    <string name="rt_settings_permission_missing">ဤအက်ပ်အတွက် သင့်ဖုန်းတွင် အသိပေးချက်များကို ခွင့်ပြုထားခြင်း မရှိသေးပါ။ အင်္ဂါရပ်တစ်ခုက လိုအပ်သောအခါ ခွင့်ပြုရန် မေးပါမည်။</string>
+    <string name="rt_channel_follow_name">စောင့်ကြည့်သော ချန်နယ်များမှ ဗီဒီယိုအသစ်များ</string>
+    <string name="rt_channel_follow_desc">သင် စောင့်ကြည့်သော ချန်နယ်များမှ ဗီဒီယိုအသစ်များ၏ အကျဉ်းချုပ်များ</string>
+    <string name="rt_channel_digest_name">နောက်မှကြည့်ရန် သိမ်းထားသော အကျဉ်းချုပ်</string>
+    <string name="rt_channel_digest_desc">နောက်မှဖတ်ရန် သိမ်းထားသော ဗီဒီယိုများကို အတိုချုပ် သတိပေးချက်</string>
+</resources>

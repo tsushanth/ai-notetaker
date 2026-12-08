@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Notificacions i suggeriments</string>
+    <string name="rt_settings_master">Permet notificacions i suggeriments</string>
+    <string name="rt_settings_master_help">Desactiva-ho per aturar totes les opcions següents.</string>
+    <string name="rt_settings_source_follow">Vídeos nous dels canals que segueixo</string>
+    <string name="rt_settings_source_digest">Resum dels desats per llegir més tard</string>
+    <string name="rt_settings_limits">Com a màxim reps una notificació al dia, i cap entre les 21:00 i les 8:00.</string>
+    <string name="rt_settings_permission_missing">Encara no es permeten les notificacions d\'aquesta aplicació al telèfon. Se\'t demanarà quan una funció les necessiti.</string>
+    <string name="rt_channel_follow_name">Vídeos nous dels canals seguits</string>
+    <string name="rt_channel_follow_desc">Resums dels vídeos nous dels canals que segueixes</string>
+    <string name="rt_channel_digest_name">Resum dels desats per llegir més tard</string>
+    <string name="rt_channel_digest_desc">Un recordatori breu dels vídeos que has desat per llegir més tard</string>
+</resources>

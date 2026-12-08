@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">اطلاعات اور تجاویز</string>
+    <string name="rt_settings_master">اطلاعات اور تجاویز کی اجازت دیں</string>
+    <string name="rt_settings_master_help">نیچے دی گئی تمام ترتیبات بند کرنے کے لیے اسے آف کریں۔</string>
+    <string name="rt_settings_source_follow">جن چینلز کو میں فالو کرتا ہوں، ان کی نئی ویڈیوز</string>
+    <string name="rt_settings_source_digest">بعد میں دیکھنے کے لیے محفوظ کردہ خلاصہ</string>
+    <string name="rt_settings_limits">آپ کو ایک دن میں زیادہ سے زیادہ ایک اطلاع ملے گی، اور رات 9 بجے سے صبح 8 بجے تک کوئی اطلاع نہیں ملے گی۔</string>
+    <string name="rt_settings_permission_missing">آپ کے فون پر اس ایپ کے لیے ابھی اطلاعات کی اجازت نہیں ہے۔ جب کوئی فیچر اطلاعات استعمال کرے گا تو آپ سے اجازت مانگی جائے گی۔</string>
+    <string name="rt_channel_follow_name">فالو کیے گئے چینلز کی نئی ویڈیوز</string>
+    <string name="rt_channel_follow_desc">آپ کے فالو کیے گئے چینلز کی نئی ویڈیوز کے خلاصے</string>
+    <string name="rt_channel_digest_name">بعد میں دیکھنے کے لیے محفوظ کردہ خلاصہ</string>
+    <string name="rt_channel_digest_desc">وہ ویڈیوز جو آپ نے بعد میں پڑھنے کے لیے محفوظ کی تھیں، ان کی مختصر یاد دہانی</string>
+</resources>

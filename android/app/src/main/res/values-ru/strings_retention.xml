@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Уведомления и рекомендации</string>
+    <string name="rt_settings_master">Разрешить уведомления и рекомендации</string>
+    <string name="rt_settings_master_help">Отключите, чтобы остановить все параметры ниже.</string>
+    <string name="rt_settings_source_follow">Новые видео от подписок</string>
+    <string name="rt_settings_source_digest">Дайджест сохранённых видео</string>
+    <string name="rt_settings_limits">Не более одного уведомления в день и ни одного с 21:00 до 8:00.</string>
+    <string name="rt_settings_permission_missing">Уведомления для этого приложения на телефоне пока не разрешены. Мы спросим, когда они понадобятся функции.</string>
+    <string name="rt_channel_follow_name">Новые видео с отслеживаемых каналов</string>
+    <string name="rt_channel_follow_desc">Краткое содержание новых видео с каналов, на которые вы подписаны</string>
+    <string name="rt_channel_digest_name">Дайджест сохранённых видео</string>
+    <string name="rt_channel_digest_desc">Краткое напоминание о видео, которые вы сохранили на потом</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">දැනුම්දීම් සහ යෝජනා</string>
+    <string name="rt_settings_master">දැනුම්දීම් සහ යෝජනා ඉඩ දෙන්න</string>
+    <string name="rt_settings_master_help">පහත සියලු විකල්ප නවත්වීමට මෙය අක්‍රිය කරන්න.</string>
+    <string name="rt_settings_source_follow">මම අනුගමනය කරන නාලිකාවල නව වීඩියෝ</string>
+    <string name="rt_settings_source_digest">පසුවට සුරකින ලද වීඩියෝ සාරාංශය</string>
+    <string name="rt_settings_limits">දිනකට උපරිම දැනුම්දීමක් පමණක් ලැබෙන අතර, රාත්‍රී 9 සිට උදේ 8 දක්වා කිසිවක් නොලැබේ.</string>
+    <string name="rt_settings_permission_missing">ඔබේ දුරකථනයේ මෙම යෙදුම සඳහා දැනුම්දීම් තවමත් ඉඩ දී නොමැත. විශේෂාංගයකට ඒවා අවශ්‍ය වූ විට ඔබෙන් ඉල්ලනු ඇත.</string>
+    <string name="rt_channel_follow_name">අනුගමනය කරන නාලිකාවල නව වීඩියෝ</string>
+    <string name="rt_channel_follow_desc">ඔබ අනුගමනය කරන නාලිකාවලින් නව වීඩියෝවල සාරාංශ</string>
+    <string name="rt_channel_digest_name">පසුවට සුරකින ලද වීඩියෝ සාරාංශය</string>
+    <string name="rt_channel_digest_desc">පසුව කියවීමට ඔබ සුරකින ලද වීඩියෝ පිළිබඳ කෙටි මතක් කිරීමක්</string>
+</resources>

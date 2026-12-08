@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Мэдэгдэл ба санал</string>
+    <string name="rt_settings_master">Мэдэгдэл ба санал авахыг зөвшөөрөх</string>
+    <string name="rt_settings_master_help">Доорх бүх сонголтыг зогсоохын тулд үүнийг унтраана уу.</string>
+    <string name="rt_settings_source_follow">Дагасан сувгуудын шинэ видео</string>
+    <string name="rt_settings_source_digest">Дараа үзэхээр хадгалсан видеоны товч сануулга</string>
+    <string name="rt_settings_limits">Танд өдөрт хамгийн ихдээ нэг мэдэгдэл ирнэ, 21:00-08:00 цагийн хооронд огт ирэхгүй.</string>
+    <string name="rt_settings_permission_missing">Таны утсанд энэ аппад мэдэгдэл авахыг одоогоор зөвшөөрөөгүй байна. Функц мэдэгдэл шаардах үед танаас асуух болно.</string>
+    <string name="rt_channel_follow_name">Дагасан сувгуудын шинэ видео</string>
+    <string name="rt_channel_follow_desc">Таны дагасан сувгуудын шинэ видеоны товч хураангуй</string>
+    <string name="rt_channel_digest_name">Дараа үзэхээр хадгалсан видеоны товч сануулга</string>
+    <string name="rt_channel_digest_desc">Дараа унших зорилгоор хадгалсан видеонуудын товч сануулга</string>
+</resources>

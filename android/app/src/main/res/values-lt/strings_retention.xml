@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Pranešimai ir siūlymai</string>
+    <string name="rt_settings_master">Leisti pranešimus ir siūlymus</string>
+    <string name="rt_settings_master_help">Išjunkite, kad sustabdytumėte visas toliau nurodytas parinktis.</string>
+    <string name="rt_settings_source_follow">Nauji vaizdo įrašai iš sekamų kanalų</string>
+    <string name="rt_settings_source_digest">Vėlesniam žiūrėjimui išsaugotų įrašų santrauka</string>
+    <string name="rt_settings_limits">Gausite daugiausia vieną pranešimą per dieną, o nuo 21 val. iki 8 val. pranešimų negausite.</string>
+    <string name="rt_settings_permission_missing">Šiai programai telefone pranešimų dar neleista rodyti. Jūsų bus paklausta, kai funkcijai jų prireiks.</string>
+    <string name="rt_channel_follow_name">Nauji vaizdo įrašai iš sekamų kanalų</string>
+    <string name="rt_channel_follow_desc">Naujų vaizdo įrašų iš jūsų sekamų kanalų santraukos</string>
+    <string name="rt_channel_digest_name">Vėlesniam žiūrėjimui išsaugotų įrašų santrauka</string>
+    <string name="rt_channel_digest_desc">Trumpas priminimas apie vaizdo įrašus, kuriuos išsaugojote vėliau peržiūrėti</string>
+</resources>

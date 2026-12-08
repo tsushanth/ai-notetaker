@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Notifikasi dan saran</string>
+    <string name="rt_settings_master">Izinkan notifikasi dan saran</string>
+    <string name="rt_settings_master_help">Matikan ini untuk menghentikan semua opsi di bawah.</string>
+    <string name="rt_settings_source_follow">Video baru dari channel yang saya ikuti</string>
+    <string name="rt_settings_source_digest">Ringkasan tontonan yang disimpan</string>
+    <string name="rt_settings_limits">Kamu hanya menerima paling banyak satu notifikasi sehari, dan tidak ada antara pukul 21.00 dan 08.00.</string>
+    <string name="rt_settings_permission_missing">Notifikasi belum diizinkan untuk aplikasi ini di ponselmu. Kamu akan diminta izin saat fitur membutuhkannya.</string>
+    <string name="rt_channel_follow_name">Video baru dari channel yang diikuti</string>
+    <string name="rt_channel_follow_desc">Ringkasan video baru dari channel yang kamu ikuti</string>
+    <string name="rt_channel_digest_name">Ringkasan tontonan yang disimpan</string>
+    <string name="rt_channel_digest_desc">Pengingat singkat tentang video yang kamu simpan untuk ditonton nanti</string>
+</resources>

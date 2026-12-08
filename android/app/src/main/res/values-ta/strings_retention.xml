@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">அறிவிப்புகளும் பரிந்துரைகளும்</string>
+    <string name="rt_settings_master">அறிவிப்புகளையும் பரிந்துரைகளையும் அனுமதி</string>
+    <string name="rt_settings_master_help">கீழுள்ள எல்லா விருப்பங்களையும் நிறுத்த இதை அணைக்கவும்.</string>
+    <string name="rt_settings_source_follow">நான் பின்தொடரும் சேனல்களின் புதிய வீடியோக்கள்</string>
+    <string name="rt_settings_source_digest">பின்னர் பார்க்கச் சேமித்தவற்றின் தொகுப்பு</string>
+    <string name="rt_settings_limits">ஒரு நாளைக்கு அதிகபட்சம் ஒரு அறிவிப்பு மட்டுமே வரும். இரவு 9 மணிக்கும் காலை 8 மணிக்கும் இடையில் எதுவும் வராது.</string>
+    <string name="rt_settings_permission_missing">இந்தப் பயன்பாட்டுக்கு உங்கள் ஃபோனில் அறிவிப்புகள் இன்னும் அனுமதிக்கப்படவில்லை. ஒரு அம்சத்திற்கு அவை தேவைப்படும்போது உங்களிடம் கேட்கப்படும்.</string>
+    <string name="rt_channel_follow_name">பின்தொடரும் சேனல்களின் புதிய வீடியோக்கள்</string>
+    <string name="rt_channel_follow_desc">நீங்கள் பின்தொடரும் சேனல்களின் புதிய வீடியோக்களின் சுருக்கங்கள்</string>
+    <string name="rt_channel_digest_name">பின்னர் பார்க்கச் சேமித்தவற்றின் தொகுப்பு</string>
+    <string name="rt_channel_digest_desc">பின்னர் படிக்கச் சேமித்த வீடியோக்களின் சிறிய நினைவூட்டல்</string>
+</resources>

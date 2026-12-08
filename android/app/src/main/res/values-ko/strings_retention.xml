@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">알림 및 추천</string>
+    <string name="rt_settings_master">알림 및 추천 허용</string>
+    <string name="rt_settings_master_help">끄면 아래 모든 옵션이 중지됩니다.</string>
+    <string name="rt_settings_source_follow">구독한 채널의 새 동영상</string>
+    <string name="rt_settings_source_digest">나중에 볼 동영상 요약</string>
+    <string name="rt_settings_limits">알림은 하루에 최대 한 개만 오며, 오후 9시부터 오전 8시까지는 오지 않습니다.</string>
+    <string name="rt_settings_permission_missing">이 앱의 알림이 아직 휴대폰에서 허용되지 않았습니다. 기능에 알림이 필요하면 그때 물어볼게요.</string>
+    <string name="rt_channel_follow_name">구독 채널의 새 동영상</string>
+    <string name="rt_channel_follow_desc">구독한 채널의 새 동영상을 요약해 알려 드려요</string>
+    <string name="rt_channel_digest_name">나중에 볼 동영상 요약</string>
+    <string name="rt_channel_digest_desc">나중에 보려고 저장한 동영상을 짧게 상기시켜 드려요</string>
+</resources>

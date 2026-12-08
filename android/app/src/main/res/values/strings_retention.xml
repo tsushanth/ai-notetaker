@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Notifications and suggestions</string>
+    <string name="rt_settings_master">Allow notifications and suggestions</string>
+    <string name="rt_settings_master_help">Turn this off to stop all of the options below.</string>
+    <string name="rt_settings_source_follow">New videos from channels I follow</string>
+    <string name="rt_settings_source_digest">Saved-for-later digest</string>
+    <string name="rt_settings_limits">You get at most one notification a day, and none between 9 PM and 8 AM.</string>
+    <string name="rt_settings_permission_missing">Notifications are not allowed for this app on your phone yet. You will be asked when a feature needs them.</string>
+    <string name="rt_channel_follow_name">New videos from followed channels</string>
+    <string name="rt_channel_follow_desc">Summaries of new videos from channels you follow</string>
+    <string name="rt_channel_digest_name">Saved-for-later digest</string>
+    <string name="rt_channel_digest_desc">A short reminder of the videos you saved to read later</string>
+</resources>

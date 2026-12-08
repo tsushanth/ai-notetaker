@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_notifications_suggestions">Tilkynningar og tillögur</string>
+    <string name="rt_settings_master">Leyfa tilkynningar og tillögur</string>
+    <string name="rt_settings_master_help">Slökktu á þessu til að stöðva alla valkostina hér að neðan.</string>
+    <string name="rt_settings_source_follow">Ný myndskeið frá rásum sem ég fylgist með</string>
+    <string name="rt_settings_source_digest">Samantekt vistaðra myndskeiða</string>
+    <string name="rt_settings_limits">Þú færð mest eina tilkynningu á dag og engar milli kl. 21 og 8.</string>
+    <string name="rt_settings_permission_missing">Tilkynningar eru ekki leyfðar fyrir þetta forrit í símanum þínum ennþá. Þér verður boðið að leyfa þær þegar eiginleiki þarfnast þeirra.</string>
+    <string name="rt_channel_follow_name">Ný myndskeið frá fylgdum rásum</string>
+    <string name="rt_channel_follow_desc">Samantektir á nýjum myndskeiðum frá rásum sem þú fylgist með</string>
+    <string name="rt_channel_digest_name">Samantekt vistaðra myndskeiða</string>
+    <string name="rt_channel_digest_desc">Stutt áminning um myndskeiðin sem þú vistaðir til að horfa á síðar</string>
+</resources>

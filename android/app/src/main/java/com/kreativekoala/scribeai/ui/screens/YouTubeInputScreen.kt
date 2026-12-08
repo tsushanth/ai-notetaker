@@ -97,6 +97,7 @@ fun YouTubeInputScreen(
         // Send only the video link itself (no title text, trailing punctuation), or refuse on the device.
         val url = normalizeYouTubeUrl(rawUrl)
         if (url == null) {
+            AnalyticsService.trackYoutubeLinkRejected("create_button", YouTubeLink.classifyRejection(rawUrl), rawUrl)
             AnalyticsService.trackYoutubeResult(
                 VideoFailure("refused_in_app", textRes = R.string.error_youtube_link)
             )
@@ -124,7 +125,7 @@ fun YouTubeInputScreen(
         }
 
         // Track analytics
-        AnalyticsService.trackYoutubeProcessed(entry)
+        AnalyticsService.trackYoutubeProcessed(entry, url)
 
         // Initialize processing
         processingSteps = createYouTubeProcessingSteps(context)
@@ -178,6 +179,9 @@ fun YouTubeInputScreen(
                     pending = failure.isPending
                     if (!failure.isPending) {
                         AnalyticsService.trackProcessingError("youtube", failure.serverMessage ?: failure.code)
+                    }
+                    if (failure.isCap) {
+                        AnalyticsService.trackCapReached(failure, pro = subscriptionManager.hasProAccess())
                     }
                 }
             )
@@ -240,6 +244,12 @@ fun YouTubeInputScreen(
                                 val link = YouTubeLink.find(text)
                                 youtubeUrl = link?.url ?: text
                                 AnalyticsService.trackYoutubeLinkPasted("input_screen", valid = link != null)
+                                if (link == null) {
+                                    AnalyticsService.trackYoutubeLinkRejected("input_screen", YouTubeLink.classifyRejection(text), text)
+                                }
+                            } else {
+                                // Nothing on the clipboard: no `youtube_link_pasted` (unchanged), but the reason is now counted.
+                                AnalyticsService.trackYoutubeLinkRejected("input_screen", YouTubeLink.Rejection.EMPTY, null)
                             }
                         },
                         onGenerateNotes = { startGeneration(youtubeUrl, entrySource) }

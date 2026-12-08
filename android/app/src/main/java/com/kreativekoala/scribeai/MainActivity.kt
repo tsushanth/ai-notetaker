@@ -159,6 +159,7 @@ class MainActivity : AppCompatActivity() {
         // referrer is android-app://<package> when the sharing app is known; only the package name is sent.
         val fromApp = runCatching { referrer?.takeIf { it.scheme == "android-app" }?.host }.getOrNull()
         AnalyticsService.trackYoutubeShareTargetOpen(match?.kind, fromApp, signedIn = authManager.authToken.value != null)
+        if (match == null) AnalyticsService.trackYoutubeLinkRejected("share_target", YouTubeLink.classifyRejection(text), text)
         // Handled: a second delivery of the same Intent (for example from Recents) must not start it again.
         intent.action = null
         if (match != null) {

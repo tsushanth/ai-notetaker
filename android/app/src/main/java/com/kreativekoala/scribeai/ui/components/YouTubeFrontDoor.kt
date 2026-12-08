@@ -172,8 +172,12 @@ fun YouTubeFrontDoor(
                     IncomingYouTubeLink.offer(context, link.url, IncomingYouTubeLink.SOURCE_CLIPBOARD)
                 } else {
                     // The tap is the user gesture that allows reading the clipboard.
-                    val pasted = ClipboardLinkReader.readNow(context)
+                    val reading = ClipboardLinkReader.readNowWithText(context)
+                    val pasted = reading.link
                     AnalyticsService.trackYoutubeLinkPasted("front_door", valid = pasted != null)
+                    if (pasted == null) {
+                        AnalyticsService.trackYoutubeLinkRejected("front_door", YouTubeLink.classifyRejection(reading.text), reading.text)
+                    }
                     if (pasted != null) {
                         IncomingYouTubeLink.offer(context, pasted.url, IncomingYouTubeLink.SOURCE_PASTE_BUTTON)
                     } else {
@@ -234,12 +238,17 @@ internal object ClipboardLinkReader {
         return Found(readNow(context), stamp)
     }
 
+    /** What a tap found: the link, and the text it came from (kept only to say why there was no link; never sent). */
+    class Reading(val link: YouTubeLink.Match?, val text: CharSequence?)
+
     /** Reads the primary clip's text now. Call from a tap or from a focused, foreground screen only. */
-    fun readNow(context: Context): YouTubeLink.Match? {
-        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return null
-        val clip = runCatching { cm.primaryClip }.getOrNull() ?: return null
-        if (clip.itemCount == 0) return null
+    fun readNow(context: Context): YouTubeLink.Match? = readNowWithText(context).link
+
+    fun readNowWithText(context: Context): Reading {
+        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return Reading(null, null)
+        val clip = runCatching { cm.primaryClip }.getOrNull() ?: return Reading(null, null)
+        if (clip.itemCount == 0) return Reading(null, null)
         val text = runCatching { clip.getItemAt(0).coerceToText(context) }.getOrNull()
-        return YouTubeLink.find(text)
+        return Reading(YouTubeLink.find(text), text)
     }
 }

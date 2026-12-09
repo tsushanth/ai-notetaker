@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DRAFT wording, not approved for release. The owner approves the exact English text before any release; other languages
+         are written after that (LocalizationParityTest lists these keys as draft until then). -->
+    <string name="failure_try_another_video">Try another video</string>
+</resources>

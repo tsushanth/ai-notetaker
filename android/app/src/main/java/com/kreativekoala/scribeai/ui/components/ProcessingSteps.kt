@@ -351,7 +351,11 @@ fun ProcessingErrorView(
     onRetry: () -> Unit,
     onGoBack: () -> Unit,
     modifier: Modifier = Modifier,
-    title: String = stringResource(R.string.something_went_wrong)
+    title: String = stringResource(R.string.something_went_wrong),
+    /** False when trying the same thing again cannot work (the buttons are then only "go back"). */
+    showRetry: Boolean = true,
+    /** Replaces "Try Again" (for example "Try another video"). */
+    retryLabel: String? = null
 ) {
     Column(
         modifier = modifier
@@ -393,21 +397,23 @@ fun ProcessingErrorView(
         Spacer(Modifier.weight(1f))
 
         // Buttons
-        Button(
-            onClick = onRetry,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Purple80),
-            shape = RoundedCornerShape(12.dp)
-        ) {
-            Icon(Icons.Default.Refresh, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(R.string.try_again_button),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold
-            )
+        if (showRetry) {
+            Button(
+                onClick = onRetry,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Purple80),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(Icons.Default.Refresh, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    retryLabel ?: stringResource(R.string.try_again_button),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
         }
 
         Spacer(Modifier.height(16.dp))

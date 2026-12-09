@@ -46,3 +46,13 @@ test('a client-sent x-bypass-rate-limit header does not lift the limit', async (
   const ask = async () => (await fetch(`${base}/api/no-such-route`, { headers: { 'x-bypass-rate-limit': SHARED_VALUE } })).status;
   assert.deepEqual([await ask(), await ask(), await ask()], [404, 404, 429]);
 });
+
+test('the 429 answer asks the person to wait and does not name an IP address', async (t) => {
+  const base = await boot(t);
+  let res;
+  for (let i = 0; i < 3; i++) res = await fetch(`${base}/api/no-such-route`);
+  assert.equal(res.status, 429);
+  const body = await res.json();
+  assert.match(body.error, /wait a few minutes/i);
+  assert.doesNotMatch(body.error, /\bIP\b/);
+});

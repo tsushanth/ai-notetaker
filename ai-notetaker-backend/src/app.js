@@ -211,7 +211,7 @@ const rateLimitDisabled = process.env.RATE_LIMIT_DISABLED === 'true';
 const limiter = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW) || 15 * 60 * 1000, // 15 minutes
   max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || 1000,
-  message: 'Too many requests from this IP, please try again later.',
+  message: 'Too many requests. Please wait a few minutes and try again.',
   standardHeaders: true,
   legacyHeaders: false,
   // Per verified user, so people behind a shared NAT do not use up each other's allowance; per client address
@@ -242,7 +242,7 @@ const limiter = rateLimit({
     console.log(`Rate limit exceeded for IP: ${clientAddress(req)}`);
     res.status(429).json({
       success: false,
-      error: 'Too many requests from this IP, please try again later.'
+      error: 'Too many requests. Please wait a few minutes and try again.'
     });
   }
 });

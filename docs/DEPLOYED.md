@@ -4,9 +4,16 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v33 | `registry.fly.io/scribe-ai-web:deployment-01M9GTX02A7VYKKAETXKVD1BCD` | `origin/main` at `60db813` (PRs #162, #165) | 2026-12-10 20:41 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-10 Web v33: a failed action keeps the note; Shorts and live links (PRs #162, #165, main `60db813`)
+- Owner approved the two new link messages ("Deploy as written") and the extension link wording, to be switched on when the Chrome Web Store publishes the extension (`CHROME_EXTENSION_LIVE` in `web-app/src/lib/chromeExtension.ts` is still false).
+- Rollback image: `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` (v32). Backend unchanged (v71).
+- Tests 134/134, `tsc` clean. Verified live: a refused infographic shows a message above the note instead of replacing it; a missing note still says so; a Shorts link is accepted and a channel link refused; the extension link is hidden.
+- Monitoring: `sc_web` and `sc_signin` in app-failure-reporter (#131) page when the site or the signed-in path fails.
 
 ## 2026-12-07 Android 58.37 (98): faster YouTube summaries and stricter YouTube link check, Play internal track only (tag `play/58.37-98`)
 - Contains everything in 58.36 (97) (25 more machine-translated languages) plus two changes merged after it: the wait after a YouTube summary is ready is cut to about a second (#153) and typed YouTube links must contain a real 11-character video id, with only the cleaned https link sent (#156). Version bump and release note in #157. No manifest, permission, endpoint, dependency or analytics change; no Play listing text was changed.

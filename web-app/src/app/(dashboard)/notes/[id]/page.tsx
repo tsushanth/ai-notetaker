@@ -868,7 +868,8 @@ export default function NoteDetailPage() {
     );
   }
 
-  if (error || !currentNote) {
+  // Only a note that could not be loaded takes over the page; a failed action is shown above the tabs.
+  if (!currentNote || currentNote.id !== noteId) {
     return (
       <div className="max-w-4xl mx-auto px-6 py-8">
         <div className="card text-center py-8">
@@ -951,7 +952,10 @@ export default function NoteDetailPage() {
         {tabs.map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => {
+              setError(null);
+              setActiveTab(tab.id);
+            }}
             className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition whitespace-nowrap ${
               activeTab === tab.id
                 ? 'bg-[var(--accent-purple)] text-[var(--on-accent)]'
@@ -963,6 +967,15 @@ export default function NoteDetailPage() {
           </button>
         ))}
       </div>
+
+      {error && (
+        <div role="alert" className="card mb-4 flex items-center justify-between gap-4 py-3">
+          <p className="text-[var(--accent-red)]">{error}</p>
+          <button onClick={() => setError(null)} className="btn-secondary shrink-0">
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Tab Content */}
       <div className="card min-h-[400px]">

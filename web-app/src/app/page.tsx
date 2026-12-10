@@ -1,5 +1,6 @@
 'use client';
 
+import { chromeExtensionUrl } from '@/lib/chromeExtension';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
@@ -123,6 +124,18 @@ export default function Home() {
                   className="h-10"
                 />
               </a>
+              {chromeExtensionUrl('home') && (
+                <p className="mt-3 hidden md:block text-sm">
+                  <a
+                    href={chromeExtensionUrl('home')!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[var(--foreground)] underline decoration-[var(--border)] underline-offset-4 hover:decoration-[var(--text-secondary)]"
+                  >
+                    Get the Chrome extension for YouTube
+                  </a>
+                </p>
+              )}
             </div>
 
             {/* The mechanism: what goes in, what comes out */}

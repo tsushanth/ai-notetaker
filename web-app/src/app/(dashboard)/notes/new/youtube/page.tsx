@@ -7,6 +7,7 @@ import { useAuthStore } from '@/store/authStore';
 import { notesApi, limitAwareMessage } from '@/lib/api';
 import ProcessingSteps from '@/components/ProcessingSteps';
 import { parseYoutubeDeepLink, findYoutubeVideoLink } from '@/lib/youtubeLink';
+import { chromeExtensionUrl } from '@/lib/chromeExtension';
 import {
   ArrowLeft,
   Youtube,
@@ -174,6 +175,21 @@ export default function YoutubeNotePage() {
           />
         )}
       </div>
+
+      {chromeExtensionUrl('youtube-page') && (
+        <p className="mt-4 hidden md:block text-sm text-[var(--text-muted)]">
+          Watching in Chrome?{' '}
+          <a
+            href={chromeExtensionUrl('youtube-page')!}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--accent-purple)] underline underline-offset-4"
+          >
+            Add the ScribeAI extension
+          </a>{' '}
+          to send a video here in one click.
+        </p>
+      )}
 
       {/* How It Works */}
       <div className="mt-8 card">

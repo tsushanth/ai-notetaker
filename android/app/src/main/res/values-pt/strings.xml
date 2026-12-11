@@ -349,4 +349,29 @@
     <string name="front_door_other_ways">Ou comece com</string>
     <string name="front_door_no_link_on_clipboard">Copie primeiro uma ligação do YouTube (Partilhar, depois Copiar ligação).</string>
     <string name="youtube_share_not_a_link">Essa não é uma ligação de um vídeo do YouTube. Partilhe um vídeo a partir da app YouTube.</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Dados de utilização anónimos</string>
+    <string name="lifecycle_consent_title">Ajude-nos a corrigir problemas?</string>
+    <string name="lifecycle_consent_body">Permita que o ScribeAI envie informações de utilização anónimas para o nosso próprio servidor, cerca de uma vez por dia: um ID aleatório da aplicação, a versão da aplicação, o modelo do telemóvel, a versão do Android, o país e o idioma definidos no seu telemóvel, o dia em que instalou a aplicação, o número de vezes que abriu a aplicação e o último ecrã ou código de erro. Utilizamos estas informações para encontrar e corrigir problemas e para perceber que funcionalidades são utilizadas. Nunca incluem as suas notas, gravações, ficheiros ou links. Se lhe fizermos uma pergunta sobre um problema, a sua resposta e a nota opcional que escrever são enviadas com o mesmo ID aleatório. Pode desativar esta opção em qualquer altura no menu, em Dados de utilização anónimos.</string>
+    <string name="lifecycle_consent_allow">Permitir</string>
+    <string name="lifecycle_consent_decline">Não, obrigado</string>
+    <string name="lifecycle_consent_turn_off">Desativar</string>
+    <string name="feedback_prompt_send">Enviar</string>
+    <string name="feedback_prompt_not_now">Agora não</string>
+    <string name="feedback_prompt_never">Não perguntar novamente</string>
+    <string name="feedback_prompt_note_hint">Mais alguma coisa? (opcional, sem dados pessoais)</string>
+    <string name="fb_q_youtube">Esse vídeo não se transformou numa nota. O que aconteceu?</string>
+    <string name="fb_q_upload">O seu carregamento não funcionou. O que aconteceu?</string>
+    <string name="fb_q_generation">Isso não funcionou. O que aconteceu?</string>
+    <string name="fb_q_return">Bem-vindo de volta. O que o manteve afastado?</string>
+    <string name="fb_opt_no_result">Não obtive nenhum resultado</string>
+    <string name="fb_opt_error_message">Vi uma mensagem de erro</string>
+    <string name="fb_opt_too_slow">Foi demasiado lento</string>
+    <string name="fb_opt_unsupported">O meu ficheiro ou vídeo não era suportado</string>
+    <string name="fb_opt_other">Outro motivo</string>
+    <string name="fb_opt_was_broken">Não estava a funcionar bem</string>
+    <string name="fb_opt_forgot">Esqueci-me da app</string>
+    <string name="fb_opt_other_app">Usei outra app</string>
+    <string name="fb_opt_busy">Estive ocupado</string>
 </resources>

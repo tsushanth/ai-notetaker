@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">Najprej kopirajte povezavo YouTube (Deli, nato Kopiraj povezavo).</string>
     <string name="youtube_share_not_a_link">To ni povezava do videa YouTube. Delite video iz aplikacije YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonimni podatki o uporabi</string>
+    <string name="lifecycle_consent_title">Nam želite pomagati odpraviti težave?</string>
+    <string name="lifecycle_consent_body">Dovolite aplikaciji ScribeAI, da približno enkrat na dan pošlje anonimne podatke o uporabi na naš lastni strežnik: naključni ID aplikacije, različico aplikacije, model telefona, različico sistema Android, državo in jezik iz nastavitev vašega telefona, dan namestitve aplikacije, število odprtij aplikacije ter zadnji zaslon ali kodo napake. Podatke uporabljamo za iskanje in odpravljanje težav ter za ugotavljanje, katere funkcije se uporabljajo. Ti podatki nikoli ne vključujejo vaših zapiskov, posnetkov, datotek ali povezav. Če vam zastavimo vprašanje o težavi, se vaš odgovor in neobvezna opomba, ki jo vnesete, pošljeta z istim naključnim ID-jem. To lahko kadar koli izklopite v meniju pod možnostjo Anonimni podatki o uporabi.</string>
+    <string name="lifecycle_consent_allow">Dovoli</string>
+    <string name="lifecycle_consent_decline">Ne, hvala</string>
+    <string name="lifecycle_consent_turn_off">Izklopi</string>
+    <string name="feedback_prompt_send">Pošlji</string>
+    <string name="feedback_prompt_not_now">Ne zdaj</string>
+    <string name="feedback_prompt_never">Ne sprašuj več</string>
+    <string name="feedback_prompt_note_hint">Še kaj? (neobvezno, brez osebnih podatkov)</string>
+    <string name="fb_q_youtube">Ta videoposnetek ni postal zapisek. Kaj se je zgodilo?</string>
+    <string name="fb_q_upload">Nalaganje ni uspelo. Kaj se je zgodilo?</string>
+    <string name="fb_q_generation">To ni delovalo. Kaj se je zgodilo?</string>
+    <string name="fb_q_return">Dobrodošli nazaj. Kaj vas je zadržalo?</string>
+    <string name="fb_opt_no_result">Ničesar nisem dobil</string>
+    <string name="fb_opt_error_message">Videl sem sporočilo o napaki</string>
+    <string name="fb_opt_too_slow">Bilo je prepočasno</string>
+    <string name="fb_opt_unsupported">Moja datoteka ali videoposnetek ni podprt</string>
+    <string name="fb_opt_other">Nekaj drugega</string>
+    <string name="fb_opt_was_broken">Ni delovalo dobro</string>
+    <string name="fb_opt_forgot">Pozabil sem nanjo</string>
+    <string name="fb_opt_other_app">Uporabljal sem drugo aplikacijo</string>
+    <string name="fb_opt_busy">Bil sem zaposlen</string>
 </resources>

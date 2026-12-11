@@ -349,4 +349,29 @@
     <string name="front_door_other_ways">Или начните с</string>
     <string name="front_door_no_link_on_clipboard">Сначала скопируйте ссылку на видео YouTube (Поделиться, затем Копировать ссылку).</string>
     <string name="youtube_share_not_a_link">Это не ссылка на видео YouTube. Поделитесь видео из приложения YouTube.</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Анонимные данные об использовании</string>
+    <string name="lifecycle_consent_title">Поможете нам исправлять ошибки?</string>
+    <string name="lifecycle_consent_body">Разрешите ScribeAI примерно раз в день отправлять на наш собственный сервер анонимные данные об использовании: случайный идентификатор приложения, версию приложения, модель телефона, версию Android, страну и язык из настроек вашего телефона, день установки приложения, количество запусков приложения, а также последний открытый экран или код ошибки. Мы используем эти данные, чтобы находить и исправлять проблемы и понимать, какие функции используются. Они никогда не включают ваши заметки, записи, файлы или ссылки. Если мы зададим вам вопрос о проблеме, ваш ответ и необязательный комментарий, который вы введёте, будут отправлены с тем же случайным идентификатором. Вы можете отключить это в любой момент в меню в разделе «Анонимные данные об использовании».</string>
+    <string name="lifecycle_consent_allow">Разрешить</string>
+    <string name="lifecycle_consent_decline">Нет, спасибо</string>
+    <string name="lifecycle_consent_turn_off">Отключить</string>
+    <string name="feedback_prompt_send">Отправить</string>
+    <string name="feedback_prompt_not_now">Не сейчас</string>
+    <string name="feedback_prompt_never">Больше не спрашивать</string>
+    <string name="feedback_prompt_note_hint">Что-то ещё? (необязательно, без личных данных)</string>
+    <string name="fb_q_youtube">Из этого видео не получилась заметка. Что произошло?</string>
+    <string name="fb_q_upload">Не удалось загрузить файл. Что произошло?</string>
+    <string name="fb_q_generation">Не получилось. Что произошло?</string>
+    <string name="fb_q_return">С возвращением. Что мешало вам вернуться раньше?</string>
+    <string name="fb_opt_no_result">Ничего не получилось</string>
+    <string name="fb_opt_error_message">Я увидел(а) сообщение об ошибке</string>
+    <string name="fb_opt_too_slow">Слишком медленно</string>
+    <string name="fb_opt_unsupported">Мой файл или видео не поддерживается</string>
+    <string name="fb_opt_other">Другое</string>
+    <string name="fb_opt_was_broken">Работало плохо</string>
+    <string name="fb_opt_forgot">Я забыл(а) о нём</string>
+    <string name="fb_opt_other_app">Я пользовался(лась) другим приложением</string>
+    <string name="fb_opt_busy">Просто был(а) занят(а)</string>
 </resources>

@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">Qala ukopishe isixhumanisi se-YouTube (Yabelana, bese Kopisha isixhumanisi).</string>
     <string name="youtube_share_not_a_link">Leso akusona isixhumanisi sevidiyo ye-YouTube. Yabelana ngevidiyo ku-app ye-YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Imininingwane yokusetshenziswa engaziwa igama</string>
+    <string name="lifecycle_consent_title">Sisize silungise izinkinga?</string>
+    <string name="lifecycle_consent_body">Vumela i-ScribeAI ukuthi ithumele imininingwane yokusetshenziswa engaziwa igama enkonzini yethu ngokwayo cishe kanye ngosuku: i-ID engahleliwe ye-app, inguqulo ye-app, uhlobo lwefoni, inguqulo ye-Android, izwe nolimi oluvela kuzilungiselelo zefoni yakho, usuku okufake ngalo i-app, ukuthi uyivule kangaki i-app, kanye nesikrini sokugcina noma ikhodi yephutha. Siyisebenzisela ukuthola nokulungisa izinkinga nokubona ukuthi yimaphi amathuluzi asetshenziswayo. Ayifaki neze amanothi akho, amarekhodi, amafayela noma izixhumanisi. Uma sikubuza umbuzo ngenkinga, impendulo yakho kanye nenothi lokuzikhethela oliqhubayo kuthunyelwa nge-ID efanayo engahleliwe. Ungakuvala lokhu noma inini kumenyu ku-Imininingwane yokusetshenziswa engaziwa igama .</string>
+    <string name="lifecycle_consent_allow">Vumela</string>
+    <string name="lifecycle_consent_decline">Cha ngiyabonga</string>
+    <string name="lifecycle_consent_turn_off">Vala</string>
+    <string name="feedback_prompt_send">Thumela</string>
+    <string name="feedback_prompt_not_now">Hhayi manje</string>
+    <string name="feedback_prompt_never">Ungabuzi futhi</string>
+    <string name="feedback_prompt_note_hint">Ikhona enye into? (ngokuzikhethela, azikho imininingwane yomuntu siqu)</string>
+    <string name="fb_q_youtube">Leyo vidiyo ayiphendukanga yaba yinothi. Kwenzekeni?</string>
+    <string name="fb_q_upload">Ukulayisha kwakho akusebenzanga. Kwenzekeni?</string>
+    <string name="fb_q_generation">Lokho akusebenzanga. Kwenzekeni?</string>
+    <string name="fb_q_return">Wamukelekile futhi. Yini ekugcine kude?</string>
+    <string name="fb_opt_no_result">Akukho okubuyile</string>
+    <string name="fb_opt_error_message">Ngibone umyalezo wephutha</string>
+    <string name="fb_opt_too_slow">Bekuhamba kancane kakhulu</string>
+    <string name="fb_opt_unsupported">Ifayela noma ividiyo yami ayixhasiwe</string>
+    <string name="fb_opt_other">Okunye</string>
+    <string name="fb_opt_was_broken">Bekungasebenzi kahle</string>
+    <string name="fb_opt_forgot">Ngikhohliwe ngakho</string>
+    <string name="fb_opt_other_app">Ngisebenzise enye i-app</string>
+    <string name="fb_opt_busy">Bengimatasa nje</string>
 </resources>

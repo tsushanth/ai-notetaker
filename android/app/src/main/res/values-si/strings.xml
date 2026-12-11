@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">මුලින් YouTube සබැඳියක් පිටපත් කරන්න (බෙදාගන්න, ඉන්පසු සබැඳිය පිටපත් කරන්න).</string>
     <string name="youtube_share_not_a_link">එය YouTube වීඩියෝ සබැඳියක් නොවේ. YouTube යෙදුමෙන් වීඩියෝවක් බෙදාගන්න.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">නිර්නාමික භාවිත දත්ත</string>
+    <string name="lifecycle_consent_title">ගැටලු විසඳීමට අපට උදව් කරනවාද?</string>
+    <string name="lifecycle_consent_body">ScribeAI හට දිනකට වරක් පමණ අපගේම සේවාදායකයට නිර්නාමික භාවිත තොරතුරු යැවීමට ඉඩ දෙන්න: අහඹු යෙදුම් හැඳුනුම්පතක් (app ID), යෙදුමේ අනුවාදය, දුරකථන ආකෘතිය, Android අනුවාදය, ඔබේ දුරකථන සැකසුම්වල ඇති රට සහ භාෂාව, ඔබ යෙදුම ස්ථාපනය කළ දිනය, ඔබ යෙදුම විවෘත කළ වාර ගණන, සහ අවසාන තිරය හෝ දෝෂ කේතය. ගැටලු සොයා විසඳීමටත්, කුමන විශේෂාංග භාවිත වේදැයි බැලීමටත් අපි මෙය භාවිත කරමු. මෙයට ඔබේ සටහන්, පටිගත කිරීම්, ගොනු හෝ සබැඳි කිසිවිටෙක ඇතුළත් නොවේ. ගැටලුවක් ගැන අපි ඔබෙන් ප්‍රශ්නයක් ඇසුවහොත්, ඔබේ පිළිතුර සහ ඔබ ටයිප් කරන විකල්ප සටහන එම අහඹු හැඳුනුම්පතටම සමඟ යැවෙනු ඇත. ඔබට ඕනෑම වේලාවක මෙනුවේ නිර්නාමික භාවිත දත්ත යටතේ මෙය ක්‍රියාවිරහිත කළ හැකිය.</string>
+    <string name="lifecycle_consent_allow">ඉඩ දෙන්න</string>
+    <string name="lifecycle_consent_decline">එපා, ස්තූතියි</string>
+    <string name="lifecycle_consent_turn_off">ක්‍රියා විරහිත කරන්න</string>
+    <string name="feedback_prompt_send">යවන්න</string>
+    <string name="feedback_prompt_not_now">දැන් නොවේ</string>
+    <string name="feedback_prompt_never">නැවත අසන්න එපා</string>
+    <string name="feedback_prompt_note_hint">තවත් යමක් තිබේද? (විකල්ප, පුද්ගලික තොරතුරු නොමැතිව)</string>
+    <string name="fb_q_youtube">ඒ වීඩියෝව සටහනක් බවට පත් වුණේ නැත. මොකද වුණේ?</string>
+    <string name="fb_q_upload">ඔබේ උඩුගත කිරීම සාර්ථක වුණේ නැත. මොකද වුණේ?</string>
+    <string name="fb_q_generation">එය සාර්ථක වුණේ නැත. මොකද වුණේ?</string>
+    <string name="fb_q_return">නැවත සාදරයෙන් පිළිගනිමු. ඔබව දුරස් කළේ කුමක්ද?</string>
+    <string name="fb_opt_no_result">කිසිවක් ලැබුණේ නැත</string>
+    <string name="fb_opt_error_message">මට දෝෂ පණිවිඩයක් පෙනුණා</string>
+    <string name="fb_opt_too_slow">එය ඉතා මන්දගාමී විය</string>
+    <string name="fb_opt_unsupported">මගේ ගොනුව හෝ වීඩියෝව සහාය නොදක්වයි</string>
+    <string name="fb_opt_other">වෙනත් දෙයක්</string>
+    <string name="fb_opt_was_broken">එය හොඳින් ක්‍රියා කළේ නැත</string>
+    <string name="fb_opt_forgot">මට අමතක වුණා</string>
+    <string name="fb_opt_other_app">මම වෙනත් යෙදුමක් භාවිත කළා</string>
+    <string name="fb_opt_busy">මම හුදෙක් කාර්යබහුල වුණා</string>
 </resources>

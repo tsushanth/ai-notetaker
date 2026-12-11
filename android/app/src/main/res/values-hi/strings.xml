@@ -349,4 +349,29 @@
     <string name="front_door_other_ways">या इससे शुरू करें</string>
     <string name="front_door_no_link_on_clipboard">पहले YouTube लिंक कॉपी करें (शेयर करें, फिर लिंक कॉपी करें)।</string>
     <string name="youtube_share_not_a_link">यह YouTube वीडियो का लिंक नहीं है. YouTube ऐप्लिकेशन से कोई वीडियो शेयर करें.</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">गुमनाम उपयोग डेटा</string>
+    <string name="lifecycle_consent_title">समस्याएँ ठीक करने में हमारी मदद करें?</string>
+    <string name="lifecycle_consent_body">ScribeAI को लगभग दिन में एक बार हमारे अपने सर्वर पर गुमनाम उपयोग जानकारी भेजने की अनुमति दें: एक यादृच्छिक ऐप आईडी, ऐप का संस्करण, फ़ोन का मॉडल, Android संस्करण, आपके फ़ोन की सेटिंग से देश और भाषा, ऐप इंस्टॉल करने का दिन, आपने ऐप कितनी बार खोला, और आख़िरी स्क्रीन या एरर कोड। हम इसका उपयोग समस्याओं को ढूँढकर ठीक करने और यह देखने के लिए करते हैं कि कौन-सी सुविधाओं का उपयोग होता है। इसमें आपके नोट्स, रिकॉर्डिंग, फ़ाइलें या लिंक कभी शामिल नहीं होते। यदि हम किसी समस्या के बारे में आपसे कोई प्रश्न पूछते हैं, तो आपका उत्तर और आपके द्वारा लिखा गया वैकल्पिक नोट उसी यादृच्छिक आईडी के साथ भेजे जाते हैं। आप किसी भी समय मेनू में गुमनाम उपयोग डेटा में जाकर इसे बंद कर सकते हैं।</string>
+    <string name="lifecycle_consent_allow">अनुमति दें</string>
+    <string name="lifecycle_consent_decline">नहीं, धन्यवाद</string>
+    <string name="lifecycle_consent_turn_off">बंद करें</string>
+    <string name="feedback_prompt_send">भेजें</string>
+    <string name="feedback_prompt_not_now">अभी नहीं</string>
+    <string name="feedback_prompt_never">दोबारा न पूछें</string>
+    <string name="feedback_prompt_note_hint">कुछ और? (वैकल्पिक, कोई निजी जानकारी न लिखें)</string>
+    <string name="fb_q_youtube">वह वीडियो नोट नहीं बन पाया। क्या हुआ?</string>
+    <string name="fb_q_upload">आपका अपलोड नहीं हो पाया। क्या हुआ?</string>
+    <string name="fb_q_generation">यह काम नहीं किया। क्या हुआ?</string>
+    <string name="fb_q_return">वापसी पर स्वागत है। आप क्यों दूर रहे?</string>
+    <string name="fb_opt_no_result">कुछ भी नतीजा नहीं आया</string>
+    <string name="fb_opt_error_message">मुझे एरर संदेश दिखा</string>
+    <string name="fb_opt_too_slow">यह बहुत धीमा था</string>
+    <string name="fb_opt_unsupported">मेरी फ़ाइल या वीडियो समर्थित नहीं थी</string>
+    <string name="fb_opt_other">कुछ और</string>
+    <string name="fb_opt_was_broken">यह ठीक से काम नहीं कर रहा था</string>
+    <string name="fb_opt_forgot">मैं इसे भूल गया</string>
+    <string name="fb_opt_other_app">मैंने दूसरे ऐप का उपयोग किया</string>
+    <string name="fb_opt_busy">मैं बस व्यस्त था</string>
 </resources>

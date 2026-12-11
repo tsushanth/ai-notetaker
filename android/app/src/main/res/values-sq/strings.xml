@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">Fillimisht kopjoni një lidhje YouTube (Share, pastaj Copy link).</string>
     <string name="youtube_share_not_a_link">Kjo nuk është lidhje videoje në YouTube. Ndani një video nga aplikacioni YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Të dhëna anonime përdorimi</string>
+    <string name="lifecycle_consent_title">Na ndihmoni të rregullojmë problemet?</string>
+    <string name="lifecycle_consent_body">Lejoni ScribeAI të dërgojë informacione anonime përdorimi në serverin tonë, afërsisht një herë në ditë: një ID të rastësishme të aplikacionit, versionin e aplikacionit, modelin e telefonit, versionin e Android, shtetin dhe gjuhën nga cilësimet e telefonit tuaj, ditën kur e keni instaluar aplikacionin, sa herë e keni hapur aplikacionin, si dhe ekranin e fundit ose kodin e gabimit. Ne e përdorim për të gjetur dhe rregulluar problemet dhe për të parë se cilat funksione përdoren. Nuk përfshin kurrë shënimet, regjistrimet, skedarët ose lidhjet tuaja. Nëse ju bëjmë një pyetje në lidhje me një problem, përgjigjja juaj dhe shënimi opsional që shkruani dërgohen me të njëjtën ID të rastësishme. Mund ta çaktivizoni këtë në çdo kohë te menyja, nën Të dhëna anonime përdorimi.</string>
+    <string name="lifecycle_consent_allow">Lejo</string>
+    <string name="lifecycle_consent_decline">Jo, faleminderit</string>
+    <string name="lifecycle_consent_turn_off">Çaktivizo</string>
+    <string name="feedback_prompt_send">Dërgo</string>
+    <string name="feedback_prompt_not_now">Jo tani</string>
+    <string name="feedback_prompt_never">Mos pyet përsëri</string>
+    <string name="feedback_prompt_note_hint">Diçka tjetër? (opsionale, pa të dhëna personale)</string>
+    <string name="fb_q_youtube">Ai video nuk u shndërrua në shënim. Çfarë ndodhi?</string>
+    <string name="fb_q_upload">Ngarkimi juaj nuk funksionoi. Çfarë ndodhi?</string>
+    <string name="fb_q_generation">Kjo nuk funksionoi. Çfarë ndodhi?</string>
+    <string name="fb_q_return">Mirë se u ktheve. Çfarë të mbajti larg?</string>
+    <string name="fb_opt_no_result">Nuk u kthye asgjë</string>
+    <string name="fb_opt_error_message">Pashë një mesazh gabimi</string>
+    <string name="fb_opt_too_slow">Ishte shumë e ngadaltë</string>
+    <string name="fb_opt_unsupported">Skedari ose videoja ime nuk mbështetej</string>
+    <string name="fb_opt_other">Diçka tjetër</string>
+    <string name="fb_opt_was_broken">Nuk funksiononte mirë</string>
+    <string name="fb_opt_forgot">E harrova</string>
+    <string name="fb_opt_other_app">Përdora një aplikacion tjetër</string>
+    <string name="fb_opt_busy">Isha thjesht i zënë</string>
 </resources>

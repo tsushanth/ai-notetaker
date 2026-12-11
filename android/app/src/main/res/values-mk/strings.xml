@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">Прво копирајте YouTube линк (Сподели, па Копирај линк).</string>
     <string name="youtube_share_not_a_link">Ова не е линк до YouTube видео. Споделете видео од апликацијата YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Анонимни податоци за користење</string>
+    <string name="lifecycle_consent_title">Ќе ни помогнете да ги поправиме проблемите?</string>
+    <string name="lifecycle_consent_body">Дозволете ScribeAI да испраќа анонимни информации за користењето до наш сопствен сервер приближно еднаш дневно: случаен ID на апликацијата, верзија на апликацијата, модел на телефонот, верзија на Android, држава и јазик од поставките на вашиот телефон, денот кога сте ја инсталирале апликацијата, колку пати сте ја отвориле апликацијата и последниот екран или код на грешка. Ги користиме за да откриваме и поправаме проблеми и за да видиме кои функции се користат. Овие информации никогаш не ги вклучуваат вашите белешки, снимки, датотеки или врски. Ако ви поставиме прашање за некој проблем, вашиот одговор и изборната белешка што ќе ја напишете се испраќаат со истиот случаен ID. Можете да го исклучите ова во секое време во менито, под Анонимни податоци за користење.</string>
+    <string name="lifecycle_consent_allow">Дозволи</string>
+    <string name="lifecycle_consent_decline">Не, фала</string>
+    <string name="lifecycle_consent_turn_off">Исклучи</string>
+    <string name="feedback_prompt_send">Испрати</string>
+    <string name="feedback_prompt_not_now">Не сега</string>
+    <string name="feedback_prompt_never">Не прашувај повторно</string>
+    <string name="feedback_prompt_note_hint">Нешто друго? (по избор, без лични податоци)</string>
+    <string name="fb_q_youtube">Тоа видео не се претвори во белешка. Што се случи?</string>
+    <string name="fb_q_upload">Вашето поставување не успеа. Што се случи?</string>
+    <string name="fb_q_generation">Тоа не успеа. Што се случи?</string>
+    <string name="fb_q_return">Добре дојдовте назад. Што ве задржа настрана?</string>
+    <string name="fb_opt_no_result">Не се појави ништо</string>
+    <string name="fb_opt_error_message">Видов порака за грешка</string>
+    <string name="fb_opt_too_slow">Беше премногу бавно</string>
+    <string name="fb_opt_unsupported">Мојата датотека или видео не се поддржани</string>
+    <string name="fb_opt_other">Нешто друго</string>
+    <string name="fb_opt_was_broken">Не работеше добро</string>
+    <string name="fb_opt_forgot">Заборавив на неа</string>
+    <string name="fb_opt_other_app">Користев друга апликација</string>
+    <string name="fb_opt_busy">Бев едноставно зафатен</string>
 </resources>

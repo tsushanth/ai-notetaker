@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">ਪਹਿਲਾਂ ਇੱਕ YouTube ਲਿੰਕ ਕਾਪੀ ਕਰੋ (ਸਾਂਝਾ ਕਰੋ, ਫਿਰ ਲਿੰਕ ਕਾਪੀ ਕਰੋ)।</string>
     <string name="youtube_share_not_a_link">ਇਹ YouTube ਵੀਡੀਓ ਲਿੰਕ ਨਹੀਂ ਹੈ। YouTube ਐਪ ਤੋਂ ਕੋਈ ਵੀਡੀਓ ਸਾਂਝਾ ਕਰੋ।</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">ਗੁਮਨਾਮ ਵਰਤੋਂ ਡਾਟਾ</string>
+    <string name="lifecycle_consent_title">ਸਮੱਸਿਆਵਾਂ ਠੀਕ ਕਰਨ ਵਿੱਚ ਸਾਡੀ ਮਦਦ ਕਰੋਗੇ?</string>
+    <string name="lifecycle_consent_body">ScribeAI ਨੂੰ ਲਗਭਗ ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ ਸਾਡੇ ਆਪਣੇ ਸਰਵਰ ਨੂੰ ਗੁਮਨਾਮ ਵਰਤੋਂ ਜਾਣਕਾਰੀ ਭੇਜਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ: ਇੱਕ ਬੇਤਰਤੀਬਾ ਐਪ ਆਈਡੀ, ਐਪ ਦਾ ਵਰਜ਼ਨ, ਫ਼ੋਨ ਦਾ ਮਾਡਲ, ਐਂਡਰਾਇਡ ਵਰਜ਼ਨ, ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਦੇਸ਼ ਅਤੇ ਭਾਸ਼ਾ, ਜਿਸ ਦਿਨ ਤੁਸੀਂ ਐਪ ਇੰਸਟਾਲ ਕੀਤੀ ਸੀ, ਤੁਸੀਂ ਐਪ ਨੂੰ ਕਿੰਨੀ ਵਾਰ ਖੋਲ੍ਹਿਆ, ਅਤੇ ਆਖ਼ਰੀ ਸਕ੍ਰੀਨ ਜਾਂ ਗਲਤੀ ਕੋਡ। ਅਸੀਂ ਇਸਨੂੰ ਸਮੱਸਿਆਵਾਂ ਲੱਭਣ ਅਤੇ ਠੀਕ ਕਰਨ ਲਈ ਅਤੇ ਇਹ ਦੇਖਣ ਲਈ ਵਰਤਦੇ ਹਾਂ ਕਿ ਕਿਹੜੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਇਸ ਵਿੱਚ ਤੁਹਾਡੇ ਨੋਟਸ, ਰਿਕਾਰਡਿੰਗਾਂ, ਫ਼ਾਈਲਾਂ ਜਾਂ ਲਿੰਕ ਕਦੇ ਵੀ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੇ। ਜੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਕਿਸੇ ਸਮੱਸਿਆ ਬਾਰੇ ਕੋਈ ਸਵਾਲ ਪੁੱਛਦੇ ਹਾਂ, ਤਾਂ ਤੁਹਾਡਾ ਜਵਾਬ ਅਤੇ ਤੁਹਾਡੇ ਵੱਲੋਂ ਲਿਖਿਆ ਵਿਕਲਪਿਕ ਨੋਟ ਉਸੇ ਬੇਤਰਤੀਬੇ ਆਈਡੀ ਨਾਲ ਭੇਜੇ ਜਾਂਦੇ ਹਨ। ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਮੀਨੂ ਵਿੱਚ ਗੁਮਨਾਮ ਵਰਤੋਂ ਡਾਟਾ ਹੇਠਾਂ ਜਾ ਕੇ ਇਸਨੂੰ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="lifecycle_consent_allow">ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="lifecycle_consent_decline">ਨਹੀਂ, ਧੰਨਵਾਦ</string>
+    <string name="lifecycle_consent_turn_off">ਬੰਦ ਕਰੋ</string>
+    <string name="feedback_prompt_send">ਭੇਜੋ</string>
+    <string name="feedback_prompt_not_now">ਹੁਣ ਨਹੀਂ</string>
+    <string name="feedback_prompt_never">ਦੁਬਾਰਾ ਨਾ ਪੁੱਛੋ</string>
+    <string name="feedback_prompt_note_hint">ਹੋਰ ਕੁਝ? (ਵਿਕਲਪਿਕ, ਕੋਈ ਨਿੱਜੀ ਵੇਰਵਾ ਨਾ ਲਿਖੋ)</string>
+    <string name="fb_q_youtube">ਉਹ ਵੀਡੀਓ ਨੋਟ ਨਹੀਂ ਬਣਿਆ। ਕੀ ਹੋਇਆ?</string>
+    <string name="fb_q_upload">ਤੁਹਾਡੀ ਅੱਪਲੋਡ ਕੰਮ ਨਹੀਂ ਕੀਤੀ। ਕੀ ਹੋਇਆ?</string>
+    <string name="fb_q_generation">ਇਹ ਕੰਮ ਨਹੀਂ ਕੀਤਾ। ਕੀ ਹੋਇਆ?</string>
+    <string name="fb_q_return">ਸੁਆਗਤ ਹੈ। ਤੁਸੀਂ ਕਿਉਂ ਦੂਰ ਰਹੇ?</string>
+    <string name="fb_opt_no_result">ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਆਇਆ</string>
+    <string name="fb_opt_error_message">ਮੈਨੂੰ ਗਲਤੀ ਸੁਨੇਹਾ ਦਿਸਿਆ</string>
+    <string name="fb_opt_too_slow">ਇਹ ਬਹੁਤ ਹੌਲੀ ਸੀ</string>
+    <string name="fb_opt_unsupported">ਮੇਰੀ ਫ਼ਾਈਲ ਜਾਂ ਵੀਡੀਓ ਸਮਰਥਿਤ ਨਹੀਂ ਸੀ</string>
+    <string name="fb_opt_other">ਕੁਝ ਹੋਰ</string>
+    <string name="fb_opt_was_broken">ਇਹ ਠੀਕ ਤਰ੍ਹਾਂ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੀ ਸੀ</string>
+    <string name="fb_opt_forgot">ਮੈਂ ਇਸਨੂੰ ਭੁੱਲ ਗਿਆ</string>
+    <string name="fb_opt_other_app">ਮੈਂ ਹੋਰ ਐਪ ਵਰਤੀ</string>
+    <string name="fb_opt_busy">ਮੈਂ ਬਸ ਰੁੱਝਿਆ ਹੋਇਆ ਸੀ</string>
 </resources>

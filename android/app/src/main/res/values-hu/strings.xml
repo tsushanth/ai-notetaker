@@ -289,4 +289,29 @@
     <string name="front_door_other_ways">Vagy kezdj ezzel</string>
     <string name="front_door_no_link_on_clipboard">Először másolj ki egy YouTube-linket (Megosztás, majd Link másolása).</string>
     <string name="youtube_share_not_a_link">Ez nem YouTube-videólink. Oszd meg a videót a YouTube alkalmazásból.</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Névtelen használati adatok</string>
+    <string name="lifecycle_consent_title">Segít a hibák javításában?</string>
+    <string name="lifecycle_consent_body">Engedélyezi, hogy a ScribeAI naponta körülbelül egyszer névtelen használati adatokat küldjön saját szerverünkre? Ezek a következők: egy véletlenszerű alkalmazásazonosító, az alkalmazás verziója, a telefon típusa, az Android verziója, a telefon beállításai szerinti ország és nyelv, az alkalmazás telepítésének napja, az alkalmazás megnyitásainak száma, valamint az utolsó képernyő vagy hibakód. Ezeket a hibák megtalálására és javítására, illetve annak megállapítására használjuk, hogy mely funkciókat használják. Soha nem tartalmazza a jegyzeteit, felvételeit, fájljait vagy hivatkozásait. Ha egy problémával kapcsolatban kérdést teszünk fel Önnek, a válaszát és az Ön által beírt választható megjegyzést ugyanazzal a véletlenszerű azonosítóval együtt küldjük el. Ezt bármikor kikapcsolhatja a menüben, a Névtelen használati adatok pontnál.</string>
+    <string name="lifecycle_consent_allow">Engedélyezem</string>
+    <string name="lifecycle_consent_decline">Köszönöm, nem</string>
+    <string name="lifecycle_consent_turn_off">Kikapcsolás</string>
+    <string name="feedback_prompt_send">Küldés</string>
+    <string name="feedback_prompt_not_now">Most nem</string>
+    <string name="feedback_prompt_never">Ne kérdezzen újra</string>
+    <string name="feedback_prompt_note_hint">Van még valami? (nem kötelező, személyes adatok nélkül)</string>
+    <string name="fb_q_youtube">Ebből a videóból nem lett jegyzet. Mi történt?</string>
+    <string name="fb_q_upload">A feltöltés nem sikerült. Mi történt?</string>
+    <string name="fb_q_generation">Ez nem sikerült. Mi történt?</string>
+    <string name="fb_q_return">Üdv újra itt! Mi tartotta távol?</string>
+    <string name="fb_opt_no_result">Nem érkezett eredmény</string>
+    <string name="fb_opt_error_message">Hibaüzenetet láttam</string>
+    <string name="fb_opt_too_slow">Túl lassú volt</string>
+    <string name="fb_opt_unsupported">A fájlom vagy videóm nem volt támogatott</string>
+    <string name="fb_opt_other">Valami más</string>
+    <string name="fb_opt_was_broken">Nem működött jól</string>
+    <string name="fb_opt_forgot">Elfelejtettem</string>
+    <string name="fb_opt_other_app">Másik alkalmazást használtam</string>
+    <string name="fb_opt_busy">Csak elfoglalt voltam</string>
 </resources>

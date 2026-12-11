@@ -289,4 +289,29 @@
     <string name="front_door_other_ways">Ή ξεκινήστε με</string>
     <string name="front_door_no_link_on_clipboard">Αντιγράψτε πρώτα έναν σύνδεσμο YouTube (Κοινοποίηση, μετά Αντιγραφή συνδέσμου).</string>
     <string name="youtube_share_not_a_link">Αυτός δεν είναι σύνδεσμος βίντεο YouTube. Κοινοποιήστε ένα βίντεο από την εφαρμογή YouTube.</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Ανώνυμα δεδομένα χρήσης</string>
+    <string name="lifecycle_consent_title">Θέλετε να μας βοηθήσετε να διορθώνουμε προβλήματα;</string>
+    <string name="lifecycle_consent_body">Επιτρέψτε στο ScribeAI να στέλνει ανώνυμες πληροφορίες χρήσης στον δικό μας διακομιστή περίπου μία φορά την ημέρα: ένα τυχαίο αναγνωριστικό εφαρμογής, την έκδοση της εφαρμογής, το μοντέλο του τηλεφώνου, την έκδοση του Android, τη χώρα και τη γλώσσα από τις ρυθμίσεις του τηλεφώνου σας, την ημέρα που εγκαταστήσατε την εφαρμογή, πόσες φορές ανοίξατε την εφαρμογή, καθώς και την τελευταία οθόνη ή τον τελευταίο κωδικό σφάλματος. Τις χρησιμοποιούμε για να εντοπίζουμε και να διορθώνουμε προβλήματα και για να βλέπουμε ποιες λειτουργίες χρησιμοποιούνται. Δεν περιλαμβάνουν ποτέ τις σημειώσεις, τις εγγραφές, τα αρχεία ή τους συνδέσμους σας. Εάν σας κάνουμε μια ερώτηση σχετικά με ένα πρόβλημα, η απάντησή σας και η προαιρετική σημείωση που πληκτρολογείτε αποστέλλονται με το ίδιο τυχαίο αναγνωριστικό. Μπορείτε να το απενεργοποιήσετε οποιαδήποτε στιγμή από το μενού, στην επιλογή Ανώνυμα δεδομένα χρήσης.</string>
+    <string name="lifecycle_consent_allow">Να επιτρέπεται</string>
+    <string name="lifecycle_consent_decline">Όχι, ευχαριστώ</string>
+    <string name="lifecycle_consent_turn_off">Απενεργοποίηση</string>
+    <string name="feedback_prompt_send">Αποστολή</string>
+    <string name="feedback_prompt_not_now">Όχι τώρα</string>
+    <string name="feedback_prompt_never">Να μην ερωτηθώ ξανά</string>
+    <string name="feedback_prompt_note_hint">Κάτι άλλο; (προαιρετικό, χωρίς προσωπικά στοιχεία)</string>
+    <string name="fb_q_youtube">Το βίντεο δεν έγινε σημείωση. Τι συνέβη;</string>
+    <string name="fb_q_upload">Η μεταφόρτωση δεν λειτούργησε. Τι συνέβη;</string>
+    <string name="fb_q_generation">Δεν λειτούργησε. Τι συνέβη;</string>
+    <string name="fb_q_return">Καλώς ήρθατε ξανά. Τι σας κράτησε μακριά;</string>
+    <string name="fb_opt_no_result">Δεν προέκυψε αποτέλεσμα</string>
+    <string name="fb_opt_error_message">Είδα ένα μήνυμα σφάλματος</string>
+    <string name="fb_opt_too_slow">Ήταν πολύ αργό</string>
+    <string name="fb_opt_unsupported">Το αρχείο ή το βίντεό μου δεν υποστηρίχθηκε</string>
+    <string name="fb_opt_other">Κάτι άλλο</string>
+    <string name="fb_opt_was_broken">Δεν λειτουργούσε καλά</string>
+    <string name="fb_opt_forgot">Το ξέχασα</string>
+    <string name="fb_opt_other_app">Χρησιμοποίησα άλλη εφαρμογή</string>
+    <string name="fb_opt_busy">Απλώς ήμουν απασχολημένος/η</string>
 </resources>

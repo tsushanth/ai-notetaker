@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">Алдымен YouTube сілтемесін көшіріңіз (Бөлісу, содан кейін Сілтемені көшіру).</string>
     <string name="youtube_share_not_a_link">Бұл YouTube бейне сілтемесі емес. YouTube қолданбасынан бейнені бөлісіңіз.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Анонимді пайдалану деректері</string>
+    <string name="lifecycle_consent_title">Мәселелерді түзетуге көмектесесіз бе?</string>
+    <string name="lifecycle_consent_body">ScribeAI қолданбасына шамамен тәулігіне бір рет біздің өз серверімізге анонимді пайдалану ақпаратын жіберуге рұқсат беріңіз: кездейсоқ қолданба идентификаторы, қолданба нұсқасы, телефон моделі, Android нұсқасы, телефон параметрлеріндегі ел мен тіл, қолданбаны орнатқан күн, қолданбаны неше рет ашқаныңыз және соңғы экран немесе қате коды. Біз мұны ақаулықтарды табу және түзету үшін, сондай-ақ қандай функциялардың пайдаланылатынын көру үшін қолданамыз. Оған ешқашан жазбаларыңыз, жазып алынған дыбыстарыңыз, файлдарыңыз немесе сілтемелеріңіз кірмейді. Егер біз ақаулық туралы сұрақ қойсақ, сіздің жауабыңыз және өзіңіз жазған қосымша ескертпе сол кездейсоқ идентификатормен бірге жіберіледі. Мұны кез келген уақытта мәзірдегі «Анонимді пайдалану деректері» бөлімінен өшіруге болады.</string>
+    <string name="lifecycle_consent_allow">Рұқсат ету</string>
+    <string name="lifecycle_consent_decline">Жоқ, рақмет</string>
+    <string name="lifecycle_consent_turn_off">Өшіру</string>
+    <string name="feedback_prompt_send">Жіберу</string>
+    <string name="feedback_prompt_not_now">Қазір емес</string>
+    <string name="feedback_prompt_never">Қайта сұрамау</string>
+    <string name="feedback_prompt_note_hint">Тағы бірдеңе бар ма? (міндетті емес, жеке деректерсіз)</string>
+    <string name="fb_q_youtube">Бұл бейне жазбаға айналмады. Не болды?</string>
+    <string name="fb_q_upload">Жүктеп салу орындалмады. Не болды?</string>
+    <string name="fb_q_generation">Бұл жұмыс істемеді. Не болды?</string>
+    <string name="fb_q_return">Қош келдіңіз. Неге бұрын келмедіңіз?</string>
+    <string name="fb_opt_no_result">Ешқандай нәтиже келмеді</string>
+    <string name="fb_opt_error_message">Қате туралы хабар көрдім</string>
+    <string name="fb_opt_too_slow">Тым баяу болды</string>
+    <string name="fb_opt_unsupported">Файлым немесе бейнем қолдау таппады</string>
+    <string name="fb_opt_other">Басқа себеп</string>
+    <string name="fb_opt_was_broken">Жақсы жұмыс істемеді</string>
+    <string name="fb_opt_forgot">Ұмытып кеттім</string>
+    <string name="fb_opt_other_app">Басқа қолданбаны пайдаландым</string>
+    <string name="fb_opt_busy">Жай ғана бос болмадым</string>
 </resources>

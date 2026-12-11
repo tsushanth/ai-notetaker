@@ -289,4 +289,29 @@
     <string name="front_door_other_ways">Sau începe cu</string>
     <string name="front_door_no_link_on_clipboard">Copiază mai întâi un link YouTube (Distribuie, apoi Copiază linkul).</string>
     <string name="youtube_share_not_a_link">Acesta nu este un link către un videoclip YouTube. Distribuie un videoclip din aplicația YouTube.</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Date de utilizare anonime</string>
+    <string name="lifecycle_consent_title">Ne ajutați să remediem problemele?</string>
+    <string name="lifecycle_consent_body">Permiteți aplicației ScribeAI să trimită aproximativ o dată pe zi informații anonime despre utilizare către propriul nostru server: un ID aleatoriu al aplicației, versiunea aplicației, modelul telefonului, versiunea Android, țara și limba din setările telefonului, ziua în care ați instalat aplicația, de câte ori ați deschis aplicația și ultimul ecran sau cod de eroare. Le folosim pentru a găsi și remedia problemele și pentru a vedea ce funcții sunt utilizate. Acestea nu includ niciodată notițele, înregistrările, fișierele sau linkurile dvs. Dacă vă adresăm o întrebare despre o problemă, răspunsul dvs. și nota opțională pe care o scrieți sunt trimise împreună cu același ID aleatoriu. Puteți dezactiva această opțiune oricând din meniu, la Date de utilizare anonime.</string>
+    <string name="lifecycle_consent_allow">Permite</string>
+    <string name="lifecycle_consent_decline">Nu, mulțumesc</string>
+    <string name="lifecycle_consent_turn_off">Dezactivează</string>
+    <string name="feedback_prompt_send">Trimite</string>
+    <string name="feedback_prompt_not_now">Nu acum</string>
+    <string name="feedback_prompt_never">Nu mai întreba</string>
+    <string name="feedback_prompt_note_hint">Altceva? (opțional, fără date personale)</string>
+    <string name="fb_q_youtube">Videoclipul nu a devenit o notiță. Ce s-a întâmplat?</string>
+    <string name="fb_q_upload">Încărcarea nu a funcționat. Ce s-a întâmplat?</string>
+    <string name="fb_q_generation">Nu a funcționat. Ce s-a întâmplat?</string>
+    <string name="fb_q_return">Bine ați revenit. Ce v-a ținut departe?</string>
+    <string name="fb_opt_no_result">Nu am primit niciun rezultat</string>
+    <string name="fb_opt_error_message">Am văzut un mesaj de eroare</string>
+    <string name="fb_opt_too_slow">A fost prea lent</string>
+    <string name="fb_opt_unsupported">Fișierul sau videoclipul meu nu a fost acceptat</string>
+    <string name="fb_opt_other">Altceva</string>
+    <string name="fb_opt_was_broken">Nu funcționa bine</string>
+    <string name="fb_opt_forgot">Am uitat de aplicație</string>
+    <string name="fb_opt_other_app">Am folosit altă aplicație</string>
+    <string name="fb_opt_busy">Am fost pur și simplu ocupat</string>
 </resources>

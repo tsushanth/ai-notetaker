@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">መጀመሪያ የYouTube አገናኝ ይቅዱ (አጋራ፣ ከዚያ አገናኝ ቅዳ)።</string>
     <string name="youtube_share_not_a_link">ይህ የYouTube ቪዲዮ አገናኝ አይደለም። ከYouTube መተግበሪያ ቪዲዮ ያጋሩ።</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">ማንነት የማይታወቅ የአጠቃቀም ውሂብ</string>
+    <string name="lifecycle_consent_title">ችግሮችን እንድናስተካክል ይረዱን?</string>
+    <string name="lifecycle_consent_body">ScribeAI በቀን አንድ ጊዜ ገደማ ማንነታቸው የማይታወቅ የአጠቃቀም መረጃዎችን ወደ የራሳችን አገልጋይ እንዲልክ ይፍቀዱለት፦ በዘፈቀደ የተፈጠረ የመተግበሪያ መታወቂያ፣ የመተግበሪያ ሥሪት፣ የስልክ ሞዴል፣ የAndroid ሥሪት፣ ከስልክዎ ቅንብሮች የተወሰደ አገርና ቋንቋ፣ መተግበሪያውን የጫኑበት ቀን፣ መተግበሪያውን የከፈቱባቸው ጊዜያት ብዛት፣ እና የመጨረሻው ማያ ገጽ ወይም የስህተት ኮድ። ይህንን የምንጠቀመው ችግሮችን ለማግኘትና ለማስተካከል እንዲሁም የትኞቹ ባህሪያት ጥቅም ላይ እንደሚውሉ ለማወቅ ነው። ማስታወሻዎችዎን፣ ቅጂዎችዎን፣ ፋይሎችዎን ወይም አገናኞችዎን ፈጽሞ አያካትትም። ስለ አንድ ችግር ጥያቄ ብንጠይቅዎ፣ መልስዎና እርስዎ የሚጽፉት አማራጭ ማስታወሻ በዚያው በዘፈቀደ በተፈጠረ መታወቂያ ይላካሉ። ይህንን በማንኛውም ጊዜ በምናሌው ውስጥ ማንነት የማይታወቅ የአጠቃቀም ውሂብ ስር ማጥፋት ይችላሉ።</string>
+    <string name="lifecycle_consent_allow">ፍቀድ</string>
+    <string name="lifecycle_consent_decline">አይሆንም፣ አመሰግናለሁ</string>
+    <string name="lifecycle_consent_turn_off">አጥፋ</string>
+    <string name="feedback_prompt_send">ላክ</string>
+    <string name="feedback_prompt_not_now">አሁን አይሆንም</string>
+    <string name="feedback_prompt_never">ዳግም አትጠይቅ</string>
+    <string name="feedback_prompt_note_hint">ሌላ የሚጨምሩት አለ? (አማራጭ፣ የግል መረጃ አይጻፍ)</string>
+    <string name="fb_q_youtube">ያ ቪዲዮ ወደ ማስታወሻ አልተቀየረም። ምን ተከሰተ?</string>
+    <string name="fb_q_upload">ጭነትዎ አልሰራም። ምን ተከሰተ?</string>
+    <string name="fb_q_generation">ያ አልሰራም። ምን ተከሰተ?</string>
+    <string name="fb_q_return">እንኳን ደህና መጡ። ምን አራቀዎት?</string>
+    <string name="fb_opt_no_result">ምንም ውጤት አልመጣም</string>
+    <string name="fb_opt_error_message">የስህተት መልዕክት አየሁ</string>
+    <string name="fb_opt_too_slow">በጣም ዘገምተኛ ነበር</string>
+    <string name="fb_opt_unsupported">ፋይሌ ወይም ቪዲዮዬ አልተደገፈም</string>
+    <string name="fb_opt_other">ሌላ ነገር</string>
+    <string name="fb_opt_was_broken">በደንብ አልሰራም ነበር</string>
+    <string name="fb_opt_forgot">ረስቼው ነበር</string>
+    <string name="fb_opt_other_app">ሌላ መተግበሪያ ተጠቀምኩ</string>
+    <string name="fb_opt_busy">ስራ በዝቶብኝ ነበር</string>
 </resources>

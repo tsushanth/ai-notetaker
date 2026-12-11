@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">ಮೊದಲು YouTube ಲಿಂಕ್ ನಕಲಿಸಿ (ಶೇರ್, ನಂತರ ಲಿಂಕ್ ನಕಲಿಸಿ).</string>
     <string name="youtube_share_not_a_link">ಅದು YouTube ವೀಡಿಯೊ ಲಿಂಕ್ ಅಲ್ಲ. YouTube ಆ್ಯಪ್‌ನಿಂದ ವೀಡಿಯೊವನ್ನು ಶೇರ್ ಮಾಡಿ.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">ಅನಾಮಧೇಯ ಬಳಕೆಯ ಡೇಟಾ</string>
+    <string name="lifecycle_consent_title">ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಲು ಸಹಾಯ ಮಾಡುವಿರಾ?</string>
+    <string name="lifecycle_consent_body">ScribeAI ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ನಮ್ಮದೇ ಸರ್ವರ್‌ಗೆ ಸುಮಾರು ದಿನಕ್ಕೊಮ್ಮೆ ಅನಾಮಧೇಯ ಬಳಕೆಯ ಮಾಹಿತಿಯನ್ನು ಕಳುಹಿಸಲು ಅನುಮತಿಸಿ: ಯಾದೃಚ್ಛಿಕ ಆ್ಯಪ್ ಐಡಿ, ಆ್ಯಪ್ ಆವೃತ್ತಿ, ಫೋನ್ ಮಾದರಿ, ಆಂಡ್ರಾಯ್ಡ್ ಆವೃತ್ತಿ, ನಿಮ್ಮ ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿರುವ ದೇಶ ಮತ್ತು ಭಾಷೆ, ನೀವು ಆ್ಯಪ್ ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ದಿನ, ನೀವು ಆ್ಯಪ್ ಅನ್ನು ಎಷ್ಟು ಬಾರಿ ತೆರೆದಿದ್ದೀರಿ ಎಂಬ ಸಂಖ್ಯೆ, ಮತ್ತು ಕೊನೆಯ ಸ್ಕ್ರೀನ್ ಅಥವಾ ದೋಷ ಕೋಡ್. ಸಮಸ್ಯೆಗಳನ್ನು ಕಂಡುಹಿಡಿದು ಸರಿಪಡಿಸಲು ಮತ್ತು ಯಾವ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ ಎಂಬುದನ್ನು ತಿಳಿಯಲು ನಾವು ಇದನ್ನು ಬಳಸುತ್ತೇವೆ. ಇದರಲ್ಲಿ ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು, ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು, ಫೈಲ್‌ಗಳು ಅಥವಾ ಲಿಂಕ್‌ಗಳು ಎಂದಿಗೂ ಒಳಗೊಂಡಿರುವುದಿಲ್ಲ. ಯಾವುದೇ ಸಮಸ್ಯೆಯ ಬಗ್ಗೆ ನಾವು ನಿಮಗೆ ಪ್ರಶ್ನೆಯೊಂದನ್ನು ಕೇಳಿದರೆ, ನಿಮ್ಮ ಉತ್ತರ ಮತ್ತು ನೀವು ಬೇಕಿದ್ದರೆ ಟೈಪ್ ಮಾಡುವ ಟಿಪ್ಪಣಿಯನ್ನು ಅದೇ ಯಾದೃಚ್ಛಿಕ ಐಡಿಯೊಂದಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ನೀವು ಇದನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಮೆನುವಿನಲ್ಲಿ ಅನಾಮಧೇಯ ಬಳಕೆಯ ಡೇಟಾ ಅಡಿಯಲ್ಲಿ ಆಫ್ ಮಾಡಬಹುದು.</string>
+    <string name="lifecycle_consent_allow">ಅನುಮತಿಸಿ</string>
+    <string name="lifecycle_consent_decline">ಬೇಡ, ಧನ್ಯವಾದಗಳು</string>
+    <string name="lifecycle_consent_turn_off">ಆಫ್ ಮಾಡಿ</string>
+    <string name="feedback_prompt_send">ಕಳುಹಿಸಿ</string>
+    <string name="feedback_prompt_not_now">ಈಗ ಬೇಡ</string>
+    <string name="feedback_prompt_never">ಮತ್ತೆ ಕೇಳಬೇಡಿ</string>
+    <string name="feedback_prompt_note_hint">ಇನ್ನೇನಾದರೂ ಇದೆಯೇ? (ಐಚ್ಛಿಕ, ವೈಯಕ್ತಿಕ ವಿವರಗಳು ಬೇಡ)</string>
+    <string name="fb_q_youtube">ಆ ವೀಡಿಯೊ ಟಿಪ್ಪಣಿಯಾಗಲಿಲ್ಲ. ಏನಾಯಿತು?</string>
+    <string name="fb_q_upload">ನಿಮ್ಮ ಅಪ್‌ಲೋಡ್ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ. ಏನಾಯಿತು?</string>
+    <string name="fb_q_generation">ಅದು ಕೆಲಸ ಮಾಡಲಿಲ್ಲ. ಏನಾಯಿತು?</string>
+    <string name="fb_q_return">ಮರಳಿ ಸ್ವಾಗತ. ನಿಮ್ಮನ್ನು ದೂರ ಇಟ್ಟಿದ್ದು ಏನು?</string>
+    <string name="fb_opt_no_result">ಯಾವುದೇ ಫಲಿತಾಂಶ ಬರಲಿಲ್ಲ</string>
+    <string name="fb_opt_error_message">ನನಗೆ ದೋಷ ಸಂದೇಶ ಕಾಣಿಸಿತು</string>
+    <string name="fb_opt_too_slow">ತುಂಬಾ ನಿಧಾನವಾಗಿತ್ತು</string>
+    <string name="fb_opt_unsupported">ನನ್ನ ಫೈಲ್ ಅಥವಾ ವೀಡಿಯೊಗೆ ಬೆಂಬಲವಿರಲಿಲ್ಲ</string>
+    <string name="fb_opt_other">ಬೇರೆ ಏನೋ</string>
+    <string name="fb_opt_was_broken">ಅದು ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿರಲಿಲ್ಲ</string>
+    <string name="fb_opt_forgot">ನಾನು ಅದನ್ನು ಮರೆತಿದ್ದೆ</string>
+    <string name="fb_opt_other_app">ನಾನು ಬೇರೆ ಆ್ಯಪ್ ಬಳಸಿದೆ</string>
+    <string name="fb_opt_busy">ನಾನು ಬ್ಯುಸಿಯಾಗಿದ್ದೆ</string>
 </resources>

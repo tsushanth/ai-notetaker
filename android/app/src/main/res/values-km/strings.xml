@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">សូមចម្លងតំណ YouTube ជាមុនសិន (ចែករំលែក រួចចម្លងតំណ)។</string>
     <string name="youtube_share_not_a_link">នោះមិនមែនជាតំណវីដេអូ YouTube ទេ។ សូមចែករំលែកវីដេអូពីកម្មវិធី YouTube។</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">ទិន្នន័យប្រើប្រាស់អនាមិក</string>
+    <string name="lifecycle_consent_title">ជួយយើងដោះស្រាយបញ្ហាឬទេ?</string>
+    <string name="lifecycle_consent_body">អនុញ្ញាតឱ្យ ScribeAI ផ្ញើព័ត៌មានប្រើប្រាស់អនាមិកទៅកាន់ម៉ាស៊ីនមេរបស់យើងផ្ទាល់ប្រហែលមួយដងក្នុងមួយថ្ងៃ ដែលរួមមាន៖ លេខសម្គាល់កម្មវិធីចៃដន្យ ជំនាន់កម្មវិធី ម៉ូដែលទូរសព្ទ ជំនាន់ Android ប្រទេស និងភាសាពីការកំណត់នៃទូរសព្ទរបស់អ្នក ថ្ងៃដែលអ្នកបានដំឡើងកម្មវិធី ចំនួនដងដែលអ្នកបានបើកកម្មវិធី និងអេក្រង់ចុងក្រោយ ឬកូដកំហុស។ យើងប្រើព័ត៌មាននេះដើម្បីស្វែងរក និងដោះស្រាយបញ្ហា ព្រមទាំងដើម្បីដឹងថាមុខងារណាខ្លះត្រូវបានប្រើប្រាស់។ ព័ត៌មាននេះមិនដែលរួមបញ្ចូលកំណត់ចំណាំ ការថតសំឡេង ឯកសារ ឬតំណរបស់អ្នកឡើយ។ ប្រសិនបើយើងសួរអ្នកអំពីបញ្ហាណាមួយ ចម្លើយរបស់អ្នក និងកំណត់ចំណាំស្រេចចិត្តដែលអ្នកវាយបញ្ចូល នឹងត្រូវបានផ្ញើជាមួយលេខសម្គាល់ចៃដន្យដដែលនោះ។ អ្នកអាចបិទមុខងារនេះបានគ្រប់ពេលនៅក្នុងម៉ឺនុយ ក្រោមធាតុ ទិន្នន័យប្រើប្រាស់អនាមិក។</string>
+    <string name="lifecycle_consent_allow">អនុញ្ញាត</string>
+    <string name="lifecycle_consent_decline">ទេ អរគុណ</string>
+    <string name="lifecycle_consent_turn_off">បិទ</string>
+    <string name="feedback_prompt_send">ផ្ញើ</string>
+    <string name="feedback_prompt_not_now">កុំទាន់</string>
+    <string name="feedback_prompt_never">កុំសួរម្ដងទៀត</string>
+    <string name="feedback_prompt_note_hint">មានអ្វីផ្សេងទៀតទេ? (ស្រេចចិត្ត កុំដាក់ព័ត៌មានផ្ទាល់ខ្លួន)</string>
+    <string name="fb_q_youtube">វីដេអូនោះមិនបានក្លាយជាកំណត់ចំណាំទេ។ តើមានអ្វីកើតឡើង?</string>
+    <string name="fb_q_upload">ការបញ្ចូលឯកសាររបស់អ្នកមិនដំណើរការទេ។ តើមានអ្វីកើតឡើង?</string>
+    <string name="fb_q_generation">វាមិនដំណើរការទេ។ តើមានអ្វីកើតឡើង?</string>
+    <string name="fb_q_return">សូមស្វាគមន៍ការត្រឡប់មកវិញ។ តើអ្វីធ្វើឱ្យអ្នកឃ្លាតឆ្ងាយ?</string>
+    <string name="fb_opt_no_result">មិនមានលទ្ធផលត្រឡប់មកវិញទេ</string>
+    <string name="fb_opt_error_message">ខ្ញុំឃើញសារកំហុស</string>
+    <string name="fb_opt_too_slow">យឺតពេក</string>
+    <string name="fb_opt_unsupported">ឯកសារ ឬវីដេអូរបស់ខ្ញុំមិនត្រូវបានគាំទ្រទេ</string>
+    <string name="fb_opt_other">ផ្សេងទៀត</string>
+    <string name="fb_opt_was_broken">វាដំណើរការមិនបានល្អទេ</string>
+    <string name="fb_opt_forgot">ខ្ញុំភ្លេចអំពីវា</string>
+    <string name="fb_opt_other_app">ខ្ញុំបានប្រើកម្មវិធីផ្សេង</string>
+    <string name="fb_opt_busy">ខ្ញុំគ្រាន់តែរវល់</string>
 </resources>

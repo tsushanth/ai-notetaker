@@ -349,4 +349,29 @@
     <string name="front_door_other_ways">或從以下方式開始</string>
     <string name="front_door_no_link_on_clipboard">請先複製 YouTube 連結(分享,然後複製連結)。</string>
     <string name="youtube_share_not_a_link">這不是 YouTube 影片連結。請從 YouTube 應用程式分享影片。</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">匿名使用數據</string>
+    <string name="lifecycle_consent_title">協助我們修正問題?</string>
+    <string name="lifecycle_consent_body">允許 ScribeAI 大約每天一次向我們自己的伺服器傳送匿名使用資料:隨機應用程式 ID、應用程式版本、手機型號、Android 版本、手機設定中的國家/地區和語言、您安裝應用程式的日期、您開啟應用程式的次數,以及最後一個畫面或錯誤代碼。我們會利用這些資料找出並修正問題,以及了解哪些功能有被使用。這些資料絕不包含您的筆記、錄音、檔案或連結。如果我們就某個問題向您提問,您的回答和您自行輸入的選填備註,將連同相同的隨機 ID 一併傳送。您可隨時在選單的「匿名使用數據」中關閉此功能。</string>
+    <string name="lifecycle_consent_allow">允許</string>
+    <string name="lifecycle_consent_decline">不用了</string>
+    <string name="lifecycle_consent_turn_off">關閉</string>
+    <string name="feedback_prompt_send">傳送</string>
+    <string name="feedback_prompt_not_now">暫時不要</string>
+    <string name="feedback_prompt_never">不要再問</string>
+    <string name="feedback_prompt_note_hint">還有其他想說的嗎?(選填,請勿填寫個人資料)</string>
+    <string name="fb_q_youtube">該影片沒有變成筆記。發生了什麼事?</string>
+    <string name="fb_q_upload">你的上傳未能成功。發生了什麼事?</string>
+    <string name="fb_q_generation">操作未能成功。發生了什麼事?</string>
+    <string name="fb_q_return">歡迎回來。是什麼原因讓你一直沒有使用?</string>
+    <string name="fb_opt_no_result">沒有任何結果</string>
+    <string name="fb_opt_error_message">我看到錯誤訊息</string>
+    <string name="fb_opt_too_slow">速度太慢</string>
+    <string name="fb_opt_unsupported">我的檔案或影片不受支援</string>
+    <string name="fb_opt_other">其他原因</string>
+    <string name="fb_opt_was_broken">運作不順暢</string>
+    <string name="fb_opt_forgot">我忘記了</string>
+    <string name="fb_opt_other_app">我用了其他應用程式</string>
+    <string name="fb_opt_busy">我只是比較忙</string>
 </resources>

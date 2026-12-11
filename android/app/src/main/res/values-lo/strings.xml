@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">ສຳເນົາລິ້ງ YouTube ກ່ອນ (ແບ່ງປັນ, ແລ້ວເລືອກສຳເນົາລິ້ງ).</string>
     <string name="youtube_share_not_a_link">ນັ້ນບໍ່ແມ່ນລິ້ງວິດີໂອ YouTube. ກະລຸນາແບ່ງປັນວິດີໂອຈາກແອັບ YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">ຂໍ້ມູນການໃຊ້ງານແບບບໍ່ລະບຸຕົວຕົນ</string>
+    <string name="lifecycle_consent_title">ຊ່ວຍພວກເຮົາແກ້ໄຂບັນຫາບໍ?</string>
+    <string name="lifecycle_consent_body">ອະນຸຍາດໃຫ້ ScribeAI ສົ່ງຂໍ້ມູນການໃຊ້ງານແບບບໍ່ລະບຸຕົວຕົນໄປຍັງເຊີບເວີຂອງພວກເຮົາເອງປະມານມື້ລະຄັ້ງ ເຊິ່ງປະກອບດ້ວຍ: ລະຫັດແອັບແບບສຸ່ມ, ເວີຊັນຂອງແອັບ, ລຸ້ນໂທລະສັບ, ເວີຊັນ Android, ປະເທດ ແລະ ພາສາຈາກການຕັ້ງຄ່າໃນໂທລະສັບຂອງທ່ານ, ມື້ທີ່ທ່ານຕິດຕັ້ງແອັບ, ຈຳນວນຄັ້ງທີ່ທ່ານເປີດແອັບ, ແລະ ໜ້າຈໍຫຼ້າສຸດ ຫຼື ລະຫັດຂໍ້ຜິດພາດ. ພວກເຮົາໃຊ້ຂໍ້ມູນນີ້ເພື່ອຊອກຫາ ແລະ ແກ້ໄຂບັນຫາ ແລະ ເພື່ອເບິ່ງວ່າມີການໃຊ້ຄຸນສົມບັດໃດແດ່. ຂໍ້ມູນນີ້ຈະບໍ່ລວມເຖິງບັນທຶກ, ການບັນທຶກສຽງ, ໄຟລ໌ ຫຼື ລິ້ງຂອງທ່ານຢ່າງເດັດຂາດ. ຖ້າພວກເຮົາຖາມຄຳຖາມທ່ານກ່ຽວກັບບັນຫາໃດໜຶ່ງ, ຄຳຕອບຂອງທ່ານ ແລະ ໝາຍເຫດທາງເລືອກທີ່ທ່ານພິມຈະຖືກສົ່ງພ້ອມກັບລະຫັດສຸ່ມອັນດຽວກັນ. ທ່ານສາມາດປິດການນີ້ໄດ້ທຸກເວລາໃນເມນູ ພາຍໃຕ້ ຂໍ້ມູນການໃຊ້ງານແບບບໍ່ລະບຸຕົວຕົນ.</string>
+    <string name="lifecycle_consent_allow">ອະນຸຍາດ</string>
+    <string name="lifecycle_consent_decline">ບໍ່, ຂອບໃຈ</string>
+    <string name="lifecycle_consent_turn_off">ປິດ</string>
+    <string name="feedback_prompt_send">ສົ່ງ</string>
+    <string name="feedback_prompt_not_now">ບໍ່ຕອນນີ້</string>
+    <string name="feedback_prompt_never">ຢ່າຖາມອີກ</string>
+    <string name="feedback_prompt_note_hint">ມີຫຍັງອີກບໍ? (ບໍ່ບັງຄັບ, ຢ່າໃສ່ຂໍ້ມູນສ່ວນຕົວ)</string>
+    <string name="fb_q_youtube">ວິດີໂອນັ້ນບໍ່ໄດ້ກາຍເປັນບັນທຶກ. ເກີດຫຍັງຂຶ້ນ?</string>
+    <string name="fb_q_upload">ການອັບໂຫຼດຂອງທ່ານບໍ່ສຳເລັດ. ເກີດຫຍັງຂຶ້ນ?</string>
+    <string name="fb_q_generation">ມັນບໍ່ສຳເລັດ. ເກີດຫຍັງຂຶ້ນ?</string>
+    <string name="fb_q_return">ຍິນດີຕ້ອນຮັບກັບມາ. ຫຍັງເຮັດໃຫ້ທ່ານຫາຍໄປ?</string>
+    <string name="fb_opt_no_result">ບໍ່ມີຫຍັງກັບມາ</string>
+    <string name="fb_opt_error_message">ຂ້ອຍເຫັນຂໍ້ຄວາມຜິດພາດ</string>
+    <string name="fb_opt_too_slow">ຊ້າເກີນໄປ</string>
+    <string name="fb_opt_unsupported">ໄຟລ໌ ຫຼື ວິດີໂອຂອງຂ້ອຍບໍ່ຮອງຮັບ</string>
+    <string name="fb_opt_other">ເຫດຜົນອື່ນ</string>
+    <string name="fb_opt_was_broken">ມັນໃຊ້ງານໄດ້ບໍ່ດີ</string>
+    <string name="fb_opt_forgot">ຂ້ອຍລືມໄປ</string>
+    <string name="fb_opt_other_app">ຂ້ອຍໃຊ້ແອັບອື່ນ</string>
+    <string name="fb_opt_busy">ຂ້ອຍບໍ່ວ່າງ</string>
 </resources>

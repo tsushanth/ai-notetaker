@@ -16,6 +16,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
 import com.kreativekoala.scribeai.ui.screens.*
 import com.kreativekoala.scribeai.ui.meetings.MeetingsScreen
 import com.kreativekoala.scribeai.phone.PhoneScreen
@@ -113,6 +114,8 @@ fun AppNavigation(
     val pendingLink by IncomingYouTubeLink.pending.collectAsState()
     val signedInToken by authManager.authToken.collectAsState()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    // Last screen id for the install lifecycle record (route name only, never arguments). No-op while the feature is off.
+    LaunchedEffect(currentRoute) { LifecycleReporter.onScreen(currentRoute) }
     LaunchedEffect(pendingLink, signedInToken, currentRoute) {
         val waiting = pendingLink
         val blocked = setOf(

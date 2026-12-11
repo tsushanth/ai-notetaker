@@ -349,4 +349,29 @@
     <string name="front_door_other_ways">Atau mulakan dengan</string>
     <string name="front_door_no_link_on_clipboard">Salin pautan YouTube dahulu (Kongsi, kemudian Salin pautan).</string>
     <string name="youtube_share_not_a_link">Itu bukan pautan video YouTube. Kongsi video daripada apl YouTube.</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Data penggunaan tanpa nama</string>
+    <string name="lifecycle_consent_title">Bantu kami membetulkan masalah?</string>
+    <string name="lifecycle_consent_body">Benarkan ScribeAI menghantar maklumat penggunaan tanpa nama ke pelayan kami sendiri kira-kira sekali sehari: ID aplikasi rawak, versi aplikasi, model telefon, versi Android, negara dan bahasa daripada tetapan telefon anda, hari anda memasang aplikasi, berapa kali anda membuka aplikasi, dan skrin atau kod ralat terakhir. Kami menggunakannya untuk mengesan dan membetulkan masalah serta melihat ciri yang digunakan. Maklumat ini tidak pernah merangkumi nota, rakaman, fail atau pautan anda. Jika kami bertanya anda soalan tentang sesuatu masalah, jawapan anda dan nota pilihan yang anda taip akan dihantar bersama ID rawak yang sama. Anda boleh menutup ciri ini pada bila-bila masa dalam menu di bawah Data penggunaan tanpa nama.</string>
+    <string name="lifecycle_consent_allow">Benarkan</string>
+    <string name="lifecycle_consent_decline">Tidak, terima kasih</string>
+    <string name="lifecycle_consent_turn_off">Matikan</string>
+    <string name="feedback_prompt_send">Hantar</string>
+    <string name="feedback_prompt_not_now">Bukan sekarang</string>
+    <string name="feedback_prompt_never">Jangan tanya lagi</string>
+    <string name="feedback_prompt_note_hint">Ada apa-apa lagi? (pilihan, tanpa butiran peribadi)</string>
+    <string name="fb_q_youtube">Video itu tidak menjadi nota. Apa yang berlaku?</string>
+    <string name="fb_q_upload">Muat naik anda tidak berjaya. Apa yang berlaku?</string>
+    <string name="fb_q_generation">Itu tidak berjaya. Apa yang berlaku?</string>
+    <string name="fb_q_return">Selamat kembali. Apa yang membuatkan anda menjauh?</string>
+    <string name="fb_opt_no_result">Tiada hasil diperoleh</string>
+    <string name="fb_opt_error_message">Saya melihat mesej ralat</string>
+    <string name="fb_opt_too_slow">Terlalu perlahan</string>
+    <string name="fb_opt_unsupported">Fail atau video saya tidak disokong</string>
+    <string name="fb_opt_other">Perkara lain</string>
+    <string name="fb_opt_was_broken">Ia tidak berfungsi dengan baik</string>
+    <string name="fb_opt_forgot">Saya terlupa tentangnya</string>
+    <string name="fb_opt_other_app">Saya menggunakan aplikasi lain</string>
+    <string name="fb_opt_busy">Saya sibuk sahaja</string>
 </resources>

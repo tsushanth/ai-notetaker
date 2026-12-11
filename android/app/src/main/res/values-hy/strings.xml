@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">Սկզբում պատճենեք YouTube հղումը («Կիսվել», ապա «Պատճենել հղումը»)։</string>
     <string name="youtube_share_not_a_link">Սա YouTube տեսանյութի հղում չէ։ Կիսվեք տեսանյութով YouTube հավելվածից։</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Անանուն օգտագործման տվյալներ</string>
+    <string name="lifecycle_consent_title">Օգնե՞նք լուծել խնդիրները</string>
+    <string name="lifecycle_consent_body">Թույլատրեք ScribeAI-ին մոտավորապես օրը մեկ անգամ ուղարկել անանուն օգտագործման տվյալներ մեր սեփական սերվերին՝ պատահական հավելվածի ID, հավելվածի տարբերակ, հեռախոսի մոդել, Android-ի տարբերակ, երկիր և լեզու՝ ձեր հեռախոսի կարգավորումներից, հավելվածը տեղադրելու օրը, հավելվածը բացելու անգամների քանակը, ինչպես նաև վերջին էկրանը կամ սխալի կոդը։ Մենք օգտագործում ենք դրանք խնդիրները հայտնաբերելու և շտկելու, ինչպես նաև պարզելու համար, թե որ գործառույթներն են օգտագործվում։ Դրանք երբեք չեն ներառում ձեր նշումները, ձայնագրությունները, ֆայլերը կամ հղումները։ Եթե մենք ձեզ հարց տանք որևէ խնդրի վերաբերյալ, ձեր պատասխանը և ձեր մուտքագրած ընտրովի նշումը կուղարկվեն նույն պատահական ID-ով։ Դուք ցանկացած ժամանակ կարող եք անջատել սա մենյուում՝ «Անանուն օգտագործման տվյալներ» բաժնում։</string>
+    <string name="lifecycle_consent_allow">Թույլատրել</string>
+    <string name="lifecycle_consent_decline">Ոչ, շնորհակալություն</string>
+    <string name="lifecycle_consent_turn_off">Անջատել</string>
+    <string name="feedback_prompt_send">Ուղարկել</string>
+    <string name="feedback_prompt_not_now">Ոչ հիմա</string>
+    <string name="feedback_prompt_never">Այլևս չհարցնել</string>
+    <string name="feedback_prompt_note_hint">Էլ ի՞նչ կավելացնեք։ (ըստ ցանկության, առանց անձնական տվյալների)</string>
+    <string name="fb_q_youtube">Այդ տեսանյութը նշման չվերածվեց։ Ի՞նչ տեղի ունեցավ։</string>
+    <string name="fb_q_upload">Ձեր վերբեռնումը չաշխատեց։ Ի՞նչ տեղի ունեցավ։</string>
+    <string name="fb_q_generation">Դա չաշխատեց։ Ի՞նչ տեղի ունեցավ։</string>
+    <string name="fb_q_return">Բարի վերադարձ։ Ի՞նչն էր ձեզ հեռու պահել։</string>
+    <string name="fb_opt_no_result">Ոչինչ չստացվեց</string>
+    <string name="fb_opt_error_message">Տեսա սխալի հաղորդագրություն</string>
+    <string name="fb_opt_too_slow">Շատ դանդաղ էր</string>
+    <string name="fb_opt_unsupported">Իմ ֆայլը կամ տեսանյութը չաջակցվեց</string>
+    <string name="fb_opt_other">Այլ բան</string>
+    <string name="fb_opt_was_broken">Լավ չէր աշխատում</string>
+    <string name="fb_opt_forgot">Մոռացել էի դրա մասին</string>
+    <string name="fb_opt_other_app">Օգտվում էի այլ հավելվածից</string>
+    <string name="fb_opt_busy">Պարզապես զբաղված էի</string>
 </resources>

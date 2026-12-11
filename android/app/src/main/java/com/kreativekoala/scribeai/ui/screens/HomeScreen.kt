@@ -48,6 +48,8 @@ import com.kreativekoala.scribeai.viewmodel.NoteViewModel
 import java.text.SimpleDateFormat
 import java.util.*
 import com.kreativekoala.scribeai.ui.components.YouTubeFrontDoor
+import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
+import com.kreativekoala.scribeai.ui.lifecycle.LifecycleConsentHost
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.FeatureFlags
 import com.kreativekoala.scribeai.utils.SubscriptionManager
@@ -77,6 +79,8 @@ fun HomeScreen(
     var showDeleteAccountDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
+    var showUsageData by remember { mutableStateOf(false) }
+    val lifecycleAvailable by LifecycleReporter.featureOnFlow.collectAsState()
 
     // Retention dialog state
     var userStats by remember { mutableStateOf<UserStats?>(null) }
@@ -243,6 +247,21 @@ fun HomeScreen(
                             }
                         )
                         HorizontalDivider()
+
+                        // Only while the install lifecycle feature is switched on (OFF by default): see and change the anonymous usage record.
+                        if (lifecycleAvailable) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.menu_usage_data)) },
+                                onClick = {
+                                    showMenu = false
+                                    showUsageData = true
+                                },
+                                leadingIcon = {
+                                    Icon(Icons.Default.PrivacyTip, contentDescription = null, tint = Purple80)
+                                }
+                            )
+                            HorizontalDivider()
+                        }
 
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.pro_terms)) },
@@ -739,6 +758,9 @@ fun HomeScreen(
             onDismiss = { showThemeDialog = false }
         )
     }
+
+    // Anonymous usage data: the first-run choice (shown once, only while the feature is switched on) and the menu copy.
+    LifecycleConsentHost(manage = showUsageData, onManageClosed = { showUsageData = false })
 }
 
 private fun sourceAccent(sourceType: String?): Color = when (sourceType) {

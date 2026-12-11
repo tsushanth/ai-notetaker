@@ -561,6 +561,8 @@ object AnalyticsService {
             },
         )
         followUpOnResult(failure)
+        // Install lifecycle (OFF by default): a failed link becomes "last error" and may raise one question. Never throws.
+        try { com.kreativekoala.scribeai.lifecycle.LifecycleReporter.onVideoResult(failure?.takeIf { !it.isPending }?.reason) } catch (_: Throwable) {}
     }
 
     /**

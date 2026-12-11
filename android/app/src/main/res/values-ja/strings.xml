@@ -349,4 +349,29 @@
     <string name="front_door_other_ways">その他の方法</string>
     <string name="front_door_no_link_on_clipboard">先にYouTubeのリンクをコピーしてください(共有、リンクをコピーの順)。</string>
     <string name="youtube_share_not_a_link">YouTube 動画のリンクではありません。YouTube アプリから動画を共有してください。</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">匿名の利用データ</string>
+    <string name="lifecycle_consent_title">問題の改善にご協力いただけますか?</string>
+    <string name="lifecycle_consent_body">ScribeAIが、匿名の利用情報を約1日に1回、当社独自のサーバーへ送信することを許可してください。送信される情報は、ランダムなアプリID、アプリのバージョン、スマートフォンの機種、Androidのバージョン、スマートフォンの設定に基づく国と言語、アプリをインストールした日、アプリを開いた回数、そして最後に表示した画面またはエラーコードです。これらの情報は、問題を見つけて修正するため、またどの機能が利用されているかを把握するために使用します。お客様のメモ、録音、ファイル、リンクが含まれることは一切ありません。問題についてご質問させていただいた場合は、いただいた回答と、任意で入力されたメモが、同じランダムIDとともに送信されます。この設定は、メニューの「匿名の利用データ」からいつでもオフにできます。</string>
+    <string name="lifecycle_consent_allow">許可</string>
+    <string name="lifecycle_consent_decline">許可しない</string>
+    <string name="lifecycle_consent_turn_off">オフにする</string>
+    <string name="feedback_prompt_send">送信</string>
+    <string name="feedback_prompt_not_now">後で</string>
+    <string name="feedback_prompt_never">今後は表示しない</string>
+    <string name="feedback_prompt_note_hint">ほかにありますか?(任意・個人情報は書かないでください)</string>
+    <string name="fb_q_youtube">その動画はノートになりませんでした。何が起きましたか?</string>
+    <string name="fb_q_upload">アップロードがうまくいきませんでした。何が起きましたか?</string>
+    <string name="fb_q_generation">うまくいきませんでした。何が起きましたか?</string>
+    <string name="fb_q_return">おかえりなさい。しばらく使わなかった理由は何ですか?</string>
+    <string name="fb_opt_no_result">何も結果が出なかった</string>
+    <string name="fb_opt_error_message">エラーメッセージが表示された</string>
+    <string name="fb_opt_too_slow">遅すぎた</string>
+    <string name="fb_opt_unsupported">ファイルまたは動画が非対応だった</string>
+    <string name="fb_opt_other">その他</string>
+    <string name="fb_opt_was_broken">調子が悪かった</string>
+    <string name="fb_opt_forgot">忘れていた</string>
+    <string name="fb_opt_other_app">別のアプリを使っていた</string>
+    <string name="fb_opt_busy">忙しかっただけ</string>
 </resources>

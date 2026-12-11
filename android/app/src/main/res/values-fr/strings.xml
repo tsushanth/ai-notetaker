@@ -349,4 +349,29 @@
     <string name="front_door_other_ways">Ou commencez avec</string>
     <string name="front_door_no_link_on_clipboard">Copiez d\'abord un lien YouTube (Partager, puis Copier le lien).</string>
     <string name="youtube_share_not_a_link">Ce n\'est pas un lien de vidéo YouTube. Partagez une vidéo depuis l\'application YouTube.</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Données d\'utilisation anonymes</string>
+    <string name="lifecycle_consent_title">Nous aider à corriger les problèmes ?</string>
+    <string name="lifecycle_consent_body">Autorisez ScribeAI à envoyer des informations d\'utilisation anonymes à notre propre serveur environ une fois par jour : un identifiant d\'application aléatoire, la version de l\'application, le modèle du téléphone, la version d\'Android, le pays et la langue définis dans les paramètres de votre téléphone, le jour où vous avez installé l\'application, le nombre de fois où vous avez ouvert l\'application, ainsi que le dernier écran affiché ou le dernier code d\'erreur. Nous utilisons ces informations pour détecter et corriger les problèmes et pour savoir quelles fonctionnalités sont utilisées. Elles n\'incluent jamais vos notes, vos enregistrements, vos fichiers ou vos liens. Si nous vous posons une question au sujet d\'un problème, votre réponse et la note facultative que vous saisissez sont envoyées avec le même identifiant aléatoire. Vous pouvez désactiver cette option à tout moment dans le menu, sous Données d\'utilisation anonymes.</string>
+    <string name="lifecycle_consent_allow">Autoriser</string>
+    <string name="lifecycle_consent_decline">Non merci</string>
+    <string name="lifecycle_consent_turn_off">Désactiver</string>
+    <string name="feedback_prompt_send">Envoyer</string>
+    <string name="feedback_prompt_not_now">Plus tard</string>
+    <string name="feedback_prompt_never">Ne plus demander</string>
+    <string name="feedback_prompt_note_hint">Autre chose ? (facultatif, sans données personnelles)</string>
+    <string name="fb_q_youtube">Cette vidéo n\'a pas été transformée en note. Que s\'est-il passé ?</string>
+    <string name="fb_q_upload">Votre importation n\'a pas fonctionné. Que s\'est-il passé ?</string>
+    <string name="fb_q_generation">Cela n\'a pas fonctionné. Que s\'est-il passé ?</string>
+    <string name="fb_q_return">Bon retour parmi nous. Qu\'est-ce qui vous a éloigné ?</string>
+    <string name="fb_opt_no_result">Aucun résultat</string>
+    <string name="fb_opt_error_message">J\'ai vu un message d\'erreur</string>
+    <string name="fb_opt_too_slow">C\'était trop lent</string>
+    <string name="fb_opt_unsupported">Mon fichier ou ma vidéo n\'était pas pris en charge</string>
+    <string name="fb_opt_other">Autre chose</string>
+    <string name="fb_opt_was_broken">Cela ne fonctionnait pas bien</string>
+    <string name="fb_opt_forgot">Je l\'avais oublié</string>
+    <string name="fb_opt_other_app">J\'ai utilisé une autre application</string>
+    <string name="fb_opt_busy">J\'étais simplement occupé(e)</string>
 </resources>

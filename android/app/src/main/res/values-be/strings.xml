@@ -287,4 +287,29 @@
     <string name="front_door_no_link_on_clipboard">Спачатку скапіруйце спасылку на YouTube («Падзяліцца», потым «Капіраваць спасылку»).</string>
     <string name="youtube_share_not_a_link">Гэта не спасылка на відэа з YouTube. Падзяліцеся відэа з праграмы YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Ананімныя даныя пра выкарыстанне</string>
+    <string name="lifecycle_consent_title">Дапамагчы нам выпраўляць праблемы?</string>
+    <string name="lifecycle_consent_body">Дазвольце ScribeAI прыблізна раз на дзень адпраўляць на наш уласны сервер ананімныя даныя пра выкарыстанне: выпадковы ідэнтыфікатар праграмы, версію праграмы, мадэль тэлефона, версію Android, краіну і мову з налад вашага тэлефона, дзень ўсталявання праграмы, колькасць разоў, калі вы адкрывалі праграму, і апошні экран або код памылкі. Мы выкарыстоўваем гэтыя даныя, каб знаходзіць і выпраўляць праблемы, а таксама каб бачыць, якімі функцыямі карыстаюцца. Яны ніколі не ўключаюць вашы нататкі, запісы, файлы або спасылкі. Калі мы зададзім вам пытанне пра праблему, ваш адказ і неабавязковая заўвага, якую вы ўвядзеце, будуць адпраўлены з тым самым выпадковым ідэнтыфікатарам. Вы можаце адключыць гэта ў любы час у меню ў раздзеле Ананімныя даныя пра выкарыстанне.</string>
+    <string name="lifecycle_consent_allow">Дазволіць</string>
+    <string name="lifecycle_consent_decline">Не, дзякуй</string>
+    <string name="lifecycle_consent_turn_off">Выключыць</string>
+    <string name="feedback_prompt_send">Адправіць</string>
+    <string name="feedback_prompt_not_now">Не зараз</string>
+    <string name="feedback_prompt_never">Больш не пытацца</string>
+    <string name="feedback_prompt_note_hint">Што-небудзь яшчэ? (неабавязкова, без асабістых даных)</string>
+    <string name="fb_q_youtube">З гэтага відэа не атрымалася нататка. Што адбылося?</string>
+    <string name="fb_q_upload">Не атрымалася загрузіць файл. Што адбылося?</string>
+    <string name="fb_q_generation">Не атрымалася. Што адбылося?</string>
+    <string name="fb_q_return">З вяртаннем. Што вам перашкаджала?</string>
+    <string name="fb_opt_no_result">Нічога не атрымалі ў адказ</string>
+    <string name="fb_opt_error_message">Я ўбачыў(-ла) паведамленне пра памылку</string>
+    <string name="fb_opt_too_slow">Было занадта павольна</string>
+    <string name="fb_opt_unsupported">Мой файл або відэа не падтрымліваецца</string>
+    <string name="fb_opt_other">Нешта іншае</string>
+    <string name="fb_opt_was_broken">Працавала няправільна</string>
+    <string name="fb_opt_forgot">Я забыўся(-лася) пра праграму</string>
+    <string name="fb_opt_other_app">Я карыстаўся(-лася) іншай праграмай</string>
+    <string name="fb_opt_busy">Я быў(-ла) заняты(-ая)</string>
 </resources>

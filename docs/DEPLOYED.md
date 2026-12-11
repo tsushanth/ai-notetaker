@@ -4,10 +4,16 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v34 | `registry.fly.io/scribe-ai-web:deployment-01M9JT0W2548XS2EJ3CK3VZ2NH` | `origin/main` at `725da0d` (PR #167) | 2026-12-11 14:05 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v33 | `registry.fly.io/scribe-ai-web:deployment-01M9GTX02A7VYKKAETXKVD1BCD` | `origin/main` at `60db813` (PRs #162, #165) | 2026-12-10 20:41 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-11 Web v34: Chrome extension link switched on (PR #167, main `725da0d`)
+- The ScribeAI for YouTube extension (0.1.0) showed PUBLISHED in the Chrome Web Store on 2026-12-11. `CHROME_EXTENSION_LIVE` is now true; the owner had approved the wording and the switch-on at publication.
+- Rollback image: `registry.fly.io/scribe-ai-web:deployment-01M9GTX02A7VYKKAETXKVD1BCD` (v33). Backend unchanged (v71).
+- Tests 134/134, `tsc` clean. Verified live: the home page carries the store link (utm medium home) and the signed-in YouTube note page does too (utm medium youtube-page), in a desktop browser.
 
 ## 2026-12-10 Web v33: a failed action keeps the note; Shorts and live links (PRs #162, #165, main `60db813`)
 - Owner approved the two new link messages ("Deploy as written") and the extension link wording, to be switched on when the Chrome Web Store publishes the extension (`CHROME_EXTENSION_LIVE` in `web-app/src/lib/chromeExtension.ts` is still false).

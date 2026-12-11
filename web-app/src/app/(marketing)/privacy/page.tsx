@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { posthogKey } from '@/lib/analytics';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - Scribe AI',
   description: 'Scribe AI Privacy Policy - How we collect, use, and protect your information.',
 };
+
+// The PostHog sentence ships only in a build that has the PostHog key, the same condition that switches PostHog on (lib/analytics.ts posthogKey).
+const POSTHOG_ON = !!posthogKey({ NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY });
 
 export default function PrivacyPage() {
   return (
@@ -36,6 +40,9 @@ export default function PrivacyPage() {
             <li><strong className="text-[var(--text-secondary)]">Usage Data:</strong> Features accessed, time spent, and interaction patterns</li>
             <li><strong className="text-[var(--text-secondary)]">Device Information:</strong> Device type, operating system, and unique identifiers</li>
             <li><strong className="text-[var(--text-secondary)]">Analytics:</strong> App performance and user experience data, including product events we record in our own database and, in the Android app, Google Firebase Analytics. On the public pages of our website we count visits with Gaugemint, our own analytics: it sets no cookies and does not store your IP address, and it records the page address, the referring page, your browser and your country</li>
+            {POSTHOG_ON && (
+              <li><strong className="text-[var(--text-secondary)]">Product analytics on the signed-in website (PostHog):</strong> When you are signed in on the website, we use PostHog to count which pages are opened and which errors happen. PostHog receives your Scribe AI account ID (not your email address), the address of each page you open, error details, your browser and device type, your approximate location worked out from your IP address, and, if you arrived through a link with a source tag, the source tag, the name of the site that referred you and the first page you opened. It stores an identifier in your browser, in a cookie and in local storage. It does not record your screen, and it does not receive your notes, recordings, documents or what you type. We do not run PostHog on the public pages of the website</li>
+            )}
             <li><strong className="text-[var(--text-secondary)]">Error Reports:</strong> When something fails, the app or website sends us the error message, technical details, app version and the page or screen involved</li>
             <li><strong className="text-[var(--text-secondary)]">Advertising ID (Android app):</strong> Your Google advertising ID, used for the install and sign-up measurement described below</li>
           </ul>
@@ -77,7 +84,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold mb-4">Data Sharing</h2>
           <p className="text-[var(--text-secondary)] mb-3">We do not sell your personal information. We may share information with:</p>
           <ul className="list-disc list-inside text-[var(--text-secondary)] space-y-2">
-            <li><strong className="text-[var(--text-secondary)]">Service Providers:</strong> Third-party services that help us operate the Service: Supabase (accounts and storage), Fly.io (hosting), Deepgram (transcription), Anthropic (AI text generation), Google (sign-in, Firebase Analytics, Google Play billing) and Stripe (web payments)</li>
+            <li><strong className="text-[var(--text-secondary)]">Service Providers:</strong> Third-party services that help us operate the Service: Supabase (accounts and storage), Fly.io (hosting), Deepgram (transcription), Anthropic (AI text generation), Google (sign-in, Firebase Analytics, Google Play billing){POSTHOG_ON ? ', PostHog (product analytics on the signed-in website)' : ''} and Stripe (web payments)</li>
             <li><strong className="text-[var(--text-secondary)]">Advertising Measurement (Android app):</strong> The Android app includes the Meta (Facebook) and TikTok SDKs, which receive your advertising ID, basic device information and events such as app open, sign-up and purchase so we can measure installs and sign-ups from ads. We do not send them your notes or recordings. You can reset or delete your advertising ID in Android Settings under Privacy and Ads.</li>
             <li><strong className="text-[var(--text-secondary)]">Legal Requirements:</strong> When required by law</li>
             <li><strong className="text-[var(--text-secondary)]">Business Transfers:</strong> In connection with a merger or acquisition</li>

@@ -10,6 +10,9 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
 
+## Android 58.34 (95) 2026-12-11: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
+- Source: origin/main `bb15359`, tag `play/58.34-95`. AAB sha256 `ffc111beef5a6a9839a91f90278444cc4b118f7de859dbaf344aa94b212d068d`. [ra-completed play/58.34-95]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
 ## 2026-12-11 Web v34: Chrome extension link switched on (PR #167, main `725da0d`)
 - The ScribeAI for YouTube extension (0.1.0) showed PUBLISHED in the Chrome Web Store on 2026-12-11. `CHROME_EXTENSION_LIVE` is now true; the owner had approved the wording and the switch-on at publication.
 - Rollback image: `registry.fly.io/scribe-ai-web:deployment-01M9GTX02A7VYKKAETXKVD1BCD` (v33). Backend unchanged (v71).

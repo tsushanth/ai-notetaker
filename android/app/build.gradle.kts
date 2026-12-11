@@ -114,7 +114,14 @@ android {
         }
     }
 
-
+    // Keep every language in the bundle so the in-app language picker (and the Android 13+ per-app language setting) can
+    // switch to a language other than the phone's languages without falling back to English. With language splits on,
+    // Play delivers only the phone's languages.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 }
 
 dependencies {

@@ -152,6 +152,7 @@ dependencies {
 
     // Google Play In-App Review
     implementation(libs.play.review.ktx)
+    implementation(libs.play.app.update.ktx)
 
     // Firebase Analytics (free, unlimited)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))

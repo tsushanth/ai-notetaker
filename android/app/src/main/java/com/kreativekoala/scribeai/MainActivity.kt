@@ -44,12 +44,24 @@ import com.kreativekoala.scribeai.utils.ThemeManager
 import com.kreativekoala.scribeai.utils.TutorialManager
 import com.kreativekoala.scribeai.viewmodel.AuthViewModel
 import com.kreativekoala.scribeai.viewmodel.AuthViewModelFactory
+import com.kreativekoala.scribeai.onboarding.OnboardingManager
+import com.kreativekoala.scribeai.update.InAppUpdateController
+import com.kreativekoala.scribeai.update.UpdateInterruptGuard
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 
 class MainActivity : AppCompatActivity() {
 
     // Create AuthManager at class level so it's a single instance
     private lateinit var authManager: AuthManager
     private lateinit var subscriptionManager: SubscriptionManager
+    private lateinit var updateController: InAppUpdateController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -78,6 +90,16 @@ class MainActivity : AppCompatActivity() {
 
         // Initialize theme manager
         ThemeManager.initialize(applicationContext)
+
+        // Google Play in-app update (flexible). No-op unless installed by Play. Never prompts during onboarding,
+        // or recording/processing (the recording screen holds UpdateInterruptGuard). Needs AnalyticsService initialised above.
+        updateController = InAppUpdateController(
+            activity = this,
+            canInterrupt = {
+                OnboardingManager.getInstance(applicationContext).hasCompletedOnboarding.value &&
+                    UpdateInterruptGuard.canInterrupt()
+            }
+        )
 
         // Initialize Firebase Analytics (free, unlimited)
         FirebaseAnalyticsHelper.initialize(applicationContext)
@@ -135,6 +157,31 @@ class MainActivity : AppCompatActivity() {
                         subscriptionManager = subscriptionManager
                     )
 
+                    // "Update ready" snackbar once a flexible Play update has downloaded. Hidden while a screen holds the guard.
+                    val restartReady by updateController.restartReady.collectAsState()
+                    val updateBusy by UpdateInterruptGuard.busy.collectAsState()
+                    val updateSnackbarHost = remember { SnackbarHostState() }
+                    val updateMessage = stringResource(R.string.update_ready_message)
+                    val updateAction = stringResource(R.string.update_restart_action)
+                    LaunchedEffect(restartReady, updateBusy) {
+                        if (restartReady && !updateBusy) {
+                            val result = updateSnackbarHost.showSnackbar(
+                                message = updateMessage,
+                                actionLabel = updateAction,
+                                duration = SnackbarDuration.Indefinite
+                            )
+                            if (result == SnackbarResult.ActionPerformed) updateController.completeUpdate()
+                        }
+                    }
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.BottomCenter
+                    ) {
+                        SnackbarHost(
+                            hostState = updateSnackbarHost,
+                            modifier = Modifier.navigationBarsPadding().padding(bottom = 72.dp)
+                        )
+                    }
                 }
             }
         }
@@ -167,6 +214,11 @@ class MainActivity : AppCompatActivity() {
         } else {
             Toast.makeText(this, R.string.youtube_share_not_a_link, Toast.LENGTH_LONG).show()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateController.onResume()
     }
 
     override fun onStart() {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play in-app update prompt. Machine-translated, not reviewed by native speakers. -->
+<resources>
+    <string name="update_ready_message">បច្ចុប្បន្នភាពរួចរាល់</string>
+    <string name="update_restart_action">ចាប់ផ្តើមឡើងវិញ</string>
+</resources>

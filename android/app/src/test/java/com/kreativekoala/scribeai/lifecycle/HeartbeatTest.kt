@@ -22,6 +22,12 @@ class HeartbeatTest {
         assertTrue("under 500 bytes", body.toByteArray().size < 500)
     }
 
+    @Test fun `basis says how the person came to send`() {
+        fun basis(b: String) = JsonParser.parseString(HeartbeatPayload.build(state, facts, b)).asJsonObject["basis"].asString
+        assertEquals("notice_only", basis(HeartbeatPayload.BASIS_NOTICE)); assertEquals("opt_in", basis(HeartbeatPayload.BASIS_OPT_IN))
+        assertEquals("notice_only", JsonParser.parseString(HeartbeatPayload.build(state, facts)).asJsonObject["basis"].asString)
+    }
+
     @Test fun `optional fields are left out when unknown`() {
         val k = keys(HeartbeatPayload.build(LifecycleState(installId = "x"), facts.copy(country = null, lang = "", installedDay = null)))
         for (f in listOf("country", "lang", "installed_day", "last_screen", "last_error")) assertFalse(f, f in k)

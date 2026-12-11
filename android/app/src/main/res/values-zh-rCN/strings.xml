@@ -350,12 +350,12 @@
     <string name="front_door_no_link_on_clipboard">请先复制 YouTube 链接(分享,然后复制链接)。</string>
     <string name="youtube_share_not_a_link">这不是 YouTube 视频链接。请从 YouTube 应用分享视频。</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">匿名使用数据</string>
-    <string name="lifecycle_consent_title">帮助我们修复问题吗?</string>
-    <string name="lifecycle_consent_body">允许 ScribeAI 大约每天向我们自己的服务器发送一次匿名使用信息，包括：随机应用 ID、应用版本、手机型号、Android 版本、手机设置中的国家/地区和语言、您安装应用的日期、您打开应用的次数，以及最后停留的界面或错误代码。我们使用这些信息来发现并修复问题，并了解哪些功能被使用。这些信息绝不包含您的笔记、录音、文件或链接。如果我们就某个问题向您提问，您的回答以及您输入的可选备注将与同一个随机 ID 一并发送。您可以随时在菜单的“匿名使用数据”中关闭此功能。</string>
+    <string name="lifecycle_notice_title">帮助我们修复问题</string>
+    <string name="lifecycle_notice_body">ScribeAI 大约每天向我们自己的服务器发送一次匿名使用信息，包括：随机应用 ID、应用版本、手机型号、Android 版本、手机设置中的国家/地区和语言、您安装应用的日期、您打开应用的次数，以及最后停留的界面或错误代码。我们使用这些信息来发现并修复问题，并了解哪些功能被使用。这些信息绝不包含您的笔记、录音、文件或链接。如果我们就某个问题向您提问，您的回答以及您输入的可选备注将与同一个随机 ID 一并发送。您可以随时在菜单的“匿名使用数据”中关闭此功能。</string>
+    <string name="lifecycle_notice_body_optin">允许 ScribeAI 大约每天向我们自己的服务器发送一次匿名使用信息，包括：随机应用 ID、应用版本、手机型号、Android 版本、手机设置中的国家/地区和语言、您安装应用的日期、您打开应用的次数，以及最后停留的界面或错误代码。我们使用这些信息来发现并修复问题，并了解哪些功能被使用。这些信息绝不包含您的笔记、录音、文件或链接。如果我们就某个问题向您提问，您的回答以及您输入的可选备注将与同一个随机 ID 一并发送。您可以随时在菜单的“匿名使用数据”中关闭此功能。</string>
     <string name="lifecycle_consent_allow">允许</string>
-    <string name="lifecycle_consent_decline">不用了</string>
     <string name="lifecycle_consent_turn_off">关闭</string>
     <string name="feedback_prompt_send">发送</string>
     <string name="feedback_prompt_not_now">以后再说</string>

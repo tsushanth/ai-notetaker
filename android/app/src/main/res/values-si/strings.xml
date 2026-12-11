@@ -288,12 +288,12 @@
     <string name="youtube_share_not_a_link">එය YouTube වීඩියෝ සබැඳියක් නොවේ. YouTube යෙදුමෙන් වීඩියෝවක් බෙදාගන්න.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">නිර්නාමික භාවිත දත්ත</string>
-    <string name="lifecycle_consent_title">ගැටලු විසඳීමට අපට උදව් කරනවාද?</string>
-    <string name="lifecycle_consent_body">ScribeAI හට දිනකට වරක් පමණ අපගේම සේවාදායකයට නිර්නාමික භාවිත තොරතුරු යැවීමට ඉඩ දෙන්න: අහඹු යෙදුම් හැඳුනුම්පතක් (app ID), යෙදුමේ අනුවාදය, දුරකථන ආකෘතිය, Android අනුවාදය, ඔබේ දුරකථන සැකසුම්වල ඇති රට සහ භාෂාව, ඔබ යෙදුම ස්ථාපනය කළ දිනය, ඔබ යෙදුම විවෘත කළ වාර ගණන, සහ අවසාන තිරය හෝ දෝෂ කේතය. ගැටලු සොයා විසඳීමටත්, කුමන විශේෂාංග භාවිත වේදැයි බැලීමටත් අපි මෙය භාවිත කරමු. මෙයට ඔබේ සටහන්, පටිගත කිරීම්, ගොනු හෝ සබැඳි කිසිවිටෙක ඇතුළත් නොවේ. ගැටලුවක් ගැන අපි ඔබෙන් ප්‍රශ්නයක් ඇසුවහොත්, ඔබේ පිළිතුර සහ ඔබ ටයිප් කරන විකල්ප සටහන එම අහඹු හැඳුනුම්පතටම සමඟ යැවෙනු ඇත. ඔබට ඕනෑම වේලාවක මෙනුවේ නිර්නාමික භාවිත දත්ත යටතේ මෙය ක්‍රියාවිරහිත කළ හැකිය.</string>
+    <string name="lifecycle_notice_title">ගැටලු විසඳීමට අපට උදව් කරන්න</string>
+    <string name="lifecycle_notice_body">ScribeAI දිනකට වරක් පමණ අපගේම සේවාදායකයට නිර්නාමික භාවිත තොරතුරු යවයි: අහඹු යෙදුම් හැඳුනුම්පතක් (app ID), යෙදුමේ අනුවාදය, දුරකථන ආකෘතිය, Android අනුවාදය, ඔබේ දුරකථන සැකසුම්වල ඇති රට සහ භාෂාව, ඔබ යෙදුම ස්ථාපනය කළ දිනය, ඔබ යෙදුම විවෘත කළ වාර ගණන, සහ අවසාන තිරය හෝ දෝෂ කේතය. ගැටලු සොයා විසඳීමටත්, කුමන විශේෂාංග භාවිත වේදැයි බැලීමටත් අපි මෙය භාවිත කරමු. මෙයට ඔබේ සටහන්, පටිගත කිරීම්, ගොනු හෝ සබැඳි කිසිවිටෙක ඇතුළත් නොවේ. ගැටලුවක් ගැන අපි ඔබෙන් ප්‍රශ්නයක් ඇසුවහොත්, ඔබේ පිළිතුර සහ ඔබ ටයිප් කරන විකල්ප සටහන එම අහඹු හැඳුනුම්පතටම සමඟ යැවෙනු ඇත. ඔබට ඕනෑම වේලාවක මෙනුවේ නිර්නාමික භාවිත දත්ත යටතේ මෙය ක්‍රියාවිරහිත කළ හැකිය.</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI හට දිනකට වරක් පමණ අපගේම සේවාදායකයට නිර්නාමික භාවිත තොරතුරු යැවීමට ඉඩ දෙන්න: අහඹු යෙදුම් හැඳුනුම්පතක් (app ID), යෙදුමේ අනුවාදය, දුරකථන ආකෘතිය, Android අනුවාදය, ඔබේ දුරකථන සැකසුම්වල ඇති රට සහ භාෂාව, ඔබ යෙදුම ස්ථාපනය කළ දිනය, ඔබ යෙදුම විවෘත කළ වාර ගණන, සහ අවසාන තිරය හෝ දෝෂ කේතය. ගැටලු සොයා විසඳීමටත්, කුමන විශේෂාංග භාවිත වේදැයි බැලීමටත් අපි මෙය භාවිත කරමු. මෙයට ඔබේ සටහන්, පටිගත කිරීම්, ගොනු හෝ සබැඳි කිසිවිටෙක ඇතුළත් නොවේ. ගැටලුවක් ගැන අපි ඔබෙන් ප්‍රශ්නයක් ඇසුවහොත්, ඔබේ පිළිතුර සහ ඔබ ටයිප් කරන විකල්ප සටහන එම අහඹු හැඳුනුම්පතටම සමඟ යැවෙනු ඇත. ඔබට ඕනෑම වේලාවක මෙනුවේ නිර්නාමික භාවිත දත්ත යටතේ මෙය ක්‍රියාවිරහිත කළ හැකිය.</string>
     <string name="lifecycle_consent_allow">ඉඩ දෙන්න</string>
-    <string name="lifecycle_consent_decline">එපා, ස්තූතියි</string>
     <string name="lifecycle_consent_turn_off">ක්‍රියා විරහිත කරන්න</string>
     <string name="feedback_prompt_send">යවන්න</string>
     <string name="feedback_prompt_not_now">දැන් නොවේ</string>

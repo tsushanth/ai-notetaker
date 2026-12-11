@@ -288,12 +288,12 @@
     <string name="youtube_share_not_a_link">આ YouTube વિડિયો લિંક નથી. YouTube ઍપમાંથી વિડિયો શેર કરો.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">અનામી વપરાશ ડેટા</string>
-    <string name="lifecycle_consent_title">સમસ્યાઓ ઉકેલવામાં અમારી મદદ કરશો?</string>
-    <string name="lifecycle_consent_body">ScribeAI ને લગભગ દિવસમાં એક વાર અમારા પોતાના સર્વર પર અનામી વપરાશ માહિતી મોકલવાની મંજૂરી આપો: એક રેન્ડમ એપ ID, એપ વર્ઝન, ફોન મોડેલ, Android વર્ઝન, તમારા ફોનના સેટિંગ્સમાંથી દેશ અને ભાષા, તમે એપ ઇન્સ્ટોલ કરી તે દિવસ, તમે એપ કેટલી વાર ખોલી, અને છેલ્લી સ્ક્રીન અથવા એરર કોડ. અમે તેનો ઉપયોગ સમસ્યાઓ શોધીને ઉકેલવા અને કઈ સુવિધાઓનો ઉપયોગ થાય છે તે જોવા માટે કરીએ છીએ. તેમાં તમારી નોંધો, રેકોર્ડિંગ, ફાઇલો અથવા લિંક ક્યારેય શામેલ હોતી નથી. જો અમે કોઈ સમસ્યા વિશે તમને પ્રશ્ન પૂછીએ, તો તમારો જવાબ અને તમે લખેલી વૈકલ્પિક નોંધ એ જ રેન્ડમ ID સાથે મોકલવામાં આવે છે. તમે કોઈપણ સમયે મેનુમાં અનામી વપરાશ ડેટા હેઠળ આને બંધ કરી શકો છો.</string>
+    <string name="lifecycle_notice_title">સમસ્યાઓ ઉકેલવામાં અમને મદદ કરો</string>
+    <string name="lifecycle_notice_body">ScribeAI લગભગ દિવસમાં એક વાર અમારા પોતાના સર્વર પર અનામી વપરાશ માહિતી મોકલે છે: એક રેન્ડમ એપ ID, એપ વર્ઝન, ફોન મોડેલ, Android વર્ઝન, તમારા ફોનના સેટિંગ્સમાંથી દેશ અને ભાષા, તમે એપ ઇન્સ્ટોલ કરી તે દિવસ, તમે એપ કેટલી વાર ખોલી, અને છેલ્લી સ્ક્રીન અથવા એરર કોડ. અમે તેનો ઉપયોગ સમસ્યાઓ શોધીને ઉકેલવા અને કઈ સુવિધાઓનો ઉપયોગ થાય છે તે જોવા માટે કરીએ છીએ. તેમાં તમારી નોંધો, રેકોર્ડિંગ, ફાઇલો અથવા લિંક ક્યારેય શામેલ હોતી નથી. જો અમે કોઈ સમસ્યા વિશે તમને પ્રશ્ન પૂછીએ, તો તમારો જવાબ અને તમે લખેલી વૈકલ્પિક નોંધ એ જ રેન્ડમ ID સાથે મોકલવામાં આવે છે. તમે કોઈપણ સમયે મેનુમાં અનામી વપરાશ ડેટા હેઠળ આને બંધ કરી શકો છો.</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI ને લગભગ દિવસમાં એક વાર અમારા પોતાના સર્વર પર અનામી વપરાશ માહિતી મોકલવાની મંજૂરી આપો: એક રેન્ડમ એપ ID, એપ વર્ઝન, ફોન મોડેલ, Android વર્ઝન, તમારા ફોનના સેટિંગ્સમાંથી દેશ અને ભાષા, તમે એપ ઇન્સ્ટોલ કરી તે દિવસ, તમે એપ કેટલી વાર ખોલી, અને છેલ્લી સ્ક્રીન અથવા એરર કોડ. અમે તેનો ઉપયોગ સમસ્યાઓ શોધીને ઉકેલવા અને કઈ સુવિધાઓનો ઉપયોગ થાય છે તે જોવા માટે કરીએ છીએ. તેમાં તમારી નોંધો, રેકોર્ડિંગ, ફાઇલો અથવા લિંક ક્યારેય શામેલ હોતી નથી. જો અમે કોઈ સમસ્યા વિશે તમને પ્રશ્ન પૂછીએ, તો તમારો જવાબ અને તમે લખેલી વૈકલ્પિક નોંધ એ જ રેન્ડમ ID સાથે મોકલવામાં આવે છે. તમે કોઈપણ સમયે મેનુમાં અનામી વપરાશ ડેટા હેઠળ આને બંધ કરી શકો છો.</string>
     <string name="lifecycle_consent_allow">મંજૂરી આપો</string>
-    <string name="lifecycle_consent_decline">ના, આભાર</string>
     <string name="lifecycle_consent_turn_off">બંધ કરો</string>
     <string name="feedback_prompt_send">મોકલો</string>
     <string name="feedback_prompt_not_now">હમણાં નહીં</string>

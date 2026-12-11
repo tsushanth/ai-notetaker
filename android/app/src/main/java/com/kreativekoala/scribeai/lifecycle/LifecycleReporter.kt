@@ -27,8 +27,10 @@ import java.util.concurrent.TimeUnit
  * UTC day by WorkManager (network required, never on the main thread, failures are silent and back off).
  *
  * Does nothing at all unless [LifecycleGate] says so: endpoint + key compiled in (empty by default), the switch on (default OFF),
- * and the person tapped Allow on the wording that names what is sent. While it is off no file is written, no WorkManager call is
- * made and no request is sent. Declining or turning it off stops the work and deletes the on-phone record.
+ * and the person's side: outside the EEA, UK and Switzerland the record is ON by default once a one-time notice has been shown (the
+ * person can switch it off in the menu); inside them, or when the country is unknown, nothing is sent until the person taps Allow.
+ * While the feature is off no file is written, no WorkManager call is made and no request is sent. Turning it off stops the work and
+ * deletes the on-phone record.
  * Why this cannot see an uninstall itself: Android sends the app no signal when it is removed, so "gone" is inferred
  * server-side from missing heartbeats (see docs/uninstall-capture.md).
  */
@@ -44,8 +46,12 @@ object LifecycleReporter {
     @Volatile private var switchedOn = false
 
     private val _consentPrompt = MutableStateFlow(ConsentPrompt.NONE)
-    /** Which consent screen is due (ASK / REASK), NONE while the feature is off or the person has answered. */
+    /** Which notice is due: NOTICE (information only), ASK / REASK (Allow / Not now), NONE while the feature is off or nothing is due. */
     val consentPrompt: StateFlow<ConsentPrompt> = _consentPrompt.asStateFlow()
+
+    @Volatile private var optInRegion = true
+    /** This device is in (or cannot be told apart from) the EEA, UK or Switzerland: nothing is sent until the person taps Allow. */
+    val optInRequired: Boolean get() = optInRegion
 
     private val _granted = MutableStateFlow(false)
     /** The person has allowed it (and the feature is available). Drives the menu entry's current state. */
@@ -74,11 +80,13 @@ object LifecycleReporter {
             val p = prefs(c)
             val state = consentState(p)
             val version = p.getInt("consent_v", 0)
+            val noticeV = p.getInt("notice_v", 0)
+            optInRegion = OptInRegion.required(countrySignals(c))
             switchedOn = LifecycleGate.featureOn(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, opt(p, "override"), opt(p, "remote"), BuildConfig.LIFECYCLE_DEFAULT)
-            on = switchedOn && LifecycleGate.consentGranted(state, version)
+            on = switchedOn && LifecycleGate.permitted(optInRegion, state, version, noticeV)
             _featureOnFlow.value = switchedOn
             _granted.value = on
-            _consentPrompt.value = LifecycleGate.prompt(switchedOn, state, version)
+            _consentPrompt.value = LifecycleGate.prompt(switchedOn, optInRegion, state, version, noticeV)
             // WorkManager is touched only when there is something to schedule, or something scheduled earlier to cancel.
             if (on) {
                 WorkManager.getInstance(c).enqueueUniquePeriodicWork(
@@ -100,15 +108,32 @@ object LifecycleReporter {
         }
     }
 
-    /** The person tapped Allow (true) or No thanks / Turn off (false). Turning off deletes everything kept on the phone. */
+    /** The person tapped Allow / switched it on (true), or tapped Not now / switched it off (false). Off deletes everything kept on the phone. */
     fun setConsent(allowed: Boolean) {
         val c = appCtx ?: return
         if (!switchedOn && allowed) return
-        prefs(c).edit().putString("consent", if (allowed) "granted" else "declined").putInt("consent_v", if (allowed) LifecycleGate.WORDING_VERSION else 0).apply()
+        prefs(c).edit().putString("consent", if (allowed) "granted" else "declined").putInt("consent_v", if (allowed) LifecycleGate.WORDING_VERSION else 0)
+            .putInt("notice_v", LifecycleGate.WORDING_VERSION).apply()
         if (!allowed) wipeLocal(c)
         refresh()
-        if (allowed) recorder()?.takeIf { it.snapshot().sessions == 0 }?.onSessionStart(System.currentTimeMillis())
+        if (allowed) startCounting()
     }
+
+    /**
+     * The one-time notice (outside the opt-in regions) is on screen. From now on the record is on by default, so sending cannot start
+     * before the person has had the chance to read about it. No-op in the opt-in regions (they must tap Allow) and while the feature is off.
+     */
+    fun noticeShown() {
+        val c = appCtx ?: return
+        if (!switchedOn || optInRegion) return
+        val p = prefs(c)
+        if (p.getInt("notice_v", 0) >= LifecycleGate.WORDING_VERSION) return
+        p.edit().putInt("notice_v", LifecycleGate.WORDING_VERSION).apply()
+        refresh()
+        startCounting()
+    }
+
+    private fun startCounting() { recorder()?.takeIf { on && it.snapshot().sessions == 0 }?.onSessionStart(System.currentTimeMillis()) }
 
     /** Remote switch from `GET /api/config/features` -> `data.lifecycle`. Absent clears it (back to the build default). */
     fun storeRemote(c: Context, configBody: String?) {
@@ -174,7 +199,8 @@ object LifecycleReporter {
         if (!r.heartbeatDue(now)) return
         val sender = LifecycleSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, "heartbeat")
         if (!sender.configured) return
-        when (sender.send(HeartbeatPayload.build(r.snapshot(), facts(c)))) {
+        val basis = LifecycleGate.basis(consentState(prefs(c)))
+        when (sender.send(HeartbeatPayload.build(r.snapshot(), facts(c), basis))) {
             SendOutcome.SENT -> r.markHeartbeatSent(now)
             SendOutcome.RETRY_LATER, SendOutcome.DROP -> r.markHeartbeatFailed(now)
         }
@@ -187,6 +213,16 @@ object LifecycleReporter {
             appVersion = BuildConfig.VERSION_NAME, versionCode = BuildConfig.VERSION_CODE, osSdk = Build.VERSION.SDK_INT,
             model = Build.MODEL ?: "", country = locale.country.takeIf { it.length == 2 }, lang = locale.language.takeIf { it.length in 2..3 },
             installedDay = info?.firstInstallTime?.takeIf { it > 0 }?.let { epochDay(it) },
+        )
+    }
+
+    /** Locale country, SIM country, network country. None of these needs a permission; any may be empty. */
+    private fun countrySignals(c: Context): List<String?> {
+        val tm = try { c.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager } catch (_: Throwable) { null }
+        return listOf(
+            Locale.getDefault().country,
+            try { tm?.simCountryIso } catch (_: Throwable) { null },
+            try { tm?.networkCountryIso } catch (_: Throwable) { null },
         )
     }
 

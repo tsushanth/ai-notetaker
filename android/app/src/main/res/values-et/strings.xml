@@ -288,12 +288,12 @@
     <string name="youtube_share_not_a_link">See ei ole YouTube\'i video link. Jaga videot YouTube\'i rakendusest.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">Anonüümsed kasutusandmed</string>
-    <string name="lifecycle_consent_title">Aitad probleeme parandada?</string>
-    <string name="lifecycle_consent_body">Luba ScribeAI-l saata meie enda serverisse umbes kord päevas anonüümset kasutusteavet: juhuslik rakenduse ID, rakenduse versioon, telefonimudel, Androidi versioon, teie telefoni seadetes määratud riik ja keel, rakenduse installimise päev, rakenduse avamiste arv ning viimane ekraanivaade või veakood. Kasutame seda probleemide leidmiseks ja parandamiseks ning selleks, et näha, milliseid funktsioone kasutatakse. See ei sisalda kunagi teie märkmeid, salvestisi, faile ega linke. Kui küsime teilt probleemi kohta küsimuse, saadetakse teie vastus ja valikuline märkus, mille kirjutate, sama juhusliku ID-ga. Saate selle igal ajal menüüs välja lülitada valiku Anonüümsed kasutusandmed all.</string>
+    <string name="lifecycle_notice_title">Aidake meil probleeme parandada</string>
+    <string name="lifecycle_notice_body">ScribeAI saadab meie enda serverisse umbes kord päevas anonüümset kasutusteavet: juhuslik rakenduse ID, rakenduse versioon, telefonimudel, Androidi versioon, teie telefoni seadetes määratud riik ja keel, rakenduse installimise päev, rakenduse avamiste arv ning viimane ekraanivaade või veakood. Kasutame seda probleemide leidmiseks ja parandamiseks ning selleks, et näha, milliseid funktsioone kasutatakse. See ei sisalda kunagi teie märkmeid, salvestisi, faile ega linke. Kui küsime teilt probleemi kohta küsimuse, saadetakse teie vastus ja valikuline märkus, mille kirjutate, sama juhusliku ID-ga. Saate selle igal ajal menüüs välja lülitada valiku Anonüümsed kasutusandmed all.</string>
+    <string name="lifecycle_notice_body_optin">Luba ScribeAI-l saata meie enda serverisse umbes kord päevas anonüümset kasutusteavet: juhuslik rakenduse ID, rakenduse versioon, telefonimudel, Androidi versioon, teie telefoni seadetes määratud riik ja keel, rakenduse installimise päev, rakenduse avamiste arv ning viimane ekraanivaade või veakood. Kasutame seda probleemide leidmiseks ja parandamiseks ning selleks, et näha, milliseid funktsioone kasutatakse. See ei sisalda kunagi teie märkmeid, salvestisi, faile ega linke. Kui küsime teilt probleemi kohta küsimuse, saadetakse teie vastus ja valikuline märkus, mille kirjutate, sama juhusliku ID-ga. Saate selle igal ajal menüüs välja lülitada valiku Anonüümsed kasutusandmed all.</string>
     <string name="lifecycle_consent_allow">Luba</string>
-    <string name="lifecycle_consent_decline">Ei, aitäh</string>
     <string name="lifecycle_consent_turn_off">Lülita välja</string>
     <string name="feedback_prompt_send">Saada</string>
     <string name="feedback_prompt_not_now">Mitte praegu</string>

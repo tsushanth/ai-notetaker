@@ -288,12 +288,12 @@
     <string name="youtube_share_not_a_link">Dette er ikke en YouTube-videolenke. Del en video fra YouTube-appen.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">Anonyme bruksdata</string>
-    <string name="lifecycle_consent_title">Vil du hjelpe oss med å rette feil?</string>
-    <string name="lifecycle_consent_body">Tillat at ScribeAI sender anonym bruksinformasjon til vår egen server omtrent én gang om dagen: en tilfeldig app-ID, appversjon, telefonmodell, Android-versjon, land og språk fra telefoninnstillingene dine, dagen du installerte appen, hvor mange ganger du har åpnet appen, og siste skjermbilde eller feilkode. Vi bruker informasjonen til å finne og rette feil og til å se hvilke funksjoner som brukes. Den inneholder aldri notatene dine, opptak, filer eller lenker. Hvis vi stiller deg et spørsmål om et problem, sendes svaret ditt og det valgfrie notatet du skriver, sammen med den samme tilfeldige ID-en. Du kan når som helst slå dette av i menyen under Anonyme bruksdata.</string>
+    <string name="lifecycle_notice_title">Hjelp oss med å rette feil</string>
+    <string name="lifecycle_notice_body">ScribeAI sender anonym bruksinformasjon til vår egen server omtrent én gang om dagen: en tilfeldig app-ID, appversjon, telefonmodell, Android-versjon, land og språk fra telefoninnstillingene dine, dagen du installerte appen, hvor mange ganger du har åpnet appen, og siste skjermbilde eller feilkode. Vi bruker informasjonen til å finne og rette feil og til å se hvilke funksjoner som brukes. Den inneholder aldri notatene dine, opptak, filer eller lenker. Hvis vi stiller deg et spørsmål om et problem, sendes svaret ditt og det valgfrie notatet du skriver, sammen med den samme tilfeldige ID-en. Du kan når som helst slå dette av i menyen under Anonyme bruksdata.</string>
+    <string name="lifecycle_notice_body_optin">Tillat at ScribeAI sender anonym bruksinformasjon til vår egen server omtrent én gang om dagen: en tilfeldig app-ID, appversjon, telefonmodell, Android-versjon, land og språk fra telefoninnstillingene dine, dagen du installerte appen, hvor mange ganger du har åpnet appen, og siste skjermbilde eller feilkode. Vi bruker informasjonen til å finne og rette feil og til å se hvilke funksjoner som brukes. Den inneholder aldri notatene dine, opptak, filer eller lenker. Hvis vi stiller deg et spørsmål om et problem, sendes svaret ditt og det valgfrie notatet du skriver, sammen med den samme tilfeldige ID-en. Du kan når som helst slå dette av i menyen under Anonyme bruksdata.</string>
     <string name="lifecycle_consent_allow">Tillat</string>
-    <string name="lifecycle_consent_decline">Nei takk</string>
     <string name="lifecycle_consent_turn_off">Slå av</string>
     <string name="feedback_prompt_send">Send</string>
     <string name="feedback_prompt_not_now">Ikke nå</string>

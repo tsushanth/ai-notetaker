@@ -1,12 +1,20 @@
 package com.kreativekoala.scribeai.ui.lifecycle
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -18,53 +26,84 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.lifecycle.ConsentPrompt
 import com.kreativekoala.scribeai.lifecycle.FeedbackLimits
 import com.kreativekoala.scribeai.lifecycle.FeedbackPrompts
 import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
+import com.kreativekoala.scribeai.ui.theme.DarkSurfaceVariant
+import com.kreativekoala.scribeai.ui.theme.TextPrimary
+import com.kreativekoala.scribeai.ui.theme.TextSecondary
 import kotlinx.coroutines.delay
 
 /** Pause between a failure and the question, so the person sees the app's own error first. */
 private const val QUESTION_DELAY_MS = 1_500L
 
 /**
- * The consent screen, or (when [manage] is true) the same text opened from the menu so the person can turn the record on or off.
- * Both buttons have equal weight. Nothing is stored or sent before Allow. Draws nothing while the feature is off.
+ * The one-time notice, drawn as a card at the top of Home. It never blocks: nothing is covered and the app is usable around it.
+ * Outside the EEA, UK and Switzerland it is information only (OK, or Turn off) and is shown once. Inside them, or when the country is
+ * unknown, it asks (Allow / Not now), stays until the person chooses, and nothing is sent before Allow. Draws nothing while the
+ * feature is off.
  */
 @Composable
-fun LifecycleConsentHost(manage: Boolean, onManageClosed: () -> Unit) {
+fun LifecycleNoticeHost(modifier: Modifier = Modifier) {
     val due by LifecycleReporter.consentPrompt.collectAsState()
-    val granted by LifecycleReporter.granted.collectAsState()
-    val featureOn by LifecycleReporter.featureOnFlow.collectAsState()
-    if (!featureOn) return
-    val asking = due != ConsentPrompt.NONE
-    if (!asking && !manage) return
+    // A notice (information only) stays on screen until dismissed even though it counts as shown the moment it appears.
+    var latched by remember { mutableStateOf(false) }
+    var dismissed by remember { mutableStateOf(false) }
+    LaunchedEffect(due) { if (due == ConsentPrompt.NOTICE) latched = true }
+    val asking = due == ConsentPrompt.ASK || due == ConsentPrompt.REASK
+    val informing = latched && !dismissed
+    if (!asking && !informing) return
+    if (!asking) LaunchedEffect(Unit) { LifecycleReporter.noticeShown() }
 
+    Card(
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = DarkSurfaceVariant),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.lifecycle_notice_title), fontWeight = FontWeight.Bold, color = TextPrimary)
+            Column(Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState())) {
+                Text(
+                    stringResource(if (asking) R.string.lifecycle_notice_body_optin else R.string.lifecycle_notice_body),
+                    style = MaterialTheme.typography.bodySmall, color = TextSecondary,
+                )
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                if (asking) {
+                    TextButton(onClick = { LifecycleReporter.setConsent(false) }) { Text(stringResource(R.string.feedback_prompt_not_now)) }
+                    TextButton(onClick = { LifecycleReporter.setConsent(true) }) { Text(stringResource(R.string.lifecycle_consent_allow)) }
+                } else {
+                    TextButton(onClick = { dismissed = true; LifecycleReporter.setConsent(false) }) { Text(stringResource(R.string.lifecycle_consent_turn_off)) }
+                    TextButton(onClick = { dismissed = true }) { Text(stringResource(R.string.ok)) }
+                }
+            }
+        }
+    }
+}
+
+/** The menu entry "Anonymous usage data": the same text and a switch. Turning it off stops sending and deletes the on-phone record. */
+@Composable
+fun LifecycleSwitchDialog(onClose: () -> Unit) {
+    val on by LifecycleReporter.granted.collectAsState()
     AlertDialog(
-        // The first-run question cannot be dismissed by tapping outside: it needs an answer. The menu copy can be closed.
-        onDismissRequest = { if (!asking) onManageClosed() },
-        properties = DialogProperties(dismissOnBackPress = !asking, dismissOnClickOutside = !asking),
-        title = { Text(stringResource(R.string.lifecycle_consent_title)) },
-        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(stringResource(R.string.lifecycle_consent_body)) } },
-        confirmButton = {
-            if (!asking && granted) {
-                TextButton(onClick = { LifecycleReporter.setConsent(false); onManageClosed() }) { Text(stringResource(R.string.lifecycle_consent_turn_off)) }
-            } else {
-                TextButton(onClick = { LifecycleReporter.setConsent(true); onManageClosed() }) { Text(stringResource(R.string.lifecycle_consent_allow)) }
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.menu_usage_data)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(if (LifecycleReporter.optInRequired) R.string.lifecycle_notice_body_optin else R.string.lifecycle_notice_body))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(stringResource(R.string.menu_usage_data), Modifier.weight(1f))
+                    Switch(checked = on, onCheckedChange = { LifecycleReporter.setConsent(it) })
+                }
             }
         },
-        dismissButton = {
-            if (!asking && granted) {
-                TextButton(onClick = onManageClosed) { Text(stringResource(R.string.close)) }
-            } else {
-                TextButton(onClick = { LifecycleReporter.setConsent(false); onManageClosed() }) { Text(stringResource(R.string.lifecycle_consent_decline)) }
-            }
-        },
+        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
     )
 }
 

@@ -288,12 +288,12 @@
     <string name="youtube_share_not_a_link">ይህ የYouTube ቪዲዮ አገናኝ አይደለም። ከYouTube መተግበሪያ ቪዲዮ ያጋሩ።</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">ማንነት የማይታወቅ የአጠቃቀም ውሂብ</string>
-    <string name="lifecycle_consent_title">ችግሮችን እንድናስተካክል ይረዱን?</string>
-    <string name="lifecycle_consent_body">ScribeAI በቀን አንድ ጊዜ ገደማ ማንነታቸው የማይታወቅ የአጠቃቀም መረጃዎችን ወደ የራሳችን አገልጋይ እንዲልክ ይፍቀዱለት፦ በዘፈቀደ የተፈጠረ የመተግበሪያ መታወቂያ፣ የመተግበሪያ ሥሪት፣ የስልክ ሞዴል፣ የAndroid ሥሪት፣ ከስልክዎ ቅንብሮች የተወሰደ አገርና ቋንቋ፣ መተግበሪያውን የጫኑበት ቀን፣ መተግበሪያውን የከፈቱባቸው ጊዜያት ብዛት፣ እና የመጨረሻው ማያ ገጽ ወይም የስህተት ኮድ። ይህንን የምንጠቀመው ችግሮችን ለማግኘትና ለማስተካከል እንዲሁም የትኞቹ ባህሪያት ጥቅም ላይ እንደሚውሉ ለማወቅ ነው። ማስታወሻዎችዎን፣ ቅጂዎችዎን፣ ፋይሎችዎን ወይም አገናኞችዎን ፈጽሞ አያካትትም። ስለ አንድ ችግር ጥያቄ ብንጠይቅዎ፣ መልስዎና እርስዎ የሚጽፉት አማራጭ ማስታወሻ በዚያው በዘፈቀደ በተፈጠረ መታወቂያ ይላካሉ። ይህንን በማንኛውም ጊዜ በምናሌው ውስጥ ማንነት የማይታወቅ የአጠቃቀም ውሂብ ስር ማጥፋት ይችላሉ።</string>
+    <string name="lifecycle_notice_title">ችግሮችን ለማስተካከል ይርዱን</string>
+    <string name="lifecycle_notice_body">ScribeAI በቀን አንድ ጊዜ ገደማ ማንነታቸው የማይታወቅ የአጠቃቀም መረጃዎችን ወደ የራሳችን አገልጋይ ይልካል፦ በዘፈቀደ የተፈጠረ የመተግበሪያ መታወቂያ፣ የመተግበሪያ ሥሪት፣ የስልክ ሞዴል፣ የAndroid ሥሪት፣ ከስልክዎ ቅንብሮች የተወሰደ አገርና ቋንቋ፣ መተግበሪያውን የጫኑበት ቀን፣ መተግበሪያውን የከፈቱባቸው ጊዜያት ብዛት፣ እና የመጨረሻው ማያ ገጽ ወይም የስህተት ኮድ። ይህንን የምንጠቀመው ችግሮችን ለማግኘትና ለማስተካከል እንዲሁም የትኞቹ ባህሪያት ጥቅም ላይ እንደሚውሉ ለማወቅ ነው። ማስታወሻዎችዎን፣ ቅጂዎችዎን፣ ፋይሎችዎን ወይም አገናኞችዎን ፈጽሞ አያካትትም። ስለ አንድ ችግር ጥያቄ ብንጠይቅዎ፣ መልስዎና እርስዎ የሚጽፉት አማራጭ ማስታወሻ በዚያው በዘፈቀደ በተፈጠረ መታወቂያ ይላካሉ። ይህንን በማንኛውም ጊዜ በምናሌው ውስጥ ማንነት የማይታወቅ የአጠቃቀም ውሂብ ስር ማጥፋት ይችላሉ።</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI በቀን አንድ ጊዜ ገደማ ማንነታቸው የማይታወቅ የአጠቃቀም መረጃዎችን ወደ የራሳችን አገልጋይ እንዲልክ ይፍቀዱለት፦ በዘፈቀደ የተፈጠረ የመተግበሪያ መታወቂያ፣ የመተግበሪያ ሥሪት፣ የስልክ ሞዴል፣ የAndroid ሥሪት፣ ከስልክዎ ቅንብሮች የተወሰደ አገርና ቋንቋ፣ መተግበሪያውን የጫኑበት ቀን፣ መተግበሪያውን የከፈቱባቸው ጊዜያት ብዛት፣ እና የመጨረሻው ማያ ገጽ ወይም የስህተት ኮድ። ይህንን የምንጠቀመው ችግሮችን ለማግኘትና ለማስተካከል እንዲሁም የትኞቹ ባህሪያት ጥቅም ላይ እንደሚውሉ ለማወቅ ነው። ማስታወሻዎችዎን፣ ቅጂዎችዎን፣ ፋይሎችዎን ወይም አገናኞችዎን ፈጽሞ አያካትትም። ስለ አንድ ችግር ጥያቄ ብንጠይቅዎ፣ መልስዎና እርስዎ የሚጽፉት አማራጭ ማስታወሻ በዚያው በዘፈቀደ በተፈጠረ መታወቂያ ይላካሉ። ይህንን በማንኛውም ጊዜ በምናሌው ውስጥ ማንነት የማይታወቅ የአጠቃቀም ውሂብ ስር ማጥፋት ይችላሉ።</string>
     <string name="lifecycle_consent_allow">ፍቀድ</string>
-    <string name="lifecycle_consent_decline">አይሆንም፣ አመሰግናለሁ</string>
     <string name="lifecycle_consent_turn_off">አጥፋ</string>
     <string name="feedback_prompt_send">ላክ</string>
     <string name="feedback_prompt_not_now">አሁን አይሆንም</string>

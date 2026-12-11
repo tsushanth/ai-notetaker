@@ -350,12 +350,12 @@
     <string name="front_door_no_link_on_clipboard">انسخ رابط YouTube أولاً (مشاركة ثم نسخ الرابط).</string>
     <string name="youtube_share_not_a_link">هذا ليس رابط فيديو على YouTube. شارك فيديو من تطبيق YouTube.</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">بيانات الاستخدام المجهولة</string>
-    <string name="lifecycle_consent_title">هل تساعدنا في إصلاح المشكلات؟</string>
-    <string name="lifecycle_consent_body">اسمح لتطبيق ScribeAI بإرسال معلومات استخدام مجهولة إلى خادمنا الخاص مرة واحدة تقريبًا في اليوم، وتشمل: معرّف عشوائي للتطبيق، وإصدار التطبيق، وطراز الهاتف، وإصدار Android، والبلد واللغة من إعدادات هاتفك، ويوم تثبيت التطبيق، وعدد مرات فتح التطبيق، وآخر شاشة أو رمز خطأ. نستخدم هذه المعلومات لاكتشاف المشكلات وإصلاحها ولمعرفة الميزات المستخدمة. ولا تتضمن هذه المعلومات أبدًا ملاحظاتك أو تسجيلاتك أو ملفاتك أو روابطك. وإذا طرحنا عليك سؤالًا بشأن مشكلة ما، فسيتم إرسال إجابتك والملاحظة الاختيارية التي تكتبها مع المعرّف العشوائي نفسه. يمكنك إيقاف ذلك في أي وقت من القائمة ضمن «بيانات الاستخدام المجهولة».</string>
+    <string name="lifecycle_notice_title">ساعدنا في إصلاح المشكلات</string>
+    <string name="lifecycle_notice_body">يرسل ScribeAI معلومات استخدام مجهولة إلى خادمنا الخاص مرة واحدة تقريبًا في اليوم، وتشمل: معرّف عشوائي للتطبيق، وإصدار التطبيق، وطراز الهاتف، وإصدار Android، والبلد واللغة من إعدادات هاتفك، ويوم تثبيت التطبيق، وعدد مرات فتح التطبيق، وآخر شاشة أو رمز خطأ. نستخدم هذه المعلومات لاكتشاف المشكلات وإصلاحها ولمعرفة الميزات المستخدمة. ولا تتضمن هذه المعلومات أبدًا ملاحظاتك أو تسجيلاتك أو ملفاتك أو روابطك. وإذا طرحنا عليك سؤالًا بشأن مشكلة ما، فسيتم إرسال إجابتك والملاحظة الاختيارية التي تكتبها مع المعرّف العشوائي نفسه. يمكنك إيقاف ذلك في أي وقت من القائمة ضمن «بيانات الاستخدام المجهولة».</string>
+    <string name="lifecycle_notice_body_optin">اسمح لتطبيق ScribeAI بإرسال معلومات استخدام مجهولة إلى خادمنا الخاص مرة واحدة تقريبًا في اليوم، وتشمل: معرّف عشوائي للتطبيق، وإصدار التطبيق، وطراز الهاتف، وإصدار Android، والبلد واللغة من إعدادات هاتفك، ويوم تثبيت التطبيق، وعدد مرات فتح التطبيق، وآخر شاشة أو رمز خطأ. نستخدم هذه المعلومات لاكتشاف المشكلات وإصلاحها ولمعرفة الميزات المستخدمة. ولا تتضمن هذه المعلومات أبدًا ملاحظاتك أو تسجيلاتك أو ملفاتك أو روابطك. وإذا طرحنا عليك سؤالًا بشأن مشكلة ما، فسيتم إرسال إجابتك والملاحظة الاختيارية التي تكتبها مع المعرّف العشوائي نفسه. يمكنك إيقاف ذلك في أي وقت من القائمة ضمن «بيانات الاستخدام المجهولة».</string>
     <string name="lifecycle_consent_allow">السماح</string>
-    <string name="lifecycle_consent_decline">لا، شكرًا</string>
     <string name="lifecycle_consent_turn_off">إيقاف</string>
     <string name="feedback_prompt_send">إرسال</string>
     <string name="feedback_prompt_not_now">ليس الآن</string>

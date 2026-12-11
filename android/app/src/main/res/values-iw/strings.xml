@@ -288,12 +288,12 @@
     <string name="youtube_share_not_a_link">זה אינו קישור לסרטון YouTube. שתפו סרטון מאפליקציית YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">נתוני שימוש אנונימיים</string>
-    <string name="lifecycle_consent_title">לעזור לנו לתקן בעיות?</string>
-    <string name="lifecycle_consent_body">אפשרו ל-ScribeAI לשלוח לשרת שלנו מידע שימוש אנונימי בערך פעם ביום: מזהה אפליקציה אקראי, גרסת האפליקציה, דגם הטלפון, גרסת אנדרואיד, המדינה והשפה מהגדרות הטלפון שלכם, היום שבו התקנתם את האפליקציה, מספר הפעמים שפתחתם את האפליקציה, והמסך האחרון או קוד השגיאה האחרון. אנו משתמשים במידע זה כדי למצוא ולתקן בעיות ולראות באילו תכונות נעשה שימוש. המידע לעולם אינו כולל את ההערות, ההקלטות, הקבצים או הקישורים שלכם. אם נשאל אתכם שאלה על בעיה, תשובתכם וההערה האופציונלית שתקלידו יישלחו עם אותו מזהה אקראי. תוכלו לכבות זאת בכל עת בתפריט, תחת \"נתוני שימוש אנונימיים\".</string>
+    <string name="lifecycle_notice_title">עזרו לנו לתקן בעיות</string>
+    <string name="lifecycle_notice_body">ScribeAI שולחת לשרת שלנו מידע שימוש אנונימי בערך פעם ביום: מזהה אפליקציה אקראי, גרסת האפליקציה, דגם הטלפון, גרסת אנדרואיד, המדינה והשפה מהגדרות הטלפון שלכם, היום שבו התקנתם את האפליקציה, מספר הפעמים שפתחתם את האפליקציה, והמסך האחרון או קוד השגיאה האחרון. אנו משתמשים במידע זה כדי למצוא ולתקן בעיות ולראות באילו תכונות נעשה שימוש. המידע לעולם אינו כולל את ההערות, ההקלטות, הקבצים או הקישורים שלכם. אם נשאל אתכם שאלה על בעיה, תשובתכם וההערה האופציונלית שתקלידו יישלחו עם אותו מזהה אקראי. תוכלו לכבות זאת בכל עת בתפריט, תחת \"נתוני שימוש אנונימיים\".</string>
+    <string name="lifecycle_notice_body_optin">אפשרו ל-ScribeAI לשלוח לשרת שלנו מידע שימוש אנונימי בערך פעם ביום: מזהה אפליקציה אקראי, גרסת האפליקציה, דגם הטלפון, גרסת אנדרואיד, המדינה והשפה מהגדרות הטלפון שלכם, היום שבו התקנתם את האפליקציה, מספר הפעמים שפתחתם את האפליקציה, והמסך האחרון או קוד השגיאה האחרון. אנו משתמשים במידע זה כדי למצוא ולתקן בעיות ולראות באילו תכונות נעשה שימוש. המידע לעולם אינו כולל את ההערות, ההקלטות, הקבצים או הקישורים שלכם. אם נשאל אתכם שאלה על בעיה, תשובתכם וההערה האופציונלית שתקלידו יישלחו עם אותו מזהה אקראי. תוכלו לכבות זאת בכל עת בתפריט, תחת \"נתוני שימוש אנונימיים\".</string>
     <string name="lifecycle_consent_allow">אישור</string>
-    <string name="lifecycle_consent_decline">לא, תודה</string>
     <string name="lifecycle_consent_turn_off">כיבוי</string>
     <string name="feedback_prompt_send">שליחה</string>
     <string name="feedback_prompt_not_now">לא עכשיו</string>

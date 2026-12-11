@@ -1,5 +1,7 @@
 # Install lifecycle record + feedback questions (OFF by default)
 
+> Consent model (owner decision 2026-12-11): **notice-only** outside the EEA, UK and Switzerland, **opt-in (Allow / Not now)** inside them.
+
 Android sends an app no signal when it is uninstalled and gives it no chance to show a screen or make a request at that moment
 (`ACTION_PACKAGE_REMOVED`: "The package that is being removed does not receive this Intent."). So an uninstall cannot be captured
 directly. This feature does the closest things that work, for people who say yes:
@@ -22,15 +24,28 @@ shape that the Supabase `lifecycle` Edge Function already accepts.
 | Endpoint compiled in (`LIFECYCLE_BASE_URL`, https only) | empty | `-PlifecycleBaseUrl=https://<ref>.supabase.co/functions/v1/lifecycle` |
 | App key compiled in (`LIFECYCLE_APP_KEY`) | empty | `-PlifecycleAppKey=<key>` (for release builds put both in `~/.gradle/gradle.properties`) |
 | Flag on: remote `data.lifecycle` from `GET /api/config/features`, else `LIFECYCLE_DEFAULT` | `false` | `-PlifecycleDefault=true` for a test build. The backend does not serve `lifecycle` yet (see `ai-notetaker-backend/src/config/featureFlags.js`), so today only the build flag can turn it on |
-| The person tapped Allow on the current wording (`LifecycleGate.WORDING_VERSION`) | not asked | dialog on Home, then the menu entry "Anonymous usage data" |
+| The person's side (`LifecycleGate.permitted`), see "Consent" below | not shown | one-time card at the top of Home, then the menu entry "Anonymous usage data" (a switch) |
 
 With the default build nothing is stored, scheduled or sent: `LifecycleReporter.init` only reads one small preferences file,
 WorkManager is not touched, no file is created, no request is made. `LifecycleGateTest` and `LifecyclePolicyTest` pin this.
 
-ScribeAI had **no analytics opt-in** before this change (Firebase Analytics, TikTok and Meta SDKs and the app's own event stream
-run for everyone), so there was nothing to reuse: this is its own opt-in, shown only while the flag is on, with equal-weight
-Allow / No thanks, and re-asked if the wording version changes. Turning it off (menu, or No thanks) cancels the daily work and
-deletes the on-phone record, prompt history and any unsent answers. It does not delete rows already on the server.
+## Consent: notice-only, opt-in in the EEA, UK and Switzerland
+
+ScribeAI had **no analytics opt-in** before this change (Firebase Analytics, TikTok and Meta SDKs and the app's own event stream run for
+everyone), so there was nothing to reuse. Once the flag is on:
+
+- **Outside the EEA, UK and Switzerland:** a one-time, dismissible, **non-blocking** card at the top of Home says in plain words what is sent,
+  why, and how to turn it off (OK, or Turn off). The record is **ON by default** from the moment the card is shown (never before), and the
+  person can switch it off at any time in the menu under "Anonymous usage data". Turning it off stops the daily job and deletes the install
+  id, counters, prompt history and any unsent answers on the phone; it does not delete rows already on the server.
+- **Inside them (EEA, UK, Switzerland; also Guernsey, Jersey, Isle of Man and the EU's outermost regions with their own country code), or
+  when the country cannot be told:** the same card has **Allow / Not now** and stays until the person chooses. **Nothing is sent until
+  Allow.** Not now keeps it off; it can be switched on later in the menu. Changed wording (`WORDING_VERSION`) asks again.
+- **Which region:** the device's own signals, no permission needed: locale country, SIM country, network country (`OptInRegion`). Any
+  one of them in the list means inside; **no valid country at all means inside** (fails closed). A US phone with a French SIM or
+  roaming in Germany counts as inside. A tablet with no SIM is judged by its locale. The region is re-evaluated at every start, so a
+  person who moves into the region stops sending until they tap Allow.
+- The heartbeat's `basis` field records the path: `notice_only` or `opt_in`.
 
 ## Exactly what is sent
 
@@ -50,7 +65,7 @@ deletes the on-phone record, prompt history and any unsent answers. It does not 
 | `last_error` | a fixed code: the failing flow's name (e.g. `upload_pdf`) or `yt_<reason>` (e.g. `yt_no_captions`) | `ScribeAISignals.errorCode` |
 | `basis` | `lifecycle_opt_in` | constant |
 
-`HeartbeatTest` pins this key list; the consent text names each item (`LifecyclePolicyTest`).
+`HeartbeatTest` pins this key list; both notice texts name each item (`LifecyclePolicyTest`).
 
 **Question answers**, `POST {base}/v1/signal`: the chosen option id, the optional note the person typed (500 characters max), the
 same random id, app version, API level, language tag, install age in a coarse bucket (`0`, `1`, `2-3`, `4-7`, `8-14`, `15-30`,
@@ -87,14 +102,14 @@ permission list. Owner call.
 
 ## Before the flag is turned on
 
-1. Owner: say go. Nothing below the line "applied by me" has been done: no database change, no app registered in Supabase.
+1. Owner: say go. Nothing has been applied: no database change, no app registered in Supabase.
 2. Register `scribeai` (platform `android`) in `app_lifecycle.apps` with its own key (sha256 of the key in `key_hash`); put
    `lifecycleBaseUrl` and `lifecycleAppKey` in `~/.gradle/gradle.properties` for the release build; build with `-PlifecycleDefault=true`
    (or add a `lifecycle` flag to the backend so it can be switched, and switched off, without a release).
-3. Native read of the machine-written translations of the consent text and the questions (74 language folders).
+3. Native read of the machine-written translations of the notice texts and the questions (75 language folders).
 4. Update the Play Data safety form and the privacy page (text below) in the same release; the privacy source is
    `web-app/src/app/(marketing)/privacy/page.tsx`.
-5. Run it once on the phone: the consent dialog, the menu entry, a forced failure question, the WorkManager job. Only JVM unit tests and
+5. Run it once on the phone: the notice card (both variants: set a US and a German locale/SIM), the menu switch, a forced failure question, the WorkManager job. Only JVM unit tests and
    compiles have run.
 6. A "delete my usage data" path (by install id) does not exist, and the install id is not shown to the person. The retention numbers
    below depend on the server purge function (`app_lifecycle_purge`) being called daily; confirm that is wired.
@@ -106,7 +121,7 @@ Meta SDKs and the failure reporter.
 
 | Data | Play type (best match) | Collected | Shared | Optional | Purposes |
 |---|---|---|---|---|---|
-| Random install id (daily record and answers) | Device or other IDs | Yes | No (stored by Supabase, our processor) | Yes: only after Allow; can be turned off in the menu | Analytics; App functionality (fixing problems) |
+| Random install id (daily record and answers) | Device or other IDs | Yes | No (stored by Supabase, our processor) | Yes: can be turned off in the menu; in the EEA, UK and Switzerland nothing is sent until Allow | Analytics; App functionality (fixing problems) |
 | Last screen, number of app opens | App activity: App interactions | Yes | No | Yes | Analytics |
 | Last error code | App info and performance: Diagnostics | Yes | No | Yes | Analytics; App functionality |
 | App version, phone model, Android version, language, install day | App info and performance: Diagnostics (model and OS are not a separate Play type in my reading) | Yes | No | Yes | Analytics |
@@ -118,21 +133,23 @@ Meta SDKs and the failure reporter.
 - Users can request deletion: answer truthfully. There is no in-app way to delete these records today; they expire (installs 400 days
   after the last daily record, answers 540 days). Do not tick "Yes" until a deletion path exists.
 - Not sold, not used for advertising: Yes for this data.
-- Consistency check: the consent text, this table, the privacy text and `HeartbeatPayload.KEYS` must list the same fields.
+- "Optional": the Play form has no per-region answer. Outside the EEA/UK/CH the record is on by default (after a notice) and can be switched off in the menu; inside, nothing is sent until Allow. I would declare it optional, with the in-app switch as the control. Confirm that reading before submitting.
+- Consistency check: the notice and Allow texts, this table, the privacy text and `HeartbeatPayload.KEYS` must list the same fields.
 
 ## Privacy page text (draft for scribeai.online/privacy, publish with the flag; not applied)
 
 Add a bullet under "Analytics" in the information-we-collect list, and a short section:
 
-> **Anonymous usage record (Android app, optional).** If you choose Allow when the Android app asks, the app sends our own server,
-> about once a day, a short record: a random ID made on your phone (not linked to your account, name or email), the app version, your
-> phone model, Android version, the country and language from your phone settings, the day you installed the app, how many times you
-> opened the app, and the last screen you used and the last error code. We use it to find and fix problems and to see which features
-> are used. It never includes your notes, recordings, files, links or text. If the app asks you a question about a problem, your
-> choice and the optional note you type are sent with the same random ID, so please do not put personal details in the note. You can
-> turn this off at any time in the app menu under "Anonymous usage data"; that stops it and deletes the ID and counters on your phone.
-> Daily records are deleted automatically 400 days after the last one, and answers 540 days after they were sent. The records are stored
-> with Supabase, our database provider. We do not sell this data or use it for advertising.
+> **Anonymous usage record (Android app).** The Android app sends our own server, about once a day, a short record: a random ID made on
+> your phone (not linked to your account, name or email), the app version, your phone model, Android version, the country and language
+> from your phone settings, the day you installed the app, how many times you opened the app, and the last screen you used and the last
+> error code. We use it to find and fix problems and to see which features are used. It never includes your notes, recordings, files, links
+> or text. If the app asks you a question about a problem, your choice and the optional note you type are sent with the same random ID, so
+> please do not put personal details in the note. Outside the European Economic Area, the United Kingdom and Switzerland, the app tells you
+> about this once and then sends the record unless you turn it off; in those regions the app sends it only if you tap Allow. In both
+> cases you can change your mind at any time in the app menu under "Anonymous usage data"; turning it off stops it and deletes the ID and
+> counters on your phone. Daily records are deleted automatically 400 days after the last one, and answers 540 days after they were sent.
+> The records are stored with Supabase, our database provider. We do not sell this data or use it for advertising.
 
 Also list "Supabase (accounts, storage and anonymous usage records)" in the Service Providers sentence only if it does not already say so
 (it already names Supabase for accounts and storage).
@@ -140,6 +157,6 @@ Also list "Supabase (accounts, storage and anonymous usage records)" in the Serv
 ## Tests
 
 `./gradlew :app:testDebugUnitTest` (JVM only). New tests are in `app/src/test/java/com/kreativekoala/scribeai/lifecycle/`: recorder and
-file store, heartbeat payload and sender, gate and consent logic, feedback policy, engine, outbox and wire shape, the failure-point
-mapping, and source-reading guards (default build has no endpoint or key, manifest permissions, consent text names the fields).
+file store, heartbeat payload and sender, gate, region and consent logic (both paths, the EEA/UK/CH gate, fail-closed unknown country, flag-off inertness), feedback policy, engine, outbox and wire shape, the failure-point
+mapping, and source-reading guards (default build has no endpoint or key, manifest permissions, notice texts name the fields).
 Existing guards still apply: `LocalizationParityTest` (every string in every language) and the hard-coded UI string guard.

@@ -49,7 +49,8 @@ import java.text.SimpleDateFormat
 import java.util.*
 import com.kreativekoala.scribeai.ui.components.YouTubeFrontDoor
 import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
-import com.kreativekoala.scribeai.ui.lifecycle.LifecycleConsentHost
+import com.kreativekoala.scribeai.ui.lifecycle.LifecycleNoticeHost
+import com.kreativekoala.scribeai.ui.lifecycle.LifecycleSwitchDialog
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.FeatureFlags
 import com.kreativekoala.scribeai.utils.SubscriptionManager
@@ -348,6 +349,8 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
+            // One-time notice about the anonymous usage record (only while the feature is switched on; never blocks).
+            LifecycleNoticeHost()
             // Header
             Text(
                 stringResource(R.string.home),
@@ -759,8 +762,8 @@ fun HomeScreen(
         )
     }
 
-    // Anonymous usage data: the first-run choice (shown once, only while the feature is switched on) and the menu copy.
-    LifecycleConsentHost(manage = showUsageData, onManageClosed = { showUsageData = false })
+    // Anonymous usage data: the switch behind the menu entry (the one-time notice is the card at the top of Home).
+    if (showUsageData) LifecycleSwitchDialog(onClose = { showUsageData = false })
 }
 
 private fun sourceAccent(sourceType: String?): Color = when (sourceType) {

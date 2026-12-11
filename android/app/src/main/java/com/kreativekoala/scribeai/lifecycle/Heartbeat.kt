@@ -23,18 +23,19 @@ data class DeviceFacts(
 object HeartbeatPayload {
     const val APP = "scribeai"
 
-    /** What the user agreed to. Read by the server only to tell cohorts apart if the basis ever changes. */
-    const val BASIS = "lifecycle_opt_in"
+    /** How the person came to send: told by a one-time notice (outside the EEA, UK and Switzerland) or tapped Allow. The server keeps it to tell cohorts apart. */
+    const val BASIS_NOTICE = "notice_only"
+    const val BASIS_OPT_IN = "opt_in"
 
     /** The exact set of keys that may be sent. A unit test pins it; the privacy text and Play Data safety answers list the same fields. */
     val KEYS = setOf("app", "iid", "ver", "vc", "os", "model", "sessions", "basis", "country", "lang", "installed_day", "last_screen", "last_error")
 
     /** The body of POST {base}/v1/heartbeat. Short keys, fixed vocabulary, under 400 bytes. */
-    fun build(state: LifecycleState, facts: DeviceFacts): String {
+    fun build(state: LifecycleState, facts: DeviceFacts, basis: String = BASIS_NOTICE): String {
         val o = JsonObject()
         o.addProperty("app", APP); o.addProperty("iid", state.installId)
         o.addProperty("ver", facts.appVersion); o.addProperty("vc", facts.versionCode); o.addProperty("os", facts.osSdk)
-        o.addProperty("model", facts.model.take(48)); o.addProperty("sessions", state.sessions); o.addProperty("basis", BASIS)
+        o.addProperty("model", facts.model.take(48)); o.addProperty("sessions", state.sessions); o.addProperty("basis", basis)
         facts.country?.takeIf { it.length == 2 }?.let { o.addProperty("country", it.uppercase()) }
         facts.lang?.takeIf { it.length in 2..3 }?.let { o.addProperty("lang", it.lowercase()) }
         facts.installedDay?.let { o.addProperty("installed_day", Instant.ofEpochSecond(it * 86_400L).atZone(ZoneOffset.UTC).toLocalDate().toString()) }

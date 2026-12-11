@@ -290,12 +290,12 @@
     <string name="front_door_no_link_on_clipboard">Nejdřív zkopírujte odkaz z YouTube (Sdílet, pak Kopírovat odkaz).</string>
     <string name="youtube_share_not_a_link">Toto není odkaz na video z YouTube. Sdílejte video z aplikace YouTube.</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
     <string name="menu_usage_data">Anonymní údaje o používání</string>
-    <string name="lifecycle_consent_title">Pomožte nám opravit problémy?</string>
-    <string name="lifecycle_consent_body">Povolte aplikaci ScribeAI odesílat na náš vlastní server přibližně jednou denně anonymní informace o používání: náhodné ID aplikace, verzi aplikace, model telefonu, verzi systému Android, zemi a jazyk z nastavení vašeho telefonu, den instalace aplikace, počet otevření aplikace a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravám problémů a ke zjištění, které funkce se používají. Nikdy neobsahují vaše poznámky, nahrávky, soubory ani odkazy. Pokud se vás na nějaký problém zeptáme, vaše odpověď a volitelná poznámka, kterou napíšete, se odešlou se stejným náhodným ID. Odesílání můžete kdykoli vypnout v menu v části Anonymní údaje o používání.</string>
+    <string name="lifecycle_notice_title">Pomozte nám opravovat problémy</string>
+    <string name="lifecycle_notice_body">ScribeAI odesílá na náš vlastní server přibližně jednou denně anonymní informace o používání: náhodné ID aplikace, verzi aplikace, model telefonu, verzi systému Android, zemi a jazyk z nastavení vašeho telefonu, den instalace aplikace, počet otevření aplikace a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravám problémů a ke zjištění, které funkce se používají. Nikdy neobsahují vaše poznámky, nahrávky, soubory ani odkazy. Pokud se vás na nějaký problém zeptáme, vaše odpověď a volitelná poznámka, kterou napíšete, se odešlou se stejným náhodným ID. Odesílání můžete kdykoli vypnout v menu v části Anonymní údaje o používání.</string>
+    <string name="lifecycle_notice_body_optin">Povolte aplikaci ScribeAI odesílat na náš vlastní server přibližně jednou denně anonymní informace o používání: náhodné ID aplikace, verzi aplikace, model telefonu, verzi systému Android, zemi a jazyk z nastavení vašeho telefonu, den instalace aplikace, počet otevření aplikace a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravám problémů a ke zjištění, které funkce se používají. Nikdy neobsahují vaše poznámky, nahrávky, soubory ani odkazy. Pokud se vás na nějaký problém zeptáme, vaše odpověď a volitelná poznámka, kterou napíšete, se odešlou se stejným náhodným ID. Odesílání můžete kdykoli vypnout v menu v části Anonymní údaje o používání.</string>
     <string name="lifecycle_consent_allow">Povolit</string>
-    <string name="lifecycle_consent_decline">Ne, děkuji</string>
     <string name="lifecycle_consent_turn_off">Vypnout</string>
     <string name="feedback_prompt_send">Odeslat</string>
     <string name="feedback_prompt_not_now">Teď ne</string>

@@ -16,11 +16,11 @@ class LifecyclePolicyTest {
     private fun appFile(path: String): File =
         listOf(File(path), File("app/$path"), File("android/app/$path")).firstOrNull { it.exists() } ?: error("cannot find $path from ${File(".").absolutePath}")
 
-    private fun consentBody(): String {
+    private fun string(name: String): String {
         val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(appFile("src/main/res/values/strings.xml")).documentElement
         val list = root.getElementsByTagName("string")
-        for (i in 0 until list.length) (list.item(i) as Element).let { if (it.getAttribute("name") == "lifecycle_consent_body") return it.textContent }
-        error("lifecycle_consent_body missing")
+        for (i in 0 until list.length) (list.item(i) as Element).let { if (it.getAttribute("name") == name) return it.textContent }
+        error("$name missing")
     }
 
     @Test fun `the default build has no endpoint, no key and the flag off`() {
@@ -50,13 +50,28 @@ class LifecyclePolicyTest {
             assertFalse("${f.name} opens its own connection", f.readText().let { it.contains("HttpURLConnection") || it.contains("OkHttp") })
     }
 
-    @Test fun `the consent text names everything the heartbeat sends, what for, how often and how to turn it off`() {
-        val body = consentBody().lowercase()
-        for (item in listOf(
-            "random app id", "app version", "phone model", "android version", "country", "language", "the day you installed the app", "how many times you opened the app", "last screen or error code",
-            "once a day", "find and fix problems", "never includes your notes, recordings, files or links", "your answer", "optional note", "turn this off at any time", "anonymous usage data",
-        )) assertTrue("consent text must say: $item", body.contains(item))
+    @Test fun `both the notice and the Allow text name everything the heartbeat sends, what for, how often and how to turn it off`() {
+        for (name in listOf("lifecycle_notice_body", "lifecycle_notice_body_optin")) {
+            val body = string(name).lowercase()
+            for (item in listOf(
+                "random app id", "app version", "phone model", "android version", "country", "language", "the day you installed the app", "how many times you opened the app",
+                "last screen or error code", "once a day", "find and fix problems", "never includes your notes, recordings, files or links", "your answer", "optional note",
+                "turn this off at any time", "anonymous usage data",
+            )) assertTrue("$name must say: $item", body.contains(item))
+        }
+        // the Allow wording asks, the notice wording informs
+        assertTrue(string("lifecycle_notice_body_optin").startsWith("Allow ScribeAI"))
+        assertFalse(string("lifecycle_notice_body").startsWith("Allow"))
         // every field of the payload is covered by one of the phrases above
         assertEquals(setOf("app", "iid", "ver", "vc", "os", "model", "sessions", "basis", "country", "lang", "installed_day", "last_screen", "last_error"), HeartbeatPayload.KEYS)
+    }
+
+    @Test fun `the one-time notice never blocks and the Allow path never sends first`() {
+        val ui = appFile("src/main/java/com/kreativekoala/scribeai/ui/lifecycle/LifecycleUi.kt").readText()
+        val notice = ui.substringAfter("fun LifecycleNoticeHost").substringBefore("fun LifecycleSwitchDialog")
+        assertFalse("the notice must be a card, not a dialog", notice.contains("AlertDialog") || notice.contains("Dialog("))
+        // inside the opt-in regions the notice is the Allow / Not now card, and the notice-shown hook is a no-op there
+        val reporter = appFile("src/main/java/com/kreativekoala/scribeai/lifecycle/LifecycleReporter.kt").readText()
+        assertTrue(reporter.contains("if (!switchedOn || optInRegion) return"))
     }
 }

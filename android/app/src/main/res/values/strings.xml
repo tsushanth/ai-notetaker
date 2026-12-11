@@ -352,12 +352,12 @@
     <string name="front_door_no_link_on_clipboard">Copy a YouTube link first (Share, then Copy link).</string>
     <string name="youtube_share_not_a_link">That is not a YouTube video link. Share a video from the YouTube app.</string>
 
-    <!-- Anonymous usage data + feedback questions (install lifecycle feature, OFF by default). Translations are machine-written: a native read is needed before the feature is turned on. -->
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). The notice body is shown outside the EEA, UK and Switzerland; the _optin body (Allow / Not now) inside them. Translations are machine-written: a native read is needed before the feature is turned on. -->
     <string name="menu_usage_data">Anonymous usage data</string>
-    <string name="lifecycle_consent_title">Help us fix problems?</string>
-    <string name="lifecycle_consent_body">Allow ScribeAI to send anonymous usage information to our own server about once a day: a random app ID, app version, phone model, Android version, country and language from your phone settings, the day you installed the app, how many times you opened the app, and the last screen or error code. We use it to find and fix problems and to see which features are used. It never includes your notes, recordings, files or links. If we ask you a question about a problem, your answer and the optional note you type are sent with the same random ID. You can turn this off at any time in the menu under Anonymous usage data.</string>
+    <string name="lifecycle_notice_title">Help us fix problems</string>
+    <string name="lifecycle_notice_body">ScribeAI sends anonymous usage information to our own server about once a day: a random app ID, app version, phone model, Android version, country and language from your phone settings, the day you installed the app, how many times you opened the app, and the last screen or error code. We use it to find and fix problems and to see which features are used. It never includes your notes, recordings, files or links. If we ask you a question about a problem, your answer and the optional note you type are sent with the same random ID. You can turn this off at any time in the menu under Anonymous usage data.</string>
+    <string name="lifecycle_notice_body_optin">Allow ScribeAI to send anonymous usage information to our own server about once a day: a random app ID, app version, phone model, Android version, country and language from your phone settings, the day you installed the app, how many times you opened the app, and the last screen or error code. We use it to find and fix problems and to see which features are used. It never includes your notes, recordings, files or links. If we ask you a question about a problem, your answer and the optional note you type are sent with the same random ID. You can turn this off at any time in the menu under Anonymous usage data.</string>
     <string name="lifecycle_consent_allow">Allow</string>
-    <string name="lifecycle_consent_decline">No thanks</string>
     <string name="lifecycle_consent_turn_off">Turn off</string>
     <string name="feedback_prompt_send">Send</string>
     <string name="feedback_prompt_not_now">Not now</string>

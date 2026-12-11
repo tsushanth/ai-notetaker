@@ -2,7 +2,7 @@
  * "ScribeAI: Video Summary and Notes for YouTube" in the Chrome Web Store (gap-ext-studio, extensions/scribeai-youtube).
  * LIVE stays false until the store has approved the listing: before that the link answers "not found".
  */
-export const CHROME_EXTENSION_LIVE = false;
+export const CHROME_EXTENSION_LIVE = true;
 export const CHROME_EXTENSION_ID = 'ipiaffdekmfoblckjodflbihaioiaklo';
 
 export type ExtensionPlacement = 'home' | 'youtube-page';

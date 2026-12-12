@@ -384,4 +384,5 @@
     <string name="lifecycle_delete_cancel">取消</string>
     <string name="lifecycle_delete_done">你的使用資料已刪除，使用資料分享已關閉。</string>
     <string name="lifecycle_delete_failed">目前無法刪除，沒有任何變更。請稍後再試。</string>
+    <string name="youtube_info_button_desc">關於 YouTube 摘要</string>
 </resources>

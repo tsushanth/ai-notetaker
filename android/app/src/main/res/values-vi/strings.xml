@@ -384,4 +384,5 @@
     <string name="lifecycle_delete_cancel">Hủy</string>
     <string name="lifecycle_delete_done">Dữ liệu sử dụng của bạn đã được xóa. Chia sẻ dữ liệu sử dụng đang tắt.</string>
     <string name="lifecycle_delete_failed">Hiện không thể xóa. Không có gì thay đổi. Vui lòng thử lại sau.</string>
+    <string name="youtube_info_button_desc">Giới thiệu về bản tóm tắt YouTube</string>
 </resources>

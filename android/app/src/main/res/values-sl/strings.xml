@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Prekliči</string>
     <string name="lifecycle_delete_done">Vaši podatki o uporabi so izbrisani. Deljenje je izklopljeno.</string>
     <string name="lifecycle_delete_failed">Trenutno brisanje ni uspelo. Nič ni spremenjeno. Poskusite znova pozneje.</string>
+    <string name="youtube_info_button_desc">O povzetkih YouTube</string>
 </resources>

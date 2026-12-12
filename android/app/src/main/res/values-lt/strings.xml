@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Atšaukti</string>
     <string name="lifecycle_delete_done">Jūsų naudojimo duomenys ištrinti. Bendrinimas išjungtas.</string>
     <string name="lifecycle_delete_failed">Šiuo metu ištrinti nepavyko. Niekas nepakeista. Bandykite vėliau.</string>
+    <string name="youtube_info_button_desc">Apie YouTube santraukas</string>
 </resources>

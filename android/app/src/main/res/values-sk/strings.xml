@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Zrušiť</string>
     <string name="lifecycle_delete_done">Vaše údaje o používaní boli odstránené. Zdieľanie je vypnuté.</string>
     <string name="lifecycle_delete_failed">Teraz sa nepodarilo odstrániť. Nič sa nezmenilo. Skúste to prosím neskôr.</string>
+    <string name="youtube_info_button_desc">O súhrnoch YouTube</string>
 </resources>

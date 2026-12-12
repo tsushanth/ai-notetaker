@@ -384,4 +384,5 @@
     <string name="lifecycle_delete_cancel">إلغاء</string>
     <string name="lifecycle_delete_done">تم حذف بيانات استخدامك. مشاركة الاستخدام متوقفة.</string>
     <string name="lifecycle_delete_failed">تعذر الحذف الآن. لم يتغير شيء. يُرجى المحاولة لاحقًا.</string>
+    <string name="youtube_info_button_desc">حول ملخصات YouTube</string>
 </resources>

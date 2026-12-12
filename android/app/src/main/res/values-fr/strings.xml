@@ -384,4 +384,5 @@
     <string name="lifecycle_delete_cancel">Annuler</string>
     <string name="lifecycle_delete_done">Vos données d\'utilisation ont été supprimées. Le partage est désactivé.</string>
     <string name="lifecycle_delete_failed">Suppression impossible pour le moment. Rien n\'a été modifié. Réessayez plus tard.</string>
+    <string name="youtube_info_button_desc">À propos des résumés YouTube</string>
 </resources>

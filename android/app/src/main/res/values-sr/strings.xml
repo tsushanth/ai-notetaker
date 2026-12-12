@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Откажи</string>
     <string name="lifecycle_delete_done">Ваши подаци о коришћењу су избрисани. Дељење је искључено.</string>
     <string name="lifecycle_delete_failed">Тренутно није могуће избрисати. Ништа није промењено. Покушајте поново касније.</string>
+    <string name="youtube_info_button_desc">О YouTube сажецима</string>
 </resources>

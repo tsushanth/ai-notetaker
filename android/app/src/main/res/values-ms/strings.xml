@@ -384,4 +384,5 @@
     <string name="lifecycle_delete_cancel">Batal</string>
     <string name="lifecycle_delete_done">Data penggunaan anda telah dipadam. Perkongsian penggunaan dimatikan.</string>
     <string name="lifecycle_delete_failed">Tidak dapat memadam sekarang. Tiada apa yang diubah. Sila cuba lagi nanti.</string>
+    <string name="youtube_info_button_desc">Perihal ringkasan YouTube</string>
 </resources>

@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">გაუქმება</string>
     <string name="lifecycle_delete_done">თქვენი გამოყენების მონაცემები წაიშალა. გაზიარება გამორთულია.</string>
     <string name="lifecycle_delete_failed">ახლა წაშლა ვერ მოხერხდა. არაფერი შეცვლილა. სცადეთ მოგვიანებით.</string>
+    <string name="youtube_info_button_desc">YouTube-ის შეჯამებების შესახებ</string>
 </resources>

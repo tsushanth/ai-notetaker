@@ -324,4 +324,5 @@
     <string name="lifecycle_delete_cancel">Zrušit</string>
     <string name="lifecycle_delete_done">Vaše data o používání byla smazána. Sdílení je vypnuto.</string>
     <string name="lifecycle_delete_failed">Nyní nelze smazat. Nic se nezměnilo. Zkuste to prosím později.</string>
+    <string name="youtube_info_button_desc">O souhrnech YouTube</string>
 </resources>

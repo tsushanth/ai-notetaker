@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">বাতিল</string>
     <string name="lifecycle_delete_done">আপনার ব্যবহারের ডেটা মুছে ফেলা হয়েছে। ব্যবহার শেয়ার করা বন্ধ আছে।</string>
     <string name="lifecycle_delete_failed">এখন মুছতে পারা যায়নি। কিছুই পরিবর্তিত হয়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</string>
+    <string name="youtube_info_button_desc">YouTube সারাংশ সম্পর্কে</string>
 </resources>

@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Бас тарту</string>
     <string name="lifecycle_delete_done">Пайдалану деректеріңіз жойылды. Бөлісу өшірулі.</string>
     <string name="lifecycle_delete_failed">Қазір жою мүмкін болмады. Ештеңе өзгермеді. Кейінірек қайталап көріңіз.</string>
+    <string name="youtube_info_button_desc">YouTube жиынтықтары туралы</string>
 </resources>

@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">ຍົກເລີກ</string>
     <string name="lifecycle_delete_done">ຂໍ້ມູນການນຳໃຊ້ຂອງທ່ານຖືກລຶບແລ້ວ. ການແບ່ງປັນການນຳໃຊ້ຖືກປິດ.</string>
     <string name="lifecycle_delete_failed">ບໍ່ສາມາດລຶບໄດ້ໃນຕອນນີ້. ບໍ່ມີຫຍັງປ່ຽນແປງ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="youtube_info_button_desc">ກ່ຽວກັບບົດສະຫຼຸບ YouTube</string>
 </resources>

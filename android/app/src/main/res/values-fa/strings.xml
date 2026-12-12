@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">لغو</string>
     <string name="lifecycle_delete_done">داده‌های استفادهٔ شما حذف شد. اشتراک‌گذاری استفاده خاموش است.</string>
     <string name="lifecycle_delete_failed">اکنون حذف ممکن نبود. چیزی تغییر نکرد. لطفاً بعداً دوباره امتحان کنید.</string>
+    <string name="youtube_info_button_desc">درباره خلاصه‌های YouTube</string>
 </resources>

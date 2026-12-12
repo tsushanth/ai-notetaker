@@ -384,4 +384,5 @@
     <string name="lifecycle_delete_cancel">キャンセル</string>
     <string name="lifecycle_delete_done">使用データを削除しました。使用データの共有はオフです。</string>
     <string name="lifecycle_delete_failed">現在は削除できません。何も変更されていません。後でもう一度お試しください。</string>
+    <string name="youtube_info_button_desc">YouTube の要約について</string>
 </resources>

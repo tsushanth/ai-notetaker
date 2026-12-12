@@ -324,4 +324,5 @@
     <string name="lifecycle_delete_cancel">Ακύρωση</string>
     <string name="lifecycle_delete_done">Τα δεδομένα χρήσης σας διαγράφηκαν. Η κοινοποίηση χρήσης είναι απενεργοποιημένη.</string>
     <string name="lifecycle_delete_failed">Δεν ήταν δυνατή η διαγραφή αυτή τη στιγμή. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="youtube_info_button_desc">Σχετικά με τις συνόψεις YouTube</string>
 </resources>

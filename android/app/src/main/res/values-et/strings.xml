@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Tühista</string>
     <string name="lifecycle_delete_done">Sinu kasutusandmed kustutati. Kasutuse jagamine on välja lülitatud.</string>
     <string name="lifecycle_delete_failed">Praegu ei saanud kustutada. Midagi ei muudetud. Proovi hiljem uuesti.</string>
+    <string name="youtube_info_button_desc">YouTube\'i kokkuvõtted</string>
 </resources>

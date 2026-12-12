@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">રદ કરો</string>
     <string name="lifecycle_delete_done">તમારો ઉપયોગ ડેટા કાઢી નાખ્યો છે. ઉપયોગ શેરિંગ બંધ છે.</string>
     <string name="lifecycle_delete_failed">હમણાં કાઢી શકાયું નથી. કંઈ બદલાયું નથી. કૃપા કરીને પછી ફરી પ્રયાસ કરો.</string>
+    <string name="youtube_info_button_desc">YouTube સારાંશ વિશે</string>
 </resources>

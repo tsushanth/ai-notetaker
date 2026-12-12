@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Avbryt</string>
     <string name="lifecycle_delete_done">Bruksdataene dine er slettet. Deling av bruk er slått av.</string>
     <string name="lifecycle_delete_failed">Kunne ikke slette akkurat nå. Ingenting er endret. Prøv igjen senere.</string>
+    <string name="youtube_info_button_desc">Om YouTube-oppsummeringer</string>
 </resources>

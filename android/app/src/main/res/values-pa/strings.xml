@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">ਰੱਦ ਕਰੋ</string>
     <string name="lifecycle_delete_done">ਤੁਹਾਡਾ ਵਰਤੋਂ ਡੇਟਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਵਰਤੋਂ ਸਾਂਝੀ ਕਰਨਾ ਬੰਦ ਹੈ।</string>
     <string name="lifecycle_delete_failed">ਹੁਣ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="youtube_info_button_desc">YouTube ਸਾਰਾਂਸ਼ ਬਾਰੇ</string>
 </resources>

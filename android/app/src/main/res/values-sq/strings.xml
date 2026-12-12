@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Anulo</string>
     <string name="lifecycle_delete_done">Të dhënat e tua të përdorimit u fshinë. Ndarja e përdorimit është çaktivizuar.</string>
     <string name="lifecycle_delete_failed">Tani nuk u fshi dot. Asgjë nuk u ndryshua. Provo përsëri më vonë.</string>
+    <string name="youtube_info_button_desc">Rreth përmbledhjeve të YouTube</string>
 </resources>

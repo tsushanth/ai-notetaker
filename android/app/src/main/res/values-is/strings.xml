@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Hætta við</string>
     <string name="lifecycle_delete_done">Notkunargögnunum þínum var eytt. Slökkt er á deilingu notkunar.</string>
     <string name="lifecycle_delete_failed">Ekki tókst að eyða núna. Engu var breytt. Reyndu aftur síðar.</string>
+    <string name="youtube_info_button_desc">Um YouTube-samantektir</string>
 </resources>

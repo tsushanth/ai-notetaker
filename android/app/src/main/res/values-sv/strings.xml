@@ -324,4 +324,5 @@
     <string name="lifecycle_delete_cancel">Avbryt</string>
     <string name="lifecycle_delete_done">Dina användningsdata har raderats. Delning av användning är avstängd.</string>
     <string name="lifecycle_delete_failed">Det gick inte att radera just nu. Inget har ändrats. Försök igen senare.</string>
+    <string name="youtube_info_button_desc">Om YouTube-sammanfattningar</string>
 </resources>

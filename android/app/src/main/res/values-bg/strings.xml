@@ -322,4 +322,5 @@
     <string name="lifecycle_delete_cancel">Отказ</string>
     <string name="lifecycle_delete_done">Данните ви за използване бяха изтрити. Споделянето е изключено.</string>
     <string name="lifecycle_delete_failed">В момента не може да се изтрие. Нищо не е променено. Опитайте отново по-късно.</string>
+    <string name="youtube_info_button_desc">Относно обобщенията в YouTube</string>
 </resources>

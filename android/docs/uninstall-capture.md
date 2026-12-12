@@ -98,6 +98,12 @@ ALLOWED (declared explicitly, a normal permission with no prompt and no Data saf
 reboot and a person who reboots and does not open the app is not mistaken for a leaver. `FOREGROUND_SERVICE` stays removed with
 `tools:node="remove"` (no foreground work). `LifecyclePolicyTest` pins both. The Play permission list gains one normal permission.
 
+Checked on a Samsung S22 (2026-12-12): the permission alone does not bring the job back. WorkManager 2.9.1 does not persist its
+JobScheduler jobs, and its own boot receiver is only enabled after a later process start, so a reboot right after the first run left no job
+and no process. `lifecycle/BootReceiver` (declared disabled; `LifecycleReporter` enables it only while the record is being kept and disables it
+when it is off) starts the process at boot, `Application.onCreate` re-queues the work, and with it the job was back about 50 s after boot
+without opening the app, and ran its heartbeat. With the flag off or capture off the receiver is disabled and nothing starts at boot.
+
 ## Delete my usage data (decided 2026-12-11)
 
 Menu > Anonymous usage data, next to the switch, only while capture is on: shows the install id (selectable, to copy or email us), asks

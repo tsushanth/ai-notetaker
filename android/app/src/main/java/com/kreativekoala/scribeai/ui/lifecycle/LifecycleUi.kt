@@ -62,12 +62,11 @@ private const val QUESTION_DELAY_MS = 1_500L
 @Composable
 fun LifecycleNoticeHost(modifier: Modifier = Modifier) {
     val due by LifecycleReporter.consentPrompt.collectAsState()
-    // A notice (information only) stays on screen until dismissed even though it counts as shown the moment it appears.
-    var latched by remember { mutableStateOf(false) }
-    var dismissed by remember { mutableStateOf(false) }
-    LaunchedEffect(due) { if (due == ConsentPrompt.NOTICE) latched = true }
+    // The information-only notice stays until the person taps OK / Turn off, even though it counts as shown the moment it appears.
+    // The latch lives in LifecycleReporter, not in composable state, so recomposing or recreating Home does not make it vanish.
+    val open by LifecycleReporter.noticeOpen.collectAsState()
     val asking = due == ConsentPrompt.ASK || due == ConsentPrompt.REASK
-    val informing = latched && !dismissed
+    val informing = due == ConsentPrompt.NOTICE || open
     if (!asking && !informing) return
     if (!asking) LaunchedEffect(Unit) { LifecycleReporter.noticeShown() }
 
@@ -88,8 +87,8 @@ fun LifecycleNoticeHost(modifier: Modifier = Modifier) {
                     TextButton(onClick = { LifecycleReporter.setConsent(false) }) { Text(stringResource(R.string.feedback_prompt_not_now)) }
                     TextButton(onClick = { LifecycleReporter.setConsent(true) }) { Text(stringResource(R.string.lifecycle_consent_allow)) }
                 } else {
-                    TextButton(onClick = { dismissed = true; LifecycleReporter.setConsent(false) }) { Text(stringResource(R.string.lifecycle_consent_turn_off)) }
-                    TextButton(onClick = { dismissed = true }) { Text(stringResource(R.string.ok)) }
+                    TextButton(onClick = { LifecycleReporter.setConsent(false) }) { Text(stringResource(R.string.lifecycle_consent_turn_off)) }
+                    TextButton(onClick = { LifecycleReporter.dismissNotice() }) { Text(stringResource(R.string.ok)) }
                 }
             }
         }

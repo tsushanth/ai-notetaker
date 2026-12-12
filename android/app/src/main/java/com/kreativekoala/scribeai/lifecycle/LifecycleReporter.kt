@@ -1,5 +1,6 @@
 package com.kreativekoala.scribeai.lifecycle
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
@@ -49,6 +50,13 @@ object LifecycleReporter {
     /** Which notice is due: NOTICE (information only), ASK / REASK (Allow / Not now), NONE while the feature is off or nothing is due. */
     val consentPrompt: StateFlow<ConsentPrompt> = _consentPrompt.asStateFlow()
 
+    private val _noticeOpen = MutableStateFlow(false)
+    /**
+     * The information-only notice has been shown and the person has not yet tapped OK / Turn off. Kept here (and in the prefs), not in the
+     * composable, so the card does not vanish when Home is recomposed or recreated (seen on a device: it disappeared within 2 seconds).
+     */
+    val noticeOpen: StateFlow<Boolean> = _noticeOpen.asStateFlow()
+
     @Volatile private var optInRegion = true
     /** This device is in (or cannot be told apart from) the EEA, UK or Switzerland: nothing is sent until the person taps Allow. */
     val optInRequired: Boolean get() = optInRegion
@@ -87,6 +95,7 @@ object LifecycleReporter {
             _featureOnFlow.value = switchedOn
             _granted.value = on
             _consentPrompt.value = LifecycleGate.prompt(switchedOn, optInRegion, state, version, noticeV)
+            _noticeOpen.value = switchedOn && !optInRegion && state == ConsentState.UNSET && p.getBoolean("notice_open", false)
             // WorkManager is touched only when there is something to schedule, or something scheduled earlier to cancel.
             if (on) {
                 WorkManager.getInstance(c).enqueueUniquePeriodicWork(
@@ -95,11 +104,13 @@ object LifecycleReporter {
                     PeriodicWorkRequestBuilder<HeartbeatWorker>(24, TimeUnit.HOURS, 6, TimeUnit.HOURS).setConstraints(constraints()).build(),
                 )
                 p.edit().putBoolean("scheduled", true).apply()
+                setBootReceiver(c, p, true)
             } else if (p.getBoolean("scheduled", false)) {
                 val wm = WorkManager.getInstance(c)
                 wm.cancelUniqueWork(WORK_DAILY)
                 wm.cancelUniqueWork(WORK_NOW)
                 p.edit().remove("scheduled").apply()
+                setBootReceiver(c, p, false)
             }
         } catch (t: Throwable) {
             on = false
@@ -108,12 +119,25 @@ object LifecycleReporter {
         }
     }
 
+    /** Enables the boot receiver only while the record is kept; a no-op (no PackageManager call) when nothing changes. */
+    private fun setBootReceiver(c: Context, p: android.content.SharedPreferences, enable: Boolean) {
+        if (p.getBoolean("boot_receiver", false) == enable) return
+        runCatching {
+            c.packageManager.setComponentEnabledSetting(
+                ComponentName(c, BootReceiver::class.java),
+                if (enable) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP,
+            )
+            p.edit().apply { if (enable) putBoolean("boot_receiver", true) else remove("boot_receiver") }.apply()
+        }
+    }
+
     /** The person tapped Allow / switched it on (true), or tapped Not now / switched it off (false). Off deletes everything kept on the phone. */
     fun setConsent(allowed: Boolean) {
         val c = appCtx ?: return
         if (!switchedOn && allowed) return
         prefs(c).edit().putString("consent", if (allowed) "granted" else "declined").putInt("consent_v", if (allowed) LifecycleGate.WORDING_VERSION else 0)
-            .putInt("notice_v", LifecycleGate.WORDING_VERSION).apply()
+            .putInt("notice_v", LifecycleGate.WORDING_VERSION).remove("notice_open").apply()
         if (!allowed) wipeLocal(c)
         refresh()
         if (allowed) startCounting()
@@ -128,9 +152,16 @@ object LifecycleReporter {
         if (!switchedOn || optInRegion) return
         val p = prefs(c)
         if (p.getInt("notice_v", 0) >= LifecycleGate.WORDING_VERSION) return
-        p.edit().putInt("notice_v", LifecycleGate.WORDING_VERSION).apply()
+        p.edit().putInt("notice_v", LifecycleGate.WORDING_VERSION).putBoolean("notice_open", true).apply()
         refresh()
         startCounting()
+    }
+
+    /** The person tapped OK on the notice: it goes away and does not come back. (Turn off goes through [setConsent].) */
+    fun dismissNotice() {
+        val c = appCtx ?: return
+        prefs(c).edit().remove("notice_open").apply()
+        refresh()
     }
 
     private fun startCounting() { recorder()?.takeIf { on && it.snapshot().sessions == 0 }?.onSessionStart(System.currentTimeMillis()) }

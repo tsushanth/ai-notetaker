@@ -74,4 +74,25 @@ class LifecyclePolicyTest {
         val reporter = appFile("src/main/java/com/kreativekoala/scribeai/lifecycle/LifecycleReporter.kt").readText()
         assertTrue(reporter.contains("if (!switchedOn || optInRegion) return"))
     }
+
+    @Test fun `the information-only notice stays until OK, its latch lives in the reporter not in a remember`() {
+        // Found on a device 2026-12-12: with the latch in a remember the card vanished within 2 seconds, unread.
+        val ui = appFile("src/main/java/com/kreativekoala/scribeai/ui/lifecycle/LifecycleUi.kt").readText()
+        val host = ui.substringAfter("fun LifecycleNoticeHost").substringBefore("fun LifecycleSwitchDialog")
+        assertFalse("notice state held in a remember", Regex("""\bremember(Saveable)?\s*[({]""").containsMatchIn(host.replace("rememberScrollState()", "")))
+        assertTrue(host.contains("LifecycleReporter.noticeOpen"))
+        assertTrue(host.contains("LifecycleReporter.dismissNotice()"))
+        val reporter = appFile("src/main/java/com/kreativekoala/scribeai/lifecycle/LifecycleReporter.kt").readText()
+        assertTrue(reporter.contains("\"notice_open\""))
+    }
+
+    @Test fun `the boot receiver is declared disabled so nothing starts at boot unless the record is being kept`() {
+        // WorkManager 2.9.1 jobs are not persisted by JobScheduler; the receiver only starts the process after a reboot (checked on a device).
+        val manifest = appFile("src/main/AndroidManifest.xml").readText()
+        val receiver = Regex("""<receiver\s+android:name="\.lifecycle\.BootReceiver"[^>]*>""").find(manifest)?.value ?: error("BootReceiver not declared")
+        assertTrue(receiver, receiver.contains("""android:enabled="false""""))
+        val reporter = appFile("src/main/java/com/kreativekoala/scribeai/lifecycle/LifecycleReporter.kt").readText()
+        assertTrue(reporter.contains("setBootReceiver(c, p, true)") && reporter.contains("setBootReceiver(c, p, false)"))
+        assertTrue(appFile("src/main/java/com/kreativekoala/scribeai/lifecycle/BootReceiver.kt").readText().contains("override fun onReceive"))
+    }
 }

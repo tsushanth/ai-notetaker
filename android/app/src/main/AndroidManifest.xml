@@ -102,6 +102,17 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- Starts the process after a reboot so WorkManager re-queues the daily lifecycle heartbeat (see lifecycle/BootReceiver.kt).
+             Disabled here; LifecycleReporter enables it only while the record is being kept. -->
+        <receiver
+            android:name=".lifecycle.BootReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

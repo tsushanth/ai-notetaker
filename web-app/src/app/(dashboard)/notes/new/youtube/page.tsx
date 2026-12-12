@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
 import { notesApi, limitAwareMessage } from '@/lib/api';
 import ProcessingSteps from '@/components/ProcessingSteps';
-import { parseYoutubeDeepLink } from '@/lib/youtubeLink';
+import { parseYoutubeDeepLink, findYoutubeVideoLink } from '@/lib/youtubeLink';
+import { chromeExtensionUrl } from '@/lib/chromeExtension';
 import {
   ArrowLeft,
   Youtube,
@@ -38,20 +39,14 @@ export default function YoutubeNotePage() {
     }
   }, []);
 
-  const isValidYoutubeUrl = (url: string): boolean => {
-    const patterns = [
-      /^(https?:\/\/)?(www\.)?youtube\.com\/watch\?v=[\w-]+/,
-      /^(https?:\/\/)?(www\.)?youtu\.be\/[\w-]+/,
-      /^(https?:\/\/)?(www\.)?youtube\.com\/embed\/[\w-]+/
-    ];
-    return patterns.some(pattern => pattern.test(url));
-  };
-
   const handleProcess = async () => {
     if (!url.trim() || !token) return;
 
-    if (!isValidYoutubeUrl(url)) {
-      setError('Please enter a valid YouTube URL');
+    // Same rules as the Android app: watch, youtu.be, shorts, live and embed links on youtube.com (www, m, music), also when
+    // the paste is the share text with a title in front of the link.
+    const videoLink = findYoutubeVideoLink(url);
+    if (!videoLink) {
+      setError('That is not a link to one YouTube video. Paste the video link (youtube.com/watch, youtu.be, shorts or live).');
       return;
     }
 
@@ -59,7 +54,7 @@ export default function YoutubeNotePage() {
     setError(null);
 
     try {
-      const { noteId } = await notesApi.processYoutube(token, url.trim());
+      const { noteId } = await notesApi.processYoutube(token, videoLink);
       router.push(`/notes/${noteId}`);
     } catch (err) {
       setError(limitAwareMessage(err, 'Failed to process YouTube video'));
@@ -71,9 +66,12 @@ export default function YoutubeNotePage() {
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
-      if (text && isValidYoutubeUrl(text)) {
-        setUrl(text);
+      const link = text ? findYoutubeVideoLink(text) : null;
+      if (link) {
+        setUrl(link);
         setError(null);
+      } else if (text) {
+        setError('The copied text is not a link to one YouTube video.');
       }
     } catch {
       // Clipboard access denied - silent fail
@@ -177,6 +175,21 @@ export default function YoutubeNotePage() {
           />
         )}
       </div>
+
+      {chromeExtensionUrl('youtube-page') && (
+        <p className="mt-4 hidden md:block text-sm text-[var(--text-muted)]">
+          Watching in Chrome?{' '}
+          <a
+            href={chromeExtensionUrl('youtube-page')!}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--accent-purple)] underline underline-offset-4"
+          >
+            Add the ScribeAI extension
+          </a>{' '}
+          to send a video here in one click.
+        </p>
+      )}
 
       {/* How It Works */}
       <div className="mt-8 card">

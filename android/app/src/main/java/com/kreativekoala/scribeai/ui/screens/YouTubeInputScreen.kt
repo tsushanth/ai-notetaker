@@ -60,6 +60,8 @@ fun YouTubeInputScreen(
     var uploadComplete by remember { mutableStateOf(false) }
     // The last "error" is the server saying it is still writing the transcript.
     var pending by remember { mutableStateOf(false) }
+    // The failure now on the error screen, so the buttons can fit it (a video that can never work, or a used-up allowance).
+    var lastFailure by remember { mutableStateOf<VideoFailure?>(null) }
 
     val authToken by authManager.authToken.collectAsState()
 
@@ -86,15 +88,19 @@ fun YouTubeInputScreen(
         return
     }
 
-    // Starts a summary for [url]. [entry] is which door the link came through, for the measurement events.
-    fun startGeneration(url: String, entry: String) {
+    // Starts a summary for the video link in [rawUrl]. [entry] is which door the link came through, for the measurement events.
+    fun startGeneration(rawUrl: String, entry: String) {
         pending = false
-        if (url.isBlank()) {
+        lastFailure = null
+        if (rawUrl.isBlank()) {
             processingState = ProcessingState.Error(context.getString(R.string.invalid_youtube_url))
             return
         }
 
-        if (!isValidYouTubeUrl(url)) {
+        // Send only the video link itself (no title text, trailing punctuation), or refuse on the device.
+        val url = normalizeYouTubeUrl(rawUrl)
+        if (url == null) {
+            AnalyticsService.trackYoutubeLinkRejected("create_button", YouTubeLink.classifyRejection(rawUrl), rawUrl)
             AnalyticsService.trackYoutubeResult(
                 VideoFailure("refused_in_app", textRes = R.string.error_youtube_link)
             )
@@ -116,7 +122,7 @@ fun YouTubeInputScreen(
         }
 
         // Track analytics
-        AnalyticsService.trackYoutubeProcessed(entry)
+        AnalyticsService.trackYoutubeProcessed(entry, url)
 
         // Initialize processing
         processingSteps = createYouTubeProcessingSteps(context)
@@ -147,18 +153,18 @@ fun YouTubeInputScreen(
 
                         // Animate through remaining steps
                         for (i in 1 until processingSteps.size) {
-                            delay(800)
+                            delay(YouTubeSuccessAnimation.STEP_IN_PROGRESS_MS)
                             processingSteps = updateStepInList(processingSteps, i, StepStatus.IN_PROGRESS)
                             currentStepIndex = i
                             processingState = ProcessingState.Processing(processingSteps, i, true)
 
-                            delay(600)
+                            delay(YouTubeSuccessAnimation.STEP_COMPLETED_MS)
                             processingSteps = updateStepInList(processingSteps, i, StepStatus.COMPLETED)
                             processingState = ProcessingState.Processing(processingSteps, i, true)
                         }
 
                         // Show success
-                        delay(300)
+                        delay(YouTubeSuccessAnimation.FINAL_PAUSE_MS)
                         processingState = ProcessingState.Success()
                         AnalyticsService.trackNoteCreated("youtube")
                         AnalyticsService.trackYoutubeSummaryCreated(entry)
@@ -168,8 +174,12 @@ fun YouTubeInputScreen(
                     val message = failure.message { id, args -> context.getString(id, *args) }
                     processingState = ProcessingState.Error(message)
                     pending = failure.isPending
+                    lastFailure = failure
                     if (!failure.isPending) {
                         AnalyticsService.trackProcessingError("youtube", failure.serverMessage ?: failure.code)
+                    }
+                    if (failure.isCap) {
+                        AnalyticsService.trackCapReached(failure, pro = subscriptionManager.hasProAccess())
                     }
                 }
             )
@@ -200,7 +210,7 @@ fun YouTubeInputScreen(
                     },
                     actions = {
                         IconButton(onClick = { showTranscriptInfo = true }) {
-                            Icon(Icons.Default.Info, contentDescription = null, tint = TextSecondary)
+                            Icon(Icons.Default.Info, contentDescription = stringResource(R.string.youtube_info_button_desc), tint = TextSecondary)
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
@@ -232,6 +242,12 @@ fun YouTubeInputScreen(
                                 val link = YouTubeLink.find(text)
                                 youtubeUrl = link?.url ?: text
                                 AnalyticsService.trackYoutubeLinkPasted("input_screen", valid = link != null)
+                                if (link == null) {
+                                    AnalyticsService.trackYoutubeLinkRejected("input_screen", YouTubeLink.classifyRejection(text), text)
+                                }
+                            } else {
+                                // Nothing on the clipboard: no `youtube_link_pasted` (unchanged), but the reason is now counted.
+                                AnalyticsService.trackYoutubeLinkRejected("input_screen", YouTubeLink.Rejection.EMPTY, null)
                             }
                         },
                         onGenerateNotes = { startGeneration(youtubeUrl, entrySource) }
@@ -258,12 +274,19 @@ fun YouTubeInputScreen(
                 }
 
                 is ProcessingState.Error -> {
+                    val failed = lastFailure
                     ProcessingErrorView(
                         message = state.message,
                         title = stringResource(
                             if (pending) R.string.youtube_pending_title else R.string.something_went_wrong
                         ),
+                        // DRAFT wording. The same link cannot work (no captions, too long, private) or nothing can be sent until the
+                        // allowance resets: do not offer "Try Again", which only spent another try on the same answer.
+                        showRetry = failed?.isCap != true,
+                        retryLabel = if (failed?.isPermanentForLink == true) stringResource(R.string.failure_try_another_video) else null,
                         onRetry = {
+                            if (failed?.isPermanentForLink == true) youtubeUrl = ""
+                            lastFailure = null
                             processingState = ProcessingState.Idle
                             processingSteps = createYouTubeProcessingSteps(context)
                             currentStepIndex = 0
@@ -456,6 +479,20 @@ private fun YouTubeInputContent(
 
 // Helper functions
 
+/**
+ * Timing of the step animation played after the server has already returned the note.
+ * Kept short so the result isn't held back; every step still visibly ticks to completed.
+ */
+internal object YouTubeSuccessAnimation {
+    const val STEP_IN_PROGRESS_MS = 120L
+    const val STEP_COMPLETED_MS = 120L
+    const val FINAL_PAUSE_MS = 150L
+
+    /** Total delay from server response to Success, for a list of [stepCount] steps. */
+    fun totalDelayMs(stepCount: Int): Long =
+        (stepCount - 1).coerceAtLeast(0) * (STEP_IN_PROGRESS_MS + STEP_COMPLETED_MS) + FINAL_PAUSE_MS
+}
+
 private fun createYouTubeProcessingSteps(context: android.content.Context): List<ProcessingStep> {
     return YouTubeProcessingStep.entries.map { step ->
         ProcessingStep(title = context.getString(step.titleResId), status = StepStatus.PENDING)
@@ -472,14 +509,8 @@ private fun updateStepInList(
     }
 }
 
-fun isValidYouTubeUrl(url: String): Boolean {
-    val youtubePatterns = listOf(
-        "youtube.com/watch",
-        "youtu.be/",
-        "youtube.com/embed/",
-        "youtube.com/v/",
-        "youtube.com/shorts/",
-        "youtube.com/live/"
-    )
-    return youtubePatterns.any { url.contains(it, ignoreCase = true) }
-}
+// Same rules as the share sheet and clipboard: there must be a real 11-character video id.
+fun isValidYouTubeUrl(url: String): Boolean = YouTubeLink.isVideoLink(url)
+
+/** The video link found in [text] (an https URL without surrounding text), or null if there is none. */
+fun normalizeYouTubeUrl(text: String): String? = YouTubeLink.find(text)?.url

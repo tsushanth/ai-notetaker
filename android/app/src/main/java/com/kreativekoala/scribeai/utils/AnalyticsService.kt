@@ -491,10 +491,60 @@ object AnalyticsService {
     @Volatile private var youtubeEntry: String = IncomingYouTubeLink.SOURCE_MANUAL
 
     /** On the tap that starts a summary. [entry] says which door the link came through. */
-    fun trackYoutubeProcessed(entry: String = IncomingYouTubeLink.SOURCE_MANUAL) {
+    fun trackYoutubeProcessed(entry: String = IncomingYouTubeLink.SOURCE_MANUAL, link: String? = null) {
         youtubeEntry = entry
         track(Event.YOUTUBE_PROCESSED, mapOf("entry_source" to entry) + sessionProps())
+        beginRetryWatch(link)
     }
+
+    // MARK: - Failure follow-up (retry_after_failure). Kept in memory only; the link is compared, never stored or sent.
+
+    private const val RETRY_WINDOW_MS = 30L * 60 * 1000
+    private class LastFailure(val reason: String, val atMs: Long, val linkKey: Int?)
+    @Volatile private var lastFailure: LastFailure? = null
+    // The failure that the request now running is a retry of, or null when it is a first try.
+    @Volatile private var retryOf: Pair<LastFailure, Boolean>? = null
+
+    /** On the tap that sends a link: if it comes within 30 minutes of a failure, this request is a retry of it. */
+    private fun beginRetryWatch(link: String?, nowMs: Long = System.currentTimeMillis()) {
+        val prev = lastFailure
+        val key = link?.let { YouTubeLink.find(it)?.url?.lowercase()?.hashCode() }
+        currentLinkKey = key
+        retryOf = if (prev != null && nowMs - prev.atMs <= RETRY_WINDOW_MS) prev to (key != null && key == prev.linkKey) else null
+    }
+
+    /** Coarse step for a time gap, so the event cannot be used to follow one person's clock. */
+    internal fun gapBucket(ms: Long): String = when {
+        ms < 10_000 -> "<10s"
+        ms < 60_000 -> "10-60s"
+        ms < 5 * 60_000 -> "1-5m"
+        else -> "5-30m"
+    }
+
+    /** Called with the end of every send: records a failure, and says how a retry of an earlier failure ended. */
+    private fun followUpOnResult(failure: VideoFailure?, nowMs: Long = System.currentTimeMillis()) {
+        val retry = retryOf
+        if (retry != null && failure?.code != "refused_in_app") {
+            retryOf = null
+            trackEvent("youtube_retry_after_failure", mapOf(
+                "outcome" to when {
+                    failure == null -> "ok"
+                    failure.isPending -> "pending"
+                    else -> "failed"
+                },
+                "previous_reason" to retry.first.reason,
+                "reason" to (failure?.reason ?: "none"),
+                "same_video" to retry.second,
+                "gap" to gapBucket(nowMs - retry.first.atMs)
+            ))
+        }
+        if (failure != null && !failure.isPending) {
+            lastFailure = LastFailure(failure.reason, nowMs, if (failure.code == "refused_in_app") null else currentLinkKey)
+        } else if (failure == null) {
+            lastFailure = null
+        }
+    }
+    @Volatile private var currentLinkKey: Int? = null
 
     /** How a YouTube link ended: null = the note was made. `youtube_processed` is logged earlier, on the tap. */
     fun trackYoutubeResult(failure: VideoFailure?) {
@@ -505,10 +555,42 @@ object AnalyticsService {
                 put("entry_source", youtubeEntry)
                 failure?.let {
                     put("code", it.code)
+                    put("reason", it.reason)
                     it.status?.let { status -> put("status", status) }
                 }
             },
         )
+        followUpOnResult(failure)
+    }
+
+    /**
+     * A usage allowance stopped a YouTube summary. [pro] = the person has Pro access. No paywall is shown at the cap today, so
+     * `paywall_shown` is always false: if one is ever added, send `paywall_viewed` with a source that starts with "cap_" and set
+     * this to true. [retryAfterSec] is when room opens again, as far as the server said.
+     */
+    fun trackCapReached(failure: VideoFailure, pro: Boolean) {
+        trackEvent("cap_reached", buildMap {
+            put("feature", "youtube")
+            put("reason", failure.reason)
+            put("pro", pro)
+            put("paywall_shown", false)
+            put("entry_source", youtubeEntry)
+            failure.scope?.let { put("scope", it) }
+            failure.limit?.let { put("limit", it) }
+            failure.retryAfterSec?.let { put("retry_after_s", it) }
+        })
+    }
+
+    /**
+     * A link was refused (nothing sent to the server). [where] is front_door, input_screen, create_button or share_target;
+     * [reason] says what kind of input it was; the text itself is never sent, only a length step.
+     */
+    fun trackYoutubeLinkRejected(where: String, reason: YouTubeLink.Rejection, text: CharSequence?) {
+        trackEvent("youtube_link_rejected", mapOf(
+            "where" to where,
+            "reason_class" to reason.analyticsName,
+            "length" to YouTubeLink.lengthBucket(text),
+        ))
     }
 
     // MARK: - YouTube front door events (never carry the link itself)

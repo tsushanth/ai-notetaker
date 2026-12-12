@@ -4,8 +4,31 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v34 | `registry.fly.io/scribe-ai-web:deployment-01M9JT0W2548XS2EJ3CK3VZ2NH` | `origin/main` at `725da0d` (PR #167) | 2026-12-11 14:05 UTC |
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v33 | `registry.fly.io/scribe-ai-web:deployment-01M9GTX02A7VYKKAETXKVD1BCD` | `origin/main` at `60db813` (PRs #162, #165) | 2026-12-10 20:41 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## Android 58.34 (95) 2026-12-11: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
+- Source: origin/main `bb15359`, tag `play/58.34-95`. AAB sha256 `ffc111beef5a6a9839a91f90278444cc4b118f7de859dbaf344aa94b212d068d`. [ra-completed play/58.34-95]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
+## 2026-12-11 Web v34: Chrome extension link switched on (PR #167, main `725da0d`)
+- The ScribeAI for YouTube extension (0.1.0) showed PUBLISHED in the Chrome Web Store on 2026-12-11. `CHROME_EXTENSION_LIVE` is now true; the owner had approved the wording and the switch-on at publication.
+- Rollback image: `registry.fly.io/scribe-ai-web:deployment-01M9GTX02A7VYKKAETXKVD1BCD` (v33). Backend unchanged (v71).
+- Tests 134/134, `tsc` clean. Verified live: the home page carries the store link (utm medium home) and the signed-in YouTube note page does too (utm medium youtube-page), in a desktop browser.
+
+## 2026-12-10 Web v33: a failed action keeps the note; Shorts and live links (PRs #162, #165, main `60db813`)
+- Owner approved the two new link messages ("Deploy as written") and the extension link wording, to be switched on when the Chrome Web Store publishes the extension (`CHROME_EXTENSION_LIVE` in `web-app/src/lib/chromeExtension.ts` is still false).
+- Rollback image: `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` (v32). Backend unchanged (v71).
+- Tests 134/134, `tsc` clean. Verified live: a refused infographic shows a message above the note instead of replacing it; a missing note still says so; a Shorts link is accepted and a channel link refused; the extension link is hidden.
+- Monitoring: `sc_web` and `sc_signin` in app-failure-reporter (#131) page when the site or the signed-in path fails.
+
+## 2026-12-07 Android 58.37 (98): faster YouTube summaries and stricter YouTube link check, Play internal track only (tag `play/58.37-98`)
+- Contains everything in 58.36 (97) (25 more machine-translated languages) plus two changes merged after it: the wait after a YouTube summary is ready is cut to about a second (#153) and typed YouTube links must contain a real 11-character video id, with only the cleaned https link sent (#156). Version bump and release note in #157. No manifest, permission, endpoint, dependency or analytics change; no Play listing text was changed.
+- Built from main `e7ce1f3` (tag `play/58.37-98`) in a clean detached worktree with `:app:testDebugUnitTest :app:bundleRelease`, minify off. `android/` tree `c510bf4b43eab8194e3d4481ba9624dd33d53026` equals origin/main. AAB sha256 `ae680e6f585710118c5b502778f293f692883522831c9d164af2980bcabfa523`, upload-key signature (jarsigner verified; certificate SHA-256 ED:D1:37:83:69:02:CD:88:8B:BF:97:4D:E4:BC:68:11:58:73:BC:A7:DB:F6:66:A3:CF:4D:86:AB:C8:75:52:F7), manifest 58.37 (98), no READ_MEDIA permission. `:app:testDebugUnitTest` 96 tests, 0 failures.
+- Play state read 2026-12-07 before the upload: production 95 inProgress 20% + 94 completed; alpha and beta 94 completed; internal draft vc90 (empty "58.29 (declaration)" placeholder), 97 inProgress (99%), 95 completed. Play allows one draft per track, so 98 replaced the empty vc90 draft (97 and 95 kept byte for byte; the vc90 bundle stays uploaded on Play). Play read back after the commit: internal 98 draft, 97 inProgress 99%, 95 completed; production, alpha and beta unchanged.
+- Queued in release-approvals (#51) behind 97, no waivers. Mini `plan`: "98@queued, internal inProgress wait: queued: waiting for production 95 (58.34) at 20% to complete, then stages at 20%". The engine stages only a build that is completed or inProgress on internal, so once 97 is on production internal must be set by hand to 98 inProgress (or completed). Known: its sensitivity check will probably flag translated privacy/consent text (carried over from 97, not waived). Not verified: any device run, the quality of the translations. To stop it from staging, remove the queue entry in release-approvals.
 
 ## Android 58.34 (95) 2026-12-07: production inProgress 20% (staged by the release-approvals engine; 58.33 stays completed)
 - Source: origin/main `bb15359`, tag `play/58.34-95`. AAB sha256 `ffc111beef5a6a9839a91f90278444cc4b118f7de859dbaf344aa94b212d068d`. [ra-staged play/58.34-95]

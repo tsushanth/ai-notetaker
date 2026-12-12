@@ -210,7 +210,7 @@ fun YouTubeInputScreen(
                     },
                     actions = {
                         IconButton(onClick = { showTranscriptInfo = true }) {
-                            Icon(Icons.Default.Info, contentDescription = null, tint = TextSecondary)
+                            Icon(Icons.Default.Info, contentDescription = stringResource(R.string.youtube_info_button_desc), tint = TextSecondary)
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(

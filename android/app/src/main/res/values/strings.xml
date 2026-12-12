@@ -255,6 +255,7 @@
     <string name="youtube_url">YouTube URL</string>
     <string name="paste_youtube_url">Paste a YouTube video URL</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>
+    <string name="youtube_info_button_desc">About YouTube summaries</string>
     <string name="paste_from_clipboard">Paste From Clipboard</string>
     <string name="create_note">Create Note</string>
     <string name="invalid_youtube_url">Please enter a valid YouTube URL</string>

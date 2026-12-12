@@ -349,4 +349,39 @@
     <string name="front_door_other_ways">หรือเริ่มด้วย</string>
     <string name="front_door_no_link_on_clipboard">คัดลอกลิงก์ YouTube ก่อน (แชร์ แล้วคัดลอกลิงก์)</string>
     <string name="youtube_share_not_a_link">นี่ไม่ใช่ลิงก์วิดีโอ YouTube โปรดแชร์วิดีโอจากแอป YouTube</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">ข้อมูลการใช้งานแบบไม่ระบุตัวตน</string>
+    <string name="lifecycle_notice_title">ช่วยเราแก้ไขปัญหา</string>
+    <string name="lifecycle_notice_body">ScribeAI ส่งข้อมูลการใช้งานแบบไม่ระบุตัวตนไปยังเซิร์ฟเวอร์ของเราเองวันละประมาณหนึ่งครั้ง ได้แก่ รหัสแอปแบบสุ่ม เวอร์ชันของแอป รุ่นโทรศัพท์ เวอร์ชัน Android ประเทศและภาษาจากการตั้งค่าในโทรศัพท์ของคุณ วันที่คุณติดตั้งแอป จำนวนครั้งที่คุณเปิดแอป และหน้าจอสุดท้ายหรือรหัสข้อผิดพลาดล่าสุด เราใช้ข้อมูลนี้เพื่อค้นหาและแก้ไขปัญหา รวมถึงดูว่ามีการใช้งานฟีเจอร์ใดบ้าง ข้อมูลนี้จะไม่รวมโน้ต การบันทึกเสียง ไฟล์ หรือลิงก์ของคุณเด็ดขาด หากเราถามคุณเกี่ยวกับปัญหาที่เกิดขึ้น คำตอบของคุณและข้อความเพิ่มเติมที่คุณพิมพ์เอง (หากมี) จะถูกส่งไปพร้อมกับรหัสสุ่มเดียวกัน คุณสามารถปิดการทำงานนี้ได้ทุกเมื่อในเมนู ภายใต้ ข้อมูลการใช้งานแบบไม่ระบุตัวตน</string>
+    <string name="lifecycle_notice_body_optin">อนุญาตให้ ScribeAI ส่งข้อมูลการใช้งานแบบไม่ระบุตัวตนไปยังเซิร์ฟเวอร์ของเราเองวันละประมาณหนึ่งครั้ง ได้แก่ รหัสแอปแบบสุ่ม เวอร์ชันของแอป รุ่นโทรศัพท์ เวอร์ชัน Android ประเทศและภาษาจากการตั้งค่าในโทรศัพท์ของคุณ วันที่คุณติดตั้งแอป จำนวนครั้งที่คุณเปิดแอป และหน้าจอสุดท้ายหรือรหัสข้อผิดพลาดล่าสุด เราใช้ข้อมูลนี้เพื่อค้นหาและแก้ไขปัญหา รวมถึงดูว่ามีการใช้งานฟีเจอร์ใดบ้าง ข้อมูลนี้จะไม่รวมโน้ต การบันทึกเสียง ไฟล์ หรือลิงก์ของคุณเด็ดขาด หากเราถามคุณเกี่ยวกับปัญหาที่เกิดขึ้น คำตอบของคุณและข้อความเพิ่มเติมที่คุณพิมพ์เอง (หากมี) จะถูกส่งไปพร้อมกับรหัสสุ่มเดียวกัน คุณสามารถปิดการทำงานนี้ได้ทุกเมื่อในเมนู ภายใต้ ข้อมูลการใช้งานแบบไม่ระบุตัวตน</string>
+    <string name="lifecycle_consent_allow">อนุญาต</string>
+    <string name="lifecycle_consent_turn_off">ปิด</string>
+    <string name="feedback_prompt_send">ส่ง</string>
+    <string name="feedback_prompt_not_now">ไว้ภายหลัง</string>
+    <string name="feedback_prompt_never">ไม่ต้องถามอีก</string>
+    <string name="feedback_prompt_note_hint">มีอะไรอีกไหม? (ไม่บังคับ ไม่ต้องระบุข้อมูลส่วนตัว)</string>
+    <string name="fb_q_youtube">วิดีโอนั้นไม่ได้กลายเป็นโน้ต เกิดอะไรขึ้น?</string>
+    <string name="fb_q_upload">การอัปโหลดของคุณไม่สำเร็จ เกิดอะไรขึ้น?</string>
+    <string name="fb_q_generation">ไม่สำเร็จ เกิดอะไรขึ้น?</string>
+    <string name="fb_q_return">ยินดีต้อนรับกลับมา อะไรทำให้คุณหายไป?</string>
+    <string name="fb_opt_no_result">ไม่มีผลลัพธ์กลับมา</string>
+    <string name="fb_opt_error_message">ฉันเห็นข้อความแสดงข้อผิดพลาด</string>
+    <string name="fb_opt_too_slow">ช้าเกินไป</string>
+    <string name="fb_opt_unsupported">ไฟล์หรือวิดีโอของฉันไม่รองรับ</string>
+    <string name="fb_opt_other">อย่างอื่น</string>
+    <string name="fb_opt_was_broken">ใช้งานได้ไม่ดี</string>
+    <string name="fb_opt_forgot">ฉันลืมไปแล้ว</string>
+    <string name="fb_opt_other_app">ฉันใช้แอปอื่น</string>
+    <string name="fb_opt_busy">ฉันแค่ไม่ว่าง</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">ลบข้อมูลการใช้งานของฉัน</string>
+    <string name="lifecycle_delete_subtitle">ลบบันทึกการใช้งานแบบไม่ระบุตัวตนที่เราเก็บไว้สำหรับการติดตั้งนี้ และปิดการแชร์ข้อมูลการใช้งาน</string>
+    <string name="lifecycle_delete_id">รหัสการติดตั้ง: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">ลบข้อมูลการใช้งานหรือไม่</string>
+    <string name="lifecycle_delete_confirm_body">การดำเนินการนี้จะลบบันทึกการใช้งานและคำตอบใดๆ ที่เราเก็บไว้สำหรับรหัสการติดตั้ง %1$s ออกจากเซิร์ฟเวอร์ของเรา และปิดการแชร์ข้อมูลการใช้งานบนโทรศัพท์เครื่องนี้ ไม่สามารถย้อนกลับได้</string>
+    <string name="lifecycle_delete_confirm_ok">ลบ</string>
+    <string name="lifecycle_delete_cancel">ยกเลิก</string>
+    <string name="lifecycle_delete_done">ลบข้อมูลการใช้งานของคุณแล้ว การแชร์ข้อมูลการใช้งานปิดอยู่</string>
+    <string name="lifecycle_delete_failed">ไม่สามารถลบได้ในขณะนี้ ไม่มีการเปลี่ยนแปลงใดๆ โปรดลองอีกครั้งในภายหลัง</string>
 </resources>

@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">ابتدا یک پیوند YouTube کپی کنید (اشتراک‌گذاری، سپس کپی پیوند).</string>
     <string name="youtube_share_not_a_link">این پیوند ویدیوی YouTube نیست. یک ویدیو را از برنامه‌ی YouTube به اشتراک بگذارید.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">داده‌های استفاده ناشناس</string>
+    <string name="lifecycle_notice_title">به ما در رفع مشکلات کمک کنید</string>
+    <string name="lifecycle_notice_body">ScribeAI تقریباً روزی یک بار اطلاعات استفادهٔ ناشناس را به سرور خودمان ارسال می‌کند: یک شناسهٔ تصادفی برنامه، نسخهٔ برنامه، مدل گوشی، نسخهٔ اندروید، کشور و زبان تنظیم‌شده در گوشی شما، روزی که برنامه را نصب کرده‌اید، تعداد دفعاتی که برنامه را باز کرده‌اید و آخرین صفحه یا کد خطا. از این اطلاعات برای پیدا کردن و رفع مشکلات و همچنین برای دانستن اینکه کدام قابلیت‌ها استفاده می‌شوند، بهره می‌بریم. این اطلاعات هرگز شامل یادداشت‌ها، ضبط‌ها، فایل‌ها یا پیوندهای شما نمی‌شود. اگر دربارهٔ یک مشکل از شما سؤالی بپرسیم، پاسخ شما و یادداشت اختیاری که می‌نویسید با همان شناسهٔ تصادفی ارسال می‌شود. می‌توانید در هر زمان این گزینه را از طریق منو و در بخش «داده‌های استفاده ناشناس» خاموش کنید.</string>
+    <string name="lifecycle_notice_body_optin">به ScribeAI اجازه دهید تقریباً روزی یک بار اطلاعات استفادهٔ ناشناس را به سرور خودمان ارسال کند: یک شناسهٔ تصادفی برنامه، نسخهٔ برنامه، مدل گوشی، نسخهٔ اندروید، کشور و زبان تنظیم‌شده در گوشی شما، روزی که برنامه را نصب کرده‌اید، تعداد دفعاتی که برنامه را باز کرده‌اید و آخرین صفحه یا کد خطا. از این اطلاعات برای پیدا کردن و رفع مشکلات و همچنین برای دانستن اینکه کدام قابلیت‌ها استفاده می‌شوند، بهره می‌بریم. این اطلاعات هرگز شامل یادداشت‌ها، ضبط‌ها، فایل‌ها یا پیوندهای شما نمی‌شود. اگر دربارهٔ یک مشکل از شما سؤالی بپرسیم، پاسخ شما و یادداشت اختیاری که می‌نویسید با همان شناسهٔ تصادفی ارسال می‌شود. می‌توانید در هر زمان این گزینه را از طریق منو و در بخش «داده‌های استفاده ناشناس» خاموش کنید.</string>
+    <string name="lifecycle_consent_allow">اجازه دادن</string>
+    <string name="lifecycle_consent_turn_off">خاموش کردن</string>
+    <string name="feedback_prompt_send">ارسال</string>
+    <string name="feedback_prompt_not_now">حالا نه</string>
+    <string name="feedback_prompt_never">دیگر نپرس</string>
+    <string name="feedback_prompt_note_hint">چیز دیگری هست؟ (اختیاری، بدون اطلاعات شخصی)</string>
+    <string name="fb_q_youtube">آن ویدیو به یادداشت تبدیل نشد. چه اتفاقی افتاد؟</string>
+    <string name="fb_q_upload">بارگذاری شما انجام نشد. چه اتفاقی افتاد؟</string>
+    <string name="fb_q_generation">این کار انجام نشد. چه اتفاقی افتاد؟</string>
+    <string name="fb_q_return">خوش برگشتید. چه چیزی شما را دور نگه داشت؟</string>
+    <string name="fb_opt_no_result">هیچ نتیجه‌ای نیامد</string>
+    <string name="fb_opt_error_message">پیام خطا دیدم</string>
+    <string name="fb_opt_too_slow">خیلی کند بود</string>
+    <string name="fb_opt_unsupported">فایل یا ویدیوی من پشتیبانی نمی‌شد</string>
+    <string name="fb_opt_other">مورد دیگری</string>
+    <string name="fb_opt_was_broken">درست کار نمی‌کرد</string>
+    <string name="fb_opt_forgot">فراموشش کرده بودم</string>
+    <string name="fb_opt_other_app">از برنامه دیگری استفاده کردم</string>
+    <string name="fb_opt_busy">فقط سرم شلوغ بود</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">حذف داده‌های استفاده من</string>
+    <string name="lifecycle_delete_subtitle">سابقهٔ ناشناس استفاده را که برای این نصب نگه می‌داریم حذف می‌کند و اشتراک‌گذاری استفاده را خاموش می‌کند.</string>
+    <string name="lifecycle_delete_id">شناسهٔ نصب: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">داده‌های استفاده حذف شود؟</string>
+    <string name="lifecycle_delete_confirm_body">این کار سابقهٔ استفاده و هر پاسخی را که برای شناسهٔ نصب %1$s روی سرور ما نگه می‌داریم حذف می‌کند و اشتراک‌گذاری استفاده را در این گوشی خاموش می‌کند. این کار قابل بازگشت نیست.</string>
+    <string name="lifecycle_delete_confirm_ok">حذف</string>
+    <string name="lifecycle_delete_cancel">لغو</string>
+    <string name="lifecycle_delete_done">داده‌های استفادهٔ شما حذف شد. اشتراک‌گذاری استفاده خاموش است.</string>
+    <string name="lifecycle_delete_failed">اکنون حذف ممکن نبود. چیزی تغییر نکرد. لطفاً بعداً دوباره امتحان کنید.</string>
 </resources>

@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">முதலில் YouTube இணைப்பை நகலெடுக்கவும் (பகிர், பிறகு இணைப்பை நகலெடு).</string>
     <string name="youtube_share_not_a_link">இது YouTube வீடியோ இணைப்பு அல்ல. YouTube ஆப்ஸிலிருந்து ஒரு வீடியோவைப் பகிரவும்.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">பெயரற்ற பயன்பாட்டுத் தரவு</string>
+    <string name="lifecycle_notice_title">சிக்கல்களைச் சரிசெய்ய எங்களுக்கு உதவுங்கள்</string>
+    <string name="lifecycle_notice_body">ScribeAI ஆனது ஒரு நாளைக்கு ஒருமுறை என்ற அளவில், பெயரற்ற பயன்பாட்டுத் தகவல்களை எங்கள் சொந்த சேவையகத்திற்கு அனுப்புகிறது: தோராயமான பயன்பாட்டு அடையாள எண், பயன்பாட்டின் பதிப்பு, தொலைபேசி மாடல், Android பதிப்பு, உங்கள் தொலைபேசி அமைப்புகளில் உள்ள நாடு மற்றும் மொழி, நீங்கள் பயன்பாட்டை நிறுவிய நாள், பயன்பாட்டை எத்தனை முறை திறந்தீர்கள் என்ற எண்ணிக்கை, மற்றும் கடைசியாகப் பார்த்த திரை அல்லது பிழைக் குறியீடு. சிக்கல்களைக் கண்டறிந்து சரிசெய்யவும், எந்தெந்த அம்சங்கள் பயன்படுத்தப்படுகின்றன என்பதைத் தெரிந்துகொள்ளவும் இதைப் பயன்படுத்துகிறோம். இதில் உங்கள் குறிப்புகள், பதிவுகள், கோப்புகள் அல்லது இணைப்புகள் ஒருபோதும் சேர்க்கப்படாது. ஒரு சிக்கலைப் பற்றி நாங்கள் உங்களிடம் கேள்வி கேட்டால், உங்கள் பதிலும் நீங்கள் விருப்பமாக உள்ளிடும் குறிப்பும் அதே தோராயமான அடையாள எண்ணுடன் அனுப்பப்படும். இதை எப்போது வேண்டுமானாலும் மெனுவில் உள்ள \"பெயரற்ற பயன்பாட்டுத் தரவு\" பகுதியில் அணைத்துக்கொள்ளலாம்.</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI ஆனது ஒரு நாளைக்கு ஒருமுறை என்ற அளவில், பெயரற்ற பயன்பாட்டுத் தகவல்களை எங்கள் சொந்த சேவையகத்திற்கு அனுப்ப அனுமதிக்கவும்: தோராயமான பயன்பாட்டு அடையாள எண், பயன்பாட்டின் பதிப்பு, தொலைபேசி மாடல், Android பதிப்பு, உங்கள் தொலைபேசி அமைப்புகளில் உள்ள நாடு மற்றும் மொழி, நீங்கள் பயன்பாட்டை நிறுவிய நாள், பயன்பாட்டை எத்தனை முறை திறந்தீர்கள் என்ற எண்ணிக்கை, மற்றும் கடைசியாகப் பார்த்த திரை அல்லது பிழைக் குறியீடு. சிக்கல்களைக் கண்டறிந்து சரிசெய்யவும், எந்தெந்த அம்சங்கள் பயன்படுத்தப்படுகின்றன என்பதைத் தெரிந்துகொள்ளவும் இதைப் பயன்படுத்துகிறோம். இதில் உங்கள் குறிப்புகள், பதிவுகள், கோப்புகள் அல்லது இணைப்புகள் ஒருபோதும் சேர்க்கப்படாது. ஒரு சிக்கலைப் பற்றி நாங்கள் உங்களிடம் கேள்வி கேட்டால், உங்கள் பதிலும் நீங்கள் விருப்பமாக உள்ளிடும் குறிப்பும் அதே தோராயமான அடையாள எண்ணுடன் அனுப்பப்படும். இதை எப்போது வேண்டுமானாலும் மெனுவில் உள்ள \"பெயரற்ற பயன்பாட்டுத் தரவு\" பகுதியில் அணைத்துக்கொள்ளலாம்.</string>
+    <string name="lifecycle_consent_allow">அனுமதி</string>
+    <string name="lifecycle_consent_turn_off">அணை</string>
+    <string name="feedback_prompt_send">அனுப்பு</string>
+    <string name="feedback_prompt_not_now">இப்போது வேண்டாம்</string>
+    <string name="feedback_prompt_never">மீண்டும் கேட்காதே</string>
+    <string name="feedback_prompt_note_hint">வேறு ஏதேனும் உள்ளதா? (விருப்பம், தனிப்பட்ட விவரங்கள் வேண்டாம்)</string>
+    <string name="fb_q_youtube">அந்த வீடியோ குறிப்பாக மாறவில்லை. என்ன நடந்தது?</string>
+    <string name="fb_q_upload">உங்கள் பதிவேற்றம் செயல்படவில்லை. என்ன நடந்தது?</string>
+    <string name="fb_q_generation">அது செயல்படவில்லை. என்ன நடந்தது?</string>
+    <string name="fb_q_return">மீண்டும் வருக. உங்களை விலக்கி வைத்தது எது?</string>
+    <string name="fb_opt_no_result">எந்த முடிவும் வரவில்லை</string>
+    <string name="fb_opt_error_message">பிழைச் செய்தியைப் பார்த்தேன்</string>
+    <string name="fb_opt_too_slow">மிகவும் மெதுவாக இருந்தது</string>
+    <string name="fb_opt_unsupported">என் கோப்பு அல்லது வீடியோ ஆதரிக்கப்படவில்லை</string>
+    <string name="fb_opt_other">வேறு ஏதோ</string>
+    <string name="fb_opt_was_broken">சரியாகச் செயல்படவில்லை</string>
+    <string name="fb_opt_forgot">அதை மறந்துவிட்டேன்</string>
+    <string name="fb_opt_other_app">வேறு ஆப்ஸைப் பயன்படுத்தினேன்</string>
+    <string name="fb_opt_busy">நான் பிஸியாக இருந்தேன்</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">எனது பயன்பாட்டுத் தரவை நீக்கு</string>
+    <string name="lifecycle_delete_subtitle">இந்த நிறுவலுக்காக எங்களிடம் உள்ள அடையாளமற்ற பயன்பாட்டுப் பதிவை நீக்கி, பயன்பாட்டுப் பகிர்வை அணைக்கிறது.</string>
+    <string name="lifecycle_delete_id">நிறுவல் ஐடி: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">பயன்பாட்டுத் தரவை நீக்கவா?</string>
+    <string name="lifecycle_delete_confirm_body">இது நிறுவல் ஐடி %1$s க்காக எங்கள் சேவையகத்தில் உள்ள பயன்பாட்டுப் பதிவையும் பதில்களையும் நீக்கி, இந்த மொபைலில் பயன்பாட்டுப் பகிர்வை அணைக்கும். இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="lifecycle_delete_confirm_ok">நீக்கு</string>
+    <string name="lifecycle_delete_cancel">ரத்துசெய்</string>
+    <string name="lifecycle_delete_done">உங்கள் பயன்பாட்டுத் தரவு நீக்கப்பட்டது. பயன்பாட்டுப் பகிர்வு அணைக்கப்பட்டுள்ளது.</string>
+    <string name="lifecycle_delete_failed">இப்போது நீக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. பிறகு மீண்டும் முயலவும்.</string>
 </resources>

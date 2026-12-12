@@ -30,7 +30,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.kreativekoala.scribeai.data.local.NoteCacheRepository
 import com.kreativekoala.scribeai.data.local.ScribeDatabase
+import com.kreativekoala.scribeai.lifecycle.FeedbackPrompts
+import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
 import com.kreativekoala.scribeai.navigation.AppNavigation
+import com.kreativekoala.scribeai.ui.lifecycle.FeedbackPromptHost
 import com.kreativekoala.scribeai.ui.theme.AINotetakerTheme
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.AuthManager
@@ -65,6 +68,9 @@ class MainActivity : AppCompatActivity() {
         // Initialize analytics service and track app launch
         AnalyticsService.initialize(applicationContext, authManager)
         AnalyticsService.trackAppLaunch()
+
+        // Install lifecycle (OFF by default): one count per cold start, not per rotation.
+        if (savedInstanceState == null) FeedbackPrompts.onColdStart(LifecycleReporter.onSessionStart())
 
         // A YouTube link saved before the app was killed (shared by someone still signing up) is picked up again here;
         // a link in the Intent that started us is read once, never again after a rotation or from Recents.
@@ -134,7 +140,7 @@ class MainActivity : AppCompatActivity() {
                         authViewModel = authViewModel,
                         subscriptionManager = subscriptionManager
                     )
-
+                    FeedbackPromptHost()
                 }
             }
         }
@@ -171,11 +177,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        FeedbackPrompts.onUiVisible(true)
         AnalyticsService.startSession()
     }
 
     override fun onStop() {
         super.onStop()
+        FeedbackPrompts.onUiVisible(false)
         AnalyticsService.endSession()
     }
 }

@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Nakili kiungo cha YouTube kwanza (Shiriki, kisha Nakili kiungo).</string>
     <string name="youtube_share_not_a_link">Hicho si kiungo cha video ya YouTube. Shiriki video kutoka kwenye programu ya YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Data isiyo na utambulisho ya matumizi</string>
+    <string name="lifecycle_notice_title">Tusaidie kurekebisha matatizo</string>
+    <string name="lifecycle_notice_body">ScribeAI hutuma taarifa zisizo na utambulisho za matumizi kwenye seva yetu wenyewe takriban mara moja kwa siku: kitambulisho cha nasibu cha programu, toleo la programu, modeli ya simu, toleo la Android, nchi na lugha kutoka kwenye mipangilio ya simu yako, siku uliyosakinisha programu, idadi ya mara ulizofungua programu, na skrini ya mwisho au msimbo wa hitilafu. Tunazitumia kutafuta na kurekebisha matatizo na kuona ni vipengele vipi vinavyotumika. Hazijumuishi kamwe madokezo yako, rekodi zako, faili zako wala viungo vyako. Tukikuuliza swali kuhusu tatizo, jibu lako na dokezo la hiari utakaloandika hutumwa pamoja na kitambulisho hicho hicho cha nasibu. Unaweza kuzima hili wakati wowote kwenye menyu chini ya Data isiyo na utambulisho ya matumizi.</string>
+    <string name="lifecycle_notice_body_optin">Ruhusu ScribeAI itume taarifa zisizo na utambulisho za matumizi kwenye seva yetu wenyewe takriban mara moja kwa siku: kitambulisho cha nasibu cha programu, toleo la programu, modeli ya simu, toleo la Android, nchi na lugha kutoka kwenye mipangilio ya simu yako, siku uliyosakinisha programu, idadi ya mara ulizofungua programu, na skrini ya mwisho au msimbo wa hitilafu. Tunazitumia kutafuta na kurekebisha matatizo na kuona ni vipengele vipi vinavyotumika. Hazijumuishi kamwe madokezo yako, rekodi zako, faili zako wala viungo vyako. Tukikuuliza swali kuhusu tatizo, jibu lako na dokezo la hiari utakaloandika hutumwa pamoja na kitambulisho hicho hicho cha nasibu. Unaweza kuzima hili wakati wowote kwenye menyu chini ya Data isiyo na utambulisho ya matumizi.</string>
+    <string name="lifecycle_consent_allow">Ruhusu</string>
+    <string name="lifecycle_consent_turn_off">Zima</string>
+    <string name="feedback_prompt_send">Tuma</string>
+    <string name="feedback_prompt_not_now">Si sasa</string>
+    <string name="feedback_prompt_never">Usiulize tena</string>
+    <string name="feedback_prompt_note_hint">Kuna jingine? (hiari, bila maelezo binafsi)</string>
+    <string name="fb_q_youtube">Video hiyo haikuwa dokezo. Nini kilitokea?</string>
+    <string name="fb_q_upload">Upakiaji wako haukufanya kazi. Nini kilitokea?</string>
+    <string name="fb_q_generation">Hilo halikufanya kazi. Nini kilitokea?</string>
+    <string name="fb_q_return">Karibu tena. Nini kilikuweka mbali?</string>
+    <string name="fb_opt_no_result">Hakuna kilichorudi</string>
+    <string name="fb_opt_error_message">Niliona ujumbe wa hitilafu</string>
+    <string name="fb_opt_too_slow">Ilikuwa polepole mno</string>
+    <string name="fb_opt_unsupported">Faili au video yangu haikuungwa mkono</string>
+    <string name="fb_opt_other">Kitu kingine</string>
+    <string name="fb_opt_was_broken">Haikuwa ikifanya kazi vizuri</string>
+    <string name="fb_opt_forgot">Nilisahau kuihusu</string>
+    <string name="fb_opt_other_app">Nilitumia programu nyingine</string>
+    <string name="fb_opt_busy">Nilikuwa na shughuli nyingi tu</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Futa data yangu ya matumizi</string>
+    <string name="lifecycle_delete_subtitle">Huondoa rekodi ya matumizi isiyo na jina tunayoshikilia kwa usakinishaji huu na kuzima kushiriki matumizi.</string>
+    <string name="lifecycle_delete_id">Kitambulisho cha usakinishaji: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Ufute data ya matumizi?</string>
+    <string name="lifecycle_delete_confirm_body">Hii inafuta rekodi ya matumizi na majibu yoyote tunayoshikilia kwa kitambulisho cha usakinishaji %1$s kutoka kwenye seva yetu na kuzima kushiriki matumizi kwenye simu hii. Haiwezi kutenduliwa.</string>
+    <string name="lifecycle_delete_confirm_ok">Futa</string>
+    <string name="lifecycle_delete_cancel">Ghairi</string>
+    <string name="lifecycle_delete_done">Data yako ya matumizi imefutwa. Kushiriki matumizi kumezimwa.</string>
+    <string name="lifecycle_delete_failed">Haikuweza kufuta sasa. Hakuna kilichobadilishwa. Tafadhali jaribu tena baadaye.</string>
 </resources>

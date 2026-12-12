@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Avval YouTube havolasini nusxalang (Ulashish, so\'ng Havolani nusxalash).</string>
     <string name="youtube_share_not_a_link">Bu YouTube video havolasi emas. YouTube ilovasidan videoni ulashing.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonim foydalanish ma\'lumotlari</string>
+    <string name="lifecycle_notice_title">Muammolarni tuzatishimizga yordam bering</string>
+    <string name="lifecycle_notice_body">ScribeAI taxminan kuniga bir marta bizning o\'zimizning serverimizga anonim foydalanish ma\'lumotlarini yuboradi: tasodifiy ilova identifikatori, ilova versiyasi, telefon modeli, Android versiyasi, telefon sozlamalaridagi mamlakat va til, ilovani o\'rnatgan kuningiz, ilovani necha marta ochganingiz hamda oxirgi ekran yoki xatolik kodi. Biz bu ma\'lumotlardan muammolarni topish va tuzatish hamda qaysi funksiyalardan foydalanilishini bilish uchun foydalanamiz. Bu ma\'lumotlarga hech qachon eslatmalaringiz, yozuvlaringiz, fayllaringiz yoki havolalaringiz kirmaydi. Agar biror muammo haqida sizga savol bersak, javobingiz va siz yozgan ixtiyoriy izoh xuddi shu tasodifiy identifikator bilan yuboriladi. Buni istalgan vaqtda menyudagi Anonim foydalanish ma\'lumotlari bo\'limida o\'chirib qo\'yishingiz mumkin.</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI ilovasiga o\'zimizning serverimizga taxminan kuniga bir marta anonim foydalanish ma\'lumotlarini yuborishga ruxsat bering: tasodifiy ilova identifikatori, ilova versiyasi, telefon modeli, Android versiyasi, telefon sozlamalaridagi mamlakat va til, ilovani o\'rnatgan kuningiz, ilovani necha marta ochganingiz hamda oxirgi ekran yoki xatolik kodi. Biz bu ma\'lumotlardan muammolarni topish va tuzatish hamda qaysi funksiyalardan foydalanilishini bilish uchun foydalanamiz. Bu ma\'lumotlarga hech qachon eslatmalaringiz, yozuvlaringiz, fayllaringiz yoki havolalaringiz kirmaydi. Agar biror muammo haqida sizga savol bersak, javobingiz va siz yozgan ixtiyoriy izoh xuddi shu tasodifiy identifikator bilan yuboriladi. Buni istalgan vaqtda menyudagi Anonim foydalanish ma\'lumotlari bo\'limida o\'chirib qo\'yishingiz mumkin.</string>
+    <string name="lifecycle_consent_allow">Ruxsat berish</string>
+    <string name="lifecycle_consent_turn_off">O\'chirish</string>
+    <string name="feedback_prompt_send">Yuborish</string>
+    <string name="feedback_prompt_not_now">Hozir emas</string>
+    <string name="feedback_prompt_never">Boshqa so\'ramang</string>
+    <string name="feedback_prompt_note_hint">Yana nimadir bormi? (ixtiyoriy, shaxsiy ma\'lumotlarsiz)</string>
+    <string name="fb_q_youtube">Bu video eslatmaga aylanmadi. Nima bo\'ldi?</string>
+    <string name="fb_q_upload">Yuklash amalga oshmadi. Nima bo\'ldi?</string>
+    <string name="fb_q_generation">Bu ishlamadi. Nima bo\'ldi?</string>
+    <string name="fb_q_return">Xush kelibsiz. Nima sababdan kelmay qo\'ydingiz?</string>
+    <string name="fb_opt_no_result">Hech qanday natija chiqmadi</string>
+    <string name="fb_opt_error_message">Xato xabarini ko\'rdim</string>
+    <string name="fb_opt_too_slow">Juda sekin ishladi</string>
+    <string name="fb_opt_unsupported">Faylim yoki videom qo\'llab-quvvatlanmadi</string>
+    <string name="fb_opt_other">Boshqa sabab</string>
+    <string name="fb_opt_was_broken">Yaxshi ishlamayotgan edi</string>
+    <string name="fb_opt_forgot">Unutib qo\'yibman</string>
+    <string name="fb_opt_other_app">Boshqa ilovadan foydalandim</string>
+    <string name="fb_opt_busy">Shunchaki band edim</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Foydalanish maʼlumotlarimni oʻchirish</string>
+    <string name="lifecycle_delete_subtitle">Ushbu oʻrnatish uchun saqlanayotgan anonim foydalanish yozuvini oʻchiradi va foydalanish maʼlumotlarini ulashishni oʻchiradi.</string>
+    <string name="lifecycle_delete_id">Oʻrnatish ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Foydalanish maʼlumotlari oʻchirilsinmi?</string>
+    <string name="lifecycle_delete_confirm_body">Bu serverimizdagi %1$s oʻrnatish ID uchun saqlangan foydalanish yozuvi va barcha javoblarni oʻchiradi hamda ushbu telefonda foydalanish maʼlumotlarini ulashishni oʻchiradi. Buni bekor qilib boʻlmaydi.</string>
+    <string name="lifecycle_delete_confirm_ok">Oʻchirish</string>
+    <string name="lifecycle_delete_cancel">Bekor qilish</string>
+    <string name="lifecycle_delete_done">Foydalanish maʼlumotlaringiz oʻchirildi. Ulashish oʻchiq.</string>
+    <string name="lifecycle_delete_failed">Hozir oʻchirib boʻlmadi. Hech narsa oʻzgarmadi. Keyinroq qayta urinib koʻring.</string>
 </resources>

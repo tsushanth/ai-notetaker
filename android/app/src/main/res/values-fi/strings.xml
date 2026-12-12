@@ -289,4 +289,39 @@
     <string name="front_door_other_ways">Tai aloita näin</string>
     <string name="front_door_no_link_on_clipboard">Kopioi ensin YouTube-linkki (Jaa, sitten Kopioi linkki).</string>
     <string name="youtube_share_not_a_link">Tämä ei ole YouTube-videon linkki. Jaa video YouTube-sovelluksesta.</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonyymit käyttötiedot</string>
+    <string name="lifecycle_notice_title">Auta meitä korjaamaan ongelmia</string>
+    <string name="lifecycle_notice_body">ScribeAI lähettää anonyymejä käyttötietoja omalle palvelimellemme noin kerran päivässä: satunnainen sovellustunnus, sovelluksen versio, puhelimen malli, Android-versio, puhelimen asetusten mukainen maa ja kieli, sovelluksen asennuspäivä, kuinka monta kertaa olet avannut sovelluksen sekä viimeisin näkymä tai virhekoodi. Käytämme tietoja ongelmien löytämiseen ja korjaamiseen sekä sen selvittämiseen, mitä ominaisuuksia käytetään. Tiedot eivät koskaan sisällä muistiinpanojasi, tallenteitasi, tiedostojasi tai linkkejäsi. Jos esitämme sinulle kysymyksen jostakin ongelmasta, vastauksesi ja mahdollisesti kirjoittamasi valinnainen huomautus lähetetään samalla satunnaisella tunnuksella. Voit poistaa tämän käytöstä milloin tahansa valikosta kohdasta Anonyymit käyttötiedot.</string>
+    <string name="lifecycle_notice_body_optin">Salli, että ScribeAI voi lähettää anonyymejä käyttötietoja omalle palvelimellemme noin kerran päivässä: satunnainen sovellustunnus, sovelluksen versio, puhelimen malli, Android-versio, puhelimen asetusten mukainen maa ja kieli, sovelluksen asennuspäivä, kuinka monta kertaa olet avannut sovelluksen sekä viimeisin näkymä tai virhekoodi. Käytämme tietoja ongelmien löytämiseen ja korjaamiseen sekä sen selvittämiseen, mitä ominaisuuksia käytetään. Tiedot eivät koskaan sisällä muistiinpanojasi, tallenteitasi, tiedostojasi tai linkkejäsi. Jos esitämme sinulle kysymyksen jostakin ongelmasta, vastauksesi ja mahdollisesti kirjoittamasi valinnainen huomautus lähetetään samalla satunnaisella tunnuksella. Voit poistaa tämän käytöstä milloin tahansa valikosta kohdasta Anonyymit käyttötiedot.</string>
+    <string name="lifecycle_consent_allow">Salli</string>
+    <string name="lifecycle_consent_turn_off">Poista käytöstä</string>
+    <string name="feedback_prompt_send">Lähetä</string>
+    <string name="feedback_prompt_not_now">Ei nyt</string>
+    <string name="feedback_prompt_never">Älä kysy uudelleen</string>
+    <string name="feedback_prompt_note_hint">Muuta? (valinnainen, ei henkilötietoja)</string>
+    <string name="fb_q_youtube">Video ei muuttunut muistiinpanoksi. Mitä tapahtui?</string>
+    <string name="fb_q_upload">Lataus ei onnistunut. Mitä tapahtui?</string>
+    <string name="fb_q_generation">Se ei onnistunut. Mitä tapahtui?</string>
+    <string name="fb_q_return">Tervetuloa takaisin. Mikä piti sinut poissa?</string>
+    <string name="fb_opt_no_result">Mitään ei tullut tuloksena</string>
+    <string name="fb_opt_error_message">Näin virheilmoituksen</string>
+    <string name="fb_opt_too_slow">Se oli liian hidas</string>
+    <string name="fb_opt_unsupported">Tiedostoani tai videotani ei tuettu</string>
+    <string name="fb_opt_other">Jokin muu</string>
+    <string name="fb_opt_was_broken">Se ei toiminut kunnolla</string>
+    <string name="fb_opt_forgot">Unohdin sen</string>
+    <string name="fb_opt_other_app">Käytin toista sovellusta</string>
+    <string name="fb_opt_busy">Minulla oli vain kiire</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Poista käyttötietoni</string>
+    <string name="lifecycle_delete_subtitle">Poistaa tästä asennuksesta säilyttämämme anonyymin käyttötietueen ja poistaa käyttötietojen jakamisen käytöstä.</string>
+    <string name="lifecycle_delete_id">Asennuksen tunnus: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Poistetaanko käyttötiedot?</string>
+    <string name="lifecycle_delete_confirm_body">Tämä poistaa palvelimeltamme asennuksen tunnuksen %1$s käyttötietueen ja mahdolliset vastaukset sekä poistaa käyttötietojen jakamisen käytöstä tässä puhelimessa. Tätä ei voi peruuttaa.</string>
+    <string name="lifecycle_delete_confirm_ok">Poista</string>
+    <string name="lifecycle_delete_cancel">Peruuta</string>
+    <string name="lifecycle_delete_done">Käyttötietosi poistettiin. Käyttötietojen jakaminen on pois päältä.</string>
+    <string name="lifecycle_delete_failed">Poistaminen ei onnistunut juuri nyt. Mitään ei muutettu. Yritä myöhemmin uudelleen.</string>
 </resources>

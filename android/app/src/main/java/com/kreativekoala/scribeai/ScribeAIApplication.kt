@@ -4,6 +4,8 @@ import android.app.Application
 import android.content.Context
 import com.kreativekoala.paywallkit.manager.ExperimentManager
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
+import com.kreativekoala.scribeai.lifecycle.FeedbackPrompts
+import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
 import com.kreativekoala.scribeai.phone.VoipService
 import com.kreativekoala.scribeai.service.FacebookSDKHelper
 import com.kreativekoala.scribeai.service.TikTokHelper
@@ -25,6 +27,9 @@ class ScribeAIApplication : Application() {
         PromoCodeManager.init(this)
         VoipService.init(applicationContext)
         FeatureFlags.load(applicationContext)
+        // Inert unless the lifecycle switch, endpoint, key and the person's Allow are all present (see lifecycle/LifecycleGate).
+        FeedbackPrompts.attach(applicationContext)
+        LifecycleReporter.init(applicationContext)
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { FeatureFlags.refresh(applicationContext) }
     }
 

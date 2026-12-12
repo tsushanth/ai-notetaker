@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Copia primer un enllaç de YouTube (Comparteix i després Copia l\'enllaç).</string>
     <string name="youtube_share_not_a_link">Aquest no és un enllaç d\'un vídeo de YouTube. Comparteix un vídeo des de l\'aplicació de YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Dades d\'ús anònimes</string>
+    <string name="lifecycle_notice_title">Ajudeu-nos a solucionar problemes</string>
+    <string name="lifecycle_notice_body">ScribeAI envia informació d\'ús anònima al nostre propi servidor aproximadament un cop al dia: un identificador aleatori de l\'aplicació, la versió de l\'aplicació, el model del telèfon, la versió d\'Android, el país i l\'idioma de la configuració del telèfon, el dia en què vau instal·lar l\'aplicació, quantes vegades heu obert l\'aplicació i l\'última pantalla o codi d\'error. La fem servir per trobar i solucionar problemes i per saber quines funcions s\'utilitzen. Mai inclou les vostres notes, enregistraments, fitxers ni enllaços. Si us fem una pregunta sobre un problema, la vostra resposta i la nota opcional que escriviu s\'envien amb el mateix identificador aleatori. Podeu desactivar-ho en qualsevol moment al menú, a Dades d\'ús anònimes.</string>
+    <string name="lifecycle_notice_body_optin">Permeteu que ScribeAI enviï informació d\'ús anònima al nostre propi servidor aproximadament un cop al dia: un identificador aleatori de l\'aplicació, la versió de l\'aplicació, el model del telèfon, la versió d\'Android, el país i l\'idioma de la configuració del telèfon, el dia en què vau instal·lar l\'aplicació, quantes vegades heu obert l\'aplicació i l\'última pantalla o codi d\'error. La fem servir per trobar i solucionar problemes i per saber quines funcions s\'utilitzen. Mai inclou les vostres notes, enregistraments, fitxers ni enllaços. Si us fem una pregunta sobre un problema, la vostra resposta i la nota opcional que escriviu s\'envien amb el mateix identificador aleatori. Podeu desactivar-ho en qualsevol moment al menú, a Dades d\'ús anònimes.</string>
+    <string name="lifecycle_consent_allow">Permet</string>
+    <string name="lifecycle_consent_turn_off">Desactiva</string>
+    <string name="feedback_prompt_send">Envia</string>
+    <string name="feedback_prompt_not_now">Ara no</string>
+    <string name="feedback_prompt_never">No ho tornis a preguntar</string>
+    <string name="feedback_prompt_note_hint">Alguna cosa més? (opcional, sense dades personals)</string>
+    <string name="fb_q_youtube">Aquest vídeo no s\'ha convertit en nota. Què ha passat?</string>
+    <string name="fb_q_upload">La càrrega no ha funcionat. Què ha passat?</string>
+    <string name="fb_q_generation">Això no ha funcionat. Què ha passat?</string>
+    <string name="fb_q_return">Us donem la benvinguda de nou. Què us n\'ha allunyat?</string>
+    <string name="fb_opt_no_result">No ha tornat res</string>
+    <string name="fb_opt_error_message">He vist un missatge d\'error</string>
+    <string name="fb_opt_too_slow">Era massa lent</string>
+    <string name="fb_opt_unsupported">El meu fitxer o vídeo no era compatible</string>
+    <string name="fb_opt_other">Una altra cosa</string>
+    <string name="fb_opt_was_broken">No funcionava bé</string>
+    <string name="fb_opt_forgot">Me n\'havia oblidat</string>
+    <string name="fb_opt_other_app">He fet servir una altra aplicació</string>
+    <string name="fb_opt_busy">Només estava ocupat</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Elimina les meves dades d\'ús</string>
+    <string name="lifecycle_delete_subtitle">Elimina el registre d\'ús anònim que tenim d\'aquesta instal·lació i desactiva l\'intercanvi de dades d\'ús.</string>
+    <string name="lifecycle_delete_id">ID d\'instal·lació: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Vols eliminar les dades d\'ús?</string>
+    <string name="lifecycle_delete_confirm_body">Això elimina del nostre servidor el registre d\'ús i les respostes que tenim per a l\'ID d\'instal·lació %1$s i desactiva l\'intercanvi de dades d\'ús en aquest telèfon. No es pot desfer.</string>
+    <string name="lifecycle_delete_confirm_ok">Elimina</string>
+    <string name="lifecycle_delete_cancel">Cancel·la</string>
+    <string name="lifecycle_delete_done">S\'han eliminat les teves dades d\'ús. L\'intercanvi d\'ús està desactivat.</string>
+    <string name="lifecycle_delete_failed">Ara no s\'ha pogut eliminar. No s\'ha canviat res. Torna-ho a provar més tard.</string>
 </resources>

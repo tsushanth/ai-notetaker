@@ -66,6 +66,14 @@ android {
             ?: System.getenv("RATE_LIMIT_BYPASS_TOKEN")
             ?: "ZFkOTdbeZ3RiXM4yAUwySQgfc1Zi039gtNPcOXVNn_c") as String
         buildConfigField("String", "RATE_LIMIT_BYPASS_TOKEN", "\"$bypassToken\"")
+
+        // Install lifecycle (daily heartbeat) and feedback questions: see docs/uninstall-capture.md. OFF unless ALL hold: this flag
+        // (or the remote `data.lifecycle` from GET /api/config/features), a non-empty https base URL and key, and the person tapped Allow.
+        // All three are empty/false in the default build, so nothing can be sent. For a test build:
+        // -PlifecycleDefault=true -PlifecycleBaseUrl=https://<ref>.supabase.co/functions/v1/lifecycle -PlifecycleAppKey=<key>
+        buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")
+        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"${(project.findProperty("lifecycleBaseUrl") as String?) ?: ""}\"")
+        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"${(project.findProperty("lifecycleAppKey") as String?) ?: ""}\"")
     }
 
     buildTypes {
@@ -152,6 +160,9 @@ dependencies {
 
     // Google Play In-App Review
     implementation(libs.play.review.ktx)
+
+    // WorkManager: the once-a-day lifecycle heartbeat (lifecycle/, OFF by default). RECEIVE_BOOT_COMPLETED is allowed in the manifest, FOREGROUND_SERVICE removed.
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
 
     // Firebase Analytics (free, unlimited)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))

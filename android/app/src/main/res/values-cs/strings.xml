@@ -289,4 +289,39 @@
     <string name="front_door_other_ways">Nebo začněte takto</string>
     <string name="front_door_no_link_on_clipboard">Nejdřív zkopírujte odkaz z YouTube (Sdílet, pak Kopírovat odkaz).</string>
     <string name="youtube_share_not_a_link">Toto není odkaz na video z YouTube. Sdílejte video z aplikace YouTube.</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonymní údaje o používání</string>
+    <string name="lifecycle_notice_title">Pomozte nám opravovat problémy</string>
+    <string name="lifecycle_notice_body">ScribeAI odesílá na náš vlastní server přibližně jednou denně anonymní informace o používání: náhodné ID aplikace, verzi aplikace, model telefonu, verzi systému Android, zemi a jazyk z nastavení vašeho telefonu, den instalace aplikace, počet otevření aplikace a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravám problémů a ke zjištění, které funkce se používají. Nikdy neobsahují vaše poznámky, nahrávky, soubory ani odkazy. Pokud se vás na nějaký problém zeptáme, vaše odpověď a volitelná poznámka, kterou napíšete, se odešlou se stejným náhodným ID. Odesílání můžete kdykoli vypnout v menu v části Anonymní údaje o používání.</string>
+    <string name="lifecycle_notice_body_optin">Povolte aplikaci ScribeAI odesílat na náš vlastní server přibližně jednou denně anonymní informace o používání: náhodné ID aplikace, verzi aplikace, model telefonu, verzi systému Android, zemi a jazyk z nastavení vašeho telefonu, den instalace aplikace, počet otevření aplikace a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravám problémů a ke zjištění, které funkce se používají. Nikdy neobsahují vaše poznámky, nahrávky, soubory ani odkazy. Pokud se vás na nějaký problém zeptáme, vaše odpověď a volitelná poznámka, kterou napíšete, se odešlou se stejným náhodným ID. Odesílání můžete kdykoli vypnout v menu v části Anonymní údaje o používání.</string>
+    <string name="lifecycle_consent_allow">Povolit</string>
+    <string name="lifecycle_consent_turn_off">Vypnout</string>
+    <string name="feedback_prompt_send">Odeslat</string>
+    <string name="feedback_prompt_not_now">Teď ne</string>
+    <string name="feedback_prompt_never">Už se neptat</string>
+    <string name="feedback_prompt_note_hint">Něco dalšího? (volitelné, bez osobních údajů)</string>
+    <string name="fb_q_youtube">Z toho videa se nestala poznámka. Co se stalo?</string>
+    <string name="fb_q_upload">Nahrání se nezdařilo. Co se stalo?</string>
+    <string name="fb_q_generation">Nepodařilo se to. Co se stalo?</string>
+    <string name="fb_q_return">Vítejte zpět. Co vás od aplikace odradilo?</string>
+    <string name="fb_opt_no_result">Nic se nevrátilo</string>
+    <string name="fb_opt_error_message">Zobrazila se chybová zpráva</string>
+    <string name="fb_opt_too_slow">Bylo to příliš pomalé</string>
+    <string name="fb_opt_unsupported">Můj soubor nebo video nebylo podporováno</string>
+    <string name="fb_opt_other">Něco jiného</string>
+    <string name="fb_opt_was_broken">Nefungovalo to dobře</string>
+    <string name="fb_opt_forgot">Zapomněl(a) jsem na ni</string>
+    <string name="fb_opt_other_app">Používal(a) jsem jinou aplikaci</string>
+    <string name="fb_opt_busy">Byl(a) jsem prostě zaneprázdněný(á)</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Smazat moje data o používání</string>
+    <string name="lifecycle_delete_subtitle">Odstraní anonymní záznam o používání, který o této instalaci uchováváme, a vypne sdílení dat o používání.</string>
+    <string name="lifecycle_delete_id">ID instalace: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Smazat data o používání?</string>
+    <string name="lifecycle_delete_confirm_body">Tím se z našeho serveru smaže záznam o používání a všechny odpovědi uchované pro ID instalace %1$s a vypne se sdílení dat o používání v tomto telefonu. Nelze to vrátit zpět.</string>
+    <string name="lifecycle_delete_confirm_ok">Smazat</string>
+    <string name="lifecycle_delete_cancel">Zrušit</string>
+    <string name="lifecycle_delete_done">Vaše data o používání byla smazána. Sdílení je vypnuto.</string>
+    <string name="lifecycle_delete_failed">Nyní nelze smazat. Nic se nezměnilo. Zkuste to prosím později.</string>
 </resources>

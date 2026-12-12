@@ -349,4 +349,39 @@
     <string name="front_door_other_ways">Of begin met</string>
     <string name="front_door_no_link_on_clipboard">Kopieer eerst een YouTube-link (Delen, dan Link kopiëren).</string>
     <string name="youtube_share_not_a_link">Dit is geen link naar een YouTube-video. Deel een video vanuit de YouTube-app.</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonieme gebruiksgegevens</string>
+    <string name="lifecycle_notice_title">Help ons problemen op te lossen</string>
+    <string name="lifecycle_notice_body">ScribeAI stuurt ongeveer één keer per dag anonieme gebruiksgegevens naar onze eigen server: een willekeurige app-ID, de app-versie, het telefoonmodel, de Android-versie, het land en de taal uit de instellingen van uw telefoon, de dag waarop u de app hebt geïnstalleerd, hoe vaak u de app hebt geopend en het laatste scherm of de laatste foutcode. Wij gebruiken deze gegevens om problemen te vinden en op te lossen en om te zien welke functies worden gebruikt. Ze bevatten nooit uw notities, opnamen, bestanden of links. Als wij u een vraag stellen over een probleem, worden uw antwoord en de optionele opmerking die u typt met dezelfde willekeurige ID meegestuurd. U kunt dit op elk moment uitschakelen in het menu onder Anonieme gebruiksgegevens.</string>
+    <string name="lifecycle_notice_body_optin">Sta ScribeAI toe om ongeveer één keer per dag anonieme gebruiksgegevens naar onze eigen server te sturen: een willekeurige app-ID, de app-versie, het telefoonmodel, de Android-versie, het land en de taal uit de instellingen van uw telefoon, de dag waarop u de app hebt geïnstalleerd, hoe vaak u de app hebt geopend en het laatste scherm of de laatste foutcode. Wij gebruiken deze gegevens om problemen te vinden en op te lossen en om te zien welke functies worden gebruikt. Ze bevatten nooit uw notities, opnamen, bestanden of links. Als wij u een vraag stellen over een probleem, worden uw antwoord en de optionele opmerking die u typt met dezelfde willekeurige ID meegestuurd. U kunt dit op elk moment uitschakelen in het menu onder Anonieme gebruiksgegevens.</string>
+    <string name="lifecycle_consent_allow">Toestaan</string>
+    <string name="lifecycle_consent_turn_off">Uitschakelen</string>
+    <string name="feedback_prompt_send">Verzenden</string>
+    <string name="feedback_prompt_not_now">Niet nu</string>
+    <string name="feedback_prompt_never">Niet meer vragen</string>
+    <string name="feedback_prompt_note_hint">Nog iets? (optioneel, geen persoonlijke gegevens)</string>
+    <string name="fb_q_youtube">Die video is geen notitie geworden. Wat is er gebeurd?</string>
+    <string name="fb_q_upload">Uw upload is niet gelukt. Wat is er gebeurd?</string>
+    <string name="fb_q_generation">Dat is niet gelukt. Wat is er gebeurd?</string>
+    <string name="fb_q_return">Welkom terug. Waarom bent u een tijdje weggebleven?</string>
+    <string name="fb_opt_no_result">Er kwam niets terug</string>
+    <string name="fb_opt_error_message">Ik zag een foutmelding</string>
+    <string name="fb_opt_too_slow">Het was te traag</string>
+    <string name="fb_opt_unsupported">Mijn bestand of video werd niet ondersteund</string>
+    <string name="fb_opt_other">Iets anders</string>
+    <string name="fb_opt_was_broken">Het werkte niet goed</string>
+    <string name="fb_opt_forgot">Ik was het vergeten</string>
+    <string name="fb_opt_other_app">Ik gebruikte een andere app</string>
+    <string name="fb_opt_busy">Ik had het gewoon druk</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Mijn gebruiksgegevens verwijderen</string>
+    <string name="lifecycle_delete_subtitle">Verwijdert het anonieme gebruiksrecord dat we voor deze installatie bewaren en schakelt het delen van gebruik uit.</string>
+    <string name="lifecycle_delete_id">Installatie-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Gebruiksgegevens verwijderen?</string>
+    <string name="lifecycle_delete_confirm_body">Hiermee worden het gebruiksrecord en eventuele antwoorden die we voor installatie-ID %1$s op onze server bewaren verwijderd en wordt het delen van gebruik op deze telefoon uitgeschakeld. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="lifecycle_delete_confirm_ok">Verwijderen</string>
+    <string name="lifecycle_delete_cancel">Annuleren</string>
+    <string name="lifecycle_delete_done">Je gebruiksgegevens zijn verwijderd. Het delen van gebruik staat uit.</string>
+    <string name="lifecycle_delete_failed">Verwijderen lukt nu niet. Er is niets gewijzigd. Probeer het later opnieuw.</string>
 </resources>

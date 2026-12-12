@@ -349,4 +349,39 @@
     <string name="front_door_other_ways">その他の方法</string>
     <string name="front_door_no_link_on_clipboard">先にYouTubeのリンクをコピーしてください(共有、リンクをコピーの順)。</string>
     <string name="youtube_share_not_a_link">YouTube 動画のリンクではありません。YouTube アプリから動画を共有してください。</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">匿名の利用データ</string>
+    <string name="lifecycle_notice_title">問題の修正にご協力ください</string>
+    <string name="lifecycle_notice_body">ScribeAIは、匿名の利用情報を約1日に1回、当社独自のサーバーへ送信します。送信される情報は、ランダムなアプリID、アプリのバージョン、スマートフォンの機種、Androidのバージョン、スマートフォンの設定に基づく国と言語、アプリをインストールした日、アプリを開いた回数、そして最後に表示した画面またはエラーコードです。これらの情報は、問題を見つけて修正するため、またどの機能が利用されているかを把握するために使用します。お客様のメモ、録音、ファイル、リンクが含まれることは一切ありません。問題についてご質問させていただいた場合は、いただいた回答と、任意で入力されたメモが、同じランダムIDとともに送信されます。この設定は、メニューの「匿名の利用データ」からいつでもオフにできます。</string>
+    <string name="lifecycle_notice_body_optin">ScribeAIが、匿名の利用情報を約1日に1回、当社独自のサーバーへ送信することを許可してください。送信される情報は、ランダムなアプリID、アプリのバージョン、スマートフォンの機種、Androidのバージョン、スマートフォンの設定に基づく国と言語、アプリをインストールした日、アプリを開いた回数、そして最後に表示した画面またはエラーコードです。これらの情報は、問題を見つけて修正するため、またどの機能が利用されているかを把握するために使用します。お客様のメモ、録音、ファイル、リンクが含まれることは一切ありません。問題についてご質問させていただいた場合は、いただいた回答と、任意で入力されたメモが、同じランダムIDとともに送信されます。この設定は、メニューの「匿名の利用データ」からいつでもオフにできます。</string>
+    <string name="lifecycle_consent_allow">許可</string>
+    <string name="lifecycle_consent_turn_off">オフにする</string>
+    <string name="feedback_prompt_send">送信</string>
+    <string name="feedback_prompt_not_now">後で</string>
+    <string name="feedback_prompt_never">今後は表示しない</string>
+    <string name="feedback_prompt_note_hint">ほかにありますか?(任意・個人情報は書かないでください)</string>
+    <string name="fb_q_youtube">その動画はノートになりませんでした。何が起きましたか?</string>
+    <string name="fb_q_upload">アップロードがうまくいきませんでした。何が起きましたか?</string>
+    <string name="fb_q_generation">うまくいきませんでした。何が起きましたか?</string>
+    <string name="fb_q_return">おかえりなさい。しばらく使わなかった理由は何ですか?</string>
+    <string name="fb_opt_no_result">何も結果が出なかった</string>
+    <string name="fb_opt_error_message">エラーメッセージが表示された</string>
+    <string name="fb_opt_too_slow">遅すぎた</string>
+    <string name="fb_opt_unsupported">ファイルまたは動画が非対応だった</string>
+    <string name="fb_opt_other">その他</string>
+    <string name="fb_opt_was_broken">調子が悪かった</string>
+    <string name="fb_opt_forgot">忘れていた</string>
+    <string name="fb_opt_other_app">別のアプリを使っていた</string>
+    <string name="fb_opt_busy">忙しかっただけ</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">使用データを削除</string>
+    <string name="lifecycle_delete_subtitle">このインストールについて保管している匿名の使用記録を削除し、使用データの共有をオフにします。</string>
+    <string name="lifecycle_delete_id">インストール ID：%1$s</string>
+    <string name="lifecycle_delete_confirm_title">使用データを削除しますか？</string>
+    <string name="lifecycle_delete_confirm_body">インストール ID %1$s について当社サーバーに保管している使用記録と回答をすべて削除し、この端末での使用データの共有をオフにします。この操作は元に戻せません。</string>
+    <string name="lifecycle_delete_confirm_ok">削除</string>
+    <string name="lifecycle_delete_cancel">キャンセル</string>
+    <string name="lifecycle_delete_done">使用データを削除しました。使用データの共有はオフです。</string>
+    <string name="lifecycle_delete_failed">現在は削除できません。何も変更されていません。後でもう一度お試しください。</string>
 </resources>

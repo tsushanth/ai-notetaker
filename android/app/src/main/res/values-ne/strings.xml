@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">पहिले YouTube लिंक कपी गर्नुहोस् (सेयर, त्यसपछि लिंक कपी गर्नुहोस्)।</string>
     <string name="youtube_share_not_a_link">त्यो YouTube भिडियो लिंक होइन। YouTube एपबाट भिडियो सेयर गर्नुहोस्।</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">अज्ञात प्रयोग डाटा</string>
+    <string name="lifecycle_notice_title">समस्याहरू समाधान गर्न हामीलाई मद्दत गर्नुहोस्</string>
+    <string name="lifecycle_notice_body">ScribeAI ले हाम्रै सर्भरमा लगभग दिनको एक पटक अज्ञात प्रयोग जानकारी पठाउँछ: अनियमित एप ID, एपको संस्करण, फोनको मोडेल, Android संस्करण, तपाईंको फोनको सेटिङमा रहेको देश र भाषा, तपाईंले एप इन्स्टल गरेको दिन, तपाईंले एप कति पटक खोल्नुभयो, र अन्तिम स्क्रिन वा त्रुटि कोड। हामी यसलाई समस्याहरू पत्ता लगाएर समाधान गर्न र कुन सुविधाहरू प्रयोग भइरहेका छन् भनेर हेर्न प्रयोग गर्छौं। यसमा तपाईंका नोटहरू, रेकर्डिङहरू, फाइलहरू वा लिङ्कहरू कहिल्यै समावेश हुँदैनन्। यदि हामीले कुनै समस्याबारे तपाईंलाई प्रश्न सोध्यौं भने, तपाईंको उत्तर र तपाईंले टाइप गरेको वैकल्पिक टिप्पणी उही अनियमित ID सँगै पठाइन्छ। तपाईं जुनसुकै बेला मेनुमा गएर अज्ञात प्रयोग डाटा अन्तर्गत यसलाई बन्द गर्न सक्नुहुन्छ।</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI लाई हाम्रो आफ्नै सर्भरमा लगभग दिनको एक पटक अज्ञात प्रयोग जानकारी पठाउन अनुमति दिनुहोस्: अनियमित एप ID, एपको संस्करण, फोनको मोडेल, Android संस्करण, तपाईंको फोनको सेटिङमा रहेको देश र भाषा, तपाईंले एप इन्स्टल गरेको दिन, तपाईंले एप कति पटक खोल्नुभयो, र अन्तिम स्क्रिन वा त्रुटि कोड। हामी यसलाई समस्याहरू पत्ता लगाएर समाधान गर्न र कुन सुविधाहरू प्रयोग भइरहेका छन् भनेर हेर्न प्रयोग गर्छौं। यसमा तपाईंका नोटहरू, रेकर्डिङहरू, फाइलहरू वा लिङ्कहरू कहिल्यै समावेश हुँदैनन्। यदि हामीले कुनै समस्याबारे तपाईंलाई प्रश्न सोध्यौं भने, तपाईंको उत्तर र तपाईंले टाइप गरेको वैकल्पिक टिप्पणी उही अनियमित ID सँगै पठाइन्छ। तपाईं जुनसुकै बेला मेनुमा गएर अज्ञात प्रयोग डाटा अन्तर्गत यसलाई बन्द गर्न सक्नुहुन्छ।</string>
+    <string name="lifecycle_consent_allow">अनुमति दिनुहोस्</string>
+    <string name="lifecycle_consent_turn_off">बन्द गर्नुहोस्</string>
+    <string name="feedback_prompt_send">पठाउनुहोस्</string>
+    <string name="feedback_prompt_not_now">अहिले होइन</string>
+    <string name="feedback_prompt_never">फेरि नसोध्नुहोस्</string>
+    <string name="feedback_prompt_note_hint">अरू केही? (वैकल्पिक, व्यक्तिगत विवरण नलेख्नुहोस्)</string>
+    <string name="fb_q_youtube">त्यो भिडियो नोट बनेन। के भयो?</string>
+    <string name="fb_q_upload">तपाईंको अपलोड काम गरेन। के भयो?</string>
+    <string name="fb_q_generation">त्यो काम गरेन। के भयो?</string>
+    <string name="fb_q_return">फेरि स्वागत छ। केले तपाईंलाई टाढा राख्यो?</string>
+    <string name="fb_opt_no_result">केही नतिजा आएन</string>
+    <string name="fb_opt_error_message">मैले त्रुटि सन्देश देखें</string>
+    <string name="fb_opt_too_slow">यो धेरै ढिलो थियो</string>
+    <string name="fb_opt_unsupported">मेरो फाइल वा भिडियो समर्थित थिएन</string>
+    <string name="fb_opt_other">अरू केही</string>
+    <string name="fb_opt_was_broken">यो राम्रोसँग चलिरहेको थिएन</string>
+    <string name="fb_opt_forgot">मैले बिर्सेको थिएँ</string>
+    <string name="fb_opt_other_app">मैले अर्को एप प्रयोग गरें</string>
+    <string name="fb_opt_busy">म व्यस्त थिएँ</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">मेरो प्रयोग डेटा मेटाउनुहोस्</string>
+    <string name="lifecycle_delete_subtitle">यो स्थापनाका लागि हामीसँग भएको अज्ञात प्रयोग रेकर्ड हटाउँछ र प्रयोग साझेदारी बन्द गर्छ।</string>
+    <string name="lifecycle_delete_id">स्थापना आईडी: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">प्रयोग डेटा मेटाउने?</string>
+    <string name="lifecycle_delete_confirm_body">यसले स्थापना आईडी %1$s का लागि हाम्रो सर्भरमा भएको प्रयोग रेकर्ड र कुनै पनि उत्तरहरू मेटाउँछ र यो फोनमा प्रयोग साझेदारी बन्द गर्छ। यसलाई पूर्ववत गर्न सकिँदैन।</string>
+    <string name="lifecycle_delete_confirm_ok">मेटाउनुहोस्</string>
+    <string name="lifecycle_delete_cancel">रद्द गर्नुहोस्</string>
+    <string name="lifecycle_delete_done">तपाईंको प्रयोग डेटा मेटाइयो। प्रयोग साझेदारी बन्द छ।</string>
+    <string name="lifecycle_delete_failed">अहिले मेटाउन सकिएन। केही पनि परिवर्तन भएन। कृपया पछि फेरि प्रयास गर्नुहोस्।</string>
 </resources>

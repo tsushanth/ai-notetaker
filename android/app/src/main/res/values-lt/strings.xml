@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Pirmiausia nukopijuokite YouTube nuorodą (Bendrinti, tada Kopijuoti nuorodą).</string>
     <string name="youtube_share_not_a_link">Tai nėra YouTube vaizdo įrašo nuoroda. Bendrinkite vaizdo įrašą iš YouTube programos.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anoniminiai naudojimo duomenys</string>
+    <string name="lifecycle_notice_title">Padėkite mums taisyti problemas</string>
+    <string name="lifecycle_notice_body">„ScribeAI“ maždaug kartą per dieną siunčia anoniminę naudojimo informaciją į mūsų pačių serverį: atsitiktinį programėlės ID, programėlės versiją, telefono modelį, „Android“ versiją, šalį ir kalbą iš jūsų telefono nustatymų, programėlės įdiegimo dieną, kiek kartų atidarėte programėlę, taip pat paskutinį ekraną arba klaidos kodą. Šią informaciją naudojame problemoms rasti ir taisyti bei norėdami matyti, kokios funkcijos naudojamos. Į ją niekada neįtraukiami jūsų užrašai, įrašai, failai ar nuorodos. Jei užduosime jums klausimą apie problemą, jūsų atsakymas ir pasirinktinė pastaba, kurią įvesite, bus siunčiami su tuo pačiu atsitiktiniu ID. Bet kada galite tai išjungti meniu skiltyje Anoniminiai naudojimo duomenys.</string>
+    <string name="lifecycle_notice_body_optin">Leiskite „ScribeAI“ maždaug kartą per dieną siųsti anoniminę naudojimo informaciją į mūsų pačių serverį: atsitiktinį programėlės ID, programėlės versiją, telefono modelį, „Android“ versiją, šalį ir kalbą iš jūsų telefono nustatymų, programėlės įdiegimo dieną, kiek kartų atidarėte programėlę, taip pat paskutinį ekraną arba klaidos kodą. Šią informaciją naudojame problemoms rasti ir taisyti bei norėdami matyti, kokios funkcijos naudojamos. Į ją niekada neįtraukiami jūsų užrašai, įrašai, failai ar nuorodos. Jei užduosime jums klausimą apie problemą, jūsų atsakymas ir pasirinktinė pastaba, kurią įvesite, bus siunčiami su tuo pačiu atsitiktiniu ID. Bet kada galite tai išjungti meniu skiltyje Anoniminiai naudojimo duomenys.</string>
+    <string name="lifecycle_consent_allow">Leisti</string>
+    <string name="lifecycle_consent_turn_off">Išjungti</string>
+    <string name="feedback_prompt_send">Siųsti</string>
+    <string name="feedback_prompt_not_now">Ne dabar</string>
+    <string name="feedback_prompt_never">Daugiau neklausti</string>
+    <string name="feedback_prompt_note_hint">Dar kas nors? (neprivaloma, be asmeninių duomenų)</string>
+    <string name="fb_q_youtube">Tas vaizdo įrašas netapo užrašu. Kas nutiko?</string>
+    <string name="fb_q_upload">Jūsų įkėlimas nepavyko. Kas nutiko?</string>
+    <string name="fb_q_generation">Nepavyko. Kas nutiko?</string>
+    <string name="fb_q_return">Sveiki sugrįžę. Kas jus buvo sulaikęs?</string>
+    <string name="fb_opt_no_result">Nieko negavau</string>
+    <string name="fb_opt_error_message">Pamačiau klaidos pranešimą</string>
+    <string name="fb_opt_too_slow">Buvo per lėta</string>
+    <string name="fb_opt_unsupported">Mano failas ar vaizdo įrašas nepalaikomas</string>
+    <string name="fb_opt_other">Kas nors kita</string>
+    <string name="fb_opt_was_broken">Veikė netinkamai</string>
+    <string name="fb_opt_forgot">Pamiršau apie ją</string>
+    <string name="fb_opt_other_app">Naudojau kitą programą</string>
+    <string name="fb_opt_busy">Tiesiog buvau užsiėmęs</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Ištrinti mano naudojimo duomenis</string>
+    <string name="lifecycle_delete_subtitle">Pašalina anoniminį naudojimo įrašą, kurį saugome apie šį įdiegimą, ir išjungia naudojimo duomenų bendrinimą.</string>
+    <string name="lifecycle_delete_id">Įdiegimo ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Ištrinti naudojimo duomenis?</string>
+    <string name="lifecycle_delete_confirm_body">Tai ištrina mūsų serveryje saugomą naudojimo įrašą ir visus atsakymus, susijusius su įdiegimo ID %1$s, ir išjungia naudojimo duomenų bendrinimą šiame telefone. Šio veiksmo atšaukti negalima.</string>
+    <string name="lifecycle_delete_confirm_ok">Ištrinti</string>
+    <string name="lifecycle_delete_cancel">Atšaukti</string>
+    <string name="lifecycle_delete_done">Jūsų naudojimo duomenys ištrinti. Bendrinimas išjungtas.</string>
+    <string name="lifecycle_delete_failed">Šiuo metu ištrinti nepavyko. Niekas nepakeista. Bandykite vėliau.</string>
 </resources>

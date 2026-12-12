@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Прво копирајте YouTube линк (Сподели, па Копирај линк).</string>
     <string name="youtube_share_not_a_link">Ова не е линк до YouTube видео. Споделете видео од апликацијата YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Анонимни податоци за користење</string>
+    <string name="lifecycle_notice_title">Помогнете ни да поправиме проблеми</string>
+    <string name="lifecycle_notice_body">ScribeAI испраќа анонимни информации за користењето до наш сопствен сервер приближно еднаш дневно: случаен ID на апликацијата, верзија на апликацијата, модел на телефонот, верзија на Android, држава и јазик од поставките на вашиот телефон, денот кога сте ја инсталирале апликацијата, колку пати сте ја отвориле апликацијата и последниот екран или код на грешка. Ги користиме за да откриваме и поправаме проблеми и за да видиме кои функции се користат. Овие информации никогаш не ги вклучуваат вашите белешки, снимки, датотеки или врски. Ако ви поставиме прашање за некој проблем, вашиот одговор и изборната белешка што ќе ја напишете се испраќаат со истиот случаен ID. Можете да го исклучите ова во секое време во менито, под Анонимни податоци за користење.</string>
+    <string name="lifecycle_notice_body_optin">Дозволете ScribeAI да испраќа анонимни информации за користењето до наш сопствен сервер приближно еднаш дневно: случаен ID на апликацијата, верзија на апликацијата, модел на телефонот, верзија на Android, држава и јазик од поставките на вашиот телефон, денот кога сте ја инсталирале апликацијата, колку пати сте ја отвориле апликацијата и последниот екран или код на грешка. Ги користиме за да откриваме и поправаме проблеми и за да видиме кои функции се користат. Овие информации никогаш не ги вклучуваат вашите белешки, снимки, датотеки или врски. Ако ви поставиме прашање за некој проблем, вашиот одговор и изборната белешка што ќе ја напишете се испраќаат со истиот случаен ID. Можете да го исклучите ова во секое време во менито, под Анонимни податоци за користење.</string>
+    <string name="lifecycle_consent_allow">Дозволи</string>
+    <string name="lifecycle_consent_turn_off">Исклучи</string>
+    <string name="feedback_prompt_send">Испрати</string>
+    <string name="feedback_prompt_not_now">Не сега</string>
+    <string name="feedback_prompt_never">Не прашувај повторно</string>
+    <string name="feedback_prompt_note_hint">Нешто друго? (по избор, без лични податоци)</string>
+    <string name="fb_q_youtube">Тоа видео не се претвори во белешка. Што се случи?</string>
+    <string name="fb_q_upload">Вашето поставување не успеа. Што се случи?</string>
+    <string name="fb_q_generation">Тоа не успеа. Што се случи?</string>
+    <string name="fb_q_return">Добре дојдовте назад. Што ве задржа настрана?</string>
+    <string name="fb_opt_no_result">Не се појави ништо</string>
+    <string name="fb_opt_error_message">Видов порака за грешка</string>
+    <string name="fb_opt_too_slow">Беше премногу бавно</string>
+    <string name="fb_opt_unsupported">Мојата датотека или видео не се поддржани</string>
+    <string name="fb_opt_other">Нешто друго</string>
+    <string name="fb_opt_was_broken">Не работеше добро</string>
+    <string name="fb_opt_forgot">Заборавив на неа</string>
+    <string name="fb_opt_other_app">Користев друга апликација</string>
+    <string name="fb_opt_busy">Бев едноставно зафатен</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Избриши ги моите податоци за користење</string>
+    <string name="lifecycle_delete_subtitle">Го отстранува анонимниот запис за користење што го чуваме за оваа инсталација и го исклучува споделувањето на податоци за користење.</string>
+    <string name="lifecycle_delete_id">ИД на инсталација: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Да се избришат ли податоците за користење?</string>
+    <string name="lifecycle_delete_confirm_body">Ова ги брише од нашиот сервер записот за користење и сите одговори што ги чуваме за ИД на инсталација %1$s и го исклучува споделувањето на податоци за користење на овој телефон. Не може да се врати.</string>
+    <string name="lifecycle_delete_confirm_ok">Избриши</string>
+    <string name="lifecycle_delete_cancel">Откажи</string>
+    <string name="lifecycle_delete_done">Вашите податоци за користење се избришани. Споделувањето е исклучено.</string>
+    <string name="lifecycle_delete_failed">Моментално не може да се избрише. Ништо не е променето. Обидете се повторно подоцна.</string>
 </resources>

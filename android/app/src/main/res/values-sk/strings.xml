@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Najprv skopírujte odkaz z YouTube (Zdieľať, potom Kopírovať odkaz).</string>
     <string name="youtube_share_not_a_link">Toto nie je odkaz na video z YouTube. Zdieľajte video z aplikácie YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonymné údaje o používaní</string>
+    <string name="lifecycle_notice_title">Pomôžte nám opraviť problémy</string>
+    <string name="lifecycle_notice_body">ScribeAI odosiela raz denne anonymné informácie o používaní na náš vlastný server: náhodné ID aplikácie, verziu aplikácie, model telefónu, verziu systému Android, krajinu a jazyk z nastavení vášho telefónu, deň, keď ste aplikáciu nainštalovali, koľkokrát ste aplikáciu otvorili, a poslednú obrazovku alebo kód chyby. Používame ich na vyhľadávanie a opravu problémov a na zistenie, ktoré funkcie sa používajú. Nikdy neobsahujú vaše poznámky, nahrávky, súbory ani odkazy. Ak sa vás na nejaký problém opýtame, vaša odpoveď a voliteľná poznámka, ktorú napíšete, sa odošlú s rovnakým náhodným ID. Odosielanie môžete kedykoľvek vypnúť v ponuke v časti Anonymné údaje o používaní.</string>
+    <string name="lifecycle_notice_body_optin">Povoľte aplikácii ScribeAI odosielať raz denne anonymné informácie o používaní na náš vlastný server: náhodné ID aplikácie, verziu aplikácie, model telefónu, verziu systému Android, krajinu a jazyk z nastavení vášho telefónu, deň, keď ste aplikáciu nainštalovali, koľkokrát ste aplikáciu otvorili, a poslednú obrazovku alebo kód chyby. Používame ich na vyhľadávanie a opravu problémov a na zistenie, ktoré funkcie sa používajú. Nikdy neobsahujú vaše poznámky, nahrávky, súbory ani odkazy. Ak sa vás na nejaký problém opýtame, vaša odpoveď a voliteľná poznámka, ktorú napíšete, sa odošlú s rovnakým náhodným ID. Odosielanie môžete kedykoľvek vypnúť v ponuke v časti Anonymné údaje o používaní.</string>
+    <string name="lifecycle_consent_allow">Povoliť</string>
+    <string name="lifecycle_consent_turn_off">Vypnúť</string>
+    <string name="feedback_prompt_send">Odoslať</string>
+    <string name="feedback_prompt_not_now">Teraz nie</string>
+    <string name="feedback_prompt_never">Viac sa nepýtať</string>
+    <string name="feedback_prompt_note_hint">Niečo ďalšie? (voliteľné, bez osobných údajov)</string>
+    <string name="fb_q_youtube">Z toho videa sa nevytvorila poznámka. Čo sa stalo?</string>
+    <string name="fb_q_upload">Nahrávanie sa nepodarilo. Čo sa stalo?</string>
+    <string name="fb_q_generation">Nepodarilo sa. Čo sa stalo?</string>
+    <string name="fb_q_return">Vitajte späť. Čo vás od nás odradilo?</string>
+    <string name="fb_opt_no_result">Nič sa nezobrazilo</string>
+    <string name="fb_opt_error_message">Zobrazila sa chybová správa</string>
+    <string name="fb_opt_too_slow">Bolo to príliš pomalé</string>
+    <string name="fb_opt_unsupported">Môj súbor alebo video nebolo podporované</string>
+    <string name="fb_opt_other">Niečo iné</string>
+    <string name="fb_opt_was_broken">Nefungovalo to správne</string>
+    <string name="fb_opt_forgot">Zabudol/a som na to</string>
+    <string name="fb_opt_other_app">Používal/a som inú aplikáciu</string>
+    <string name="fb_opt_busy">Mal/a som veľa práce</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Odstrániť moje údaje o používaní</string>
+    <string name="lifecycle_delete_subtitle">Odstráni anonymný záznam o používaní, ktorý o tejto inštalácii uchovávame, a vypne zdieľanie údajov o používaní.</string>
+    <string name="lifecycle_delete_id">ID inštalácie: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Odstrániť údaje o používaní?</string>
+    <string name="lifecycle_delete_confirm_body">Týmto sa z nášho servera odstráni záznam o používaní a všetky odpovede uchovávané pre ID inštalácie %1$s a vypne sa zdieľanie údajov o používaní v tomto telefóne. Nedá sa to vrátiť späť.</string>
+    <string name="lifecycle_delete_confirm_ok">Odstrániť</string>
+    <string name="lifecycle_delete_cancel">Zrušiť</string>
+    <string name="lifecycle_delete_done">Vaše údaje o používaní boli odstránené. Zdieľanie je vypnuté.</string>
+    <string name="lifecycle_delete_failed">Teraz sa nepodarilo odstrániť. Nič sa nezmenilo. Skúste to prosím neskôr.</string>
 </resources>

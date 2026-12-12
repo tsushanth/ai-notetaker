@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Kopiatu aurrena YouTube esteka bat (Partekatu, gero Kopiatu esteka).</string>
     <string name="youtube_share_not_a_link">Hori ez da YouTube bideo baten esteka. Partekatu bideo bat YouTube aplikaziotik.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Erabilera-datu anonimoak</string>
+    <string name="lifecycle_notice_title">Lagun gaitzazu arazoak konpontzen</string>
+    <string name="lifecycle_notice_body">ScribeAI-k erabilera-datu anonimoak bidaltzen dizkio gure zerbitzariari, gutxi gorabehera egunean behin: ausazko aplikazio-ID bat, aplikazioaren bertsioa, telefono-eredua, Android bertsioa, zure telefonoaren ezarpenetako herrialdea eta hizkuntza, aplikazioa instalatu zenuen eguna, aplikazioa zenbat aldiz ireki duzun eta azken pantaila edo errore-kodea. Arazoak aurkitzeko eta konpontzeko, eta zein eginbide erabiltzen diren jakiteko erabiltzen dugu. Ez ditu inoiz barne hartzen zure oharrak, grabazioak, fitxategiak edo estekak. Arazo bati buruzko galdera bat egiten badizugu, zure erantzuna eta idazten duzun aukerako oharra ausazko ID berarekin bidaltzen dira. Edonoiz desaktiba dezakezu menuko Erabilera-datu anonimoak atalean.</string>
+    <string name="lifecycle_notice_body_optin">Baimendu ScribeAI-k erabilera-datu anonimoak gure zerbitzariara bidal ditzan, gutxi gorabehera egunean behin: ausazko aplikazio-ID bat, aplikazioaren bertsioa, telefono-eredua, Android bertsioa, zure telefonoaren ezarpenetako herrialdea eta hizkuntza, aplikazioa instalatu zenuen eguna, aplikazioa zenbat aldiz ireki duzun eta azken pantaila edo errore-kodea. Arazoak aurkitzeko eta konpontzeko, eta zein eginbide erabiltzen diren jakiteko erabiltzen dugu. Ez ditu inoiz barne hartzen zure oharrak, grabazioak, fitxategiak edo estekak. Arazo bati buruzko galdera bat egiten badizugu, zure erantzuna eta idazten duzun aukerako oharra ausazko ID berarekin bidaltzen dira. Edonoiz desaktiba dezakezu menuko Erabilera-datu anonimoak atalean.</string>
+    <string name="lifecycle_consent_allow">Baimendu</string>
+    <string name="lifecycle_consent_turn_off">Desaktibatu</string>
+    <string name="feedback_prompt_send">Bidali</string>
+    <string name="feedback_prompt_not_now">Orain ez</string>
+    <string name="feedback_prompt_never">Ez galdetu berriro</string>
+    <string name="feedback_prompt_note_hint">Beste zerbait? (aukerakoa, datu pertsonalik gabe)</string>
+    <string name="fb_q_youtube">Bideo hori ez da ohar bihurtu. Zer gertatu da?</string>
+    <string name="fb_q_upload">Zure igoerak ez du funtzionatu. Zer gertatu da?</string>
+    <string name="fb_q_generation">Hori ez da ondo atera. Zer gertatu da?</string>
+    <string name="fb_q_return">Ongi etorri berriro. Zerk eraman zaitu urrun?</string>
+    <string name="fb_opt_no_result">Ez da ezer itzuli</string>
+    <string name="fb_opt_error_message">Errore-mezu bat ikusi dut</string>
+    <string name="fb_opt_too_slow">Motelegi zebilen</string>
+    <string name="fb_opt_unsupported">Nire fitxategia edo bideoa ez da bateragarria</string>
+    <string name="fb_opt_other">Beste zerbait</string>
+    <string name="fb_opt_was_broken">Ez zebilen ondo</string>
+    <string name="fb_opt_forgot">Ahaztu egin zitzaidan</string>
+    <string name="fb_opt_other_app">Beste aplikazio bat erabili dut</string>
+    <string name="fb_opt_busy">Lanpetuta nengoen</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Ezabatu nire erabilera-datuak</string>
+    <string name="lifecycle_delete_subtitle">Instalazio honetarako dugun erabilera-erregistro anonimoa kentzen du eta erabileraren partekatzea desaktibatzen du.</string>
+    <string name="lifecycle_delete_id">Instalazio IDa: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Erabilera-datuak ezabatu?</string>
+    <string name="lifecycle_delete_confirm_body">Honek %1$s instalazio IDarentzat zerbitzarian dugun erabilera-erregistroa eta erantzunak ezabatzen ditu, eta telefono honetan erabileraren partekatzea desaktibatzen du. Ezin da desegin.</string>
+    <string name="lifecycle_delete_confirm_ok">Ezabatu</string>
+    <string name="lifecycle_delete_cancel">Utzi</string>
+    <string name="lifecycle_delete_done">Zure erabilera-datuak ezabatu dira. Erabileraren partekatzea desaktibatuta dago.</string>
+    <string name="lifecycle_delete_failed">Ezin izan da orain ezabatu. Ez da ezer aldatu. Saiatu berriro geroago.</string>
 </resources>

@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">پہلے کوئی YouTube لنک کاپی کریں (شیئر، پھر لنک کاپی کریں)۔</string>
     <string name="youtube_share_not_a_link">یہ YouTube ویڈیو کا لنک نہیں ہے۔ YouTube ایپ سے کوئی ویڈیو شیئر کریں۔</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">گمنام استعمال کا ڈیٹا</string>
+    <string name="lifecycle_notice_title">مسائل حل کرنے میں ہماری مدد کریں</string>
+    <string name="lifecycle_notice_body">ScribeAI تقریباً روزانہ ایک بار ہمارے اپنے سرور پر گمنام استعمال کی معلومات بھیجتی ہے: ایک بے ترتیب ایپ آئی ڈی، ایپ کا ورژن، فون کا ماڈل، اینڈرائیڈ کا ورژن، آپ کے فون کی سیٹنگز کے مطابق ملک اور زبان، وہ دن جب آپ نے ایپ انسٹال کی تھی، آپ نے ایپ کتنی بار کھولی، اور آخری اسکرین یا ایرر کوڈ۔ ہم اسے مسائل تلاش کرنے اور انہیں حل کرنے، اور یہ دیکھنے کے لیے استعمال کرتے ہیں کہ کون سی خصوصیات استعمال ہوتی ہیں۔ اس میں آپ کے نوٹس، ریکارڈنگز، فائلیں یا لنکس کبھی شامل نہیں ہوتے۔ اگر ہم کسی مسئلے کے بارے میں آپ سے کوئی سوال پوچھیں، تو آپ کا جواب اور وہ اختیاری نوٹ جو آپ لکھیں، اسی بے ترتیب آئی ڈی کے ساتھ بھیجے جاتے ہیں۔ آپ جب چاہیں مینو میں گمنام استعمال کا ڈیٹا کے تحت اسے بند کر سکتے ہیں۔</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI کو اجازت دیں کہ وہ تقریباً روزانہ ایک بار ہمارے اپنے سرور پر گمنام استعمال کی معلومات بھیجے: ایک بے ترتیب ایپ آئی ڈی، ایپ کا ورژن، فون کا ماڈل، اینڈرائیڈ کا ورژن، آپ کے فون کی سیٹنگز کے مطابق ملک اور زبان، وہ دن جب آپ نے ایپ انسٹال کی تھی، آپ نے ایپ کتنی بار کھولی، اور آخری اسکرین یا ایرر کوڈ۔ ہم اسے مسائل تلاش کرنے اور انہیں حل کرنے، اور یہ دیکھنے کے لیے استعمال کرتے ہیں کہ کون سی خصوصیات استعمال ہوتی ہیں۔ اس میں آپ کے نوٹس، ریکارڈنگز، فائلیں یا لنکس کبھی شامل نہیں ہوتے۔ اگر ہم کسی مسئلے کے بارے میں آپ سے کوئی سوال پوچھیں، تو آپ کا جواب اور وہ اختیاری نوٹ جو آپ لکھیں، اسی بے ترتیب آئی ڈی کے ساتھ بھیجے جاتے ہیں۔ آپ جب چاہیں مینو میں «گمنام استعمال کا ڈیٹا» کے تحت اسے بند کر سکتے ہیں۔</string>
+    <string name="lifecycle_consent_allow">اجازت دیں</string>
+    <string name="lifecycle_consent_turn_off">بند کریں</string>
+    <string name="feedback_prompt_send">بھیجیں</string>
+    <string name="feedback_prompt_not_now">ابھی نہیں</string>
+    <string name="feedback_prompt_never">دوبارہ نہ پوچھیں</string>
+    <string name="feedback_prompt_note_hint">کچھ اور؟ (اختیاری، ذاتی تفصیلات نہ لکھیں)</string>
+    <string name="fb_q_youtube">وہ ویڈیو نوٹ نہیں بن سکی۔ کیا ہوا؟</string>
+    <string name="fb_q_upload">آپ کی اپ لوڈ کام نہیں کر سکی۔ کیا ہوا؟</string>
+    <string name="fb_q_generation">یہ کام نہیں کر سکا۔ کیا ہوا؟</string>
+    <string name="fb_q_return">خوش آمدید۔ آپ اتنے دن کیوں نہیں آئے؟</string>
+    <string name="fb_opt_no_result">کوئی نتیجہ نہیں آیا</string>
+    <string name="fb_opt_error_message">مجھے ایرر میسج نظر آیا</string>
+    <string name="fb_opt_too_slow">یہ بہت سست تھا</string>
+    <string name="fb_opt_unsupported">میری فائل یا ویڈیو سپورٹڈ نہیں تھی</string>
+    <string name="fb_opt_other">کچھ اور</string>
+    <string name="fb_opt_was_broken">یہ ٹھیک سے کام نہیں کر رہا تھا</string>
+    <string name="fb_opt_forgot">میں اسے بھول گیا</string>
+    <string name="fb_opt_other_app">میں نے کوئی اور ایپ استعمال کی</string>
+    <string name="fb_opt_busy">میں بس مصروف تھا</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">میرا استعمال کا ڈیٹا حذف کریں</string>
+    <string name="lifecycle_delete_subtitle">اس انسٹال کے لیے ہمارے پاس موجود گمنام استعمال کا ریکارڈ ہٹاتا ہے اور استعمال کا اشتراک بند کرتا ہے۔</string>
+    <string name="lifecycle_delete_id">انسٹال آئی ڈی: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">استعمال کا ڈیٹا حذف کریں؟</string>
+    <string name="lifecycle_delete_confirm_body">یہ انسٹال آئی ڈی %1$s کے لیے ہمارے سرور پر موجود استعمال کا ریکارڈ اور کوئی بھی جوابات حذف کرتا ہے اور اس فون پر استعمال کا اشتراک بند کرتا ہے۔ اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="lifecycle_delete_confirm_ok">حذف کریں</string>
+    <string name="lifecycle_delete_cancel">منسوخ کریں</string>
+    <string name="lifecycle_delete_done">آپ کا استعمال کا ڈیٹا حذف کر دیا گیا ہے۔ استعمال کا اشتراک بند ہے۔</string>
+    <string name="lifecycle_delete_failed">ابھی حذف نہیں ہو سکا۔ کچھ تبدیل نہیں ہوا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔</string>
 </resources>

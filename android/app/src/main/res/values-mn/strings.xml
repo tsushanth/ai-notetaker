@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Эхлээд YouTube холбоос хуулна уу (Хуваалцах, дараа нь Холбоос хуулах).</string>
     <string name="youtube_share_not_a_link">Энэ нь YouTube видеоны холбоос биш байна. YouTube апп-аас видео хуваалцана уу.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Нэргүй ашиглалтын мэдээлэл</string>
+    <string name="lifecycle_notice_title">Асуудлыг засахад бидэнд тусална уу</string>
+    <string name="lifecycle_notice_body">ScribeAI манай өөрийн серверт өдөрт ойролцоогоор нэг удаа нэргүй ашиглалтын мэдээлэл илгээдэг: санамсаргүй аппын ID, аппын хувилбар, утасны загвар, Android хувилбар, таны утасны тохиргоонд заасан улс болон хэл, аппыг суулгасан өдөр, аппыг хэдэн удаа нээсэн тоо, мөн сүүлд үзсэн дэлгэц эсвэл алдааны код. Бид үүнийг асуудлыг олж засах, мөн ямар онцлогуудыг ашиглаж байгааг мэдэхэд ашигладаг. Үүнд таны тэмдэглэл, бичлэг, файл эсвэл холбоосууд хэзээ ч ордоггүй. Хэрэв бид асуудлын талаар асуулт асуувал таны хариулт болон таны бичсэн нэмэлт тэмдэглэлийг (заавал биш) ижил санамсаргүй ID-тай хамт илгээнэ. Та үүнийг хүссэн үедээ цэс рүү орж, Нэргүй ашиглалтын мэдээлэл хэсгээс унтрааж болно.</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI-д манай өөрийн серверт өдөрт ойролцоогоор нэг удаа нэргүй ашиглалтын мэдээлэл илгээхийг зөвшөөрнө үү: санамсаргүй аппын ID, аппын хувилбар, утасны загвар, Android хувилбар, таны утасны тохиргоонд заасан улс болон хэл, аппыг суулгасан өдөр, аппыг хэдэн удаа нээсэн тоо, мөн сүүлд үзсэн дэлгэц эсвэл алдааны код. Бид үүнийг асуудлыг олж засах, мөн ямар онцлогуудыг ашиглаж байгааг мэдэхэд ашигладаг. Үүнд таны тэмдэглэл, бичлэг, файл эсвэл холбоосууд хэзээ ч ороогүй болно. Хэрэв бид асуудлын талаар асуулт асуувал таны хариулт болон таны бичсэн нэмэлт тэмдэглэлийг (заавал биш) ижил санамсаргүй ID-тай хамт илгээнэ. Та үүнийг хүссэн үедээ цэс рүү орж, Нэргүй ашиглалтын мэдээлэл хэсгээс унтрааж болно.</string>
+    <string name="lifecycle_consent_allow">Зөвшөөрөх</string>
+    <string name="lifecycle_consent_turn_off">Унтраах</string>
+    <string name="feedback_prompt_send">Илгээх</string>
+    <string name="feedback_prompt_not_now">Одоохондоо биш</string>
+    <string name="feedback_prompt_never">Дахин бүү асуу</string>
+    <string name="feedback_prompt_note_hint">Өөр нэмэх зүйл байна уу? (заавал биш, хувийн мэдээлэлгүй)</string>
+    <string name="fb_q_youtube">Тэр видео тэмдэглэл болсонгүй. Юу болсон бэ?</string>
+    <string name="fb_q_upload">Таны байршуулалт амжилтгүй боллоо. Юу болсон бэ?</string>
+    <string name="fb_q_generation">Энэ амжилтгүй боллоо. Юу болсон бэ?</string>
+    <string name="fb_q_return">Эргэн тавтай морил. Юу таныг татгалзуулсан бэ?</string>
+    <string name="fb_opt_no_result">Үр дүн ирсэнгүй</string>
+    <string name="fb_opt_error_message">Алдааны мессеж харсан</string>
+    <string name="fb_opt_too_slow">Хэт удаан байсан</string>
+    <string name="fb_opt_unsupported">Миний файл эсвэл видеог дэмжээгүй</string>
+    <string name="fb_opt_other">Өөр зүйл</string>
+    <string name="fb_opt_was_broken">Сайн ажиллахгүй байсан</string>
+    <string name="fb_opt_forgot">Март мартсан</string>
+    <string name="fb_opt_other_app">Өөр апп ашигласан</string>
+    <string name="fb_opt_busy">Зүгээр л завгүй байсан</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Миний ашиглалтын өгөгдлийг устгах</string>
+    <string name="lifecycle_delete_subtitle">Энэ суулгацад зориулж хадгалсан нэргүй ашиглалтын бүртгэлийг устгаж, ашиглалтын өгөгдөл хуваалцахыг унтраана.</string>
+    <string name="lifecycle_delete_id">Суулгацын ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Ашиглалтын өгөгдлийг устгах уу?</string>
+    <string name="lifecycle_delete_confirm_body">Энэ нь манай серверээс суулгацын ID %1$s-д хадгалсан ашиглалтын бүртгэл болон бүх хариултыг устгаж, энэ утсан дээр ашиглалтын өгөгдөл хуваалцахыг унтраана. Үүнийг буцаах боломжгүй.</string>
+    <string name="lifecycle_delete_confirm_ok">Устгах</string>
+    <string name="lifecycle_delete_cancel">Цуцлах</string>
+    <string name="lifecycle_delete_done">Таны ашиглалтын өгөгдөл устгагдлаа. Хуваалцах унтарсан.</string>
+    <string name="lifecycle_delete_failed">Одоо устгаж чадсангүй. Юу ч өөрчлөгдөөгүй. Дараа дахин оролдоно уу.</string>
 </resources>

@@ -58,7 +58,10 @@ object FeatureFlags {
         try {
             val response = RetrofitClient.apiService.getFeatureFlags()
             if (!response.isSuccessful) return@withContext
-            val values = parse(response.body()?.string())
+            val body = response.body()?.string()
+            val values = parse(body)
+            // The install lifecycle switch rides on the same answer: data.lifecycle (absent = follow the build default, which is OFF).
+            com.kreativekoala.scribeai.lifecycle.LifecycleReporter.storeRemote(context, body)
             _flags.value = values
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
                 .putBoolean(KEY_PHONE, values.phoneCalls).putBoolean(KEY_LEARN, values.learn)

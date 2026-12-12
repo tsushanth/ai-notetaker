@@ -349,4 +349,39 @@
     <string name="front_door_other_ways">Atau mulai dengan</string>
     <string name="front_door_no_link_on_clipboard">Salin tautan YouTube dulu (Bagikan, lalu Salin link).</string>
     <string name="youtube_share_not_a_link">Itu bukan link video YouTube. Bagikan video dari aplikasi YouTube.</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Data penggunaan anonim</string>
+    <string name="lifecycle_notice_title">Bantu kami memperbaiki masalah</string>
+    <string name="lifecycle_notice_body">ScribeAI mengirimkan informasi penggunaan anonim ke server kami sendiri sekitar sekali sehari: ID aplikasi acak, versi aplikasi, model ponsel, versi Android, negara dan bahasa dari pengaturan ponsel Anda, hari Anda memasang aplikasi, berapa kali Anda membuka aplikasi, serta layar terakhir atau kode kesalahan. Kami menggunakannya untuk menemukan dan memperbaiki masalah serta melihat fitur mana yang digunakan. Informasi ini tidak pernah mencakup catatan, rekaman, file, atau tautan Anda. Jika kami mengajukan pertanyaan kepada Anda tentang suatu masalah, jawaban Anda dan catatan opsional yang Anda ketik akan dikirim dengan ID acak yang sama. Anda dapat menonaktifkannya kapan saja di menu pada bagian Data penggunaan anonim.</string>
+    <string name="lifecycle_notice_body_optin">Izinkan ScribeAI mengirimkan informasi penggunaan anonim ke server kami sendiri sekitar sekali sehari: ID aplikasi acak, versi aplikasi, model ponsel, versi Android, negara dan bahasa dari pengaturan ponsel Anda, hari Anda memasang aplikasi, berapa kali Anda membuka aplikasi, serta layar terakhir atau kode kesalahan. Kami menggunakannya untuk menemukan dan memperbaiki masalah serta melihat fitur mana yang digunakan. Informasi ini tidak pernah mencakup catatan, rekaman, file, atau tautan Anda. Jika kami mengajukan pertanyaan kepada Anda tentang suatu masalah, jawaban Anda dan catatan opsional yang Anda ketik akan dikirim dengan ID acak yang sama. Anda dapat menonaktifkannya kapan saja di menu pada bagian Data penggunaan anonim.</string>
+    <string name="lifecycle_consent_allow">Izinkan</string>
+    <string name="lifecycle_consent_turn_off">Matikan</string>
+    <string name="feedback_prompt_send">Kirim</string>
+    <string name="feedback_prompt_not_now">Nanti saja</string>
+    <string name="feedback_prompt_never">Jangan tanya lagi</string>
+    <string name="feedback_prompt_note_hint">Ada lagi? (opsional, tanpa data pribadi)</string>
+    <string name="fb_q_youtube">Video itu tidak menjadi catatan. Apa yang terjadi?</string>
+    <string name="fb_q_upload">Unggahan Anda tidak berhasil. Apa yang terjadi?</string>
+    <string name="fb_q_generation">Itu tidak berhasil. Apa yang terjadi?</string>
+    <string name="fb_q_return">Selamat datang kembali. Apa yang membuat Anda lama tidak datang?</string>
+    <string name="fb_opt_no_result">Tidak ada hasil</string>
+    <string name="fb_opt_error_message">Saya melihat pesan kesalahan</string>
+    <string name="fb_opt_too_slow">Terlalu lambat</string>
+    <string name="fb_opt_unsupported">File atau video saya tidak didukung</string>
+    <string name="fb_opt_other">Lainnya</string>
+    <string name="fb_opt_was_broken">Tidak berfungsi dengan baik</string>
+    <string name="fb_opt_forgot">Saya lupa</string>
+    <string name="fb_opt_other_app">Saya memakai aplikasi lain</string>
+    <string name="fb_opt_busy">Saya hanya sedang sibuk</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Hapus data penggunaan saya</string>
+    <string name="lifecycle_delete_subtitle">Menghapus catatan penggunaan anonim yang kami simpan untuk instalasi ini dan mematikan berbagi penggunaan.</string>
+    <string name="lifecycle_delete_id">ID instalasi: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Hapus data penggunaan?</string>
+    <string name="lifecycle_delete_confirm_body">Ini menghapus catatan penggunaan dan jawaban apa pun yang kami simpan untuk ID instalasi %1$s dari server kami dan mematikan berbagi penggunaan di ponsel ini. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="lifecycle_delete_confirm_ok">Hapus</string>
+    <string name="lifecycle_delete_cancel">Batal</string>
+    <string name="lifecycle_delete_done">Data penggunaan Anda telah dihapus. Berbagi penggunaan dimatikan.</string>
+    <string name="lifecycle_delete_failed">Tidak dapat menghapus sekarang. Tidak ada yang diubah. Silakan coba lagi nanti.</string>
 </resources>

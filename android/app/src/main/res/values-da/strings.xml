@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Kopiér først et YouTube-link (Del, og derefter Kopiér link).</string>
     <string name="youtube_share_not_a_link">Det er ikke et link til en YouTube-video. Del en video fra YouTube-appen.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonyme brugsdata</string>
+    <string name="lifecycle_notice_title">Hjælp os med at rette problemer</string>
+    <string name="lifecycle_notice_body">ScribeAI sender anonyme brugsoplysninger til vores egen server cirka én gang om dagen: et tilfældigt app-ID, appversion, telefonmodel, Android-version, land og sprog fra dine telefonindstillinger, den dag du installerede appen, hvor mange gange du har åbnet appen, samt den seneste skærm eller fejlkode. Vi bruger oplysningerne til at finde og rette problemer og til at se, hvilke funktioner der bruges. De indeholder aldrig dine noter, optagelser, filer eller links. Hvis vi stiller dig et spørgsmål om et problem, sendes dit svar og den valgfrie note, du skriver, med samme tilfældige ID. Du kan til enhver tid slå dette fra i menuen under Anonyme brugsdata.</string>
+    <string name="lifecycle_notice_body_optin">Tillad, at ScribeAI sender anonyme brugsoplysninger til vores egen server cirka én gang om dagen: et tilfældigt app-ID, appversion, telefonmodel, Android-version, land og sprog fra dine telefonindstillinger, den dag du installerede appen, hvor mange gange du har åbnet appen, samt den seneste skærm eller fejlkode. Vi bruger oplysningerne til at finde og rette problemer og til at se, hvilke funktioner der bruges. De indeholder aldrig dine noter, optagelser, filer eller links. Hvis vi stiller dig et spørgsmål om et problem, sendes dit svar og den valgfrie note, du skriver, med samme tilfældige ID. Du kan til enhver tid slå dette fra i menuen under Anonyme brugsdata.</string>
+    <string name="lifecycle_consent_allow">Tillad</string>
+    <string name="lifecycle_consent_turn_off">Slå fra</string>
+    <string name="feedback_prompt_send">Send</string>
+    <string name="feedback_prompt_not_now">Ikke nu</string>
+    <string name="feedback_prompt_never">Spørg ikke igen</string>
+    <string name="feedback_prompt_note_hint">Noget andet? (valgfrit, ingen personlige oplysninger)</string>
+    <string name="fb_q_youtube">Videoen blev ikke til en note. Hvad skete der?</string>
+    <string name="fb_q_upload">Din upload virkede ikke. Hvad skete der?</string>
+    <string name="fb_q_generation">Det virkede ikke. Hvad skete der?</string>
+    <string name="fb_q_return">Velkommen tilbage. Hvad holdt dig væk?</string>
+    <string name="fb_opt_no_result">Der kom intet resultat</string>
+    <string name="fb_opt_error_message">Jeg så en fejlmeddelelse</string>
+    <string name="fb_opt_too_slow">Det var for langsomt</string>
+    <string name="fb_opt_unsupported">Min fil eller video blev ikke understøttet</string>
+    <string name="fb_opt_other">Noget andet</string>
+    <string name="fb_opt_was_broken">Det virkede ikke godt</string>
+    <string name="fb_opt_forgot">Jeg glemte det</string>
+    <string name="fb_opt_other_app">Jeg brugte en anden app</string>
+    <string name="fb_opt_busy">Jeg havde bare travlt</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Slet mine brugsdata</string>
+    <string name="lifecycle_delete_subtitle">Fjerner den anonyme brugspost, vi har for denne installation, og slår deling af brug fra.</string>
+    <string name="lifecycle_delete_id">Installations-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Slet brugsdata?</string>
+    <string name="lifecycle_delete_confirm_body">Dette sletter brugsposten og eventuelle svar, vi har for installations-ID %1$s på vores server, og slår deling af brug fra på denne telefon. Det kan ikke fortrydes.</string>
+    <string name="lifecycle_delete_confirm_ok">Slet</string>
+    <string name="lifecycle_delete_cancel">Annuller</string>
+    <string name="lifecycle_delete_done">Dine brugsdata er slettet. Deling af brug er slået fra.</string>
+    <string name="lifecycle_delete_failed">Kunne ikke slette lige nu. Intet er ændret. Prøv igen senere.</string>
 </resources>

@@ -287,4 +287,39 @@
     <string name="front_door_no_link_on_clipboard">Kopeeri esmalt YouTube\'i link (Jaga, seejärel Kopeeri link).</string>
     <string name="youtube_share_not_a_link">See ei ole YouTube\'i video link. Jaga videot YouTube\'i rakendusest.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonüümsed kasutusandmed</string>
+    <string name="lifecycle_notice_title">Aidake meil probleeme parandada</string>
+    <string name="lifecycle_notice_body">ScribeAI saadab meie enda serverisse umbes kord päevas anonüümset kasutusteavet: juhuslik rakenduse ID, rakenduse versioon, telefonimudel, Androidi versioon, teie telefoni seadetes määratud riik ja keel, rakenduse installimise päev, rakenduse avamiste arv ning viimane ekraanivaade või veakood. Kasutame seda probleemide leidmiseks ja parandamiseks ning selleks, et näha, milliseid funktsioone kasutatakse. See ei sisalda kunagi teie märkmeid, salvestisi, faile ega linke. Kui küsime teilt probleemi kohta küsimuse, saadetakse teie vastus ja valikuline märkus, mille kirjutate, sama juhusliku ID-ga. Saate selle igal ajal menüüs välja lülitada valiku Anonüümsed kasutusandmed all.</string>
+    <string name="lifecycle_notice_body_optin">Luba ScribeAI-l saata meie enda serverisse umbes kord päevas anonüümset kasutusteavet: juhuslik rakenduse ID, rakenduse versioon, telefonimudel, Androidi versioon, teie telefoni seadetes määratud riik ja keel, rakenduse installimise päev, rakenduse avamiste arv ning viimane ekraanivaade või veakood. Kasutame seda probleemide leidmiseks ja parandamiseks ning selleks, et näha, milliseid funktsioone kasutatakse. See ei sisalda kunagi teie märkmeid, salvestisi, faile ega linke. Kui küsime teilt probleemi kohta küsimuse, saadetakse teie vastus ja valikuline märkus, mille kirjutate, sama juhusliku ID-ga. Saate selle igal ajal menüüs välja lülitada valiku Anonüümsed kasutusandmed all.</string>
+    <string name="lifecycle_consent_allow">Luba</string>
+    <string name="lifecycle_consent_turn_off">Lülita välja</string>
+    <string name="feedback_prompt_send">Saada</string>
+    <string name="feedback_prompt_not_now">Mitte praegu</string>
+    <string name="feedback_prompt_never">Ära küsi enam</string>
+    <string name="feedback_prompt_note_hint">Veel midagi? (valikuline, ilma isikuandmeteta)</string>
+    <string name="fb_q_youtube">See video ei muutunud märkmeks. Mis juhtus?</string>
+    <string name="fb_q_upload">Sinu üleslaadimine ei õnnestunud. Mis juhtus?</string>
+    <string name="fb_q_generation">See ei õnnestunud. Mis juhtus?</string>
+    <string name="fb_q_return">Tere tulemast tagasi. Mis sind eemal hoidis?</string>
+    <string name="fb_opt_no_result">Tulemust ei tulnud</string>
+    <string name="fb_opt_error_message">Nägin veateadet</string>
+    <string name="fb_opt_too_slow">See oli liiga aeglane</string>
+    <string name="fb_opt_unsupported">Minu faili või videot ei toetatud</string>
+    <string name="fb_opt_other">Midagi muud</string>
+    <string name="fb_opt_was_broken">See ei töötanud hästi</string>
+    <string name="fb_opt_forgot">Unustasin selle ära</string>
+    <string name="fb_opt_other_app">Kasutasin teist rakendust</string>
+    <string name="fb_opt_busy">Olin lihtsalt hõivatud</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Kustuta minu kasutusandmed</string>
+    <string name="lifecycle_delete_subtitle">Eemaldab selle installi kohta hoitava anonüümse kasutuskirje ja lülitab kasutuse jagamise välja.</string>
+    <string name="lifecycle_delete_id">Installi ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Kas kustutada kasutusandmed?</string>
+    <string name="lifecycle_delete_confirm_body">See kustutab meie serverist installi ID %1$s kasutuskirje ja kõik vastused ning lülitab selles telefonis kasutuse jagamise välja. Seda ei saa tagasi võtta.</string>
+    <string name="lifecycle_delete_confirm_ok">Kustuta</string>
+    <string name="lifecycle_delete_cancel">Tühista</string>
+    <string name="lifecycle_delete_done">Sinu kasutusandmed kustutati. Kasutuse jagamine on välja lülitatud.</string>
+    <string name="lifecycle_delete_failed">Praegu ei saanud kustutada. Midagi ei muudetud. Proovi hiljem uuesti.</string>
 </resources>

@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Jeg glemte det</string>
     <string name="fb_opt_other_app">Jeg brugte en anden app</string>
     <string name="fb_opt_busy">Jeg havde bare travlt</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Slet mine brugsdata</string>
+    <string name="lifecycle_delete_subtitle">Fjerner den anonyme brugspost, vi har for denne installation, og slår deling af brug fra.</string>
+    <string name="lifecycle_delete_id">Installations-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Slet brugsdata?</string>
+    <string name="lifecycle_delete_confirm_body">Dette sletter brugsposten og eventuelle svar, vi har for installations-ID %1$s på vores server, og slår deling af brug fra på denne telefon. Det kan ikke fortrydes.</string>
+    <string name="lifecycle_delete_confirm_ok">Slet</string>
+    <string name="lifecycle_delete_cancel">Annuller</string>
+    <string name="lifecycle_delete_done">Dine brugsdata er slettet. Deling af brug er slået fra.</string>
+    <string name="lifecycle_delete_failed">Kunne ikke slette lige nu. Intet er ændret. Prøv igen senere.</string>
 </resources>

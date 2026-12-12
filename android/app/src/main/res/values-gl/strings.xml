@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Esquecín a aplicación</string>
     <string name="fb_opt_other_app">Usei outra aplicación</string>
     <string name="fb_opt_busy">Estiven ocupado</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Eliminar os meus datos de uso</string>
+    <string name="lifecycle_delete_subtitle">Elimina o rexistro de uso anónimo que temos desta instalación e desactiva o uso compartido de datos de uso.</string>
+    <string name="lifecycle_delete_id">ID de instalación: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Eliminar os datos de uso?</string>
+    <string name="lifecycle_delete_confirm_body">Isto elimina do noso servidor o rexistro de uso e as respostas que temos para o ID de instalación %1$s e desactiva o uso compartido de datos de uso neste teléfono. Non se pode desfacer.</string>
+    <string name="lifecycle_delete_confirm_ok">Eliminar</string>
+    <string name="lifecycle_delete_cancel">Cancelar</string>
+    <string name="lifecycle_delete_done">Eliminaronse os teus datos de uso. O uso compartido está desactivado.</string>
+    <string name="lifecycle_delete_failed">Agora non se puido eliminar. Non se cambiou nada. Téntao de novo máis tarde.</string>
 </resources>

@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Заборавив на неа</string>
     <string name="fb_opt_other_app">Користев друга апликација</string>
     <string name="fb_opt_busy">Бев едноставно зафатен</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Избриши ги моите податоци за користење</string>
+    <string name="lifecycle_delete_subtitle">Го отстранува анонимниот запис за користење што го чуваме за оваа инсталација и го исклучува споделувањето на податоци за користење.</string>
+    <string name="lifecycle_delete_id">ИД на инсталација: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Да се избришат ли податоците за користење?</string>
+    <string name="lifecycle_delete_confirm_body">Ова ги брише од нашиот сервер записот за користење и сите одговори што ги чуваме за ИД на инсталација %1$s и го исклучува споделувањето на податоци за користење на овој телефон. Не може да се врати.</string>
+    <string name="lifecycle_delete_confirm_ok">Избриши</string>
+    <string name="lifecycle_delete_cancel">Откажи</string>
+    <string name="lifecycle_delete_done">Вашите податоци за користење се избришани. Споделувањето е исклучено.</string>
+    <string name="lifecycle_delete_failed">Моментално не може да се избрише. Ништо не е променето. Обидете се повторно подоцна.</string>
 </resources>

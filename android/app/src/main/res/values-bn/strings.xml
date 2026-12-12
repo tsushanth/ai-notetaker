@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">ভুলে গিয়েছিলাম</string>
     <string name="fb_opt_other_app">অন্য অ্যাপ ব্যবহার করেছি</string>
     <string name="fb_opt_busy">শুধু ব্যস্ত ছিলাম</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">আমার ব্যবহারের ডেটা মুছুন</string>
+    <string name="lifecycle_delete_subtitle">এই ইনস্টলের জন্য আমাদের কাছে থাকা বেনামি ব্যবহার রেকর্ড মুছে দেয় এবং ব্যবহার শেয়ার করা বন্ধ করে।</string>
+    <string name="lifecycle_delete_id">ইনস্টল আইডি: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">ব্যবহারের ডেটা মুছবেন?</string>
+    <string name="lifecycle_delete_confirm_body">এটি ইনস্টল আইডি %1$s-এর জন্য আমাদের সার্ভারে থাকা ব্যবহার রেকর্ড ও যেকোনো উত্তর মুছে দেবে এবং এই ফোনে ব্যবহার শেয়ার করা বন্ধ করবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।</string>
+    <string name="lifecycle_delete_confirm_ok">মুছুন</string>
+    <string name="lifecycle_delete_cancel">বাতিল</string>
+    <string name="lifecycle_delete_done">আপনার ব্যবহারের ডেটা মুছে ফেলা হয়েছে। ব্যবহার শেয়ার করা বন্ধ আছে।</string>
+    <string name="lifecycle_delete_failed">এখন মুছতে পারা যায়নি। কিছুই পরিবর্তিত হয়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</string>
 </resources>

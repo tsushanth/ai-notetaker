@@ -374,4 +374,14 @@
     <string name="fb_opt_forgot">Esqueci-me da app</string>
     <string name="fb_opt_other_app">Usei outra app</string>
     <string name="fb_opt_busy">Estive ocupado</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Eliminar os meus dados de utilização</string>
+    <string name="lifecycle_delete_subtitle">Remove o registo de utilização anónimo que guardamos desta instalação e desativa a partilha de dados de utilização.</string>
+    <string name="lifecycle_delete_id">ID de instalação: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Eliminar os dados de utilização?</string>
+    <string name="lifecycle_delete_confirm_body">Isto elimina do nosso servidor o registo de utilização e as respostas que guardamos para o ID de instalação %1$s e desativa a partilha de dados de utilização neste telefone. Não pode ser anulado.</string>
+    <string name="lifecycle_delete_confirm_ok">Eliminar</string>
+    <string name="lifecycle_delete_cancel">Cancelar</string>
+    <string name="lifecycle_delete_done">Os seus dados de utilização foram eliminados. A partilha está desativada.</string>
+    <string name="lifecycle_delete_failed">Não foi possível eliminar agora. Nada foi alterado. Tente novamente mais tarde.</string>
 </resources>

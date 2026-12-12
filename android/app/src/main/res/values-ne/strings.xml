@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">मैले बिर्सेको थिएँ</string>
     <string name="fb_opt_other_app">मैले अर्को एप प्रयोग गरें</string>
     <string name="fb_opt_busy">म व्यस्त थिएँ</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">मेरो प्रयोग डेटा मेटाउनुहोस्</string>
+    <string name="lifecycle_delete_subtitle">यो स्थापनाका लागि हामीसँग भएको अज्ञात प्रयोग रेकर्ड हटाउँछ र प्रयोग साझेदारी बन्द गर्छ।</string>
+    <string name="lifecycle_delete_id">स्थापना आईडी: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">प्रयोग डेटा मेटाउने?</string>
+    <string name="lifecycle_delete_confirm_body">यसले स्थापना आईडी %1$s का लागि हाम्रो सर्भरमा भएको प्रयोग रेकर्ड र कुनै पनि उत्तरहरू मेटाउँछ र यो फोनमा प्रयोग साझेदारी बन्द गर्छ। यसलाई पूर्ववत गर्न सकिँदैन।</string>
+    <string name="lifecycle_delete_confirm_ok">मेटाउनुहोस्</string>
+    <string name="lifecycle_delete_cancel">रद्द गर्नुहोस्</string>
+    <string name="lifecycle_delete_done">तपाईंको प्रयोग डेटा मेटाइयो। प्रयोग साझेदारी बन्द छ।</string>
+    <string name="lifecycle_delete_failed">अहिले मेटाउन सकिएन। केही पनि परिवर्तन भएन। कृपया पछि फेरि प्रयास गर्नुहोस्।</string>
 </resources>

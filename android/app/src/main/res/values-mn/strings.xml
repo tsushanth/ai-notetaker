@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Март мартсан</string>
     <string name="fb_opt_other_app">Өөр апп ашигласан</string>
     <string name="fb_opt_busy">Зүгээр л завгүй байсан</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Миний ашиглалтын өгөгдлийг устгах</string>
+    <string name="lifecycle_delete_subtitle">Энэ суулгацад зориулж хадгалсан нэргүй ашиглалтын бүртгэлийг устгаж, ашиглалтын өгөгдөл хуваалцахыг унтраана.</string>
+    <string name="lifecycle_delete_id">Суулгацын ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Ашиглалтын өгөгдлийг устгах уу?</string>
+    <string name="lifecycle_delete_confirm_body">Энэ нь манай серверээс суулгацын ID %1$s-д хадгалсан ашиглалтын бүртгэл болон бүх хариултыг устгаж, энэ утсан дээр ашиглалтын өгөгдөл хуваалцахыг унтраана. Үүнийг буцаах боломжгүй.</string>
+    <string name="lifecycle_delete_confirm_ok">Устгах</string>
+    <string name="lifecycle_delete_cancel">Цуцлах</string>
+    <string name="lifecycle_delete_done">Таны ашиглалтын өгөгдөл устгагдлаа. Хуваалцах унтарсан.</string>
+    <string name="lifecycle_delete_failed">Одоо устгаж чадсангүй. Юу ч өөрчлөгдөөгүй. Дараа дахин оролдоно уу.</string>
 </resources>

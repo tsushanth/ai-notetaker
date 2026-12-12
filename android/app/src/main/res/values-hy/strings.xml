@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Մոռացել էի դրա մասին</string>
     <string name="fb_opt_other_app">Օգտվում էի այլ հավելվածից</string>
     <string name="fb_opt_busy">Պարզապես զբաղված էի</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Ջնջել իմ օգտագործման տվյալները</string>
+    <string name="lifecycle_delete_subtitle">Հեռացնում է այս տեղադրման համար մեր պահած անանուն օգտագործման գրառումը և անջատում օգտագործման տվյալների փոխանցումը։</string>
+    <string name="lifecycle_delete_id">Տեղադրման ID՝ %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Ջնջե՞լ օգտագործման տվյալները։</string>
+    <string name="lifecycle_delete_confirm_body">Սա մեր սերվերից ջնջում է %1$s տեղադրման ID-ի օգտագործման գրառումը և բոլոր պատասխանները և այս հեռախոսում անջատում օգտագործման տվյալների փոխանցումը։ Սա հնարավոր չէ չեղարկել։</string>
+    <string name="lifecycle_delete_confirm_ok">Ջնջել</string>
+    <string name="lifecycle_delete_cancel">Չեղարկել</string>
+    <string name="lifecycle_delete_done">Ձեր օգտագործման տվյալները ջնջվեցին։ Փոխանցումն անջատված է։</string>
+    <string name="lifecycle_delete_failed">Այս պահին հնարավոր չէ ջնջել։ Ոչինչ չի փոխվել։ Խնդրում ենք փորձել ավելի ուշ։</string>
 </resources>

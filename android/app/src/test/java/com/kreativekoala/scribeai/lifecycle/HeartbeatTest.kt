@@ -61,6 +61,7 @@ class HeartbeatTest {
 
     @Test fun `server and network trouble means try later, a refusal is dropped, and nothing ever throws`() {
         for (code in listOf(408, 429, 500, 503)) assertEquals("$code", SendOutcome.RETRY_LATER, LifecycleSender("https://x.co", "k", "signal", Fake(code)).send("{}"))
+        assertEquals(SendOutcome.DELETED, LifecycleSender("https://x.co", "k", "heartbeat", Fake(410)).send("{}"))
         for (code in listOf(400, 403, 404)) assertEquals("$code", SendOutcome.DROP, LifecycleSender("https://x.co", "k", "signal", Fake(code)).send("{}"))
         assertEquals(SendOutcome.RETRY_LATER, LifecycleSender("https://x.co", "k", "signal", Fake(boom = IOException("offline"))).send("{}"))
         assertEquals(SendOutcome.RETRY_LATER, LifecycleSender("https://x.co", "k", "signal", Fake(boom = IllegalStateException("x"))).send("{}"))

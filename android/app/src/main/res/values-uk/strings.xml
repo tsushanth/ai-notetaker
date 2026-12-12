@@ -314,4 +314,14 @@
     <string name="fb_opt_forgot">Я забув(-ла) про застосунок</string>
     <string name="fb_opt_other_app">Я користувався(-лась) іншим застосунком</string>
     <string name="fb_opt_busy">Я був(-ла) просто зайнятий(-а)</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Видалити мої дані про використання</string>
+    <string name="lifecycle_delete_subtitle">Видаляє анонімний запис про використання, який ми зберігаємо для цього встановлення, і вимикає передавання даних про використання.</string>
+    <string name="lifecycle_delete_id">ID встановлення: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Видалити дані про використання?</string>
+    <string name="lifecycle_delete_confirm_body">Це видалить з нашого сервера запис про використання та всі відповіді, які ми зберігаємо для ID встановлення %1$s, і вимкне передавання даних про використання на цьому телефоні. Цю дію не можна скасувати.</string>
+    <string name="lifecycle_delete_confirm_ok">Видалити</string>
+    <string name="lifecycle_delete_cancel">Скасувати</string>
+    <string name="lifecycle_delete_done">Ваші дані про використання видалено. Передавання вимкнено.</string>
+    <string name="lifecycle_delete_failed">Зараз видалити не вдалося. Нічого не змінено. Спробуйте пізніше.</string>
 </resources>

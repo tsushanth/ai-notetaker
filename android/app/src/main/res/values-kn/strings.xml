@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">ನಾನು ಅದನ್ನು ಮರೆತಿದ್ದೆ</string>
     <string name="fb_opt_other_app">ನಾನು ಬೇರೆ ಆ್ಯಪ್ ಬಳಸಿದೆ</string>
     <string name="fb_opt_busy">ನಾನು ಬ್ಯುಸಿಯಾಗಿದ್ದೆ</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">ನನ್ನ ಬಳಕೆಯ ಡೇಟಾವನ್ನು ಅಳಿಸಿ</string>
+    <string name="lifecycle_delete_subtitle">ಈ ಇನ್‌ಸ್ಟಾಲ್‌ಗಾಗಿ ನಮ್ಮ ಬಳಿ ಇರುವ ಅನಾಮಧೇಯ ಬಳಕೆಯ ದಾಖಲೆಯನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ ಮತ್ತು ಬಳಕೆಯ ಹಂಚಿಕೆಯನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ.</string>
+    <string name="lifecycle_delete_id">ಇನ್‌ಸ್ಟಾಲ್ ಐಡಿ: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">ಬಳಕೆಯ ಡೇಟಾವನ್ನು ಅಳಿಸಬೇಕೆ?</string>
+    <string name="lifecycle_delete_confirm_body">ಇದು ಇನ್‌ಸ್ಟಾಲ್ ಐಡಿ %1$s ಗಾಗಿ ನಮ್ಮ ಸರ್ವರ್‌ನಲ್ಲಿರುವ ಬಳಕೆಯ ದಾಖಲೆ ಮತ್ತು ಯಾವುದೇ ಉತ್ತರಗಳನ್ನು ಅಳಿಸುತ್ತದೆ ಮತ್ತು ಈ ಫೋನ್‌ನಲ್ಲಿ ಬಳಕೆಯ ಹಂಚಿಕೆಯನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="lifecycle_delete_confirm_ok">ಅಳಿಸಿ</string>
+    <string name="lifecycle_delete_cancel">ರದ್ದುಗೊಳಿಸಿ</string>
+    <string name="lifecycle_delete_done">ನಿಮ್ಮ ಬಳಕೆಯ ಡೇಟಾವನ್ನು ಅಳಿಸಲಾಗಿದೆ. ಬಳಕೆಯ ಹಂಚಿಕೆ ಆಫ್ ಆಗಿದೆ.</string>
+    <string name="lifecycle_delete_failed">ಈಗ ಅಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 </resources>

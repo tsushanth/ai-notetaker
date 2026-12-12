@@ -79,7 +79,8 @@ object UrlConnectionHttpClient : HttpClient {
     }
 }
 
-enum class SendOutcome { SENT, RETRY_LATER, DROP }
+/** DELETED: HTTP 410, the server says this install id was deleted; the caller switches capture off on the device. */
+enum class SendOutcome { SENT, RETRY_LATER, DROP, DELETED }
 
 /**
  * POSTs one JSON body to {baseUrl}/v1/<path> with X-Report-Key. Never throws. 2xx = sent. Network errors, 408, 429 and 5xx =
@@ -106,6 +107,7 @@ class LifecycleSender(
             when (r.code) {
                 in 200..299 -> SendOutcome.SENT
                 408, 429, in 500..599 -> SendOutcome.RETRY_LATER
+                410 -> SendOutcome.DELETED
                 else -> SendOutcome.DROP
             }
         } catch (e: IOException) {

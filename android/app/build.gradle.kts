@@ -161,7 +161,7 @@ dependencies {
     // Google Play In-App Review
     implementation(libs.play.review.ktx)
 
-    // WorkManager: the once-a-day lifecycle heartbeat (lifecycle/, OFF by default). RECEIVE_BOOT_COMPLETED is removed in the manifest.
+    // WorkManager: the once-a-day lifecycle heartbeat (lifecycle/, OFF by default). RECEIVE_BOOT_COMPLETED is allowed in the manifest, FOREGROUND_SERVICE removed.
     implementation("androidx.work:work-runtime-ktx:2.9.1")
 
     // Firebase Analytics (free, unlimited)

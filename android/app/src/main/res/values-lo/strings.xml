@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">ຂ້ອຍລືມໄປ</string>
     <string name="fb_opt_other_app">ຂ້ອຍໃຊ້ແອັບອື່ນ</string>
     <string name="fb_opt_busy">ຂ້ອຍບໍ່ວ່າງ</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">ລຶບຂໍ້ມູນການນຳໃຊ້ຂອງຂ້ອຍ</string>
+    <string name="lifecycle_delete_subtitle">ລຶບບັນທຶກການນຳໃຊ້ແບບບໍ່ລະບຸຕົວຕົນທີ່ພວກເຮົາເກັບໄວ້ສຳລັບການຕິດຕັ້ງນີ້ ແລະປິດການແບ່ງປັນການນຳໃຊ້.</string>
+    <string name="lifecycle_delete_id">ID ການຕິດຕັ້ງ: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">ລຶບຂໍ້ມູນການນຳໃຊ້ບໍ?</string>
+    <string name="lifecycle_delete_confirm_body">ນີ້ຈະລຶບບັນທຶກການນຳໃຊ້ ແລະຄຳຕອບໃດໆທີ່ພວກເຮົາເກັບໄວ້ສຳລັບ ID ການຕິດຕັ້ງ %1$s ຈາກເຊີບເວີຂອງພວກເຮົາ ແລະປິດການແບ່ງປັນການນຳໃຊ້ໃນໂທລະສັບນີ້. ບໍ່ສາມາດຍົກເລີກໄດ້.</string>
+    <string name="lifecycle_delete_confirm_ok">ລຶບ</string>
+    <string name="lifecycle_delete_cancel">ຍົກເລີກ</string>
+    <string name="lifecycle_delete_done">ຂໍ້ມູນການນຳໃຊ້ຂອງທ່ານຖືກລຶບແລ້ວ. ການແບ່ງປັນການນຳໃຊ້ຖືກປິດ.</string>
+    <string name="lifecycle_delete_failed">ບໍ່ສາມາດລຶບໄດ້ໃນຕອນນີ້. ບໍ່ມີຫຍັງປ່ຽນແປງ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
 </resources>

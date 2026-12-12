@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Ngikhohliwe ngakho</string>
     <string name="fb_opt_other_app">Ngisebenzise enye i-app</string>
     <string name="fb_opt_busy">Bengimatasa nje</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Susa idatha yami yokusetshenziswa</string>
+    <string name="lifecycle_delete_subtitle">Isusa irekhodi lokusetshenziswa elingaziwa esiligcinele lokhu kufakwa futhi icishe ukwabelana ngokusetshenziswa.</string>
+    <string name="lifecycle_delete_id">I-ID yokufaka: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Susa idatha yokusetshenziswa?</string>
+    <string name="lifecycle_delete_confirm_body">Lokhu kususa irekhodi lokusetshenziswa nanoma yiziphi izimpendulo esizigcinele ku-ID yokufaka %1$s kusevisi yethu futhi kucishe ukwabelana ngokusetshenziswa kule foni. Akunakuhlehliswa.</string>
+    <string name="lifecycle_delete_confirm_ok">Susa</string>
+    <string name="lifecycle_delete_cancel">Khansela</string>
+    <string name="lifecycle_delete_done">Idatha yakho yokusetshenziswa isusiwe. Ukwabelana ngokusetshenziswa kuvaliwe.</string>
+    <string name="lifecycle_delete_failed">Ayikwazanga ukususwa manje. Akukho okushintshiwe. Sicela uzame futhi emuva kwesikhathi.</string>
 </resources>

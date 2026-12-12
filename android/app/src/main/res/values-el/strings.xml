@@ -314,4 +314,14 @@
     <string name="fb_opt_forgot">Το ξέχασα</string>
     <string name="fb_opt_other_app">Χρησιμοποίησα άλλη εφαρμογή</string>
     <string name="fb_opt_busy">Απλώς ήμουν απασχολημένος/η</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Διαγραφή των δεδομένων χρήσης μου</string>
+    <string name="lifecycle_delete_subtitle">Αφαιρεί την ανώνυμη εγγραφή χρήσης που διατηρούμε για αυτή την εγκατάσταση και απενεργοποιεί την κοινοποίηση χρήσης.</string>
+    <string name="lifecycle_delete_id">Αναγνωριστικό εγκατάστασης: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Διαγραφή δεδομένων χρήσης;</string>
+    <string name="lifecycle_delete_confirm_body">Αυτό διαγράφει από τον διακομιστή μας την εγγραφή χρήσης και τυχόν απαντήσεις που διατηρούμε για το αναγνωριστικό εγκατάστασης %1$s και απενεργοποιεί την κοινοποίηση χρήσης σε αυτό το τηλέφωνο. Δεν μπορεί να αναιρεθεί.</string>
+    <string name="lifecycle_delete_confirm_ok">Διαγραφή</string>
+    <string name="lifecycle_delete_cancel">Ακύρωση</string>
+    <string name="lifecycle_delete_done">Τα δεδομένα χρήσης σας διαγράφηκαν. Η κοινοποίηση χρήσης είναι απενεργοποιημένη.</string>
+    <string name="lifecycle_delete_failed">Δεν ήταν δυνατή η διαγραφή αυτή τη στιγμή. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά αργότερα.</string>
 </resources>

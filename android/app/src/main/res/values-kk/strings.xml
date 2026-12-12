@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Ұмытып кеттім</string>
     <string name="fb_opt_other_app">Басқа қолданбаны пайдаландым</string>
     <string name="fb_opt_busy">Жай ғана бос болмадым</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Пайдалану деректерімді жою</string>
+    <string name="lifecycle_delete_subtitle">Осы орнатуға арналған біз сақтайтын анонимді пайдалану жазбасын жояды және пайдалану деректерін бөлісуді өшіреді.</string>
+    <string name="lifecycle_delete_id">Орнату ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Пайдалану деректері жойылсын ба?</string>
+    <string name="lifecycle_delete_confirm_body">Бұл серверімізден %1$s орнату ID үшін сақталған пайдалану жазбасын және барлық жауаптарды жояды және осы телефонда пайдалану деректерін бөлісуді өшіреді. Мұны қайтару мүмкін емес.</string>
+    <string name="lifecycle_delete_confirm_ok">Жою</string>
+    <string name="lifecycle_delete_cancel">Бас тарту</string>
+    <string name="lifecycle_delete_done">Пайдалану деректеріңіз жойылды. Бөлісу өшірулі.</string>
+    <string name="lifecycle_delete_failed">Қазір жою мүмкін болмады. Ештеңе өзгермеді. Кейінірек қайталап көріңіз.</string>
 </resources>

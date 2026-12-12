@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">ഞാൻ മറന്നുപോയി</string>
     <string name="fb_opt_other_app">ഞാൻ മറ്റൊരു ആപ്പ് ഉപയോഗിച്ചു</string>
     <string name="fb_opt_busy">ഞാൻ തിരക്കിലായിരുന്നു</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">എന്റെ ഉപയോഗ ഡാറ്റ ഇല്ലാതാക്കുക</string>
+    <string name="lifecycle_delete_subtitle">ഈ ഇൻസ്റ്റാളിനായി ഞങ്ങൾ സൂക്ഷിക്കുന്ന അജ്ഞാത ഉപയോഗ രേഖ നീക്കം ചെയ്യുകയും ഉപയോഗം പങ്കിടൽ ഓഫാക്കുകയും ചെയ്യുന്നു.</string>
+    <string name="lifecycle_delete_id">ഇൻസ്റ്റാൾ ഐഡി: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">ഉപയോഗ ഡാറ്റ ഇല്ലാതാക്കണോ?</string>
+    <string name="lifecycle_delete_confirm_body">ഇത് ഇൻസ്റ്റാൾ ഐഡി %1$s-നായി ഞങ്ങളുടെ സെർവറിൽ സൂക്ഷിച്ചിരിക്കുന്ന ഉപയോഗ രേഖയും ഉത്തരങ്ങളും ഇല്ലാതാക്കുകയും ഈ ഫോണിൽ ഉപയോഗം പങ്കിടൽ ഓഫാക്കുകയും ചെയ്യും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.</string>
+    <string name="lifecycle_delete_confirm_ok">ഇല്ലാതാക്കുക</string>
+    <string name="lifecycle_delete_cancel">റദ്ദാക്കുക</string>
+    <string name="lifecycle_delete_done">നിങ്ങളുടെ ഉപയോഗ ഡാറ്റ ഇല്ലാതാക്കി. ഉപയോഗം പങ്കിടൽ ഓഫാണ്.</string>
+    <string name="lifecycle_delete_failed">ഇപ്പോൾ ഇല്ലാതാക്കാൻ കഴിഞ്ഞില്ല. ഒന്നും മാറ്റിയിട്ടില്ല. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

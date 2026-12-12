@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Zabudol/a som na to</string>
     <string name="fb_opt_other_app">Používal/a som inú aplikáciu</string>
     <string name="fb_opt_busy">Mal/a som veľa práce</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Odstrániť moje údaje o používaní</string>
+    <string name="lifecycle_delete_subtitle">Odstráni anonymný záznam o používaní, ktorý o tejto inštalácii uchovávame, a vypne zdieľanie údajov o používaní.</string>
+    <string name="lifecycle_delete_id">ID inštalácie: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Odstrániť údaje o používaní?</string>
+    <string name="lifecycle_delete_confirm_body">Týmto sa z nášho servera odstráni záznam o používaní a všetky odpovede uchovávané pre ID inštalácie %1$s a vypne sa zdieľanie údajov o používaní v tomto telefóne. Nedá sa to vrátiť späť.</string>
+    <string name="lifecycle_delete_confirm_ok">Odstrániť</string>
+    <string name="lifecycle_delete_cancel">Zrušiť</string>
+    <string name="lifecycle_delete_done">Vaše údaje o používaní boli odstránené. Zdieľanie je vypnuté.</string>
+    <string name="lifecycle_delete_failed">Teraz sa nepodarilo odstrániť. Nič sa nezmenilo. Skúste to prosím neskôr.</string>
 </resources>

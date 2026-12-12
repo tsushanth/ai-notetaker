@@ -94,7 +94,7 @@ object FeedbackPrompts {
         val sender = LifecycleSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, "signal")
         FeedbackEngine(
             store = FileFeedbackStore(File(dir, "lifecycle_feedback_v1.json")),
-            outbox = FeedbackOutbox(File(dir, "lifecycle_outbox_v1.json")) { body -> if (sender.configured) sender.send(body) else SendOutcome.RETRY_LATER },
+            outbox = FeedbackOutbox(File(dir, "lifecycle_outbox_v1.json")) { body -> if (sender.configured) sender.send(body).also { if (it == SendOutcome.DELETED) LifecycleReporter.onServerDeleted() } else SendOutcome.RETRY_LATER },
             context = {
                 val s = LifecycleReporter.snapshot()
                 val now = System.currentTimeMillis()

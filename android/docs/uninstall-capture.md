@@ -91,14 +91,23 @@ onboarding screens; never while the app is in the background; "Not now" snoozes 
 "Don't ask again" silences all; an answered question is not asked again; at most 2 shows per failure question and 1 for "welcome back".
 The server also caps 5 answers per install per 7 days and per-app daily totals.
 
-## Reboots (decision needed)
+## Reboots (decided 2026-12-11: allowed)
 
-WorkManager adds `RECEIVE_BOOT_COMPLETED` and `FOREGROUND_SERVICE` to the merged manifest. To keep the permission list exactly as it
-is, both are removed with `tools:node="remove"` (`LifecyclePolicyTest`; the merged permission list was diffed before and after:
-identical). The cost: after a phone reboot the daily job is not re-queued until the app is opened again (the cold start re-queues
-it and nudges one run). A person who reboots and then does not open the app looks "gone" until they do. Allowing
-`RECEIVE_BOOT_COMPLETED` (a normal permission, no prompt, no Data safety entry) removes that blind spot but adds a line to the Play
-permission list. Owner call.
+WorkManager adds `RECEIVE_BOOT_COMPLETED` and `FOREGROUND_SERVICE` to the merged manifest. Owner decision: `RECEIVE_BOOT_COMPLETED` is
+ALLOWED (declared explicitly, a normal permission with no prompt and no Data safety entry) so the daily check-in is rescheduled after a
+reboot and a person who reboots and does not open the app is not mistaken for a leaver. `FOREGROUND_SERVICE` stays removed with
+`tools:node="remove"` (no foreground work). `LifecyclePolicyTest` pins both. The Play permission list gains one normal permission.
+
+## Delete my usage data (decided 2026-12-11)
+
+Menu > Anonymous usage data, next to the switch, only while capture is on: shows the install id (selectable, to copy or email us), asks
+to confirm, then `POST {base}/v1/delete {"app","iid"}` with `X-Report-Key`. The server deletes the install row and every answer for that
+id, answers 200 (also on a repeat, so it is idempotent) and refuses the id afterwards (HTTP 410 `{"ok":false,"deleted":true}` on the
+heartbeat and on answers). Only when the server confirms does the app switch capture off (`LifecycleReporter.setConsent(false)`, which
+wipes the local id, counters and queued answers). A failure changes nothing and can be retried. A 410 on the heartbeat or an answer
+does the same, so an id deleted by email also stops sending. Switching on again later creates a new random id with no link to the old
+one. Not covered: aggregate counts that carry no install id. Owner-only path by id: `sql/admin_delete_by_install_id.sql` in the report
+folder. Strings `lifecycle_delete_*` in English and all shipped locales (machine-translated, no native read).
 
 ## Before the flag is turned on
 
@@ -130,8 +139,9 @@ Meta SDKs and the failure reporter.
 | Country | Not Location: it is the phone's region setting, not a position, and the server does not store the IP address | n/a | n/a | n/a | n/a |
 
 - Data encrypted in transit: Yes (https only; the release network config blocks cleartext).
-- Users can request deletion: answer truthfully. There is no in-app way to delete these records today; they expire (installs 400 days
-  after the last daily record, answers 540 days). Do not tick "Yes" until a deletion path exists.
+- Users can request deletion: Yes, in the app (menu > Anonymous usage data > Delete my usage data) and by email with the install id;
+  the privacy text says how. Records also expire (installs 400 days after the last daily record, answers 540 days). Aggregate counts
+  with no install id are not deletable and are not personal data.
 - Not sold, not used for advertising: Yes for this data.
 - "Optional": the Play form has no per-region answer. Outside the EEA/UK/CH the record is on by default (after a notice) and can be switched off in the menu; inside, nothing is sent until Allow. I would declare it optional, with the in-app switch as the control. Confirm that reading before submitting.
 - Consistency check: the notice and Allow texts, this table, the privacy text and `HeartbeatPayload.KEYS` must list the same fields.
@@ -148,7 +158,10 @@ Add a bullet under "Analytics" in the information-we-collect list, and a short s
 > please do not put personal details in the note. Outside the European Economic Area, the United Kingdom and Switzerland, the app tells you
 > about this once and then sends the record unless you turn it off; in those regions the app sends it only if you tap Allow. In both
 > cases you can change your mind at any time in the app menu under "Anonymous usage data"; turning it off stops it and deletes the ID and
-> counters on your phone. Daily records are deleted automatically 400 days after the last one, and answers 540 days after they were sent.
+> counters on your phone. The same screen shows your install ID and has "Delete my usage data", which deletes the daily record and every
+> answer stored under that ID from our server and turns the record off; you can also email us your install ID and we will do it. Counts
+> that carry no install ID (for example how many installs sent a record per app version per day) are not removed. Otherwise daily
+> records are deleted automatically 400 days after the last one, and answers 540 days after they were sent.
 > The records are stored with Supabase, our database provider. We do not sell this data or use it for advertising.
 
 Also list "Supabase (accounts, storage and anonymous usage records)" in the Service Providers sentence only if it does not already say so

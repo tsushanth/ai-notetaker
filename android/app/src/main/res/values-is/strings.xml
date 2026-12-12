@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Ég gleymdi því</string>
     <string name="fb_opt_other_app">Ég notaði annað forrit</string>
     <string name="fb_opt_busy">Ég hafði bara í nógu að snúast</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Eyða notkunargögnum mínum</string>
+    <string name="lifecycle_delete_subtitle">Fjarlægir nafnlausu notkunarskrána sem við geymum fyrir þessa uppsetningu og slekkur á deilingu notkunar.</string>
+    <string name="lifecycle_delete_id">Auðkenni uppsetningar: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Eyða notkunargögnum?</string>
+    <string name="lifecycle_delete_confirm_body">Þetta eyðir notkunarskránni og svörum sem við geymum fyrir auðkenni uppsetningar %1$s á netþjóni okkar og slekkur á deilingu notkunar í þessum síma. Ekki er hægt að afturkalla þetta.</string>
+    <string name="lifecycle_delete_confirm_ok">Eyða</string>
+    <string name="lifecycle_delete_cancel">Hætta við</string>
+    <string name="lifecycle_delete_done">Notkunargögnunum þínum var eytt. Slökkt er á deilingu notkunar.</string>
+    <string name="lifecycle_delete_failed">Ekki tókst að eyða núna. Engu var breytt. Reyndu aftur síðar.</string>
 </resources>

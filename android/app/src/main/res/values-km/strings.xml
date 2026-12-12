@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">ខ្ញុំភ្លេចអំពីវា</string>
     <string name="fb_opt_other_app">ខ្ញុំបានប្រើកម្មវិធីផ្សេង</string>
     <string name="fb_opt_busy">ខ្ញុំគ្រាន់តែរវល់</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">លុបទិន្នន័យការប្រើប្រាស់របស់ខ្ញុំ</string>
+    <string name="lifecycle_delete_subtitle">លុបកំណត់ត្រាការប្រើប្រាស់អនាមិកដែលយើងរក្សាទុកសម្រាប់ការដំឡើងនេះ ហើយបិទការចែករំលែកការប្រើប្រាស់។</string>
+    <string name="lifecycle_delete_id">លេខសម្គាល់ការដំឡើង៖ %1$s</string>
+    <string name="lifecycle_delete_confirm_title">លុបទិន្នន័យការប្រើប្រាស់?</string>
+    <string name="lifecycle_delete_confirm_body">វានឹងលុបកំណត់ត្រាការប្រើប្រាស់ និងចម្លើយណាមួយដែលយើងរក្សាទុកសម្រាប់លេខសម្គាល់ការដំឡើង %1$s ពីម៉ាស៊ីនមេរបស់យើង ហើយបិទការចែករំលែកការប្រើប្រាស់លើទូរសព្ទនេះ។ មិនអាចត្រឡប់វិញបានទេ។</string>
+    <string name="lifecycle_delete_confirm_ok">លុប</string>
+    <string name="lifecycle_delete_cancel">បោះបង់</string>
+    <string name="lifecycle_delete_done">ទិន្នន័យការប្រើប្រាស់របស់អ្នកត្រូវបានលុប។ ការចែករំលែកការប្រើប្រាស់ត្រូវបានបិទ។</string>
+    <string name="lifecycle_delete_failed">មិនអាចលុបបានឥឡូវនេះទេ។ គ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
 </resources>

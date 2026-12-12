@@ -200,11 +200,21 @@ object LifecycleReporter {
         val sender = LifecycleSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, "heartbeat")
         if (!sender.configured) return
         val basis = LifecycleGate.basis(consentState(prefs(c)))
-        when (sender.send(HeartbeatPayload.build(r.snapshot(), facts(c), basis))) {
-            SendOutcome.SENT -> r.markHeartbeatSent(now)
-            SendOutcome.RETRY_LATER, SendOutcome.DROP -> r.markHeartbeatFailed(now)
-        }
+        LifecycleDeletion.afterHeartbeat(sender.send(HeartbeatPayload.build(r.snapshot(), facts(c), basis)), r, now, ::onServerDeleted)
     }
+
+    /**
+     * Menu > Anonymous usage data > "Delete my usage data". Blocking network call: run it off the main thread. Asks the server to delete
+     * every record for this install id; only when the server confirms does capture switch off (the local id and counters are wiped).
+     * A failure changes nothing, so the person can try again.
+     */
+    fun deleteMyData(): DeleteOutcome {
+        val sender = LifecycleSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, "delete")
+        return LifecycleDeletion.deleteMyData(on, recorder()?.snapshot()?.installId?.takeIf { it.isNotEmpty() }, { sender.send(it) }, ::onServerDeleted)
+    }
+
+    /** The server holds nothing more for this install (the person's delete, or an HTTP 410 on a heartbeat or an answer): capture off, local record wiped. */
+    internal fun onServerDeleted() = setConsent(false)
 
     private fun facts(c: Context): DeviceFacts {
         val info = try { c.packageManager.getPackageInfo(c.packageName, 0) } catch (e: PackageManager.NameNotFoundException) { null }

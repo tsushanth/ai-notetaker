@@ -374,4 +374,14 @@
     <string name="fb_opt_forgot">我忘了这个应用</string>
     <string name="fb_opt_other_app">我用了其他应用</string>
     <string name="fb_opt_busy">我只是比较忙</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">删除我的使用数据</string>
+    <string name="lifecycle_delete_subtitle">删除我们为此次安装保存的匿名使用记录，并关闭使用数据共享。</string>
+    <string name="lifecycle_delete_id">安装 ID：%1$s</string>
+    <string name="lifecycle_delete_confirm_title">要删除使用数据吗？</string>
+    <string name="lifecycle_delete_confirm_body">这会从我们的服务器删除安装 ID %1$s 的使用记录和我们保存的所有回答，并在此手机上关闭使用数据共享。此操作无法撤销。</string>
+    <string name="lifecycle_delete_confirm_ok">删除</string>
+    <string name="lifecycle_delete_cancel">取消</string>
+    <string name="lifecycle_delete_done">你的使用数据已删除，使用数据共享已关闭。</string>
+    <string name="lifecycle_delete_failed">目前无法删除，没有任何更改。请稍后再试。</string>
 </resources>

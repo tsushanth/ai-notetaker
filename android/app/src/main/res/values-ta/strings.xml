@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">அதை மறந்துவிட்டேன்</string>
     <string name="fb_opt_other_app">வேறு ஆப்ஸைப் பயன்படுத்தினேன்</string>
     <string name="fb_opt_busy">நான் பிஸியாக இருந்தேன்</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">எனது பயன்பாட்டுத் தரவை நீக்கு</string>
+    <string name="lifecycle_delete_subtitle">இந்த நிறுவலுக்காக எங்களிடம் உள்ள அடையாளமற்ற பயன்பாட்டுப் பதிவை நீக்கி, பயன்பாட்டுப் பகிர்வை அணைக்கிறது.</string>
+    <string name="lifecycle_delete_id">நிறுவல் ஐடி: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">பயன்பாட்டுத் தரவை நீக்கவா?</string>
+    <string name="lifecycle_delete_confirm_body">இது நிறுவல் ஐடி %1$s க்காக எங்கள் சேவையகத்தில் உள்ள பயன்பாட்டுப் பதிவையும் பதில்களையும் நீக்கி, இந்த மொபைலில் பயன்பாட்டுப் பகிர்வை அணைக்கும். இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="lifecycle_delete_confirm_ok">நீக்கு</string>
+    <string name="lifecycle_delete_cancel">ரத்துசெய்</string>
+    <string name="lifecycle_delete_done">உங்கள் பயன்பாட்டுத் தரவு நீக்கப்பட்டது. பயன்பாட்டுப் பகிர்வு அணைக்கப்பட்டுள்ளது.</string>
+    <string name="lifecycle_delete_failed">இப்போது நீக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. பிறகு மீண்டும் முயலவும்.</string>
 </resources>

@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">ረስቼው ነበር</string>
     <string name="fb_opt_other_app">ሌላ መተግበሪያ ተጠቀምኩ</string>
     <string name="fb_opt_busy">ስራ በዝቶብኝ ነበር</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">የአጠቃቀም ውሂቤን ሰርዝ</string>
+    <string name="lifecycle_delete_subtitle">ለዚህ ጭነት የያዝነውን ስም-አልባ የአጠቃቀም መዝገብ ያስወግዳል እና የአጠቃቀም ማጋራትን ያጠፋል።</string>
+    <string name="lifecycle_delete_id">የጭነት መለያ፦ %1$s</string>
+    <string name="lifecycle_delete_confirm_title">የአጠቃቀም ውሂብ ይሰረዝ?</string>
+    <string name="lifecycle_delete_confirm_body">ይህ ለጭነት መለያ %1$s በአገልጋያችን ላይ የያዝነውን የአጠቃቀም መዝገብ እና ማንኛውንም መልስ ይሰርዛል፣ በዚህ ስልክ ላይ የአጠቃቀም ማጋራትንም ያጠፋል። ይህ ሊመለስ አይችልም።</string>
+    <string name="lifecycle_delete_confirm_ok">ሰርዝ</string>
+    <string name="lifecycle_delete_cancel">ሰርዝ ተው</string>
+    <string name="lifecycle_delete_done">የአጠቃቀም ውሂብዎ ተሰርዟል። የአጠቃቀም ማጋራት ጠፍቷል።</string>
+    <string name="lifecycle_delete_failed">አሁን መሰረዝ አልተቻለም። ምንም አልተቀየረም። እባክዎ ቆይተው እንደገና ይሞክሩ።</string>
 </resources>

@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">დამავიწყდა</string>
     <string name="fb_opt_other_app">სხვა აპი გამოვიყენე</string>
     <string name="fb_opt_busy">უბრალოდ დაკავებული ვიყავი</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">ჩემი გამოყენების მონაცემების წაშლა</string>
+    <string name="lifecycle_delete_subtitle">შლის ამ ინსტალაციისთვის ჩვენს მიერ შენახულ ანონიმურ გამოყენების ჩანაწერს და გამორთავს გამოყენების გაზიარებას.</string>
+    <string name="lifecycle_delete_id">ინსტალაციის ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">წაიშალოს გამოყენების მონაცემები?</string>
+    <string name="lifecycle_delete_confirm_body">ეს წაშლის ჩვენს სერვერზე ინსტალაციის ID %1$s-ისთვის შენახულ გამოყენების ჩანაწერს და ყველა პასუხს და ამ ტელეფონზე გამორთავს გამოყენების გაზიარებას. ამის გაუქმება შეუძლებელია.</string>
+    <string name="lifecycle_delete_confirm_ok">წაშლა</string>
+    <string name="lifecycle_delete_cancel">გაუქმება</string>
+    <string name="lifecycle_delete_done">თქვენი გამოყენების მონაცემები წაიშალა. გაზიარება გამორთულია.</string>
+    <string name="lifecycle_delete_failed">ახლა წაშლა ვერ მოხერხდა. არაფერი შეცვლილა. სცადეთ მოგვიანებით.</string>
 </resources>

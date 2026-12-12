@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Me n\'havia oblidat</string>
     <string name="fb_opt_other_app">He fet servir una altra aplicació</string>
     <string name="fb_opt_busy">Només estava ocupat</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Elimina les meves dades d\'ús</string>
+    <string name="lifecycle_delete_subtitle">Elimina el registre d\'ús anònim que tenim d\'aquesta instal·lació i desactiva l\'intercanvi de dades d\'ús.</string>
+    <string name="lifecycle_delete_id">ID d\'instal·lació: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Vols eliminar les dades d\'ús?</string>
+    <string name="lifecycle_delete_confirm_body">Això elimina del nostre servidor el registre d\'ús i les respostes que tenim per a l\'ID d\'instal·lació %1$s i desactiva l\'intercanvi de dades d\'ús en aquest telèfon. No es pot desfer.</string>
+    <string name="lifecycle_delete_confirm_ok">Elimina</string>
+    <string name="lifecycle_delete_cancel">Cancel·la</string>
+    <string name="lifecycle_delete_done">S\'han eliminat les teves dades d\'ús. L\'intercanvi d\'ús està desactivat.</string>
+    <string name="lifecycle_delete_failed">Ara no s\'ha pogut eliminar. No s\'ha canviat res. Torna-ho a provar més tard.</string>
 </resources>

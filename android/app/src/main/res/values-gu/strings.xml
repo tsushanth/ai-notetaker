@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">હું તેના વિશે ભૂલી ગયો</string>
     <string name="fb_opt_other_app">મેં બીજી એપનો ઉપયોગ કર્યો</string>
     <string name="fb_opt_busy">હું બસ વ્યસ્ત હતો</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">મારો ઉપયોગ ડેટા કાઢી નાખો</string>
+    <string name="lifecycle_delete_subtitle">આ ઇન્સ્ટોલ માટે અમારી પાસે રહેલો અનામી ઉપયોગ રેકોર્ડ દૂર કરે છે અને ઉપયોગ શેરિંગ બંધ કરે છે.</string>
+    <string name="lifecycle_delete_id">ઇન્સ્ટોલ ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">ઉપયોગ ડેટા કાઢી નાખીએ?</string>
+    <string name="lifecycle_delete_confirm_body">આ ઇન્સ્ટોલ ID %1$s માટે અમારા સર્વર પર રહેલો ઉપયોગ રેકોર્ડ અને કોઈપણ જવાબો કાઢી નાખશે અને આ ફોન પર ઉપયોગ શેરિંગ બંધ કરશે. આને પાછું લાવી શકાતું નથી.</string>
+    <string name="lifecycle_delete_confirm_ok">કાઢી નાખો</string>
+    <string name="lifecycle_delete_cancel">રદ કરો</string>
+    <string name="lifecycle_delete_done">તમારો ઉપયોગ ડેટા કાઢી નાખ્યો છે. ઉપયોગ શેરિંગ બંધ છે.</string>
+    <string name="lifecycle_delete_failed">હમણાં કાઢી શકાયું નથી. કંઈ બદલાયું નથી. કૃપા કરીને પછી ફરી પ્રયાસ કરો.</string>
 </resources>

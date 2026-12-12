@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Ahaztu egin zitzaidan</string>
     <string name="fb_opt_other_app">Beste aplikazio bat erabili dut</string>
     <string name="fb_opt_busy">Lanpetuta nengoen</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Ezabatu nire erabilera-datuak</string>
+    <string name="lifecycle_delete_subtitle">Instalazio honetarako dugun erabilera-erregistro anonimoa kentzen du eta erabileraren partekatzea desaktibatzen du.</string>
+    <string name="lifecycle_delete_id">Instalazio IDa: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Erabilera-datuak ezabatu?</string>
+    <string name="lifecycle_delete_confirm_body">Honek %1$s instalazio IDarentzat zerbitzarian dugun erabilera-erregistroa eta erantzunak ezabatzen ditu, eta telefono honetan erabileraren partekatzea desaktibatzen du. Ezin da desegin.</string>
+    <string name="lifecycle_delete_confirm_ok">Ezabatu</string>
+    <string name="lifecycle_delete_cancel">Utzi</string>
+    <string name="lifecycle_delete_done">Zure erabilera-datuak ezabatu dira. Erabileraren partekatzea desaktibatuta dago.</string>
+    <string name="lifecycle_delete_failed">Ezin izan da orain ezabatu. Ez da ezer aldatu. Saiatu berriro geroago.</string>
 </resources>

@@ -374,4 +374,14 @@
     <string name="fb_opt_forgot">Me n\'ero dimenticato</string>
     <string name="fb_opt_other_app">Ho usato un\'altra app</string>
     <string name="fb_opt_busy">Ero solo impegnato</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Elimina i miei dati di utilizzo</string>
+    <string name="lifecycle_delete_subtitle">Rimuove il record di utilizzo anonimo che conserviamo per questa installazione e disattiva la condivisione dei dati di utilizzo.</string>
+    <string name="lifecycle_delete_id">ID installazione: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Eliminare i dati di utilizzo?</string>
+    <string name="lifecycle_delete_confirm_body">Questa azione elimina dal nostro server il record di utilizzo e le eventuali risposte che conserviamo per l\'ID installazione %1$s e disattiva la condivisione dei dati di utilizzo su questo telefono. Non può essere annullata.</string>
+    <string name="lifecycle_delete_confirm_ok">Elimina</string>
+    <string name="lifecycle_delete_cancel">Annulla</string>
+    <string name="lifecycle_delete_done">I tuoi dati di utilizzo sono stati eliminati. La condivisione è disattivata.</string>
+    <string name="lifecycle_delete_failed">Impossibile eliminare in questo momento. Non è cambiato nulla. Riprova più tardi.</string>
 </resources>

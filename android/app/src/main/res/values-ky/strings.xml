@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Унутуп калыппын</string>
     <string name="fb_opt_other_app">Башка колдонмону колдондум</string>
     <string name="fb_opt_busy">Жөн эле бош эмес элем</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Колдонуу маалыматтарымды өчүрүү</string>
+    <string name="lifecycle_delete_subtitle">Ушул орнотуу үчүн сакталган анонимдүү колдонуу жазуусун өчүрүп, колдонуу маалыматтарын бөлүшүүнү өчүрөт.</string>
+    <string name="lifecycle_delete_id">Орнотуу ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Колдонуу маалыматтары өчүрүлсүнбү?</string>
+    <string name="lifecycle_delete_confirm_body">Бул серверибизден %1$s орнотуу ID үчүн сакталган колдонуу жазуусун жана бардык жоопторду өчүрүп, ушул телефондо колдонуу маалыматтарын бөлүшүүнү өчүрөт. Муну артка кайтарууга болбойт.</string>
+    <string name="lifecycle_delete_confirm_ok">Өчүрүү</string>
+    <string name="lifecycle_delete_cancel">Жокко чыгаруу</string>
+    <string name="lifecycle_delete_done">Колдонуу маалыматтарыңыз өчүрүлдү. Бөлүшүү өчүк.</string>
+    <string name="lifecycle_delete_failed">Азыр өчүрүү мүмкүн болбоду. Эч нерсе өзгөргөн жок. Кийинирээк кайра аракет кылыңыз.</string>
 </resources>

@@ -39,7 +39,16 @@ import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
 import com.kreativekoala.scribeai.ui.theme.DarkSurfaceVariant
 import com.kreativekoala.scribeai.ui.theme.TextPrimary
 import com.kreativekoala.scribeai.ui.theme.TextSecondary
+import android.os.Handler
+import android.os.Looper
+import android.widget.Toast
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import com.kreativekoala.scribeai.lifecycle.DeleteOutcome
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** Pause between a failure and the question, so the person sees the app's own error first. */
 private const val QUESTION_DELAY_MS = 1_500L
@@ -101,10 +110,52 @@ fun LifecycleSwitchDialog(onClose: () -> Unit) {
                     Text(stringResource(R.string.menu_usage_data), Modifier.weight(1f))
                     Switch(checked = on, onCheckedChange = { LifecycleReporter.setConsent(it) })
                 }
+                if (on) LifecycleDeleteSection()
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
     )
+}
+
+/**
+ * "Delete my usage data": the install id (selectable, to copy or email us), a button, and a confirm step. On confirm the server deletes
+ * everything held for that id and capture switches off on this phone (the switch above turns off with it). A failure changes nothing.
+ * Shown only while capture is on, so it is hidden while the feature is off.
+ */
+@Composable
+private fun LifecycleDeleteSection() {
+    val installId = remember { LifecycleReporter.installId() } ?: return
+    var confirm by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.lifecycle_delete_subtitle), style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+        SelectionContainer { Text(stringResource(R.string.lifecycle_delete_id, installId), style = MaterialTheme.typography.bodySmall, color = TextSecondary) }
+        TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.lifecycle_delete_title), color = MaterialTheme.colorScheme.error) }
+    }
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { if (!busy) confirm = false },
+            title = { Text(stringResource(R.string.lifecycle_delete_confirm_title)) },
+            text = { SelectionContainer { Text(stringResource(R.string.lifecycle_delete_confirm_body, installId)) } },
+            confirmButton = {
+                TextButton(enabled = !busy, onClick = {
+                    busy = true
+                    // The toast is posted from this coroutine, not from composition: on success the section leaves the screen (capture is off).
+                    scope.launch(Dispatchers.IO) {
+                        val out = LifecycleReporter.deleteMyData()
+                        val msg = if (out == DeleteOutcome.DELETED) R.string.lifecycle_delete_done else R.string.lifecycle_delete_failed
+                        val app = context.applicationContext
+                        Handler(Looper.getMainLooper()).post { Toast.makeText(app, app.getString(msg), Toast.LENGTH_LONG).show() }
+                        busy = false
+                        confirm = false
+                    }
+                }) { Text(stringResource(R.string.lifecycle_delete_confirm_ok)) }
+            },
+            dismissButton = { TextButton(enabled = !busy, onClick = { confirm = false }) { Text(stringResource(R.string.lifecycle_delete_cancel)) } },
+        )
+    }
 }
 
 /** Shows the pending question, if any: one question, an optional note, "Not now" and "Don't ask again". Draws nothing while the feature is off. */

@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Unutmuşdum</string>
     <string name="fb_opt_other_app">Başqa tətbiqdən istifadə etdim</string>
     <string name="fb_opt_busy">Sadəcə məşğul idim</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">İstifadə məlumatlarımı sil</string>
+    <string name="lifecycle_delete_subtitle">Bu quraşdırma üçün saxladığımız anonim istifadə qeydini silir və istifadə paylaşımını söndürür.</string>
+    <string name="lifecycle_delete_id">Quraşdırma ID-si: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">İstifadə məlumatları silinsin?</string>
+    <string name="lifecycle_delete_confirm_body">Bu, %1$s quraşdırma ID-si üçün serverimizdə saxladığımız istifadə qeydini və cavabları silir və bu telefonda istifadə paylaşımını söndürür. Bunu geri qaytarmaq olmaz.</string>
+    <string name="lifecycle_delete_confirm_ok">Sil</string>
+    <string name="lifecycle_delete_cancel">Ləğv et</string>
+    <string name="lifecycle_delete_done">İstifadə məlumatlarınız silindi. İstifadə paylaşımı söndürülüb.</string>
+    <string name="lifecycle_delete_failed">İndi silmək mümkün olmadı. Heç nə dəyişmədi. Zəhmət olmasa sonra yenidən cəhd edin.</string>
 </resources>

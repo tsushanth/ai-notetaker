@@ -374,4 +374,14 @@
     <string name="fb_opt_forgot">Saya terlupa tentangnya</string>
     <string name="fb_opt_other_app">Saya menggunakan aplikasi lain</string>
     <string name="fb_opt_busy">Saya sibuk sahaja</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Padam data penggunaan saya</string>
+    <string name="lifecycle_delete_subtitle">Mengalih keluar rekod penggunaan tanpa nama yang kami simpan untuk pemasangan ini dan mematikan perkongsian penggunaan.</string>
+    <string name="lifecycle_delete_id">ID pemasangan: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Padam data penggunaan?</string>
+    <string name="lifecycle_delete_confirm_body">Ini memadam rekod penggunaan dan sebarang jawapan yang kami simpan untuk ID pemasangan %1$s daripada pelayan kami dan mematikan perkongsian penggunaan pada telefon ini. Ia tidak boleh dibuat asal.</string>
+    <string name="lifecycle_delete_confirm_ok">Padam</string>
+    <string name="lifecycle_delete_cancel">Batal</string>
+    <string name="lifecycle_delete_done">Data penggunaan anda telah dipadam. Perkongsian penggunaan dimatikan.</string>
+    <string name="lifecycle_delete_failed">Tidak dapat memadam sekarang. Tiada apa yang diubah. Sila cuba lagi nanti.</string>
 </resources>

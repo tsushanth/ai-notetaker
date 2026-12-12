@@ -34,17 +34,17 @@ class LifecyclePolicyTest {
         assertTrue("endpoint hard-coded in $sources", sources.isEmpty())
     }
 
-    @Test fun `the manifest keeps the permission list unchanged by removing what WorkManager adds`() {
+    @Test fun `the manifest allows the boot permission (owner 2026-12-11) and still removes FOREGROUND_SERVICE`() {
         val manifest = appFile("src/main/AndroidManifest.xml").readText()
-        for (p in listOf("RECEIVE_BOOT_COMPLETED", "FOREGROUND_SERVICE")) {
-            assertTrue(p, Regex("""<uses-permission\s+android:name="android\.permission\.$p"\s+tools:node="remove"\s*/>""").containsMatchIn(manifest))
-        }
+        assertTrue("RECEIVE_BOOT_COMPLETED must be declared without a remove", Regex("""<uses-permission\s+android:name="android\.permission\.RECEIVE_BOOT_COMPLETED"\s*/>""").containsMatchIn(manifest))
+        assertFalse("RECEIVE_BOOT_COMPLETED must not be stripped", Regex("""RECEIVE_BOOT_COMPLETED"\s+tools:node="remove"""").containsMatchIn(manifest))
+        assertTrue("FOREGROUND_SERVICE", Regex("""<uses-permission\s+android:name="android\.permission\.FOREGROUND_SERVICE"\s+tools:node="remove"\s*/>""").containsMatchIn(manifest))
     }
 
     @Test fun `all lifecycle network calls go through the one sender, to a path the server knows`() {
         val dir = appFile("src/main/java/com/kreativekoala/scribeai/lifecycle")
         val paths = dir.walkTopDown().filter { it.extension == "kt" }.flatMap { f -> Regex("""LifecycleSender\([^)]*"(\w+)"""").findAll(f.readText()).map { it.groupValues[1] } }.toSet()
-        assertEquals(setOf("heartbeat", "signal"), paths)
+        assertEquals(setOf("heartbeat", "signal", "delete"), paths)
         // no other network client in the package
         for (f in dir.walkTopDown().filter { it.extension == "kt" && it.name != "Heartbeat.kt" })
             assertFalse("${f.name} opens its own connection", f.readText().let { it.contains("HttpURLConnection") || it.contains("OkHttp") })

@@ -11,10 +11,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-    <!-- WorkManager (the once-a-day lifecycle heartbeat, off by default) merges these two permissions in. The app does not need
-         them (no foreground work, no reschedule-at-boot: the heartbeat is re-queued on every app start), so they are removed to keep
-         the permission list unchanged. LifecycleManifestPolicyTest pins this. -->
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+    <!-- WorkManager (the once-a-day lifecycle heartbeat, off by default) merges in RECEIVE_BOOT_COMPLETED and FOREGROUND_SERVICE.
+         Owner decision 2026-12-11: ALLOW the boot one, so the daily check-in is rescheduled after a reboot. FOREGROUND_SERVICE stays
+         removed (no foreground work). LifecyclePolicyTest pins both. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 
     <!-- Advertising ID for TikTok attribution -->

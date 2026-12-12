@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Я забыўся(-лася) пра праграму</string>
     <string name="fb_opt_other_app">Я карыстаўся(-лася) іншай праграмай</string>
     <string name="fb_opt_busy">Я быў(-ла) заняты(-ая)</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Выдаліць мае даныя пра выкарыстанне</string>
+    <string name="lifecycle_delete_subtitle">Выдаляе ананімны запіс выкарыстання, які мы захоўваем для гэтай устаноўкі, і выключае абмен данымі пра выкарыстанне.</string>
+    <string name="lifecycle_delete_id">ID устаноўкі: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Выдаліць даныя пра выкарыстанне?</string>
+    <string name="lifecycle_delete_confirm_body">Гэта выдаліць з нашага сервера запіс выкарыстання і ўсе адказы, якія мы захоўваем для ID устаноўкі %1$s, і выключыць абмен данымі пра выкарыстанне на гэтым тэлефоне. Гэта нельга адмяніць.</string>
+    <string name="lifecycle_delete_confirm_ok">Выдаліць</string>
+    <string name="lifecycle_delete_cancel">Скасаваць</string>
+    <string name="lifecycle_delete_done">Вашы даныя пра выкарыстанне выдалены. Абмен данымі выключаны.</string>
+    <string name="lifecycle_delete_failed">Зараз выдаліць не атрымалася. Нічога не змянілася. Паспрабуйце пазней.</string>
 </resources>

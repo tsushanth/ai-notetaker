@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Pozabil sem nanjo</string>
     <string name="fb_opt_other_app">Uporabljal sem drugo aplikacijo</string>
     <string name="fb_opt_busy">Bil sem zaposlen</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Izbriši moje podatke o uporabi</string>
+    <string name="lifecycle_delete_subtitle">Odstrani anonimni zapis o uporabi, ki ga hranimo za to namestitev, in izklopi deljenje podatkov o uporabi.</string>
+    <string name="lifecycle_delete_id">ID namestitve: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Želite izbrisati podatke o uporabi?</string>
+    <string name="lifecycle_delete_confirm_body">S tem se z našega strežnika izbrišeta zapis o uporabi in vsi odgovori, shranjeni za ID namestitve %1$s, na tem telefonu pa se izklopi deljenje podatkov o uporabi. Tega ni mogoče razveljaviti.</string>
+    <string name="lifecycle_delete_confirm_ok">Izbriši</string>
+    <string name="lifecycle_delete_cancel">Prekliči</string>
+    <string name="lifecycle_delete_done">Vaši podatki o uporabi so izbrisani. Deljenje je izklopljeno.</string>
+    <string name="lifecycle_delete_failed">Trenutno brisanje ni uspelo. Nič ni spremenjeno. Poskusite znova pozneje.</string>
 </resources>

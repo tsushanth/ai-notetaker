@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Ek het daarvan vergeet</string>
     <string name="fb_opt_other_app">Ek het \'n ander program gebruik</string>
     <string name="fb_opt_busy">Ek was net besig</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Vee my gebruiksdata uit</string>
+    <string name="lifecycle_delete_subtitle">Verwyder die anonieme gebruiksrekord wat ons vir hierdie installasie hou en skakel die deel van gebruik af.</string>
+    <string name="lifecycle_delete_id">Installasie-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Gebruiksdata uitvee?</string>
+    <string name="lifecycle_delete_confirm_body">Dit vee die gebruiksrekord en enige antwoorde wat ons vir installasie-ID %1$s op ons bediener hou uit en skakel die deel van gebruik op hierdie foon af. Dit kan nie ongedaan gemaak word nie.</string>
+    <string name="lifecycle_delete_confirm_ok">Vee uit</string>
+    <string name="lifecycle_delete_cancel">Kanselleer</string>
+    <string name="lifecycle_delete_done">Jou gebruiksdata is uitgevee. Die deel van gebruik is af.</string>
+    <string name="lifecycle_delete_failed">Kon nie nou uitvee nie. Niks is verander nie. Probeer asseblief later weer.</string>
 </resources>

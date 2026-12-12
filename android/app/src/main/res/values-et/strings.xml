@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Unustasin selle ära</string>
     <string name="fb_opt_other_app">Kasutasin teist rakendust</string>
     <string name="fb_opt_busy">Olin lihtsalt hõivatud</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Kustuta minu kasutusandmed</string>
+    <string name="lifecycle_delete_subtitle">Eemaldab selle installi kohta hoitava anonüümse kasutuskirje ja lülitab kasutuse jagamise välja.</string>
+    <string name="lifecycle_delete_id">Installi ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Kas kustutada kasutusandmed?</string>
+    <string name="lifecycle_delete_confirm_body">See kustutab meie serverist installi ID %1$s kasutuskirje ja kõik vastused ning lülitab selles telefonis kasutuse jagamise välja. Seda ei saa tagasi võtta.</string>
+    <string name="lifecycle_delete_confirm_ok">Kustuta</string>
+    <string name="lifecycle_delete_cancel">Tühista</string>
+    <string name="lifecycle_delete_done">Sinu kasutusandmed kustutati. Kasutuse jagamine on välja lülitatud.</string>
+    <string name="lifecycle_delete_failed">Praegu ei saanud kustutada. Midagi ei muudetud. Proovi hiljem uuesti.</string>
 </resources>

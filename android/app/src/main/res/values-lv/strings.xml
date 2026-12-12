@@ -312,4 +312,14 @@
     <string name="fb_opt_forgot">Es par to aizmirsu</string>
     <string name="fb_opt_other_app">Es izmantoju citu lietotni</string>
     <string name="fb_opt_busy">Es biju vienkārši aizņemts</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Dzēst manus lietojuma datus</string>
+    <string name="lifecycle_delete_subtitle">Noņem anonīmo lietojuma ierakstu, ko glabājam par šo instalāciju, un izslēdz lietojuma datu kopīgošanu.</string>
+    <string name="lifecycle_delete_id">Instalācijas ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Vai dzēst lietojuma datus?</string>
+    <string name="lifecycle_delete_confirm_body">Tas no mūsu servera izdzēš lietojuma ierakstu un visas atbildes, ko glabājam par instalācijas ID %1$s, un izslēdz lietojuma datu kopīgošanu šajā tālrunī. To nevar atsaukt.</string>
+    <string name="lifecycle_delete_confirm_ok">Dzēst</string>
+    <string name="lifecycle_delete_cancel">Atcelt</string>
+    <string name="lifecycle_delete_done">Jūsu lietojuma dati ir izdzēsti. Kopīgošana ir izslēgta.</string>
+    <string name="lifecycle_delete_failed">Šobrīd dzēst neizdevās. Nekas nav mainīts. Lūdzu, vēlāk mēģiniet vēlreiz.</string>
 </resources>

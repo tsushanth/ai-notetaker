@@ -74,3 +74,38 @@ test('expired link, weak password and missing fields are clear 400s', async () =
   assert.equal((await post('update', { access_token: 't', password: '123' })).status, 400);
   assert.equal((await post('update', { password: 'new-password' })).status, 400);
 });
+
+// Setting the password from the emailed link is what proves the address for later password sign-ins (utils/emailProof.js).
+test('a password set from the emailed link marks the address as proven; any other session does not', async () => {
+  const { supabaseAdmin } = require('../src/config/supabase');
+  const tokenWith = (method) => `h.${Buffer.from(JSON.stringify({ sub: 'u1', amr: [{ method, timestamp: 1 }] })).toString('base64url')}.s`;
+  const updates = [];
+  let existing = {};
+  supabaseAdmin.auth.getUser = async () => ({ data: { user: { id: 'u1', app_metadata: existing } }, error: null });
+  supabaseAdmin.auth.admin = { updateUserById: async (id, attrs) => { updates.push({ id, attrs }); return { error: null }; } };
+  answer = () => new Response('{"id":"u1"}', { status: 200 });
+
+  // a signed-in password session can change its own password too: that proves nothing
+  assert.equal((await post('update', { access_token: tokenWith('password'), password: 'new-password' })).status, 200);
+  assert.equal(updates.length, 0);
+
+  for (const method of ['recovery', 'otp']) {
+    assert.equal((await post('update', { access_token: tokenWith(method), password: 'new-password' })).status, 200);
+  }
+  assert.equal(updates.length, 2);
+  assert.equal(updates[0].id, 'u1');
+  assert.ok(Date.parse(updates[0].attrs.app_metadata.email_proven_at));
+
+  // already marked: not written again; a refused password change: never marked
+  existing = { email_proven_at: '2026-12-14T00:00:00Z' };
+  await post('update', { access_token: tokenWith('recovery'), password: 'new-password' });
+  existing = {};
+  answer = () => new Response('{"msg":"invalid JWT"}', { status: 401 });
+  await post('update', { access_token: tokenWith('recovery'), password: 'new-password' });
+  assert.equal(updates.length, 2);
+
+  // a failure to write the mark never fails the password change
+  answer = () => new Response('{"id":"u1"}', { status: 200 });
+  supabaseAdmin.auth.admin.updateUserById = async () => { throw new Error('db down'); };
+  assert.equal((await post('update', { access_token: tokenWith('recovery'), password: 'new-password' })).status, 200);
+});

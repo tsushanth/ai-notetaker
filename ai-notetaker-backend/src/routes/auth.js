@@ -11,6 +11,7 @@ const passwordReset = require('../services/passwordReset');
 const { signupAppMetadata, noteSignup } = require('../services/outreachAttribution');
 const { reportCounted } = require('../utils/failureReporter');
 const costGuard = require('../services/costGuard');
+const { openedFromEmail, EMAIL_PROVEN_KEY } = require('../utils/emailProof');
 
 // The one shared admin client (service role). It is also the client /health inspects, so a regression that makes it act
 // as a user is visible there.
@@ -27,6 +28,29 @@ function passwordSignIn(email, password) {
         { auth: { persistSession: false, autoRefreshToken: false } }
     );
     return client.auth.signInWithPassword({ email, password });
+}
+
+/**
+ * Record on the account that its password was set through an emailed link (app_metadata.email_proven_at, which only the
+ * service role can write). Only for a token that Supabase just accepted and that was opened from an email: a plain
+ * password session can also change its password, and that proves nothing. Never throws.
+ */
+async function markEmailProven(accessToken) {
+    try {
+        if (!openedFromEmail(accessToken)) return false;
+        const { data, error } = await supabaseAdmin.auth.getUser(accessToken);
+        const user = data?.user;
+        if (error || !user?.id) return false;
+        if (user.app_metadata?.[EMAIL_PROVEN_KEY]) return true;
+        const { error: updateError } = await supabaseAdmin.auth.admin.updateUserById(user.id, {
+            app_metadata: { [EMAIL_PROVEN_KEY]: new Date().toISOString() }
+        });
+        if (updateError) throw new Error(updateError.message);
+        return true;
+    } catch (e) {
+        console.error('Could not record the proven email:', e.message);
+        return false;
+    }
 }
 
 // Initialize Google OAuth client
@@ -162,6 +186,8 @@ router.post('/password/update', ...passwordUpdateLimiters, async (req, res) => {
         return res.status(400).json({ success: false, error: 'Password must be at least 6 characters' });
     }
     const out = await passwordReset.updatePassword(accessToken, password);
+    // The password was just set by someone who opened the emailed link: from now on a password sign-in proves the address.
+    if (out.status === 200) await markEmailProven(accessToken);
     res.status(out.status).json(out.body);
 });
 
@@ -224,7 +250,10 @@ router.post('/login', ...loginLimiters, async (req, res) => {
                     email: data.user.email,
                     role: 'authenticated',
                     aud: 'authenticated',
-                    user_metadata: { name, provider: 'email' }
+                    user_metadata: { name, provider: 'email' },
+                    // A password alone does not prove the address (sign-up never checks it). It does once the password
+                    // was set through the emailed reset link: see utils/emailProof.js.
+                    ...(data.user.app_metadata?.[EMAIL_PROVEN_KEY] && { email_proof: 'recovery' })
                 },
                 jwtSecret,
                 { expiresIn: '7d' }
@@ -391,6 +420,8 @@ router.post('/google', async (req, res) => {
                 email: email,
                 role: 'authenticated',
                 aud: 'authenticated',
+                // Google checked this address (utils/emailProof.js). Top-level on purpose: user_metadata is user-editable.
+                ...(payload.email_verified !== false && { email_proof: 'google' }),
                 user_metadata: {
                     name,
                     avatar_url: picture,

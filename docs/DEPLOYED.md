@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v74 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VFF7S9FKN4AZEVJDJ532AT` | `origin/main` at `f398365` (PR #177) | 2026-12-14 23:58 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v73 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VBM5W07KY6H9ZSYVCHM1CR` | `origin/main` at `2e6926c` (PR #175) | 2026-12-14 22:44 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v35 | `registry.fly.io/scribe-ai-web:deployment-01M9V7AJDQS0CBW6FVJZ862R5J` | `origin/main` at `387536b` (PR #173) | 2026-12-14 21:30 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v72 | `registry.fly.io/ai-notetaker-backend:deployment-01M9V7AG27ZWA0ZK9039FVWY3T` | `origin/main` at `387536b` (PR #173) | 2026-12-14 21:30 UTC |
@@ -12,6 +13,12 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-14 Backend v74: language detection no longer forces the wrong output language (PR #177, main `f398365`)
+- Cause: each text slice went to the detector with every letter in it, and a few letters of another script (Greek letters in formulas) made it answer that language with full confidence. A French and Khmer PDF was detected as Greek and the formatter was told to write Greek.
+- Change: detection reads only the main script's letters, needs the winning language to cover half of the sampled letters, and marks mixed text. The formatter names a language only when the text is not mixed; English is now named explicitly. On 459 recent notes, formatter instructions that were wrong by the script check went from 4 to 0.
+- Rollback image: `registry.fly.io/ai-notetaker-backend:deployment-01M9VBM5W07KY6H9ZSYVCHM1CR` (v73). Web unchanged (v35).
+- Tests: 814 of 815 (`costGuard.test.js:129` fails the same way on main). Verified live: `/health` 200. Not verified: an end-to-end formatter run on the affected PDF; notes already formatted in the wrong language were not re-formatted.
 
 ## 2026-12-14 Backend v73: formatting, summaries, chat and mind maps on Claude Haiku 5.5 (PR #175, main `2e6926c`)
 - Owner decision after blind tests on real notes the same day (judge Opus 5.5): Haiku 5.5 against Sonnet 4.6 was 27-25 on formatting (52 notes), 6-2 on summaries, 10-6 on chat and 5-3 on mind maps, at about one twentieth of the cost per call. Quizzes and flashcards tested worse (1-7 each) and stay on Sonnet 4.6, as do the untested features.

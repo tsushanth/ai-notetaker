@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v73 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VBM5W07KY6H9ZSYVCHM1CR` | `origin/main` at `2e6926c` (PR #175) | 2026-12-14 22:44 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v35 | `registry.fly.io/scribe-ai-web:deployment-01M9V7AJDQS0CBW6FVJZ862R5J` | `origin/main` at `387536b` (PR #173) | 2026-12-14 21:30 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v72 | `registry.fly.io/ai-notetaker-backend:deployment-01M9V7AG27ZWA0ZK9039FVWY3T` | `origin/main` at `387536b` (PR #173) | 2026-12-14 21:30 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v34 | `registry.fly.io/scribe-ai-web:deployment-01M9JT0W2548XS2EJ3CK3VZ2NH` | `origin/main` at `725da0d` (PR #167) | 2026-12-11 14:05 UTC |
@@ -11,6 +12,14 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-14 Backend v73: formatting, summaries, chat and mind maps on Claude Haiku 5.5 (PR #175, main `2e6926c`)
+- Owner decision after blind tests on real notes the same day (judge Opus 5.5): Haiku 5.5 against Sonnet 4.6 was 27-25 on formatting (52 notes), 6-2 on summaries, 10-6 on chat and 5-3 on mind maps, at about one twentieth of the cost per call. Quizzes and flashcards tested worse (1-7 each) and stay on Sonnet 4.6, as do the untested features.
+- `utils/cheapModel.js` sends those four features to `claude-haiku-5-5` with no sampling parameters, thinking off and `max_tokens` raised 35%. A failed, declined or empty Haiku reply falls back to the default model and is counted as `haiku_fallback`.
+- Switch: Fly secret `HAIKU_FEATURES=none` (not set today) sends everything to the default model again after a restart. Rollback image: `registry.fly.io/ai-notetaker-backend:deployment-01M9V7AG27ZWA0ZK9039FVWY3T` (v72). Web unchanged (v35).
+- Tests: 800 of 801 (`costGuard.test.js:129` fails the same way on main before this change). Deployed with `fly deploy --remote-only` from a clean worktree of `2e6926c`.
+- Verified live: `/health` 200 after the release. NOT verified at the time of writing: a real Haiku 5.5 call. No request with these parameters was sent to the API before the deploy (internal test calls run on the plan sign-in), and no user call arrived in the first 9 minutes. Check `llm_calls` for `claude-haiku-5-5` rows with `ok = true`; a run of failures there means every one of these requests is paying for a failed call before the fallback, and the switch above should be set.
+- Expected effect: AI spend per signup from about $0.38 to about $0.06. Compare `llm_spend_daily` for the week after with 1 to 14 December.
 
 ## 2026-12-14 Web v35 and backend v72: creator access linked by email; 25% revenue-share wording paused (PR #173, main `387536b`)
 - Backend: `GET /api/subscriptions/access` links an unlinked creator row whose email equals the signed-in account's email, and returns `isCreator` and `creatorGracePeriodEnds`. Before this, a creator who registered on the website never got the 30-day complimentary access (all 10 creator rows had no `user_id`). One creator row was linked by hand in the database the same day.

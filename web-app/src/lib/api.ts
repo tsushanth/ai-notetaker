@@ -651,6 +651,7 @@ export const subscriptionApi = {
       success: boolean;
       data: Array<{
         id: string;
+        plan?: 'monthly' | 'yearly';
         name: string;
         description: string;
         amount: number;
@@ -662,7 +663,16 @@ export const subscriptionApi = {
     }>('/api/subscriptions/stripe/prices');
   },
 
-  createCheckout: async (token: string, plan: 'monthly' | 'yearly', priceId?: string) => {
+  /** Counts one visit to the public /upgrade page, with the link's source tag. Works signed out (no token). */
+  trackUpgradeView: async (args: { token?: string | null; source: string | null; plan: string | null; deviceId: string | null }) => {
+    return apiRequest<{ success: boolean }>('/api/subscriptions/track/web', {
+      method: 'POST',
+      token: args.token || undefined,
+      body: { eventType: 'paywall_viewed', source: args.source, plan: args.plan, deviceId: args.deviceId },
+    });
+  },
+
+  createCheckout: async (token: string, plan: 'monthly' | 'yearly', priceId?: string, source?: string | null) => {
     return apiRequest<{
       success: boolean;
       data: {
@@ -673,7 +683,7 @@ export const subscriptionApi = {
     }>('/api/subscriptions/stripe/checkout', {
       method: 'POST',
       token,
-      body: { plan, priceId },
+      body: { plan, priceId, ...(source ? { source } : {}) },
     });
   },
 

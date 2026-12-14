@@ -87,4 +87,77 @@ async function createSession({ stripe, sessionConfig, userId, now = Date.now() }
   });
 }
 
-module.exports = { getOrCreateCustomer, findOpenSession, createSession, MIN_REMAINING_SECONDS };
+/**
+ * The price to charge. A price id from the client is used only when it is one of the two configured ScribeAI prices;
+ * anything else (a stale id in an old page, or an id of another product in the same Stripe account) falls back to `plan`.
+ * Before, any client-sent price id was passed to Stripe as is.
+ */
+function resolvePriceId({ plan, priceId, prices }) {
+  if (priceId && (priceId === prices.monthly || priceId === prices.yearly)) return priceId;
+  return plan === 'yearly' ? prices.yearly : prices.monthly;
+}
+
+/** 'monthly' | 'yearly' for one of the configured price ids, else null. */
+function planForPriceId(priceId, prices) {
+  if (priceId && priceId === prices.yearly) return 'yearly';
+  if (priceId && priceId === prices.monthly) return 'monthly';
+  return null;
+}
+
+/**
+ * The two plans for GET /stripe/prices, read by price id.
+ *
+ * Before: the route listed the first 20 active prices of the whole Stripe account and kept the configured ids. The account
+ * holds other products, so once the ScribeAI prices were not among those 20 the route answered an empty list (it did on
+ * 2026-12-14) and the web fell back to amounts written in the page. A price that is archived or cannot be read is left out,
+ * so the page never shows an amount Stripe would not charge.
+ */
+async function listPlanPrices({ stripe, prices, log = () => {} }) {
+  const out = [];
+  for (const plan of ['monthly', 'yearly']) {
+    const id = prices[plan];
+    if (!id) continue;
+    try {
+      const price = await stripe.prices.retrieve(id, { expand: ['product'] });
+      if (!price || price.active === false || price.deleted) {
+        log('Configured Stripe price is not active', { plan });
+        continue;
+      }
+      const product = price.product && typeof price.product === 'object' && !price.product.deleted ? price.product : null;
+      out.push({
+        id: price.id,
+        plan,
+        name: (product && product.name) || (plan === 'yearly' ? 'Yearly' : 'Monthly'),
+        description: (product && product.description) || null,
+        amount: price.unit_amount,
+        currency: price.currency,
+        interval: price.recurring ? price.recurring.interval : null,
+        intervalCount: price.recurring ? price.recurring.interval_count : null,
+      });
+    } catch (err) {
+      log('Configured Stripe price could not be read', { plan, code: err && err.code });
+    }
+  }
+  return out.sort((a, b) => (a.amount || 0) - (b.amount || 0));
+}
+
+/** True for a subscription row that is active and not past its end date (the same rule GET /status uses for isSubscribed). */
+function hasRunningSubscription(row, now = Date.now()) {
+  if (!row || row.status !== 'active') return false;
+  const end = row.current_period_end ? Date.parse(row.current_period_end) : null;
+  return end === null || Number.isNaN(end) || end > now;
+}
+
+const SOURCE_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+
+/** A campaign/source tag from a link (?src=winback-email): lower case letters, digits, dot, dash, underscore; else null. */
+function cleanSource(raw) {
+  if (typeof raw !== 'string') return null;
+  const s = raw.trim().toLowerCase();
+  return SOURCE_RE.test(s) ? s : null;
+}
+
+module.exports = {
+  getOrCreateCustomer, findOpenSession, createSession, MIN_REMAINING_SECONDS,
+  resolvePriceId, planForPriceId, listPlanPrices, cleanSource, hasRunningSubscription,
+};

@@ -314,7 +314,60 @@ async function ledgerToday({ now = Date.now() } = {}) {
   return { usd, rows };
 }
 
+// ---------------------------------------------------------------- shared limit that follows usage
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const FOLLOW_DAYS = 7;
+
+/**
+ * How far the shared breaker's levels may rise with usage. Each level becomes max(configured value, multiple x the average daily
+ * spend of the previous 7 full UTC days), and never more than a ceiling. The ceiling is stated for the hard level; the soft and
+ * alert ceilings keep the same proportion to it as the configured soft and alert values have to the configured hard value.
+ * A multiple or a ceiling of 0 switches the rise off for that level (the configured value is then the level, as before).
+ */
+function followConfig(env = process.env) {
+  return {
+    alertMultiple: num(env.LLM_BUDGET_ALERT_MULTIPLE, 2),
+    softMultiple: num(env.LLM_BUDGET_SOFT_MULTIPLE, 3),
+    hardMultiple: num(env.LLM_BUDGET_HARD_MULTIPLE, 6),
+    ceilingUsd: num(env.LLM_DAILY_BUDGET_CEILING_USD, 150),
+  };
+}
+
+/**
+ * Pure. `floors` = { alert, soft, hard } in USD (the configured values); `averageUsd` = trailing average daily spend, or null /
+ * undefined / not a number when it is not known. Returns { alert, soft, hard, averageUsd, followed }. A level is never below its
+ * floor, whatever the average, the multiples or the ceiling are; an unknown average returns the floors.
+ */
+function followingLimits(floors, averageUsd, env = process.env) {
+  const out = { alert: floors.alert, soft: floors.soft, hard: floors.hard, averageUsd: null, followed: false };
+  const avg = Number(averageUsd);
+  if (averageUsd === null || averageUsd === undefined || !Number.isFinite(avg) || avg <= 0) return out;
+  const f = followConfig(env);
+  const share = (floor) => (floors.hard > 0 ? Math.min(1, floor / floors.hard) : 1);
+  const level = (floor, multiple, ceiling) => Math.max(floor, Math.min(multiple * avg, ceiling));
+  out.averageUsd = avg;
+  out.hard = level(floors.hard, f.hardMultiple, f.ceilingUsd);
+  out.soft = Math.min(level(floors.soft, f.softMultiple, f.ceilingUsd * share(floors.soft)), out.hard);
+  out.alert = level(floors.alert, f.alertMultiple, f.ceilingUsd * share(floors.alert));
+  out.followed = out.hard > floors.hard || out.soft > floors.soft || out.alert > floors.alert;
+  return out;
+}
+
+/**
+ * Average daily metered spend (USD) over the `days` full UTC days before today, from the same ledger ledgerToday() reads. Today is
+ * left out, so a runaway day cannot raise its own limit. A day with no rows counts as zero (the sum is always divided by `days`),
+ * which keeps a young or patchy ledger on the low side. Throws if the store cannot be asked.
+ */
+async function ledgerTrailingAverage({ now = Date.now(), days = FOLLOW_DAYS } = {}) {
+  const dayList = Array.from({ length: days }, (_, i) => utcDay(now - (i + 1) * DAY_MS));
+  const perDay = await Promise.all(dayList.map(async (day) => (await getStore().spendGet(day)).reduce((s, r) => s + Number(r.micro || 0), 0) / 1e6));
+  const totalUsd = perDay.reduce((s, v) => s + v, 0);
+  return { usd: totalUsd / days, totalUsd, days, daysWithSpend: perDay.filter((v) => v > 0).length, from: dayList[days - 1], to: dayList[0] };
+}
+
 module.exports = {
+  followConfig, followingLimits, ledgerTrailingAverage, FOLLOW_DAYS,
   MODES, readMode, guardMode, ledgerMode, killSwitchOn, guardConfig, BOOKED_USD, FEATURE_USD_CAP, GLOBAL_USD_CAP,
   MemoryStore, SupabaseStore, getStore, setStore,
   admit, admitAddress, sendDenial, costGuard, releaseBooking, stats, resetStats,

@@ -57,6 +57,9 @@ const featureWindow = (name) => {
 // Global spend lookups are cached for a minute so the breaker costs one query per minute per machine, not one per request.
 const BUDGET_CACHE_MS = 60 * 1000;
 const sharedBudgetCache = { at: 0, usd: 0, has: false, inflight: null };
+// The trailing average the shared limit follows only changes at UTC midnight: read it at most once an hour (a failed read is
+// retried after a minute), and only when spend has reached the configured alert level, so a normal day costs no extra query.
+const BASELINE_CACHE_MS = 60 * 60 * 1000;
 const LLM_CALLS_PAGE = 1000;
 const LLM_CALLS_MAX_PAGES = 20; // reading more than this many rows returns Infinity, which the breaker treats as unknown
 
@@ -217,7 +220,7 @@ function aiDailyLimit({ deps, window = sharedAiWindow, env = process.env } = {})
       blocked = isOverLimit(used, limit) || !mem.allowed;
     }
     if (blocked) {
-      await costGuard.releaseBooking(req, 'ai_generation', { env });
+      await costGuard.releaseBooking(req, 'ai_generation', { env, now });
       logger.info('AI daily limit reached', { userId, used: Math.max(used, mem.used), limit });
       return limitResponse(res, {
         scope: 'ai_generations',
@@ -306,6 +309,21 @@ function capBlock(scope, message, limit, used, retryAfterSec) {
   return { scope, message, limit, used, retryAfterSec: retryAfterSec || 3600 };
 }
 
+/** Trailing average daily spend (USD) for the shared limit, cached on the breaker's cache object. null when it cannot be read. */
+async function trailingAverageUsd(userId, d, now, cache) {
+  const day = costGuard.utcDay(now);
+  const b = cache.baseline;
+  if (b && b.day === day && now >= b.at && now - b.at < (b.usd === null ? BUDGET_CACHE_MS : BASELINE_CACHE_MS)) return b.usd;
+  if (!cache.baselineInflight) {
+    cache.baselineInflight = (async () => {
+      const usd = await safe('llm-trailing-average', userId, async () => (await (d.ledgerAverageUsd ? d.ledgerAverageUsd(now) : costGuard.ledgerTrailingAverage({ now }))).usd, null);
+      cache.baseline = { day, at: now, usd: Number.isFinite(usd) ? usd : null };
+    })().finally(() => { cache.baselineInflight = null; });
+  }
+  await cache.baselineInflight;
+  return cache.baseline ? cache.baseline.usd : null;
+}
+
 /**
  * Global LLM spend breaker. Returns null when the call may go ahead, else a block descriptor.
  * Spend is an estimate over the last 24 hours (see defaultDeps.llmSpendUsd). Above the alert level the owner is emailed
@@ -358,10 +376,14 @@ async function evaluateLlmBudget(userId, { deps, env = process.env, cache = shar
   const accountCap = Number(env.ACCOUNT_DAILY_BUDGET_USD);
   const others = Number(env.ACCOUNT_OTHER_PRODUCTS_USD) || 0;
   const accountRoom = Number.isFinite(accountCap) && accountCap > 0 ? Math.max(0, accountCap - others) : Infinity;
-  const hard = Math.min(cfg.llmBudgetHardUsd, accountRoom);
-  const soft = Math.min(cfg.llmBudgetSoftUsd, hard);
-  if (usd >= cfg.llmBudgetAlertUsd) {
-    try { require('../utils/failureReporter').reportCounted('llm_budget', 'LLM spend over the daily alert level (last 24h)', { usd: usd.toFixed(2), alert: String(cfg.llmBudgetAlertUsd), soft: String(soft), hard: String(hard) }); } catch { /* never block */ }
+  // The shared limit follows usage: each level is the configured value or a multiple of the trailing 7-day average daily spend,
+  // whichever is higher, up to a ceiling (costGuard.followingLimits). It can only raise a level. Unknown average = configured values.
+  const floors = { alert: cfg.llmBudgetAlertUsd, soft: cfg.llmBudgetSoftUsd, hard: cfg.llmBudgetHardUsd };
+  const lim = usd >= floors.alert ? costGuard.followingLimits(floors, await trailingAverageUsd(userId, d, now, cache), env) : floors;
+  const hard = Math.min(lim.hard, accountRoom);
+  const soft = Math.min(lim.soft, hard);
+  if (usd >= lim.alert) {
+    try { require('../utils/failureReporter').reportCounted('llm_budget', 'LLM spend over the daily alert level (last 24h)', { usd: usd.toFixed(2), alert: String(lim.alert), soft: String(soft), hard: String(hard) }); } catch { /* never block */ }
   }
   let blocked = usd >= hard;
   if (!blocked && usd >= soft) blocked = !(await safe('tier', userId, () => d.isPaid(userId), false));
@@ -450,7 +472,7 @@ function featureDailyCap(feature, { deps, window, env = process.env, cache } = {
     const durable = await costGuard.admit(req, feature, { identityLimit, failClosed: !!spec.llm, spends: !!spec.llm, env, now: deps ? deps.now() : Date.now() });
     if (!durable.allowed) return costGuard.sendDenial(res, durable);
     const block = await evaluateFeatureCap(feature, userId, { deps, window, env });
-    if (block) { await costGuard.releaseBooking(req, feature, { env }); return sendBlock(res, block); }
+    if (block) { await costGuard.releaseBooking(req, feature, { env, now: deps ? deps.now() : Date.now() }); return sendBlock(res, block); }
     next();
   };
 }
@@ -528,5 +550,5 @@ module.exports = {
   SlidingWindow, aiDailyLimit, transcriptionGuard, defaultDeps,
   featureDailyCap, admitFeature, admitAutoFormatting, meetingBotGuard, llmSpendBreaker,
   evaluateFeatureCap, evaluateLlmBudget, sendBlock, capBlock,
-  _resetBudgetCacheForTests() { sharedBudgetCache.has = false; sharedBudgetCache.at = 0; sharedBudgetCache.usd = 0; sharedBudgetCache.inflight = null; }
+  _resetBudgetCacheForTests() { sharedBudgetCache.has = false; sharedBudgetCache.at = 0; sharedBudgetCache.usd = 0; sharedBudgetCache.inflight = null; sharedBudgetCache.baseline = null; sharedBudgetCache.baselineInflight = null; }
 };

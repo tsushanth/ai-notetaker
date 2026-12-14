@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { FREE_FOR_EVERYONE, PREMIUM_PERKS, PODCASTS_GATED, featureRows, freePlanAnswer } from '../src/lib/freeTier.ts';
-import { CHECKOUT_PLANS, savingsPercent, savingsHeadline } from '../src/lib/plans.ts';
 
 // Plan copy must say what the backend really gates. These tests read the backend source, so when a gate changes
 // there (a route becomes free or paid) the copy test fails and the copy has to be updated with it.
@@ -101,15 +100,13 @@ test('the homepage only promises what the web upload page accepts (PDF)', () => 
   assert.doesNotMatch(web('app/page.tsx'), /slide ?deck|powerpoint|word document/i);
 });
 
-test('savings percentages come from the displayed prices, never a hardcoded number', () => {
-  assert.equal(savingsPercent('$48.99', '$69.99'), 30);
-  assert.equal(savingsPercent('$6.99', '$9.99'), 30);
-  assert.equal(savingsPercent('$9.99', '$9.99'), 0);
-  assert.equal(savingsPercent('n/a', '$9.99'), null);
-  for (const plan of CHECKOUT_PLANS) assert.ok(savingsPercent(plan.price, plan.appStorePrice)! >= 30, plan.id);
-  assert.equal(savingsHeadline(CHECKOUT_PLANS), 'Save 30% compared to App Store prices');
-  assert.equal(savingsHeadline([{ id: 'x', name: 'x', price: '$9.99', appStorePrice: '$9.99' }]), null);
-  assert.doesNotMatch(web('app/(checkout)/subscription/page.tsx'), /Save \d+%/);
+test('no plans page writes an amount or a "Save N%" claim: prices come from the backend', () => {
+  for (const page of ['app/(checkout)/upgrade/page.tsx', 'app/(checkout)/subscription/page.tsx', 'app/(dashboard)/settings/page.tsx', 'lib/upgrade.ts']) {
+    const src = web(page).replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(src, /Save \d+%/, page);
+    assert.doesNotMatch(src, /\$\d/, `${page} must not contain a written price`);
+    assert.doesNotMatch(src, /price_1[A-Za-z0-9]{8,}/, `${page} must not contain a Stripe price id`);
+  }
 });
 
 test('the Settings fallback plans carry no unverifiable "Save N%" claim', () => {

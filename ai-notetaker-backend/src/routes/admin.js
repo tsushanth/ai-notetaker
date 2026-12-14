@@ -112,11 +112,16 @@ router.get('/cost', async (req, res) => {
     const cg = require('../services/costGuard');
     const day = cg.utcDay();
     const prefix = typeof req.query.prefix === 'string' ? req.query.prefix.slice(0, 60) : 'usd:';
-    const [counters, ledger] = await Promise.allSettled([cg.getStore().get(day, prefix), cg.ledgerToday()]);
+    const [counters, ledger, average] = await Promise.allSettled([cg.getStore().get(day, prefix), cg.ledgerToday(), cg.ledgerTrailingAverage()]);
+    const ft = require('../utils/freeTierPolicy').getFreeTierConfig();
+    const floors = { alert: ft.llmBudgetAlertUsd, soft: ft.llmBudgetSoftUsd, hard: ft.llmBudgetHardUsd };
     res.set('Cache-Control', 'no-store').json({ success: true, data: {
       day, guardMode: cg.guardMode(), ledgerMode: cg.ledgerMode(), killSwitch: cg.killSwitchOn(), stats: cg.stats,
       counters: counters.status === 'fulfilled' ? counters.value : { error: 'unavailable' },
       ledger: ledger.status === 'fulfilled' ? { usd: ledger.value.usd, rows: ledger.value.rows } : { error: 'unavailable' },
+      // The shared breaker's levels: the configured values, the 7-day average they follow, and what applies now (before any account cap).
+      sharedLimit: { configured: floors, follow: cg.followConfig(), trailingAverage: average.status === 'fulfilled' ? average.value : { error: 'unavailable' },
+        effective: cg.followingLimits(floors, average.status === 'fulfilled' ? average.value.usd : null) },
     } });
   } catch (e) {
     logger.error('admin cost failed', { error: e.message });

@@ -75,6 +75,38 @@ Rollback: `SUBSCRIPTION_VERIFY_MODE=log`.
 Every control is an environment value: `COST_GUARD_MODE=report` (or `off`), `LLM_LEDGER_MODE=report`, `SUBSCRIPTION_VERIFY_MODE=log`, `PROMPT_CACHE=off`, `RESULT_CACHE=off`.
 The SQL can stay unused or be removed with the ROLLBACK file after setting the modes to report. Full rollback: `flyctl releases` and deploy the previous image.
 
+## The shared limit follows usage (2026-12-14)
+
+The shared breaker (`evaluateLlmBudget`) used three fixed dollar levels. They are now floors. Each level is
+`max(configured value, multiple x average daily spend of the previous 7 full UTC days)`, never above a ceiling:
+
+| Level | Configured value (floor) | Multiple | Ceiling |
+|---|---|---|---|
+| alert | `LLM_DAILY_BUDGET_ALERT_USD` (10) | `LLM_BUDGET_ALERT_MULTIPLE` (2) | ceiling x alert / hard (20) |
+| soft (new non-paying users refused) | `LLM_DAILY_BUDGET_SOFT_USD` (25) | `LLM_BUDGET_SOFT_MULTIPLE` (3) | ceiling x soft / hard (50) |
+| hard (everyone refused) | `LLM_DAILY_BUDGET_HARD_USD` (75) | `LLM_BUDGET_HARD_MULTIPLE` (6) | `LLM_DAILY_BUDGET_CEILING_USD` (150) |
+
+- It can only raise a level. With the average at a few dollars a day the levels are exactly the configured ones (soft rises once the
+  average passes $8.33 a day, hard once it passes $12.50).
+- The average comes from `llm_spend_daily` (the ledger `recordSpend` writes in every `LLM_LEDGER_MODE` except off), today left out,
+  so a runaway day cannot raise its own limit. A day with no rows counts as zero. If the ledger cannot be read the configured
+  values apply. The average is read only once spend has reached the configured alert level, at most once an hour.
+- `ACCOUNT_DAILY_BUDGET_USD` still caps the result. A multiple or the ceiling set to 0 switches the rise off.
+- What it does not stop: spend held just under the limit day after day raises the average, so the hard level can climb from 75 to
+  the 150 ceiling over about a week. The ceiling is the bound; the alert email fires on the way.
+- The guard's own dollar bookings (`COST_GLOBAL_USD_CAP`, 60, list prices, refuses only in `COST_GUARD_MODE=enforce`) are still a
+  fixed number. Raise it together with the hard level before switching the guard to enforce.
+- `GET /api/admin/cost` shows `sharedLimit`: configured values, the trailing average and the levels in force.
+
+### Per-user dollar budget: not built, smallest design
+
+Spend cannot be attributed to a user today. The ledger is keyed (day, product, kind); `recordSpend` receives no user; `llm_calls` has
+no user column. `cost_counters` has per-user bookings, but only for requests that pass `costGuard.admit`: automatic note formatting
+(64% of metered spend, 1 to 13 December 2026) does not, and bookings are list prices that no longer match the cheaper model.
+Smallest design, no schema change: (1) carry the user id to `recordSpend` with an `AsyncLocalStorage` set in the auth middleware
+and in the background formatting / upload jobs; (2) add the metered micro-USD to a `cost_counters` row `spend:<userId>` for the
+UTC day; (3) in `evaluateLlmBudget`, refuse a non-paying user whose row is at or above `USER_DAILY_BUDGET_USD` (unset = off).
+
 ## Account-wide spend
 
 The provider's account spend is not readable through its API for this organisation, so ScribeAI cannot see other products' spend. What it can do: keep its own ledger

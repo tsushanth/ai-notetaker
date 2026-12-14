@@ -56,6 +56,17 @@ const MINDMAP_TOKEN_CAP = 12000;
 
 const structuredFailure = (what) => new AppError(`We couldn't generate ${what} from this note just now. Please try again.`, 502);
 
+// usage_logs: a summary served from the result cache made no model call (zero tokens, zero cost).
+const RESULT_CACHE_MODEL = 'result-cache';
+
+/** The model name usage_logs records and prices: the response's model without its date suffix; the default model when unknown. */
+function usageModel(model) {
+  if (!model || typeof model !== 'string') return MODELS.GPT4_MINI;
+  if (PRICING[model] || model === RESULT_CACHE_MODEL) return model;
+  const undated = model.replace(/-\d{8}$/, '');
+  return PRICING[undated] ? undated : model;
+}
+
 class AIService {
 
   /** The language the answer is written in (explicit choice > source content > UI locale > English); see utils/outputLanguage.js. */
@@ -119,7 +130,7 @@ Answer questions based on these notes. Be concise, clear, and educational.${this
       const answer = completion.content[0].text;
 
       // Log usage
-      await this.logUsage(userId, 'chat', completion.usage);
+      await this.logUsage(userId, 'chat', completion.usage, completion.model);
 
       logger.info('Chat response generated', { userId, noteId });
 
@@ -192,7 +203,7 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
       }
 
       // Log usage
-      await this.logUsage(userId, 'suggestions', completion.usage);
+      await this.logUsage(userId, 'suggestions', completion.usage, completion.model);
 
       logger.info('Chat suggestions generated', { userId, noteId, count: suggestions.length });
 
@@ -240,7 +251,7 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
 
       let completion;
       if (hit && typeof hit.summary === 'string') {
-        completion = { content: [{ text: hit.summary }], usage: { input_tokens: 0, output_tokens: 0 } };
+        completion = { content: [{ text: hit.summary }], usage: { input_tokens: 0, output_tokens: 0 }, model: RESULT_CACHE_MODEL };
       } else {
         // PROMPT_CACHE=all puts the note first (cacheable, shared by short / medium / long) and the instruction after it.
         const split = promptCache.cachedUser(`Here is the content to summarize:\n\n${content}`, `Please provide a ${length} summary ${lengthInstructions[length]} of the content above.`);
@@ -265,7 +276,7 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
       });
 
       // Log usage
-      await this.logUsage(userId, 'summary', completion.usage);
+      await this.logUsage(userId, 'summary', completion.usage, completion.model);
 
       logger.info('Summary generated', { userId, noteId, length, outputLanguage: outLang.key, languageReason: outLang.reason });
 
@@ -313,7 +324,7 @@ ${truncateContent(note.content)}`;
 
       // About 250 tokens per question including the explanation; floor keeps small quizzes safe.
       const quizMaxTokens = Math.min(Math.max(num_questions * 250, 2000), 8000);
-      const { value: parsedQuestions, usage, partial } = await requestStructured({
+      const { value: parsedQuestions, usage, calls, partial } = await requestStructured({
         maxTokens: quizMaxTokens,
         isComplete: enoughOf(num_questions),
         request: ({ strictNote, maxTokens }) => anthropic.messages.create({
@@ -337,7 +348,7 @@ ${truncateContent(note.content)}`;
       });
 
       // Log usage
-      await this.logUsage(userId, 'quiz', usage);
+      await this.logUsage(userId, 'quiz', usage, calls);
 
       logger.info('Quiz generated', { userId, noteId, num_questions });
 
@@ -391,7 +402,7 @@ ${truncateContent(note.content)}`;
       // Scale max_tokens based on card count (approximately 100 tokens per card)
       const maxTokens = Math.min(Math.max(cardCount * 100, 1500), 4000);
 
-      const { value: parsedCards, usage, partial } = await requestStructured({
+      const { value: parsedCards, usage, calls, partial } = await requestStructured({
         maxTokens,
         isComplete: enoughOf(cardCount),
         request: ({ strictNote, maxTokens: budget }) => anthropic.messages.create({
@@ -414,7 +425,7 @@ ${truncateContent(note.content)}`;
       });
 
       // Log usage
-      await this.logUsage(userId, 'flashcards', usage);
+      await this.logUsage(userId, 'flashcards', usage, calls);
 
       logger.info('Flashcards generated', { userId, noteId, num_cards: cardCount });
 
@@ -492,7 +503,7 @@ Return ONLY valid JSON in this exact structure:
 Content to analyze:
 ${truncateContent(note.content)}`;
 
-      const { value: mindMapData, usage, partial } = await requestStructured({
+      const { value: mindMapData, usage, calls, partial } = await requestStructured({
         // 3000 cut off real replies on both attempts; non-English text needs more tokens per node still.
         maxTokens: MINDMAP_MAX_TOKENS,
         maxTokensCap: MINDMAP_TOKEN_CAP,
@@ -518,7 +529,7 @@ ${truncateContent(note.content)}`;
       });
 
       // Log usage
-      await this.logUsage(userId, 'mindmap', usage);
+      await this.logUsage(userId, 'mindmap', usage, calls);
 
       logger.info('Mind map generated', { userId, noteId, nodeCount: mindMapData.nodes?.length });
 
@@ -582,7 +593,7 @@ ${note.content.substring(0, 3000)}`; // Limit content length
       });
 
       // Log usage
-      await this.logUsage(userId, 'diagram', completion.usage);
+      await this.logUsage(userId, 'diagram', completion.usage, completion.model);
 
       logger.info('Diagram generated', { userId, noteId, style });
 
@@ -744,7 +755,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
       const aiContent = await this.saveAIContent(noteId, 'podcast', contentData);
 
       // Log usage
-      await this.logUsage(userId, 'podcast', completion.usage);
+      await this.logUsage(userId, 'podcast', completion.usage, completion.model);
 
       logger.info('Podcast script generated', {
         userId,
@@ -919,7 +930,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
       }
 
       // Log usage
-      await this.logUsage(userId, 'podcast', completion.usage);
+      await this.logUsage(userId, 'podcast', completion.usage, completion.model);
 
       logger.info('Podcast generation completed (placeholder updated)', {
         userId,
@@ -1003,7 +1014,7 @@ ${truncateContent(note.content, 8000)}`;
       }
 
       // Log extraction usage
-      await this.logUsage(userId, 'infographic_extraction', extractionCompletion.usage);
+      await this.logUsage(userId, 'infographic_extraction', extractionCompletion.usage, extractionCompletion.model);
 
       // Step 2: Fire async SVG infographic generation via direct SDK call.
       // Replaces Hetzner CLI worker round-trip — eliminates the OAuth-token
@@ -1344,19 +1355,30 @@ RESPOND WITH ONLY THE SVG. NO OTHER TEXT.`;
   /**
    * Log API usage for tracking
    */
-  async logUsage(userId, actionType, usage) {
+  async logUsage(userId, actionType, usage, answeredBy) {
     try {
       // Support both OpenAI (prompt_tokens/completion_tokens) and Anthropic (input_tokens/output_tokens) formats
-      const inputTokens = usage.input_tokens || usage.prompt_tokens || 0;
-      const outputTokens = usage.output_tokens || usage.completion_tokens || 0;
+      const tokens = (u) => ({
+        input: (u && (u.input_tokens || u.prompt_tokens)) || 0,
+        output: (u && (u.output_tokens || u.completion_tokens)) || 0
+      });
+      const { input: inputTokens, output: outputTokens } = tokens(usage);
       const tokensUsed = inputTokens + outputTokens;
-      const model = MODELS.GPT4_MINI;
-      const pricing = PRICING[model] || { input: 0, output: 0 };
 
-      const cost = (
-        inputTokens * pricing.input / 1000 +
-        outputTokens * pricing.output / 1000
-      );
+      // Price each call by the model that answered it (`answeredBy`: the completion's model, or the list of calls from
+      // requestStructured). Some features run on Claude Haiku 5.5 and fall back to the default model (utils/cheapModel.js),
+      // so the model is read from the response, never assumed. No model given: the default model, as before.
+      const calls = Array.isArray(answeredBy) && answeredBy.length ? answeredBy : [{ model: answeredBy, usage }];
+      const models = [];
+      let cost = 0;
+      for (const call of calls) {
+        const callModel = usageModel(call.model);
+        if (!models.includes(callModel)) models.push(callModel);
+        const pricing = PRICING[callModel] || { input: 0, output: 0 };
+        const t = tokens(call.usage);
+        cost += t.input * pricing.input / 1000 + t.output * pricing.output / 1000;
+      }
+      const model = models[models.length - 1];
 
       await supabaseAdmin
         .from('usage_logs')
@@ -1367,6 +1389,7 @@ RESPOND WITH ONLY THE SVG. NO OTHER TEXT.`;
           cost_usd: cost,
           metadata: {
             model,
+            ...(models.length > 1 && { models }),
             input_tokens: inputTokens,
             output_tokens: outputTokens
           }

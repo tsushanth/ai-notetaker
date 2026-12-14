@@ -73,7 +73,7 @@ ${note.content}`;
       });
 
       // Log usage
-      await aiService.logUsage(userId, 'podcast', completion.usage);
+      await aiService.logUsage(userId, 'podcast', completion.usage, completion.model);
 
       logger.info('Podcast script generated', { userId, noteId, style, duration });
 

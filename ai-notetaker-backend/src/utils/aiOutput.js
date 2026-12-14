@@ -196,7 +196,8 @@ const sumUsage = (a, b) => ({
  *   parse(text) -> value                              (throws when the reply is unusable)
  *   isComplete(value) -> boolean                      (optional; false = usable but too short, worth one retry)
  *
- * Returns { value, usage, attempts, partial }. `partial` is true when the best valid value failed isComplete after the
+ * Returns { value, usage, calls, attempts, partial }. `calls` is one { model, usage } per model call made, so the caller
+ * can price each call by the model that answered it (a retry may be answered by a different model than the first try). `partial` is true when the best valid value failed isComplete after the
  * retry, or when `salvage(text)` rebuilt a value from a reply that was cut off.
  * Throws StructuredOutputError when nothing valid was produced. `onFailure(info)` receives metadata only, never
  * note or model text.
@@ -207,15 +208,17 @@ async function requestStructured({ request, parse, maxTokens, maxTokensCap = 800
   let lastError = null;
   let best = null;
   const cutOff = [];
+  const calls = [];
   for (let attempt = 1; attempt <= 2; attempt++) {
     const completion = await request({ strictNote: attempt === 1 ? '' : STRICT_RETRY_NOTE, maxTokens: budget });
     usage = sumUsage(usage, completion?.usage);
+    calls.push({ model: completion?.model, usage: completion?.usage });
     const text = completion?.content?.find?.((b) => b && b.type === 'text')?.text ?? completion?.content?.[0]?.text ?? '';
     const truncated = completion?.stop_reason === 'max_tokens';
     if (truncated) cutOff.push(text);
     try {
       const value = parse(text);
-      if (!isComplete || isComplete(value)) return { value, usage, attempts: attempt, partial: false };
+      if (!isComplete || isComplete(value)) return { value, usage, calls, attempts: attempt, partial: false };
       if (!best || (Array.isArray(value) && value.length > best.length)) best = value;
       lastError = new StructuredOutputError('Reply was valid but too short');
       if (onFailure) onFailure({ attempt, error: lastError.message, stopReason: completion?.stop_reason, truncatedAtMaxTokens: truncated, responseLength: text.length, returned: Array.isArray(value) ? value.length : undefined });
@@ -225,11 +228,11 @@ async function requestStructured({ request, parse, maxTokens, maxTokensCap = 800
     }
     if (truncated) budget = Math.min(Math.ceil(budget * 1.75), maxTokensCap);
   }
-  if (best) return { value: best, usage, attempts: 2, partial: true };
+  if (best) return { value: best, usage, calls, attempts: 2, partial: true };
   if (salvage) {
     for (const text of [...cutOff].sort((a, b) => b.length - a.length)) {
       const value = salvage(text);
-      if (value) return { value, usage, attempts: 2, partial: true };
+      if (value) return { value, usage, calls, attempts: 2, partial: true };
     }
   }
   throw new StructuredOutputError(lastError ? lastError.message : 'Unreadable model reply');

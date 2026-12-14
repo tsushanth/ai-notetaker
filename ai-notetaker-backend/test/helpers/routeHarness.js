@@ -35,6 +35,7 @@ function table(name) {
   q.gte = (c, v) => add((r) => r[c] >= v);
   q.lte = (c, v) => add((r) => r[c] <= v);
   q.is = (c, v) => add((r) => (r[c] ?? null) === v);
+  q.ilike = (c, v) => add((r) => String(r[c] ?? '').toLowerCase() === String(v).replace(/\\([\\%_])/g, '$1').toLowerCase()); // exact, case-insensitive (no wildcards)
   q.not = () => q;
   q.order = () => q;
   q.limit = () => q;

@@ -4,11 +4,21 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v35 | `registry.fly.io/scribe-ai-web:deployment-01M9V7AJDQS0CBW6FVJZ862R5J` | `origin/main` at `387536b` (PR #173) | 2026-12-14 21:30 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v72 | `registry.fly.io/ai-notetaker-backend:deployment-01M9V7AG27ZWA0ZK9039FVWY3T` | `origin/main` at `387536b` (PR #173) | 2026-12-14 21:30 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v34 | `registry.fly.io/scribe-ai-web:deployment-01M9JT0W2548XS2EJ3CK3VZ2NH` | `origin/main` at `725da0d` (PR #167) | 2026-12-11 14:05 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v33 | `registry.fly.io/scribe-ai-web:deployment-01M9GTX02A7VYKKAETXKVD1BCD` | `origin/main` at `60db813` (PRs #162, #165) | 2026-12-10 20:41 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-14 Web v35 and backend v72: creator access linked by email; 25% revenue-share wording paused (PR #173, main `387536b`)
+- Backend: `GET /api/subscriptions/access` links an unlinked creator row whose email equals the signed-in account's email, and returns `isCreator` and `creatorGracePeriodEnds`. Before this, a creator who registered on the website never got the 30-day complimentary access (all 10 creator rows had no `user_id`). One creator row was linked by hand in the database the same day.
+- Web: Settings shows "Creator Premium (free)" for such accounts. The public creators and register pages no longer promise the 25% share, monthly payouts or the $50 minimum (owner decision 2026-12-14; commission recording is not wired up). The signed-in creator dashboard and earnings pages still show 25%.
+- Rollback images: web `registry.fly.io/scribe-ai-web:deployment-01M9JT0W2548XS2EJ3CK3VZ2NH` (v34), backend `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` (v71).
+- Tests: backend 792 of 793 (`costGuard.test.js:129` fails the same way on main before this change); web 134/134, `tsc` clean. Deployed with `fly deploy --remote-only` from a clean worktree of `387536b`.
+- Verified live: backend `/health` 200; `/api/subscriptions/access` without a token 401; scribeai.online/creators and /creators/register carry the new wording and no "25%". Not verified: the signed-in Settings label and the automatic link for a new creator (no test sign-in was done).
+- Known risk, unchanged by this release: sign-up auto-confirms emails, so linking by email trusts whoever signs up with a creator's address first.
 
 ## Android 58.38 (99) 2026-12-14: production inProgress 20% (staged by the release-approvals engine; 58.34 stays completed)
 - Source: origin/main `f67be2e`, tag `play/58.38-99`. AAB sha256 `8cc2768a68c13455d9a3c9c28cbb3e083c0cecc33f43485ef4ceae2ef0bc7bf6`. [ra-staged play/58.38-99]

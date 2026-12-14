@@ -8,6 +8,13 @@ const { resolveNoteId } = require('./welcomeNote');
 const { resolveOutputLanguage } = require('../utils/outputLanguage');
 const promptCache = require('../utils/promptCache');
 const resultCache = require('./resultCache');
+const { createFor, modelFor } = require('../utils/cheapModel');
+const { reportCounted } = require('../utils/failureReporter');
+// A feature that runs on Haiku 5.5 (utils/cheapModel.js) fell back to the default model: log the cause (never content) and count it.
+const onHaikuFallback = ({ feature, reason }) => {
+  logger.warn('Haiku 5.5 call fell back to the default model', { feature, reason });
+  reportCounted('haiku_fallback', `Haiku 5.5 fell back to the default model (${feature})`, { feature, reason });
+};
 const { StructuredOutputError, parseQuiz, parseFlashcards, parseMindMap, salvageMindMap, requestStructured, enoughOf } = require('../utils/aiOutput');
 
 /**
@@ -101,13 +108,13 @@ Answer questions based on these notes. Be concise, clear, and educational.${this
       const systemContent = messages[0].content;
       const userMessages = messages.slice(1);
 
-      const completion = await anthropic.messages.create({
+      const completion = await createFor(anthropic, 'chat', {
         model: MODELS.GPT4_MINI,
         system: promptCache.cachedSystem(systemContent), // PROMPT_CACHE=chat|all: same text, marked cacheable (note + fixed instructions)
         messages: userMessages,
         temperature: 0.7,
         max_tokens: 1024
-      });
+      }, { onFallback: onHaikuFallback });
 
       const answer = completion.content[0].text;
 
@@ -227,7 +234,8 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
 
       // Same note, same length, same OUTPUT language (the one resolved above, not the raw request value: "auto" and "english" can both
       // end up Polish), same model: the stored result (RESULT_CACHE=on serves it; report mode only counts). v2: v1 keys held the raw value.
-      const cacheKey = resultCache.keyFor('summary', ['v2', MODELS.GPT4_MINI, length, outLang.key, outLang.instruction, content]);
+      const summaryModel = modelFor('summary', MODELS.GPT4_MINI);
+      const cacheKey = resultCache.keyFor('summary', ['v2', summaryModel, length, outLang.key, outLang.instruction, content]);
       const hit = await resultCache.lookup(cacheKey);
 
       let completion;
@@ -236,13 +244,13 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
       } else {
         // PROMPT_CACHE=all puts the note first (cacheable, shared by short / medium / long) and the instruction after it.
         const split = promptCache.cachedUser(`Here is the content to summarize:\n\n${content}`, `Please provide a ${length} summary ${lengthInstructions[length]} of the content above.`);
-        completion = await anthropic.messages.create({
+        completion = await createFor(anthropic, 'summary', {
           model: MODELS.GPT4_MINI,
           system,
           messages: [{ role: 'user', content: split || prompt }],
           temperature: 0.7,
           max_tokens: maxTokens
-        });
+        }, { onFallback: onHaikuFallback });
         await resultCache.store(cacheKey, 'summary', { summary: completion.content[0].text });
       }
 
@@ -253,7 +261,7 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
         summary,
         length,
         language: outLang.key,
-        model: MODELS.GPT4_MINI
+        model: summaryModel
       });
 
       // Log usage
@@ -489,13 +497,13 @@ ${truncateContent(note.content)}`;
         maxTokens: MINDMAP_MAX_TOKENS,
         maxTokensCap: MINDMAP_TOKEN_CAP,
         salvage: salvageMindMap,
-        request: ({ strictNote, maxTokens }) => anthropic.messages.create({
+        request: ({ strictNote, maxTokens }) => createFor(anthropic, 'mindmap', {
           model: MODELS.GPT4_MINI,
           system: `You are an expert educator who creates clear, visually organized mind maps for studying. Create hierarchical structures that help visual learners understand and remember content. Always respond with valid JSON only: a single JSON object, no markdown fences and no text outside the JSON.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
           messages: [{ role: 'user', content: prompt + strictNote }],
           temperature: 0.7,
           max_tokens: maxTokens
-        }),
+        }, { onFallback: onHaikuFallback }),
         parse: parseMindMap,
         // Log the cause and response shape only, never note or model content
         onFailure: (info) => logger.error('Mind map JSON parse failed', { ...info, userId, noteId })
@@ -505,7 +513,7 @@ ${truncateContent(note.content)}`;
       const aiContent = await this.saveAIContent(storedId, 'mindmap', {
         title: mindMapData.title,
         nodes: mindMapData.nodes,
-        model: MODELS.GPT4_MINI,
+        model: modelFor('mindmap', MODELS.GPT4_MINI),
         ...(partial && { partial: true })
       });
 

@@ -1,0 +1,82 @@
+// Which features run on Haiku 5.5, what is sent to it, and the fallback to the default model.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { HAIKU_MODEL, haikuFeatures, modelFor, haikuParams, createFor } = require('../src/utils/cheapModel');
+
+const client = (handler) => { const calls = []; return { calls, messages: { create: async (p) => { calls.push(p); return handler(p, calls.length); } } }; };
+const ok = (text = 'answer') => ({ content: [{ type: 'text', text }], stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 } });
+const base = { model: 'claude-sonnet-4-6', system: 's', messages: [{ role: 'user', content: 'hi' }], temperature: 0.7, max_tokens: 1000 };
+
+test('default features are formatting, summary, chat and mind map; quiz and flashcards stay on the default model', () => {
+  assert.deepEqual([...haikuFeatures({})].sort(), ['chat', 'formatting', 'mindmap', 'summary']);
+  assert.equal(modelFor('summary', 'claude-sonnet-4-6', {}), HAIKU_MODEL);
+  for (const f of ['quiz', 'flashcards', 'podcast', 'chat_suggestions']) assert.equal(modelFor(f, 'claude-sonnet-4-6', {}), 'claude-sonnet-4-6');
+});
+
+test('HAIKU_FEATURES overrides the list, and "none" switches it off', () => {
+  assert.deepEqual([...haikuFeatures({ HAIKU_FEATURES: 'summary, Chat' })].sort(), ['chat', 'summary']);
+  for (const v of ['none', 'off', 'false', '0']) assert.equal(haikuFeatures({ HAIKU_FEATURES: v }).size, 0);
+  assert.equal(haikuFeatures({ HAIKU_FEATURES: '  ' }).size, 4);
+});
+
+test('a Haiku request has no sampling parameters, thinking off, and more room for the same answer', () => {
+  const p = haikuParams({ ...base, top_p: 0.9, top_k: 5 });
+  assert.equal(p.model, HAIKU_MODEL);
+  for (const k of ['temperature', 'top_p', 'top_k']) assert.equal(k in p, false, k);
+  assert.deepEqual(p.thinking, { type: 'disabled' });
+  assert.equal(p.max_tokens, 1350);
+  assert.equal(haikuParams({ ...base, max_tokens: 16000 }).max_tokens, 20000);
+  assert.equal(haikuParams({ ...base, max_tokens: 30000 }).max_tokens, 30000);
+  assert.deepEqual(p.messages, base.messages);
+  assert.equal(base.temperature, 0.7, 'the caller\'s params are not changed');
+});
+
+test('a feature on the list is sent to Haiku once; others go to the default model unchanged', async () => {
+  const c = client(() => ok());
+  const r = await createFor(c, 'summary', base, { env: {} });
+  assert.equal(c.calls.length, 1);
+  assert.equal(c.calls[0].model, HAIKU_MODEL);
+  assert.equal(r.content[0].text, 'answer');
+  const d = client(() => ok());
+  await createFor(d, 'quiz', base, { env: {} });
+  assert.deepEqual(d.calls, [base]);
+});
+
+test('thinking blocks before the text do not break callers that read content[0].text', async () => {
+  const c = client(() => ({ content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: 'the answer' }], stop_reason: 'end_turn' }));
+  assert.equal((await createFor(c, 'chat', base, { env: {} })).content[0].text, 'the answer');
+});
+
+test('an error, a refusal or an empty reply falls back to the default model with the original request', async () => {
+  const cases = [
+    [() => { const e = new Error('bad request'); e.status = 400; throw e; }, 'http-400'],
+    [() => ({ content: [], stop_reason: 'refusal' }), 'refusal'],
+    [() => ({ content: [{ type: 'thinking', thinking: '' }], stop_reason: 'max_tokens' }), 'no-text'],
+  ];
+  for (const [first, reason] of cases) {
+    const seen = [];
+    const c = client((p, n) => (n === 1 ? first() : ok('from default')));
+    const r = await createFor(c, 'formatting', base, { env: {}, onFallback: (i) => seen.push(i) });
+    assert.equal(r.content[0].text, 'from default');
+    assert.equal(c.calls.length, 2);
+    assert.deepEqual(c.calls[1], base);
+    assert.deepEqual(seen, [{ feature: 'formatting', reason }]);
+  }
+});
+
+test('if the default model fails too, the error reaches the caller; a broken reporter does not', async () => {
+  const c = client(() => { throw new Error('down'); });
+  await assert.rejects(createFor(c, 'chat', base, { env: {} }), /down/);
+  const d = client((p, n) => (n === 1 ? { content: [], stop_reason: 'refusal' } : ok()));
+  assert.equal((await createFor(d, 'chat', base, { env: {}, onFallback: () => { throw new Error('reporter broke'); } })).content[0].text, 'answer');
+});
+
+test('the four call sites route through createFor with the tested feature names; quiz and flashcards do not', () => {
+  const ai = fs.readFileSync(path.join(__dirname, '../src/services/aiService.js'), 'utf8');
+  const fmt = fs.readFileSync(path.join(__dirname, '../src/services/formattingService.js'), 'utf8');
+  for (const f of ['chat', 'summary', 'mindmap']) assert.equal(ai.split(`createFor(anthropic, '${f}',`).length - 1, 1, f);
+  assert.equal(fmt.split("createFor(anthropic, 'formatting',").length - 1, 1);
+  for (const f of ['quiz', 'flashcards', 'podcast']) assert.equal(ai.includes(`createFor(anthropic, '${f}'`), false, f);
+});

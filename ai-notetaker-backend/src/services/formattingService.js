@@ -3,6 +3,8 @@ const { labelMethods } = require('../utils/llmFeatures');
 const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { sourceLanguageRule } = require('../utils/outputLanguage');
+const { createFor } = require('../utils/cheapModel');
+const { reportCounted } = require('../utils/failureReporter');
 
 /**
  * Maximum characters to format at once
@@ -83,7 +85,8 @@ IMPORTANT:
 
 OUTPUT: Return ONLY the formatted markdown content. No explanations or meta-commentary.${sourceLanguageRule(rawContent) || '\n\nKeep the notes in the language they are written in; write the section headings in that language too. Never translate.'}`;
 
-      const completion = await anthropic.messages.create({
+      // Runs on Haiku 5.5 (utils/cheapModel.js); falls back to the default model if that call fails.
+      const completion = await createFor(anthropic, 'formatting', {
         model: MODELS.GPT4_MINI,
         system: systemPrompt,
         messages: [
@@ -94,6 +97,11 @@ OUTPUT: Return ONLY the formatted markdown content. No explanations or meta-comm
         ],
         temperature: 0.3,
         max_tokens: 16000
+      }, {
+        onFallback: ({ feature, reason }) => {
+          logger.warn('Haiku 5.5 call fell back to the default model', { feature, reason });
+          reportCounted('haiku_fallback', `Haiku 5.5 fell back to the default model (${feature})`, { feature, reason });
+        }
       });
 
       const formattedContent = completion.content[0].text;

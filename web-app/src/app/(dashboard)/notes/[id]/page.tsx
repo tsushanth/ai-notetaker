@@ -6,10 +6,12 @@ import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
 import { useNotesStore } from '@/store/notesStore';
 import { useSettingsStore } from '@/store/settingsStore';
-import { notesApi, aiApi, ttsApi, learningApi } from '@/lib/api';
+import { notesApi, aiApi, ttsApi, learningApi, ApiError } from '@/lib/api';
 import { useFeatureFlags } from '@/lib/useFeatureFlags';
 import { downloadExport, exportFileName, PremiumRequiredError, type ExportFormat } from '@/lib/noteExport';
 import FormattedNote from '@/components/FormattedNote';
+import UpgradePrompt from '@/components/UpgradePrompt';
+import { upgradeOffer, type UpgradeOffer } from '@/lib/upgrade';
 import { displayContent, hasFormattedContent, shouldPollFormatting, countWords, type ViewMode } from '@/lib/noteView';
 import {
   ArrowLeft,
@@ -71,6 +73,8 @@ export default function NoteDetailPage() {
   const [activeTab, setActiveTab] = useState<TabType>('notes');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Free daily allowance used up, or a Pro feature opened by a free user: the upgrade prompt.
+  const [offer, setOffer] = useState<UpgradeOffer | null>(null);
 
   // Summary state
   const [summary, setSummary] = useState<string | null>(null);
@@ -267,6 +271,7 @@ export default function NoteDetailPage() {
       setSummary(result.summary);
     } catch (err) {
       // The server's message is shown as is: for the free daily limit (429) it already says when to try again.
+      setOffer(upgradeOffer(err));
       setSummaryError(err instanceof Error && err.message ? err.message : 'Could not generate a summary. Please try again.');
     } finally {
       setIsGeneratingSummary(false);
@@ -452,10 +457,12 @@ export default function NoteDetailPage() {
       setChatMessages(prev => [...prev, assistantMessage]);
     } catch (err) {
       if (isUnexpectedFeatureFailure(err)) reportWebFailure('Chat with Note', err);
+      setOffer(upgradeOffer(err));
       setChatMessages(prev => [...prev, {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: 'Sorry, I encountered an error. Please try again.',
+        // A daily limit (429) is not a failure: say what the server said (what was used, when it resets).
+        content: err instanceof ApiError && err.status === 429 && err.message ? err.message : 'Sorry, I encountered an error. Please try again.',
         timestamp: new Date(),
       }]);
     } finally {
@@ -514,6 +521,7 @@ export default function NoteDetailPage() {
       setScore(0);
     } catch (err) {
       console.error('Quiz generation error:', err);
+      setOffer(upgradeOffer(err));
       setError(err instanceof Error ? err.message : 'Failed to generate quiz');
     } finally {
       setIsGeneratingQuiz(false);
@@ -565,6 +573,7 @@ export default function NoteDetailPage() {
       setIsFlipped(false);
     } catch (err) {
       console.error('Flashcards generation error:', err);
+      setOffer(upgradeOffer(err));
       setError(err instanceof Error ? err.message : 'Failed to generate flashcards');
     } finally {
       setIsGeneratingFlashcards(false);
@@ -612,6 +621,7 @@ export default function NoteDetailPage() {
       }
     } catch (err) {
       console.error('Podcast generation error:', err);
+      setOffer(upgradeOffer(err));
       setError(err instanceof Error ? err.message : 'Failed to generate podcast');
       setIsGeneratingPodcast(false);
       setPodcastGenerationStartTime(null);
@@ -746,6 +756,7 @@ export default function NoteDetailPage() {
       }
     } catch (err) {
       console.error('Infographic generation error:', err);
+      setOffer(upgradeOffer(err));
       setError(err instanceof Error ? err.message : 'Failed to generate infographic');
     } finally {
       setIsGeneratingInfographic(false);
@@ -967,6 +978,8 @@ export default function NoteDetailPage() {
           </button>
         ))}
       </div>
+
+      <UpgradePrompt offer={offer} onClose={() => setOffer(null)} />
 
       {error && (
         <div role="alert" className="card mb-4 flex items-center justify-between gap-4 py-3">

@@ -9,13 +9,17 @@
  *
  * Both count against a rolling 24 hours, using data that already exists (recordings, usage_tracking) plus an
  * in-process window as a second layer (catches retries and anything the tables miss; resets on restart and is per
- * machine). Over the limit -> HTTP 429 (never 403, so clients do not read it as a paywall) with a clear message.
+ * machine). Over the limit -> HTTP 429 (never 403: released mobile apps parse the 429 body) with a clear message.
+ * FREE_DAILY_ALLOWANCE=on (default off, utils/freeTierPolicy.js): a NON-paying user who has used the free allowance (new sources,
+ * AI actions) also gets the upgrade fields the Pro-feature gate returns (details.upgradeRequired true, details.feature,
+ * details.reason) and a message that offers Pro; status and `code` stay the same, so older apps keep showing their plain
+ * daily-limit text. A paying user at the higher cap, and anyone at a pure abuse cap, never gets an upgrade prompt.
  * A lookup that fails never blocks the user (fail open, logged): these are backstops, not the product gate.
  */
 const { logger } = require('../utils/logger');
 const costGuard = require('../services/costGuard');
 const {
-  AI_FEATURE_TYPES, FEATURE_CAPS, UNINSTRUMENTED_UNIT_COST_USD, DAY_MS, getFreeTierConfig, effectiveLimit, isOverLimit
+  AI_FEATURE_TYPES, FEATURE_CAPS, UNINSTRUMENTED_UNIT_COST_USD, DAY_MS, getFreeTierConfig, effectiveLimit, isOverLimit, freeLimit, allowanceCovers
 } = require('../utils/freeTierPolicy');
 
 class SlidingWindow {
@@ -63,7 +67,7 @@ const BASELINE_CACHE_MS = 60 * 60 * 1000;
 const LLM_CALLS_PAGE = 1000;
 const LLM_CALLS_MAX_PAGES = 20; // reading more than this many rows returns Infinity, which the breaker treats as unknown
 
-function limitResponse(res, { scope, message, code = 'DAILY_LIMIT_REACHED', status = 429, limit, used, retryAfterSec }) {
+function limitResponse(res, { scope, message, code = 'DAILY_LIMIT_REACHED', status = 429, limit, used, retryAfterSec, upgrade = null }) {
   // Counted (first per scope per day emails, the rest only bump a counter): with a handful of users a limit hit is news.
   try { require('../utils/failureReporter').reportCounted('free_tier_limit', `Free-tier limit reached: ${String(scope)}`, { scope: String(scope), limit: String(limit), code: String(code) }); } catch { /* never block the response */ }
   if (retryAfterSec) res.set('Retry-After', String(retryAfterSec));
@@ -71,8 +75,17 @@ function limitResponse(res, { scope, message, code = 'DAILY_LIMIT_REACHED', stat
     success: false,
     error: message,
     code,
-    details: { scope, limit, used, retryAfterSeconds: retryAfterSec || null, upgradeRequired: false }
+    // `upgrade` (non-paying user at the free daily allowance): same fields as the Pro-feature gate (subscription.js requireProFeature).
+    details: upgrade
+      ? { scope, limit, used, retryAfterSeconds: retryAfterSec || null, upgradeRequired: true, feature: scope, reason: UPGRADE_REASON, proLimit: upgrade.proLimit }
+      : { scope, limit, used, retryAfterSeconds: retryAfterSec || null, upgradeRequired: false }
   });
+}
+
+const UPGRADE_REASON = 'daily_allowance_reached';
+/** Message for a non-paying user who has used the free daily allowance. Must stay free of the words the old iOS YouTube screen misreads (see test). */
+function upgradeMessage(limit, label, retryAfterSec) {
+  return `You have used today's ${limit} free ${label}. Upgrade to Pro for more, or come back ${retryAfterSec ? `in ${waitText(retryAfterSec)}` : 'tomorrow'}.`;
 }
 
 const positiveNumberEnv = (raw, dflt) => { const n = Number.parseFloat(String(raw ?? '').trim()); return Number.isFinite(n) && n > 0 ? n : dflt; };
@@ -213,15 +226,32 @@ function aiDailyLimit({ deps, window = sharedAiWindow, env = process.env } = {})
 
     const used = await safe('ai-usage', userId, () => d.countAiUsage(userId, sinceIso(now)), 0);
     const mem = window.peek(`ai:${userId}`, effectiveLimit(base, true, cfg), now);
-    let blocked = isOverLimit(used, base) || mem.used >= base;
-    let limit = base;
+    const freeBase = freeLimit('aiGenerationsPerDay', cfg, env); // the allowance when FREE_DAILY_ALLOWANCE is on, else `base`
+    const proLimit = effectiveLimit(base, true, cfg);
+    let blocked = isOverLimit(used, freeBase) || mem.used >= freeBase;
+    let limit = freeBase;
+    let paid = false;
     if (blocked && await safe('tier', userId, () => d.isPaid(userId), false)) {
-      limit = effectiveLimit(base, true, cfg);
+      paid = true;
+      limit = proLimit;
       blocked = isOverLimit(used, limit) || !mem.allowed;
     }
     if (blocked) {
       await costGuard.releaseBooking(req, 'ai_generation', { env, now });
-      logger.info('AI daily limit reached', { userId, used: Math.max(used, mem.used), limit });
+      logger.info('AI daily limit reached', { userId, used: Math.max(used, mem.used), limit, paid });
+      if (!paid && proLimit > limit && allowanceCovers('aiGenerationsPerDay', env)) {
+        // Room opens when the oldest counted use is 24 hours old (in the table and in this process).
+        let freeAt = window.freeAt(`ai:${userId}`, limit, now) || 0;
+        if (used >= limit && d.usageAt) {
+          const at = await safe('ai-reset', userId, () => d.usageAt(userId, AI_FEATURE_TYPES, sinceIso(now), used - limit), null);
+          if (at) freeAt = Math.max(freeAt, Date.parse(at) + DAY_MS);
+        }
+        const wait = freeAt > now ? Math.ceil((freeAt - now) / 1000) : null;
+        return limitResponse(res, {
+          scope: 'ai_generations', message: upgradeMessage(limit, 'AI actions', wait),
+          limit, used: Math.max(used, mem.used), retryAfterSec: wait || 3600, upgrade: { proLimit }
+        });
+      }
       return limitResponse(res, {
         scope: 'ai_generations',
         message: `You have reached today's limit of ${limit} AI generations. It resets on a rolling 24-hour basis, so please try again later.`,
@@ -305,8 +335,8 @@ function waitText(seconds) {
 }
 
 /** Shared by every per-feature cap: the 429 body for "you used today's allowance". */
-function capBlock(scope, message, limit, used, retryAfterSec) {
-  return { scope, message, limit, used, retryAfterSec: retryAfterSec || 3600 };
+function capBlock(scope, message, limit, used, retryAfterSec, upgrade = null) {
+  return { scope, message, limit, used, retryAfterSec: retryAfterSec || 3600, ...(upgrade ? { upgrade } : {}) };
 }
 
 /** Trailing average daily spend (USD) for the shared limit, cached on the breaker's cache object. null when it cannot be read. */
@@ -404,9 +434,9 @@ async function evaluateFeatureCap(feature, userId, { deps, window, env = process
   const d = deps || defaultDeps();
   const cfg = getFreeTierConfig(env);
   const now = d.now();
-  const base = cfg[spec.limitKey];
-  // Pro users: an explicit Pro number where the feature has one (podcast 10, infographic 15), else the paid multiplier.
-  const proLimit = spec.proLimitKey ? cfg[spec.proLimitKey] : effectiveLimit(base, true, cfg);
+  const base = freeLimit(spec.limitKey, cfg, env); // non-paying limit: the allowance when FREE_DAILY_ALLOWANCE is on and covers this cap
+  // Pro users: an explicit Pro number where the feature has one (podcast 10, infographic 15), else the paid multiplier (of the abuse cap, never of the allowance).
+  const proLimit = spec.proLimitKey ? cfg[spec.proLimitKey] : effectiveLimit(cfg[spec.limitKey], true, cfg);
   const win = window || featureWindow(feature);
   const key = `${feature}:${userId}`;
 
@@ -414,12 +444,14 @@ async function evaluateFeatureCap(feature, userId, { deps, window, env = process
   const mem = win.peek(key, Math.max(base, proLimit), now);
   let blocked = isOverLimit(used, base) || mem.used >= base;
   let limit = base;
+  let paid = false;
   if (blocked && await safe('tier', userId, () => d.isPaid(userId), false)) {
+    paid = true;
     limit = proLimit;
     blocked = isOverLimit(used, limit) || mem.used >= limit;
   }
   if (blocked) {
-    logger.info('Feature daily limit reached', { userId, feature, used: Math.max(used, mem.used), limit });
+    logger.info('Feature daily limit reached', { userId, feature, used: Math.max(used, mem.used), limit, paid });
     // Room opens when enough of the oldest uses are 24 hours old, in the table and in this process.
     let freeAt = win.freeAt(key, limit, now) || 0;
     if (used >= limit && d.usageAt) {
@@ -427,6 +459,9 @@ async function evaluateFeatureCap(feature, userId, { deps, window, env = process
       if (at) freeAt = Math.max(freeAt, Date.parse(at) + DAY_MS);
     }
     const retryAfterSec = freeAt > now ? Math.ceil((freeAt - now) / 1000) : null;
+    if (!paid && proLimit > limit && allowanceCovers(spec.limitKey, env)) {
+      return capBlock(feature, upgradeMessage(limit, spec.freeLabel || spec.label, retryAfterSec), limit, Math.max(used, mem.used), retryAfterSec, { proLimit });
+    }
     const when = retryAfterSec ? `You can try again in ${waitText(retryAfterSec)}.` : 'It resets on a rolling 24-hour basis, so please try again later.';
     return capBlock(feature, `You have reached today's limit of ${limit} ${spec.label}. ${when}`,
       limit, Math.max(used, mem.used), retryAfterSec);
@@ -437,7 +472,7 @@ async function evaluateFeatureCap(feature, userId, { deps, window, env = process
 }
 
 function sendBlock(res, block, defaultCode = 'DAILY_LIMIT_REACHED') {
-  return limitResponse(res, { scope: block.scope, message: block.message, code: block.code || defaultCode, status: block.status || 429, limit: block.limit, used: block.used, retryAfterSec: block.retryAfterSec });
+  return limitResponse(res, { scope: block.scope, message: block.message, code: block.code || defaultCode, status: block.status || 429, limit: block.limit, used: block.used, retryAfterSec: block.retryAfterSec, upgrade: block.upgrade || null });
 }
 
 /** Middleware: global LLM budget only. `cache` is injectable for tests. */

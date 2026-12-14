@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
 import { notesApi, limitAwareMessage } from '@/lib/api';
 import ProcessingSteps from '@/components/ProcessingSteps';
+import UpgradePrompt from '@/components/UpgradePrompt';
+import { upgradeOffer, type UpgradeOffer } from '@/lib/upgrade';
 import { parseYoutubeDeepLink, findYoutubeVideoLink } from '@/lib/youtubeLink';
 import { chromeExtensionUrl } from '@/lib/chromeExtension';
 import {
@@ -23,6 +25,7 @@ export default function YoutubeNotePage() {
   const [url, setUrl] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [offer, setOffer] = useState<UpgradeOffer | null>(null);
   const [fromLink, setFromLink] = useState(false);
 
   // A link from outside (the browser extension) arrives as ?url=<video link>. It only FILLS the box: the person still presses
@@ -57,6 +60,8 @@ export default function YoutubeNotePage() {
       const { noteId } = await notesApi.processYoutube(token, videoLink);
       router.push(`/notes/${noteId}`);
     } catch (err) {
+      // Today's free allowance is used up: the upgrade prompt, with the message kept on the page after it is closed.
+      setOffer(upgradeOffer(err));
       setError(limitAwareMessage(err, 'Failed to process YouTube video'));
     } finally {
       setIsProcessing(false);
@@ -103,6 +108,8 @@ export default function YoutubeNotePage() {
       )}
 
       {/* Error Message */}
+      <UpgradePrompt offer={offer} onClose={() => setOffer(null)} />
+
       {error && (
         <div className="flex items-center gap-3 p-4 mb-6 bg-[var(--accent-red)]/10 border border-[var(--accent-red)]/20 rounded-lg">
           <AlertCircle className="w-5 h-5 text-[var(--accent-red)]" />

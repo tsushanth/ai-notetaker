@@ -8,19 +8,22 @@ const API_BASE_URL = 'https://ai-notetaker-backend.fly.dev';
 export class ApiError extends Error {
   status: number;
   code?: string;
-  constructor(message: string, status: number, code?: string) {
+  /** The backend's `details` object, when it sent one (for example { upgradeRequired, feature, limit, retryAfterSeconds }). */
+  details?: Record<string, unknown>;
+  constructor(message: string, status: number, code?: string, details?: Record<string, unknown>) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
 
 const DEFAULT_LIMIT_MESSAGE = "You have reached today's free limit, try again later";
 
 /**
- * Message to show for a failed call. The backend answers HTTP 429 when a free daily backstop is hit (voice
- * transcription or AI generation): that is not a paywall, so the server text is shown as is, with no upgrade nudge.
+ * Message to show for a failed call. The backend answers HTTP 429 when a daily limit is hit: the server text is shown as is.
+ * Whether that 429 is also an upgrade moment (the free daily allowance) is decided by upgradeOffer() in lib/upgrade.ts.
  */
 export function limitAwareMessage(err: unknown, fallback: string): string {
   if (err instanceof ApiError) {
@@ -69,7 +72,8 @@ async function apiRequest<T>(endpoint: string, options: ApiOptions = {}): Promis
     const errorData = await response.json().catch(() => ({ message: 'Request failed' }));
     // Backend returns errors as { success: false, error: "message" } or { message: "message" }
     const errorMessage = errorData.error || errorData.message || `API Error: ${response.status}`;
-    throw new ApiError(errorMessage, response.status, typeof errorData.code === 'string' ? errorData.code : undefined);
+    const details = errorData.details && typeof errorData.details === 'object' && !Array.isArray(errorData.details) ? errorData.details : undefined;
+    throw new ApiError(errorMessage, response.status, typeof errorData.code === 'string' ? errorData.code : undefined, details);
   }
 
   return response.json();

@@ -13,6 +13,13 @@
  *      Indonesian/Malay, Hindi/Marathi/Nepali).
  *   4. Long text is voted over slices spread through it, so a transcript that code-switches reports its dominant language.
  * Text with too few letters, or a split vote, answers { code: null }: the caller falls back to a hint, the UI locale, then English.
+ *
+ * A language is only ever named when its own script is the main script of the text. The statistical detector answers "Greek" (or
+ * Khmer, Hindi, Icelandic) with full confidence for a French page that holds five Greek letters (α, β in a formula) or a few Khmer
+ * words, because one letter of a script it ties to one language outweighs everything else. So it is shown the letters of the main
+ * script only, and an answer written in another script is thrown away. Letters of scripts this file has no language for (Khmer,
+ * Lao, Burmese, Sinhala, ...) are counted as 'other', so a page that is mostly Khmer is "unknown", not whatever its Latin words say.
+ * `mixed` marks text with a real second language (see MIXED_* below): callers that must not translate name no language then.
  */
 const tinyld = require('tinyld');
 const { KEY_BY_ISO } = require('./languages');
@@ -22,6 +29,10 @@ const MAX_SLICES = 12;
 const MIN_LETTERS_ALPHABETIC = 25; // fewer Latin/Cyrillic/Arabic letters than this is too little to tell Czech from Slovak
 const MIN_LATIN_ACCURACY = 0.4;   // tinyld's own score: 1 = sure, about 0.05 = noise
 const MIN_LETTERS_DENSE = 4;       // CJK, Hangul, Thai: a character carries a syllable or word
+const MIN_COVERAGE = 0.5;          // the winning language must account for at least half of ALL sampled letters, unsure slices included
+const MIXED_FOREIGN_SHARE = 0.05;  // this share of letters in a script the winner is not written in = a second language is present
+const MIXED_LATIN_SHARE = 0.3;     // Latin inside Hindi, Arabic, Russian... is mostly terms and names; this much is whole passages
+const MIXED_CONFIDENCE = 0.85;     // below this share of the vote, another language holds real passages
 
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
 
@@ -77,6 +88,17 @@ const SCRIPT_TESTS = [
   ['cyrillic', /\p{Script=Cyrillic}/gu],
   ['latin', /\p{Script=Latin}/gu],
 ];
+// Letters of every other script (Khmer, Lao, Burmese, Sinhala, Tibetan, ...): no language of ours, but they must count as letters.
+SCRIPT_TESTS.push(['other', new RegExp(`(?!${SCRIPT_TESTS.map(([, re]) => re.source).join('|')})\\p{L}`, 'gu')]);
+
+const KEEP_ONLY = {};
+/** The text with the letters of every other script removed, for the statistics and the letter rules of one script. */
+function onlyScript(text, script) {
+  const source = SCRIPT_TESTS.find(([name]) => name === script)[1].source;
+  KEEP_ONLY[script] = KEEP_ONLY[script] || new RegExp(`(?!${source}|\\p{Script=Inherited})[\\p{L}\\p{M}]`, 'gu');
+  return text.replace(KEEP_ONLY[script], ' ').replace(/\s+/g, ' ').trim();
+}
+
 const ONE_LANGUAGE_SCRIPT = {
   hangul: 'ko', thai: 'th', hebrew: 'he', greek: 'el', bengali: 'bn', tamil: 'ta', telugu: 'te', gujarati: 'gu', gurmukhi: 'pa',
   kannada: 'kn', malayalam: 'ml', armenian: 'hy', georgian: 'ka', ethiopic: 'am',
@@ -119,9 +141,13 @@ const CANDIDATES = {
   arabic: ['ar', 'fa', 'ur'],
   cyrillic: ['ru', 'uk', 'bg', 'be', 'mk', 'sr', 'kk'],
 };
+// Languages that are not written in Latin letters: never an answer for Latin-script text.
+const NOT_LATIN = new Set(['el', 'ru', 'uk', 'bg', 'be', 'mk', 'kk', 'ky', 'mn', 'tg', 'ar', 'fa', 'ur', 'ps', 'ug', 'sd', 'ckb', 'he', 'yi',
+  'hi', 'mr', 'ne', 'sa', 'bn', 'as', 'ta', 'te', 'gu', 'pa', 'kn', 'ml', 'or', 'si', 'th', 'lo', 'km', 'my', 'bo', 'dz', 'ko', 'ja', 'zh',
+  'yue', 'hy', 'ka', 'am', 'ti']);
 function guess(text, only) {
   const all = tinyld.detectAll(text, only ? { only } : undefined);
-  return all.map((r) => ({ code: norm(r.lang), accuracy: r.accuracy }));
+  return all.map((r) => ({ code: norm(r.lang), accuracy: r.accuracy })).filter((r) => only || !NOT_LATIN.has(r.code));
 }
 
 // Letters that settle a pair the statistics blur.
@@ -235,6 +261,8 @@ function detectOne(text) {
   const dominant = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
   const [script, n] = dominant;
   if (n / letters < 0.5) return null;
+  // From here on only the letters of the main script are read: a few letters of another script must not decide the language.
+  text = onlyScript(text, script);
   if (n < MIN_LETTERS_ALPHABETIC) {
     // A very short run: only the unambiguous cases are trusted.
     if (script === 'devanagari' && n >= 8) return { code: refineDevanagari(text), script, weight: letters, strong: false };
@@ -274,11 +302,22 @@ function slices(text) {
   return out;
 }
 
+// Pairs the statistics confuse on ordinary text: a hint may choose between them, and a vote split between them is one language.
+const RELATED = [['id', 'ms'], ['hr', 'sr'], ['hr', 'bs'], ['sr', 'bs'], ['cs', 'sk'], ['no', 'da'], ['no', 'sv'], ['ru', 'uk'], ['ru', 'bg'], ['uk', 'be'], ['hi', 'mr'], ['hi', 'ne'], ['ar', 'fa'], ['fa', 'ur']];
+const related = (x, y) => RELATED.some(([a, b]) => (a === x && b === y) || (b === x && a === y));
+
+const SCRIPTS_OF = { ja: ['kana', 'han'], zh: ['han'], hi: ['devanagari'], mr: ['devanagari'], ne: ['devanagari'] };
+for (const [name, code] of Object.entries(ONE_LANGUAGE_SCRIPT)) SCRIPTS_OF[code] = [name];
+for (const [name, codes] of Object.entries(CANDIDATES)) for (const code of codes) SCRIPTS_OF[code] = [name];
+/** The scripts a language is written in (as named in SCRIPT_TESTS); Latin for every language not listed. */
+const scriptsOf = (code) => SCRIPTS_OF[code] || ['latin'];
+
 /**
  * @param {string} text
  * @param {{hint?: string}} [opts]  hint: an ISO code from metadata (caption track, video language); breaks ties between related languages only
- * @returns {{ code: string|null, key: string|null, confidence: number, script: string|null, letters: number }}
+ * @returns {{ code: string|null, key: string|null, confidence: number, script: string|null, letters: number, mixed?: boolean }}
  *   code: ISO 639-1; key: the backend language key (chinese, chinese_traditional, polish, ...); both null when unsure.
+ *   mixed: true when the text also holds real passages in another language or script (code is then the main one).
  */
 function detectLanguage(text, { hint } = {}) {
   const cleaned = clean(text);
@@ -289,7 +328,12 @@ function detectLanguage(text, { hint } = {}) {
   let voted = 0;
   let strongVotes = 0;
   let script = null;
+  let sampled = 0;
+  const byScript = {};
   for (const piece of slices(cleaned)) {
+    const { counts, total } = scriptCounts(piece);
+    sampled += total;
+    for (const [name, n] of Object.entries(counts)) byScript[name] = (byScript[name] || 0) + n;
     const r = detectOne(piece);
     if (!r || !r.code) continue;
     const id = r.key || r.code;
@@ -305,15 +349,23 @@ function detectLanguage(text, { hint } = {}) {
   // A split vote between two languages is not an answer, except between the pairs a hint can settle.
   if (confidence < 0.5) return { ...none, confidence };
   if (strongVotes === 0 && confidence < 0.7) return { ...none, confidence };
+  // One clear slice in a text that is otherwise unreadable (a scan, a legacy font, a list of symbols) does not speak for the whole.
+  if (sampled && weight / sampled < MIN_COVERAGE) return { ...none, confidence };
 
   // Hint settles related pairs only
   const h = normalizeHint(hint);
-  const RELATED = [['id', 'ms'], ['hr', 'sr'], ['hr', 'bs'], ['sr', 'bs'], ['cs', 'sk'], ['no', 'da'], ['no', 'sv'], ['ru', 'uk'], ['ru', 'bg'], ['uk', 'be'], ['hi', 'mr'], ['hi', 'ne'], ['ar', 'fa'], ['fa', 'ur']];
-  if (h && h !== winner && RELATED.some(([a, b]) => (a === h && b === winner) || (b === h && a === winner))) winner = h;
+  if (h && h !== winner && related(h, winner)) winner = h;
 
   const key = winner.startsWith('chinese') ? winner : KEY_BY_ISO[winner] || null;
   const code = winner.startsWith('chinese') ? 'zh' : winner;
-  return { code, key, confidence: Math.round(confidence * 100) / 100, script, letters: none.letters };
+  // A second language is present when another language won real passages, or when enough letters are in a script the winner is not
+  // written in. Latin letters inside a non-Latin text are mostly terms and names ("API", "pH"), so they get a higher bar.
+  const own = scriptsOf(code).reduce((n, name) => n + (byScript[name] || 0), 0);
+  const latin = scriptsOf(code).includes('latin') ? 0 : byScript.latin || 0;
+  const foreign = sampled - own - latin;
+  const family = ranked.reduce((n, [id, w]) => n + (id === ranked[0][0] || related(id, ranked[0][0]) ? w : 0), 0);
+  const mixed = family / voted < MIXED_CONFIDENCE || foreign / sampled >= MIXED_FOREIGN_SHARE || latin / sampled >= MIXED_LATIN_SHARE;
+  return { code, key, confidence: Math.round(confidence * 100) / 100, script, letters: none.letters, mixed };
 }
 
 /** 'pl-PL', 'PL', 'pt_BR', 'zh-Hant' to a base code; 'none', 'auto', '', unknown garbage to null. */

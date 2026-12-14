@@ -21,9 +21,10 @@ class FormattingService {
    * @param {string} rawContent - The raw note content
    * @param {string} sourceType - The source type (pdf, video, recording, etc.)
    * @param {string} title - The note title for context
+   * @param {string} [languageHint] - ISO code the source was labelled with (metadata.transcript_language)
    * @returns {Promise<string>} - Formatted markdown content
    */
-  async formatNoteContent(rawContent, sourceType = 'manual', title = '') {
+  async formatNoteContent(rawContent, sourceType = 'manual', title = '', languageHint) {
     if (!rawContent || rawContent.trim().length === 0) {
       return rawContent;
     }
@@ -83,7 +84,7 @@ IMPORTANT:
 • Use white space generously between sections
 • The output will be displayed on mobile, so keep lines readable
 
-OUTPUT: Return ONLY the formatted markdown content. No explanations or meta-commentary.${sourceLanguageRule(rawContent) || '\n\nKeep the notes in the language they are written in; write the section headings in that language too. Never translate.'}`;
+OUTPUT: Return ONLY the formatted markdown content. No explanations or meta-commentary.${sourceLanguageRule(rawContent, { hint: languageHint, preserve: true }) || '\n\nKeep the notes in the language they are written in; write the section headings in that language too. Never translate.'}`;
 
       // Runs on Haiku 5.5 (utils/cheapModel.js); falls back to the default model if that call fails.
       const completion = await createFor(anthropic, 'formatting', {
@@ -176,7 +177,7 @@ ${content}
       // Get the note
       const { data: note, error: fetchError } = await supabaseAdmin
         .from('notes')
-        .select('id, content, source_type, title')
+        .select('id, content, source_type, title, metadata')
         .eq('id', noteId)
         .single();
 
@@ -194,7 +195,8 @@ ${content}
       const formattedContent = await this.formatNoteContent(
         note.content,
         note.source_type,
-        note.title
+        note.title,
+        note.metadata?.transcript_language
       );
 
       // Save the formatted content

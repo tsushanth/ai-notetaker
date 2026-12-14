@@ -77,11 +77,22 @@ module.exports = { resolveOutputLanguage, normalizeRequested, keyFromLocale, EXP
  * One sentence for prompts that build a page or lesson FROM source text (create, challenge, learning, formatting): write it in the
  * source's language. '' for English and for text with no clear language (the model then follows the source on its own).
  * `except` names what may override it ("unless the request above asks for another language").
+ *
+ * `preserve: true` is for prompts that rewrite the source itself (the note formatter), where naming the wrong language makes the
+ * model translate the person's note. A language is then named only when the text itself shows it, in one language: never from the
+ * label alone, and never for text that mixes languages (the caller's own "keep the language, never translate" wording applies).
+ * English is named too, because left to itself the model has turned an English lesson into the language of the country it was about.
  */
-function sourceLanguageRule(text, { hint, except = '' } = {}) {
+function sourceLanguageRule(text, { hint, except = '', preserve = false } = {}) {
   const found = resolveOutputLanguage({ requested: 'auto', content: text, hint });
-  const instruction = found.reason === 'content' || found.reason === 'hint' ? found.instruction : '';
+  let instruction = found.reason === 'content' || found.reason === 'hint' ? found.instruction : '';
+  if (preserve) {
+    if (found.reason !== 'content' || found.detected?.mixed) instruction = '';
+    else if (found.key === 'english') instruction = SOURCE_IS_ENGLISH;
+  }
   return instruction ? `${instruction}${except ? ` ${except}` : ''}` : '';
 }
+
+const SOURCE_IS_ENGLISH = '\n\nIMPORTANT: Write all output in English, the language of the source content. Do not translate it into any other language.';
 
 module.exports.sourceLanguageRule = sourceLanguageRule;

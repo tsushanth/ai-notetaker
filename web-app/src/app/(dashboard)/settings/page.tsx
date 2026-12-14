@@ -14,6 +14,8 @@ interface SubscriptionAccess {
   hasAccess: boolean;
   isSubscribed: boolean;
   isInTrial: boolean;
+  isCreator?: boolean;
+  creatorGracePeriodEnds?: string | null;
   reason: string;
   trialDaysRemaining: number;
   trialExpiresAt: string | null;
@@ -342,7 +344,7 @@ function SettingsContent() {
                 <span className="text-sm text-[var(--text-muted)]">Status</span>
                 <span
                   className={`px-2 py-1 rounded text-xs font-medium ${
-                    subscription.isSubscribed
+                    subscription.isSubscribed || subscription.isCreator
                       ? 'bg-green-500/20 text-green-400'
                       : subscription.isInTrial
                       ? 'bg-blue-500/20 text-blue-400'
@@ -351,6 +353,8 @@ function SettingsContent() {
                 >
                   {subscription.isSubscribed
                     ? 'Premium'
+                    : subscription.isCreator
+                    ? 'Creator Premium (free)'
                     : subscription.isInTrial
                     ? `Trial (${subscription.trialDaysRemaining} days left)`
                     : subscription.trialExpired
@@ -358,6 +362,15 @@ function SettingsContent() {
                     : 'Free'}
                 </span>
               </div>
+
+              {!subscription.isSubscribed && subscription.isCreator && subscription.creatorGracePeriodEnds && (
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-[var(--text-muted)]">Free creator access until</span>
+                  <span className="text-sm">
+                    {new Date(subscription.creatorGracePeriodEnds).toLocaleDateString()}
+                  </span>
+                </div>
+              )}
 
               {subscription.isSubscribed && subscription.expiresAt && (
                 <div className="flex items-center justify-between">

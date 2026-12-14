@@ -352,6 +352,50 @@ async function getSubscriptionStatus(userId) {
 }
 
 /**
+ * Link a creator row to the signed-in account when the creator registered on the website
+ * (which has no sign-in, so creators.user_id starts empty) and then signed in with the same email.
+ * Without the link, getCreatorPremiumAccess never finds the creator and the account stays Free.
+ * Same trust rule as POST /api/creators/login: the account's email equals the creator's email.
+ * Never throws; returns true only when a row was linked.
+ */
+async function linkCreatorByEmail(userId, email) {
+  if (!userId || !email) return false;
+  try {
+    // % and _ are wildcards in ILIKE; escape them so the match is exact apart from letter case
+    const pattern = String(email).trim().replace(/[\\%_]/g, '\\$&');
+    const { data: unlinked } = await supabase
+      .from('creators')
+      .select('id')
+      .ilike('email', pattern)
+      .is('user_id', null)
+      .limit(2);
+    if (!unlinked || unlinked.length !== 1) return false;
+
+    const { data: alreadyMine } = await supabase
+      .from('creators')
+      .select('id')
+      .eq('user_id', userId)
+      .limit(1);
+    if (alreadyMine && alreadyMine.length) return false;
+
+    const { error } = await supabase
+      .from('creators')
+      .update({ user_id: userId })
+      .eq('id', unlinked[0].id)
+      .is('user_id', null);
+    if (error) {
+      logger.warn('Could not link creator to account', { userId, creatorId: unlinked[0].id, error: error.message });
+      return false;
+    }
+    logger.info('Linked creator to account by email', { userId, creatorId: unlinked[0].id });
+    return true;
+  } catch (err) {
+    logger.warn('Creator link check failed', { userId, error: err.message });
+    return false;
+  }
+}
+
+/**
  * Check if user has creator premium access with abuse prevention
  * Rules:
  * - 30-day grace period for new creators (free premium regardless of conversions)
@@ -618,6 +662,7 @@ module.exports = {
   requireProFeature,
   getSubscriptionStatus,
   getCreatorPremiumAccess,
+  linkCreatorByEmail,
   getServerTrialStatus,
   trackSubscriptionMetric,
   FREE_TIER_LIMITS

@@ -124,7 +124,7 @@ export default function CreatorRegisterPage() {
                 <div className="flex gap-3">
                   <span className="text-[var(--accent-purple-light)]">3.</span>
                   <p className="text-[var(--text-muted)]">
-                    Earn 25% of revenue from every subscription you refer
+                    Track the signups from your code in your creator dashboard
                   </p>
                 </div>
               </div>
@@ -164,7 +164,7 @@ export default function CreatorRegisterPage() {
         <div className="max-w-[900px] mx-auto px-6">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Join the Creator Program</h1>
           <p className="text-lg text-[var(--text-muted)] max-w-[500px] mx-auto">
-            Get your unique promo code and start earning today.
+            Get your unique promo code and 30 days of free Premium.
           </p>
         </div>
       </section>
@@ -317,12 +317,12 @@ export default function CreatorRegisterPage() {
           {/* Benefits reminder */}
           <div className="mt-8 grid grid-cols-2 gap-4">
             <div className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-4 text-center">
-              <div className="text-2xl mb-2">25%</div>
-              <p className="text-xs text-[var(--text-muted)]">Revenue Share</p>
+              <div className="text-2xl mb-2">30 days</div>
+              <p className="text-xs text-[var(--text-muted)]">Free Premium</p>
             </div>
             <div className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-4 text-center">
-              <div className="text-2xl mb-2">$50</div>
-              <p className="text-xs text-[var(--text-muted)]">Min. Payout</p>
+              <div className="text-2xl mb-2">Your code</div>
+              <p className="text-xs text-[var(--text-muted)]">Tracked Signups</p>
             </div>
           </div>
         </div>

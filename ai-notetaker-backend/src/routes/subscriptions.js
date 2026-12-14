@@ -300,11 +300,15 @@ router.get('/status', authenticate, asyncHandler(async (req, res) => {
 // ============================================
 router.get('/access', authenticate, asyncHandler(async (req, res) => {
   const userId = req.userId;
-  const { getSubscriptionStatus, FREE_TIER_LIMITS } = require('../middleware/subscription');
+  const { getSubscriptionStatus, linkCreatorByEmail, FREE_TIER_LIMITS } = require('../middleware/subscription');
   const { legacyLimitsEnabled, getFreeTierConfig, freeExceptCostly, PRO_FEATURES } = require('../utils/freeTierPolicy');
   const legacyLimits = legacyLimitsEnabled();
   // Real subscription state stays in hasAccess/isSubscribed/isInTrial above; only the feature flags below follow FREE_EXCEPT_COSTLY.
   const freeExceptCostlyOn = freeExceptCostly();
+
+  // A creator who registered on the website and then signed in with the same email gets linked here,
+  // so the complimentary creator access below applies without a visit to the creator dashboard.
+  await linkCreatorByEmail(userId, req.userEmail || (req.user && req.user.email));
 
   // Get comprehensive subscription status
   const status = await getSubscriptionStatus(userId);
@@ -360,6 +364,10 @@ router.get('/access', authenticate, asyncHandler(async (req, res) => {
       isSubscribed: status.isSubscribed,
       isInTrial: status.isInTrial,
       reason: status.reason,
+
+      // Complimentary creator access (additive fields; older clients ignore them)
+      isCreator: !!status.isCreator,
+      creatorGracePeriodEnds: status.creatorGracePeriodEnds || null,
 
       // Trial info
       trialDaysRemaining: status.trialDaysRemaining || 0,

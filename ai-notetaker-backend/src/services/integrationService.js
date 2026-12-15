@@ -2,9 +2,11 @@ const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
+const { randomUUID } = require('crypto');
 const axios = require('axios');
 const { checkPublicUrl, postJson } = require('../utils/safeOutbound');
 const { notConnectedError, reconnectError } = require('../utils/googleDriveConnect');
+const { driveDocument } = require('../utils/driveDocument');
 
 class IntegrationService {
   // ============================================
@@ -95,8 +97,8 @@ class IntegrationService {
     const note = await noteService.getNoteById(userId, noteId);
     if (!note) throw new AppError('Note not found', 404);
 
-    const content = note.formatted_content || note.content || '';
     const title = note.title || 'Scribe AI Note';
+    const file = driveDocument(title, note);
 
     // Create a Google Doc via Drive API
     const metadata = {
@@ -105,16 +107,16 @@ class IntegrationService {
     };
 
     // Use multipart upload: metadata + content
-    const boundary = 'scribeai_boundary';
+    const boundary = `scribeai_${randomUUID()}`;
     const body = [
       `--${boundary}`,
       'Content-Type: application/json; charset=UTF-8',
       '',
       JSON.stringify(metadata),
       `--${boundary}`,
-      'Content-Type: text/plain; charset=UTF-8',
+      `Content-Type: ${file.type}; charset=UTF-8`,
       '',
-      `${title}\n\n${content}\n\n---\nCreated with Scribe AI`,
+      file.text,
       `--${boundary}--`
     ].join('\r\n');
 

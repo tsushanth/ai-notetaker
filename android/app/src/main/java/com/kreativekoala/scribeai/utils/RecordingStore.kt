@@ -108,7 +108,7 @@ internal class RecordingStore(
     companion object {
         const val KEEP_MS = 30L * 24 * 60 * 60 * 1000 // also in the string recording_unsent_info
         const val KEEP_NEVER_OFFERED_MS = 3 * KEEP_MS
-        const val WORTH_MENTIONING_BYTES = 64 * 1024L
+        const val WORTH_MENTIONING_BYTES = 32 * 1024L
         private const val COMPLETE = ".m4a"
         private const val PART = ".part"
         private const val SENT = ".sent"

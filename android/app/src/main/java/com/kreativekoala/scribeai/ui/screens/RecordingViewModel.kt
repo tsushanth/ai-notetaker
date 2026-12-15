@@ -26,6 +26,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+/** Plenty for speech. At this rate the server's limit, [MAX_UPLOAD_MB], is about 1 hour 45 minutes. */
+internal const val SPEECH_BIT_RATE = 64_000
+
+/** The server refuses larger audio (ai-notetaker-backend/src/routes/recordings.js). */
+internal const val MAX_UPLOAD_MB = 50
+
+/** The size to tell the person and the limit in MB, or null if the server takes audio of this size. */
+internal fun tooLargeToSend(bytes: Long): Pair<String, Int>? =
+    if (bytes > MAX_UPLOAD_MB * 1024L * 1024) formatFileSize(bytes) to MAX_UPLOAD_MB else null
+
 /** Holds the recorder and the recording, so a rotation touches neither. Leaving the screen stops the recorder and keeps the file. */
 internal class RecordingViewModel(application: Application) : AndroidViewModel(application) {
     private val authManager = AuthManager.getInstance(application)
@@ -86,7 +96,8 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
                 setAudioSource(MediaRecorder.AudioSource.MIC)
                 setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
                 setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-                setAudioEncodingBitRate(128000)
+                setAudioChannels(1)
+                setAudioEncodingBitRate(SPEECH_BIT_RATE)
                 setAudioSamplingRate(44100)
                 setOutputFile(file.absolutePath)
                 prepare()
@@ -185,6 +196,10 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
         val token = authManager.getCurrentToken()
         if (token == null || !store.belongsTo(file, authManager.getCurrentUserId())) {
             screenState = RecordingScreenState.Error(AppStrings.get(R.string.error_not_authenticated))
+            return
+        }
+        tooLargeToSend(file.length())?.let { (size, limitMb) ->
+            screenState = RecordingScreenState.Error(AppStrings.get(R.string.pdf_error_file_too_large, size, limitMb), dailyLimit = true)
             return
         }
         if (!store.claim(file)) return

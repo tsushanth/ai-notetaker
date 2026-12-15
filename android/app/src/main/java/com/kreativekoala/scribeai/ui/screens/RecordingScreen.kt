@@ -85,7 +85,7 @@ sealed class RecordingScreenState {
         val uploadComplete: Boolean = false
     ) : RecordingScreenState()
     data class Success(val noteId: String) : RecordingScreenState()
-    /** [dailyLimit]: a daily limit stopped the transcription; shown as a plain message, not as a failure. */
+    /** [dailyLimit]: a daily limit, or the size limit, stopped it; shown as a plain message without Try Again, not as a failure. */
     data class Error(val message: String, val dailyLimit: Boolean = false) : RecordingScreenState()
 }
 

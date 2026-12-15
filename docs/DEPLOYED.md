@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v88 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W6W6M1YPJN1P1WM6GJ1WWP` | `origin/main` at `bc3c21b` (PR #211) | 2026-12-15 06:41 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v87 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W4N3X6X4QEGYYA8HWGQ9HR` | `origin/main` at `a126e85` (PR #215) | 2026-12-15 06:01 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v86 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W2DJVM5ZYC4HFK612XT9YX` | `origin/main` at `a1791c9` (PR #208) | 2026-12-15 05:28 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v85 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W1XD9BKKDNXD81KKGEEBQG` | `origin/main` at `d2774cf` (PR #206) | 2026-12-15 05:15 UTC |
@@ -29,6 +30,12 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v88: cut-off long notes say so (PR #211, main `bc3c21b`)
+- A source over 100,000 characters (16 of 481 notes in 30 days) is still formatted only up to there, but the note now says at its top and end, in its language (11 languages, else English), which share is formatted and that the full original is under "Raw". The model request is unchanged. The notice is kept out of challenges, create pages, learning mode and the Slack preview.
+- Formatting long notes completely: PR #210 (Haiku 5.5 in parts) failed its ship rule on serious errors; PR #217 (Sonnet 5.5 for the parts) is a draft awaiting the owner.
+- Rollback image: v87 `registry.fly.io/ai-notetaker-backend:deployment-01M9W4N3X6X4QEGYYA8HWGQ9HR`.
+- Verified live: `/health` 200, the new code is on the machine. NOT verified: a real long note since the deploy; the translated notices by native speakers.
 
 ## 2026-12-15 Backend v87: PDF and Word exports in every script (PR #215, main `a126e85`)
 - PDFs printed Hindi, Arabic, Chinese, Cyrillic and emoji as random symbols (101 of the 477 notes of the last 30 days hold such a script). They are now made by Typst 0.15.1 with bundled OFL fonts, both pinned by checksum and fetched at image build (the build needs github.com). Word files have real lists, tables and right-to-left text. `src/services/noteExport/`.

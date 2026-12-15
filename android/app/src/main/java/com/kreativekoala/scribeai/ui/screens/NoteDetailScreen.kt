@@ -40,6 +40,7 @@ import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.viewmodel.AIViewModel
 import com.kreativekoala.scribeai.viewmodel.AIContentState
+import com.kreativekoala.scribeai.viewmodel.newResult
 import com.kreativekoala.scribeai.viewmodel.showsGenerationNotice
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.rememberCoroutineScope
@@ -3619,9 +3620,12 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
     var score by remember { mutableStateOf(0) }
     var quizCompleted by remember { mutableStateOf(false) }
 
-    // Reset state when quiz changes
+    // Start again only for a quiz this tab has not shown yet. A refused regenerate puts the same quiz back
+    // (afterFailedGeneration), and the answers given so far must stay.
+    var shownQuiz by remember { mutableStateOf<Any?>(null) }
     LaunchedEffect(quizState) {
-        if (quizState is AIContentState.Success<*>) {
+        newResult(shownQuiz, quizState)?.let { quiz ->
+            shownQuiz = quiz
             currentQuestionIndex = 0
             selectedAnswer = null
             showExplanation = false
@@ -3675,8 +3679,6 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                             quizCompleted = false
                         },
                         onGenerateNew = {
-                            // Reset state and generate new quiz
-                            aiViewModel.resetState("quiz")
                             if (authToken != null) {
                                 aiViewModel.generateQuiz(authToken, note.id, language = preferredLanguage)
                             }
@@ -3700,7 +3702,6 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                             )
                             TextButton(
                                 onClick = {
-                                    aiViewModel.resetState("quiz")
                                     if (authToken != null) {
                                         aiViewModel.generateQuiz(authToken, note.id, language = preferredLanguage)
                                     }
@@ -4313,7 +4314,6 @@ fun FlashcardsTab(
                             )
                             TextButton(
                                 onClick = {
-                                    aiViewModel.resetState("flashcards")
                                     if (authToken != null) {
                                         aiViewModel.generateFlashcards(authToken, note.id, language = preferredLanguage)
                                     }
@@ -4632,7 +4632,6 @@ fun MindMapTab(
                                 )
                                 TextButton(
                                     onClick = {
-                                        aiViewModel.resetState("mindmap")
                                         if (authToken != null) {
                                             aiViewModel.generateMindMap(authToken, note.id, includeExploration, preferredLanguage)
                                         }

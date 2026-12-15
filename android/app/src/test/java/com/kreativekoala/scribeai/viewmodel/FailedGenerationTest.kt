@@ -61,6 +61,37 @@ class FailedGenerationTest {
         assertTrue(showsGenerationNotice(plain, hasProAccess = true))
     }
 
+    @Test fun aRegenerateButtonDoesNotEmptyTheTabBeforeAsking() {
+        // Found on a phone: the buttons called resetState first, so the "earlier state" was Idle and a refused
+        // regenerate replaced the quiz, the flashcards or the mind map with the limit message.
+        val detail = main("ui/screens/NoteDetailScreen.kt")
+        for (type in listOf("summary", "quiz", "flashcards", "mindmap")) {
+            val resets = Regex("""resetState\("$type"\)\s*\n\s*if \(authToken != null\) \{\s*\n\s*aiViewModel\.generate""")
+            assertFalse("$type is reset before its regenerate request", resets.containsMatchIn(detail))
+        }
+        // The same sequence in the view model: with the reset the result is lost, without it the result stays.
+        assertTrue(afterFailedGeneration(AIContentState.Idle, allowance, "fallback").state is AIContentState.Error)
+        assertSame(earlier, afterFailedGeneration(earlier, allowance, "fallback").state)
+    }
+
+    @Test fun aQuizInProgressStartsAgainOnlyForANewQuiz() {
+        val quiz = Any()
+        val shown = AIContentState.Success(quiz)
+        // First time the tab shows it, and a really new quiz: start at question 1.
+        assertSame(quiz, newResult(null, shown))
+        val next = Any()
+        assertSame(next, newResult(quiz, AIContentState.Success(next)))
+        // While the request runs, and when a refused regenerate puts the same quiz back: the answers so far stay.
+        assertNull(newResult(quiz, AIContentState.Loading))
+        assertNull(newResult(quiz, afterFailedGeneration(shown, allowance, "fallback").state))
+        assertNull(newResult(quiz, afterFailedGeneration(shown, plainLimit, "fallback").state))
+        assertNull(newResult(quiz, AIContentState.Idle))
+        assertNull(newResult(quiz, AIContentState.Error("m", dailyLimit = true)))
+        val tab = main("ui/screens/NoteDetailScreen.kt").substringAfter("fun QuizTab(").substringBefore("when (val state = quizState)")
+        assertTrue(tab.contains("newResult(shownQuiz, quizState)?.let { quiz ->"))
+        assertFalse(tab.contains("if (quizState is AIContentState.Success<*>) {"))
+    }
+
     private fun main(path: String) = File("src/main/java/com/kreativekoala/scribeai/$path").readText()
 
     @Test fun summaryQuizFlashcardsAndMindMapAllGoThroughIt() {

@@ -63,6 +63,13 @@ internal fun afterFailedGeneration(previous: AIContentState, error: Throwable, f
 internal fun showsGenerationNotice(notice: GenerationNotice?, hasProAccess: Boolean): Boolean =
     notice != null && (!notice.upgradeOffered || hasProAccess)
 
+/**
+ * The result in [state] when the tab has not shown it yet ([shown] is the last one it showed), else null. A refused
+ * regenerate puts the earlier result back: that is the same result, so progress in it (a quiz half answered) stays.
+ */
+internal fun newResult(shown: Any?, state: AIContentState): Any? =
+    (state as? AIContentState.Success<*>)?.content?.takeIf { it !== shown }
+
 class AIViewModel : ViewModel() {
 
     private val repository = NoteRepository()

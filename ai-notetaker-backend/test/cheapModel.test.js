@@ -113,38 +113,38 @@ test('the six call sites route through createFor with the tested feature names; 
   const ai = fs.readFileSync(path.join(__dirname, '../src/services/aiService.js'), 'utf8');
   const fmt = fs.readFileSync(path.join(__dirname, '../src/services/formattingService.js'), 'utf8');
   for (const f of ['chat', 'summary', 'mindmap', 'quiz', 'flashcards']) assert.equal(ai.split(`createFor(anthropic, '${f}',`).length - 1, 1, f);
-  // one request for both sizes of note: createFor unless the caller names createForLongNote
+  // one request for every note: createFor unless the caller names createOnSonnet
   assert.equal(fmt.split("create(anthropic, 'formatting',").length - 1, 1);
   assert.match(fmt, /requestFormat\(system, prompt, \{ create = createFor,/);
-  assert.equal(fmt.split('create: createForLongNote').length - 1, 1);
+  assert.equal(fmt.split('create: createOnSonnet').length - 1, 2) // parts of a long note, and notes not in English;
   assert.equal(ai.includes("createFor(anthropic, 'podcast'"), false);
   // quiz and flashcards were tested with Haiku's thinking on; the other features were shipped with it off
   assert.equal(ai.split('onFallback: onHaikuFallback, thinking: true').length - 1, 2);
 });
 
-// Parts of a note over 100,000 characters (services/formattingService.js) run on Sonnet 5.5, whatever HAIKU_FEATURES says.
-const { LONG_NOTE_MODEL, LONG_NOTE_MAX_TOKENS, longNoteParams, createForLongNote } = require('../src/utils/cheapModel');
+// Parts of a long note, and notes that are not clearly English (services/formattingService.js), run on Sonnet 5.5, whatever HAIKU_FEATURES says.
+const { SONNET_MODEL, SONNET_MAX_TOKENS, sonnetParams, createOnSonnet } = require('../src/utils/cheapModel');
 const { costOf } = require('../src/utils/llmUsage');
 
-test('a long-note request holds only what Sonnet 5.5 accepts', () => {
-  const p = longNoteParams({ ...base, top_p: 0.9, top_k: 5 });
-  assert.deepEqual(p, { model: 'claude-sonnet-5-5', system: 's', messages: base.messages, thinking: { type: 'adaptive' }, output_config: { effort: 'high' }, max_tokens: LONG_NOTE_MAX_TOKENS });
+test('a Sonnet 5.5 request holds only what Sonnet 5.5 accepts', () => {
+  const p = sonnetParams({ ...base, top_p: 0.9, top_k: 5 });
+  assert.deepEqual(p, { model: 'claude-sonnet-5-5', system: 's', messages: base.messages, thinking: { type: 'adaptive' }, output_config: { effort: 'high' }, max_tokens: SONNET_MAX_TOKENS });
   assert.equal(base.temperature, 0.7, 'the caller\'s params are not changed');
 });
 
-test('the SDK in use sends a long-note request without a stream, and the answer is its text only', async () => {
+test('the SDK in use sends a Sonnet 5.5 request without a stream, and the answer is its text only', async () => {
   const Anthropic = require('@anthropic-ai/sdk');
   const sent = [];
   // the real SDK with a stand-in for the network: above 21,333 tokens it throws before sending and every part would fall back
-  const sdk = new Anthropic({ apiKey: 'not-a-key', maxRetries: 0, fetch: async (url, init) => { sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: LONG_NOTE_MODEL, content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: 'notes' }], stop_reason: 'end_turn' }), { status: 200, headers: { 'content-type': 'application/json' } }); } });
+  const sdk = new Anthropic({ apiKey: 'not-a-key', maxRetries: 0, fetch: async (url, init) => { sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: SONNET_MODEL, content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: 'notes' }], stop_reason: 'end_turn' }), { status: 200, headers: { 'content-type': 'application/json' } }); } });
   const told = [];
-  const done = await createForLongNote(sdk, 'formatting', base, { onFallback: (i) => told.push(i) });
+  const done = await createOnSonnet(sdk, 'formatting', base, { onFallback: (i) => told.push(i) });
   assert.deepEqual(done.content, [{ type: 'text', text: 'notes' }]);
   assert.deepEqual(told, []);
-  assert.deepEqual(sent, [longNoteParams(base)]);
+  assert.deepEqual(sent, [sonnetParams(base)]);
 });
 
-test('a long-note request that fails, is declined or has no text goes to the default model as it was, and says which model failed', async () => {
+test('a Sonnet 5.5 request that fails, is declined or has no text goes to the default model as it was, and says which model failed', async () => {
   for (const [first, reason] of [
     [() => { throw Object.assign(new Error('x'), { status: 400 }); }, 'http-400'],
     [() => ({ content: [], stop_reason: 'refusal' }), 'refusal'],
@@ -152,14 +152,14 @@ test('a long-note request that fails, is declined or has no text goes to the def
   ]) {
     const c = client((p, n) => (n === 1 ? first() : ok('default')));
     const told = [];
-    assert.equal((await createForLongNote(c, 'formatting', base, { onFallback: (i) => told.push(i) })).content[0].text, 'default');
+    assert.equal((await createOnSonnet(c, 'formatting', base, { onFallback: (i) => told.push(i) })).content[0].text, 'default');
     assert.deepEqual(c.calls[1], base);
-    assert.deepEqual(told, [{ feature: 'formatting', reason, model: LONG_NOTE_MODEL }]);
+    assert.deepEqual(told, [{ feature: 'formatting', reason, model: SONNET_MODEL }]);
   }
 });
 
-test('the spend ledger and the admin page know the price of the long-note model', () => {
-  const cost = costOf(LONG_NOTE_MODEL, { input_tokens: 1e6, output_tokens: 1e6 });
+test('the spend ledger and the admin page know the price of Sonnet 5.5', () => {
+  const cost = costOf(SONNET_MODEL, { input_tokens: 1e6, output_tokens: 1e6 });
   assert.equal(cost.usd, 12);
   assert.equal(cost.estimated, false);
   assert.match(fs.readFileSync(path.join(__dirname, '../src/config/openai.js'), 'utf8'), /'claude-sonnet-5-5': \{ input: 0\.002, output: 0\.01 \}/);

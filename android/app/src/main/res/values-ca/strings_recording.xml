@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Enregistrament</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Gravacions no enviades</string>
+    <string name="recording_unsent_info">Les gravacions no enviades es conserven en aquest telèfon durant 30 dies. Les pots enviar des d\'aquesta pantalla.</string>
+    <string name="recording_leave_title">Vols sortir sense enviar?</string>
+    <string name="recording_leave_stops">La gravació s\'aturarà.</string>
+    <string name="recording_leave">Surt</string>
+    <string name="recording_cut_off">Aquesta gravació es va tallar quan es va tancar l\'aplicació. No es pot obrir.</string>
 </resources>

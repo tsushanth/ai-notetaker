@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">റെക്കോർഡിംഗ്</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">അയയ്ക്കാത്ത റെക്കോർഡിംഗുകൾ</string>
+    <string name="recording_unsent_info">അയയ്ക്കാത്ത റെക്കോർഡിംഗുകൾ ഈ ഫോണിൽ 30 ദിവസം സൂക്ഷിക്കും. ഈ സ്ക്രീനിൽ നിന്ന് അവ അയയ്ക്കാം.</string>
+    <string name="recording_leave_title">അയയ്ക്കാതെ പുറത്തുകടക്കണോ?</string>
+    <string name="recording_leave_stops">റെക്കോർഡിംഗ് നിലയ്ക്കും.</string>
+    <string name="recording_leave">പുറത്തുകടക്കുക</string>
+    <string name="recording_cut_off">ആപ്പ് അടഞ്ഞപ്പോൾ ഈ റെക്കോർഡിംഗ് മുറിഞ്ഞുപോയി. ഇത് തുറക്കാനാകില്ല.</string>
 </resources>

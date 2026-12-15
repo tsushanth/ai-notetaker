@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Regjistrim</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Regjistrime të padërguara</string>
+    <string name="recording_unsent_info">Regjistrimet e padërguara qëndrojnë në këtë telefon për 30 ditë. Mund t\'i dërgoni nga ky ekran.</string>
+    <string name="recording_leave_title">Të dilet pa dërguar?</string>
+    <string name="recording_leave_stops">Regjistrimi do të ndalet.</string>
+    <string name="recording_leave">Dil</string>
+    <string name="recording_cut_off">Ky regjistrim u ndërpre kur u mbyll aplikacioni. Nuk mund të hapet.</string>
 </resources>

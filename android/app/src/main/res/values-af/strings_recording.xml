@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Opname</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Ongestuurde opnames</string>
+    <string name="recording_unsent_info">Ongestuurde opnames bly 30 dae op hierdie foon. Jy kan hulle van hierdie skerm af stuur.</string>
+    <string name="recording_leave_title">Verlaat sonder om te stuur?</string>
+    <string name="recording_leave_stops">Die opname sal stop.</string>
+    <string name="recording_leave">Verlaat</string>
+    <string name="recording_cut_off">Hierdie opname is afgesny toe die app toegemaak het. Dit kan nie oopgemaak word nie.</string>
 </resources>

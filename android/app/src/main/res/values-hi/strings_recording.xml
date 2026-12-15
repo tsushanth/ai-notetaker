@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">रिकॉर्डिंग</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">नहीं भेजी गई रिकॉर्डिंग</string>
+    <string name="recording_unsent_info">नहीं भेजी गई रिकॉर्डिंग इस फ़ोन पर 30 दिन तक रहती हैं। आप उन्हें इस स्क्रीन से भेज सकते हैं।</string>
+    <string name="recording_leave_title">भेजे बिना बाहर निकलें?</string>
+    <string name="recording_leave_stops">रिकॉर्डिंग रुक जाएगी।</string>
+    <string name="recording_leave">बाहर निकलें</string>
+    <string name="recording_cut_off">ऐप बंद होने पर यह रिकॉर्डिंग बीच में कट गई। इसे खोला नहीं जा सकता।</string>
 </resources>

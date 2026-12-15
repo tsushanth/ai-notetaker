@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">පටිගත කරමින්</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">නොයැවූ පටිගත කිරීම්</string>
+    <string name="recording_unsent_info">නොයැවූ පටිගත කිරීම් දින 30ක් මෙම දුරකථනයේ පවතී. ඔබට ඒවා මෙම තිරයෙන් යැවිය හැක.</string>
+    <string name="recording_leave_title">නොයවා පිටවන්නද?</string>
+    <string name="recording_leave_stops">පටිගත කිරීම නවතිනු ඇත.</string>
+    <string name="recording_leave">පිටවන්න</string>
+    <string name="recording_cut_off">යෙදුම වැසුණු විට මෙම පටිගත කිරීම අතරමග නතර විය. එය විවෘත කළ නොහැක.</string>
 </resources>

@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Grabatzen</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Bidali gabeko grabazioak</string>
+    <string name="recording_unsent_info">Bidali gabeko grabazioak 30 egunez gordetzen dira telefono honetan. Pantaila honetatik bidal ditzakezu.</string>
+    <string name="recording_leave_title">Bidali gabe irten?</string>
+    <string name="recording_leave_stops">Grabazioa gelditu egingo da.</string>
+    <string name="recording_leave">Irten</string>
+    <string name="recording_cut_off">Grabazio hau eten egin zen aplikazioa itxi zenean. Ezin da ireki.</string>
 </resources>

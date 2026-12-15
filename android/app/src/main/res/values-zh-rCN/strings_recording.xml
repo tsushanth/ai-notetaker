@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">录音</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">未发送的录音</string>
+    <string name="recording_unsent_info">未发送的录音会在这部手机上保留 30 天。你可以从此页面发送。</string>
+    <string name="recording_leave_title">不发送就离开？</string>
+    <string name="recording_leave_stops">录音将停止。</string>
+    <string name="recording_leave">离开</string>
+    <string name="recording_cut_off">应用关闭时，这段录音中断了，无法打开。</string>
 </resources>

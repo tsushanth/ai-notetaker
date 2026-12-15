@@ -56,6 +56,7 @@ import com.kreativekoala.scribeai.ui.lifecycle.LifecycleNoticeHost
 import com.kreativekoala.scribeai.ui.lifecycle.LifecycleSwitchDialog
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.FeatureFlags
+import com.kreativekoala.scribeai.utils.RecordingStore
 import com.kreativekoala.scribeai.utils.ServerTime
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import kotlinx.coroutines.launch
@@ -664,6 +665,7 @@ fun HomeScreen(
                 isDeletingAccount = true
                 coroutineScope.launch {
                     // Delete on the server first; only sign out once the server confirms the account is gone.
+                    val account = authManager.getCurrentUserId()
                     val token = authManager.getFreshToken()
                     val result: Result<Unit> = if (token == null) {
                         Result.failure(Exception(context.getString(R.string.error_network)))
@@ -674,6 +676,7 @@ fun HomeScreen(
                     result.fold(
                         onSuccess = {
                             showDeleteAccountDialog = false
+                            account?.let { RecordingStore.getInstance(context).deleteAll(it) }
                             Toast.makeText(context, context.getString(R.string.account_deletion_requested), Toast.LENGTH_LONG).show()
                             onSignOut()
                         },

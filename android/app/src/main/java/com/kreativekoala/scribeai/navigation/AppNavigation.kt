@@ -341,7 +341,6 @@ fun AppNavigation(
         // Recording Screen
         composable(Screen.Recording.route) {
             RecordingScreen(
-                authManager = authManager,
                 subscriptionManager = subscriptionManager,
                 onNavigateBack = { navController.navigateUp() },
                 onNavigateToNote = ::openCreatedNote,

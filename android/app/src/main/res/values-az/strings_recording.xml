@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Qeydiyyat</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Göndərilməmiş yazılar</string>
+    <string name="recording_unsent_info">Göndərilməmiş yazılar bu telefonda 30 gün qalır. Onları bu ekrandan göndərə bilərsiniz.</string>
+    <string name="recording_leave_title">Göndərmədən çıxılsın?</string>
+    <string name="recording_leave_stops">Səs yazma dayanacaq.</string>
+    <string name="recording_leave">Çıx</string>
+    <string name="recording_cut_off">Tətbiq bağlananda bu yazı yarımçıq kəsildi. Onu açmaq mümkün deyil.</string>
 </resources>

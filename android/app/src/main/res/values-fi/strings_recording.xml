@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Tallennus</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Lähettämättömät tallenteet</string>
+    <string name="recording_unsent_info">Lähettämättömät tallenteet säilyvät tässä puhelimessa 30 päivää. Voit lähettää ne tältä näytöltä.</string>
+    <string name="recording_leave_title">Poistutaanko lähettämättä?</string>
+    <string name="recording_leave_stops">Tallennus pysähtyy.</string>
+    <string name="recording_leave">Poistu</string>
+    <string name="recording_cut_off">Tämä tallenne katkesi, kun sovellus sulkeutui. Sitä ei voi avata.</string>
 </resources>

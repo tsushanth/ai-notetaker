@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Gravando</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Gravacións sen enviar</string>
+    <string name="recording_unsent_info">As gravacións sen enviar quedan neste teléfono durante 30 días. Podes envialas desde esta pantalla.</string>
+    <string name="recording_leave_title">Saír sen enviar?</string>
+    <string name="recording_leave_stops">A gravación deterase.</string>
+    <string name="recording_leave">Saír</string>
+    <string name="recording_cut_off">Esta gravación cortouse ao pecharse a aplicación. Non se pode abrir.</string>
 </resources>

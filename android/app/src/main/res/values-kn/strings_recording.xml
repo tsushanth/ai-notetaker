@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">ರೆಕಾರ್ಡಿಂಗ್</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">ಕಳುಹಿಸದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು</string>
+    <string name="recording_unsent_info">ಕಳುಹಿಸದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ 30 ದಿನ ಇರುತ್ತವೆ. ನೀವು ಅವುಗಳನ್ನು ಈ ಪರದೆಯಿಂದ ಕಳುಹಿಸಬಹುದು.</string>
+    <string name="recording_leave_title">ಕಳುಹಿಸದೆ ನಿರ್ಗಮಿಸುವುದೇ?</string>
+    <string name="recording_leave_stops">ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲುತ್ತದೆ.</string>
+    <string name="recording_leave">ನಿರ್ಗಮಿಸಿ</string>
+    <string name="recording_cut_off">ಆ್ಯಪ್ ಮುಚ್ಚಿದಾಗ ಈ ರೆಕಾರ್ಡಿಂಗ್ ಅರ್ಧಕ್ಕೆ ನಿಂತಿದೆ. ಇದನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
 </resources>

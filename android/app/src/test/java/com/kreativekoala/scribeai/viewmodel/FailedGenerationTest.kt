@@ -138,7 +138,7 @@ class FailedGenerationTest {
         assertTrue(processing.contains("if (dailyLimit) {") && processing.contains("DailyLimitNotice(") && processing.contains("return"))
         assertTrue(main("ui/screens/YouTubeInputScreen.kt").contains("dailyLimit = failed?.isCap == true"))
         assertTrue(main("ui/screens/RecordingScreen.kt").contains("if (state.dailyLimit) {"))
-        assertTrue(main("ui/screens/RecordingScreen.kt").contains("dailyLimit = outcome.limitMessage != null"))
+        assertTrue(main("ui/screens/RecordingViewModel.kt").contains("dailyLimit = outcome.limitMessage != null"))
         assertTrue(main("ui/screens/PDFUploadScreen.kt").contains("if (state.dailyLimit) {"))
     }
 

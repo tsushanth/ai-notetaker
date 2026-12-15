@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Kuyarekhodwa</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Okurekhodiwe okungathunyelwe</string>
+    <string name="recording_unsent_info">Okurekhodiwe okungathunyelwe kuhlala kule foni izinsuku ezingu-30. Ungakuthumela kulesi sikrini.</string>
+    <string name="recording_leave_title">Uphume ngaphandle kokuthumela?</string>
+    <string name="recording_leave_stops">Ukurekhoda kuzoma.</string>
+    <string name="recording_leave">Phuma</string>
+    <string name="recording_cut_off">Lokhu kurekhoda kunqamukile ngenkathi uhlelo lokusebenza luvalwa. Akukwazi ukuvulwa.</string>
 </resources>

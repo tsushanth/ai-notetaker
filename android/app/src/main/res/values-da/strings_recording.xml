@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Optagelse</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Ikke-sendte optagelser</string>
+    <string name="recording_unsent_info">Ikke-sendte optagelser bliver på denne telefon i 30 dage. Du kan sende dem fra denne skærm.</string>
+    <string name="recording_leave_title">Forlad uden at sende?</string>
+    <string name="recording_leave_stops">Optagelsen stopper.</string>
+    <string name="recording_leave">Forlad</string>
+    <string name="recording_cut_off">Denne optagelse blev afbrudt, da appen lukkede. Den kan ikke åbnes.</string>
 </resources>

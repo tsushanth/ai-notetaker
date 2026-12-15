@@ -44,6 +44,19 @@ test('thinking: true leaves thinking on (adaptive) and adds room for it under th
   assert.deepEqual(haikuParams(base).thinking, { type: 'disabled' });
 });
 
+test('every feature runs with thinking on by default, as it was tested; thinking: false switches it off', async () => {
+  for (const f of ['formatting', 'summary', 'chat', 'mindmap', 'quiz', 'flashcards']) {
+    const c = client(() => ok());
+    await createFor(c, f, base, { env: {} });
+    assert.deepEqual(c.calls[0].thinking, { type: 'adaptive' }, f);
+    assert.equal(c.calls[0].max_tokens, 13350, f);
+  }
+  const off = client(() => ok());
+  await createFor(off, 'summary', base, { env: {}, thinking: false });
+  assert.deepEqual(off.calls[0].thinking, { type: 'disabled' });
+  assert.equal(off.calls[0].max_tokens, 1350);
+});
+
 test('createFor passes the thinking choice to the Haiku request only; the fallback is the original request', async () => {
   const c = client((p, n) => (n === 1 ? { content: [{ type: 'thinking', thinking: '' }], stop_reason: 'max_tokens' } : ok('from default')));
   const r = await createFor(c, 'quiz', base, { env: {}, thinking: true });

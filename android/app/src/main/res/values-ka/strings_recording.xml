@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">ჩაწერა</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">გაუგზავნელი ჩანაწერები</string>
+    <string name="recording_unsent_info">გაუგზავნელი ჩანაწერები ამ ტელეფონში 30 დღე ინახება. მათი გაგზავნა ამ ეკრანიდან შეგიძლიათ.</string>
+    <string name="recording_leave_title">გსურთ გაგზავნის გარეშე გასვლა?</string>
+    <string name="recording_leave_stops">ჩაწერა შეწყდება.</string>
+    <string name="recording_leave">გასვლა</string>
+    <string name="recording_cut_off">ეს ჩანაწერი აპის დახურვისას შეწყდა. მისი გახსნა შეუძლებელია.</string>
 </resources>

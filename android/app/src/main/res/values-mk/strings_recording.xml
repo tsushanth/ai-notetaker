@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Снимање</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Неиспратени снимки</string>
+    <string name="recording_unsent_info">Неиспратените снимки остануваат на овој телефон 30 дена. Можете да ги испратите од овој екран.</string>
+    <string name="recording_leave_title">Излез без испраќање?</string>
+    <string name="recording_leave_stops">Снимањето ќе запре.</string>
+    <string name="recording_leave">Излези</string>
+    <string name="recording_cut_off">Оваа снимка се прекина кога апликацијата се затвори. Не може да се отвори.</string>
 </resources>

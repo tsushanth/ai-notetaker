@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Жазу</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Жіберілмеген жазбалар</string>
+    <string name="recording_unsent_info">Жіберілмеген жазбалар бұл телефонда 30 күн сақталады. Оларды осы экраннан жібере аласыз.</string>
+    <string name="recording_leave_title">Жібермей шығасыз ба?</string>
+    <string name="recording_leave_stops">Жазу тоқтайды.</string>
+    <string name="recording_leave">Шығу</string>
+    <string name="recording_cut_off">Қолданба жабылғанда бұл жазба үзіліп қалды. Оны ашу мүмкін емес.</string>
 </resources>

@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v88 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W6W6M1YPJN1P1WM6GJ1WWP` | `origin/main` at `bc3c21b` (PR #211) | 2026-12-15 06:41 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v87 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W4N3X6X4QEGYYA8HWGQ9HR` | `origin/main` at `a126e85` (PR #215) | 2026-12-15 06:01 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v86 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W2DJVM5ZYC4HFK612XT9YX` | `origin/main` at `a1791c9` (PR #208) | 2026-12-15 05:28 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v85 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W1XD9BKKDNXD81KKGEEBQG` | `origin/main` at `d2774cf` (PR #206) | 2026-12-15 05:15 UTC |
@@ -30,6 +31,12 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
 
+## 2026-12-15 Backend v88: cut-off long notes say so (PR #211, main `bc3c21b`)
+- A source over 100,000 characters (16 of 481 notes in 30 days) is still formatted only up to there, but the note now says at its top and end, in its language (11 languages, else English), which share is formatted and that the full original is under "Raw". The model request is unchanged. The notice is kept out of challenges, create pages, learning mode and the Slack preview.
+- Formatting long notes completely: PR #210 (Haiku 5.5 in parts) failed its ship rule on serious errors; PR #217 (Sonnet 5.5 for the parts) is a draft awaiting the owner.
+- Rollback image: v87 `registry.fly.io/ai-notetaker-backend:deployment-01M9W4N3X6X4QEGYYA8HWGQ9HR`.
+- Verified live: `/health` 200, the new code is on the machine. NOT verified: a real long note since the deploy; the translated notices by native speakers.
+
 ## 2026-12-15 Backend v87: PDF and Word exports in every script (PR #215, main `a126e85`)
 - PDFs printed Hindi, Arabic, Chinese, Cyrillic and emoji as random symbols (101 of the 477 notes of the last 30 days hold such a script). They are now made by Typst 0.15.1 with bundled OFL fonts, both pinned by checksum and fetched at image build (the build needs github.com). Word files have real lists, tables and right-to-left text. `src/services/noteExport/`.
 - Limits: one export at a time outside the server's thread, 6 waiting (then 503), 40 s, 520 MB address space for Typst; a note that is too long gets a 413 with a message.
@@ -50,7 +57,19 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 - Rollback: set the switch to `"false"` and deploy, or images backend v84 `registry.fly.io/ai-notetaker-backend:deployment-01M9VZ6FZD6WA08HSA8C5QCB7F`, web v38 `registry.fly.io/scribe-ai-web:deployment-01M9VVD0JZHE6YW822X5BZ2F7Q`.
 - Tests: backend 1001 of 1001, web 161 of 161, `tsc` clean. Verified live with a test account: `available.google_drive` true, the connect address asks for `drive.file` only and Google answers with its sign-in page. NOT verified when written: a completed connect, a saved note, whether the Drive API is enabled, how the saved document looks (the note's markdown is uploaded as plain text).
 
+## 2026-12-15 Android 58.41 (102): 58.40 plus a working delete account dialog; Play internal track only, queued (tag `play/58.41-102`)
+- On the Play internal track since 2026-12-15 as a 0.99 release next to 58.36 (97) completed. Replaces 58.40 (101) there and in the release queue: 58.40 never reached production and is contained in full. Queued behind 58.38 (99, production 20%, not touched); then the engine's own checks and the normal 48 h ladder. Owner approvals of 2026-12-14 for the contents: see 58.39 and 58.40 below.
+- Source: `89fdb92c87da64961798604dda5e4e01a4cef05b`, branched from 58.40 (`9f34688`) and merged to main with a merge commit (PR #220). It does NOT contain the sign-in change (#212) and the recording change (#219), which are on main and wait for the version after.
+- Change on top of 58.40: on a normal phone the last step of the delete account dialog showed only "Go Back"; "Delete My Account" was cut off and could not be reached, in every live version. The text now scrolls and both buttons stay in view. Upload and transcription answers are no longer written to the phone's log. No new string, manifest, permission, dependency, price or product change.
+- `FREE_DAILY_ALLOWANCE` stays OFF on the server until this release is completed on production. Install lifecycle built with the same switch, endpoint and key as 58.38 (checked in the generated BuildConfig).
+- Tests: `:app:testDebugUnitTest` 248 tests, 0 failures, run 2026-12-15 on a clean worktree of `89fdb92` with `--rerun --no-build-cache`. Device check on a Galaxy S22 with a renamed debug build: both steps of the dialog, scrolling, and the real deletion of a throwaway account (gone from the database, sign-in refused). The rest of the build was checked as 58.40.
+- AAB sha256 `844eb106b5dcaa3bd10e2d6804aec5d5b1db0844e8cf6fdacfbca7fbe2c80caf` (equals the sha256 Play returned), upload-key signature (jarsigner verified; certificate SHA-256 ED:D1:37:83:69:02:CD:88:8B:BF:97:4D:E4:BC:68:11:58:73:BC:A7:DB:F6:66:A3:CF:4D:86:AB:C8:75:52:F7), manifest 58.41 (102).
+- Waivers in the queue entry: the sensitivity check only, as for 58.40. No crash, ANR or test check is waived.
+- Not verified: the Play-installed build; a device run of this exact AAB; real plans and prices on Go Pro; translated screens.
+- Rollback: Play cannot lower a completed rollout, so fix forward; before the ladder starts, remove the queue entry in release-approvals.
+
 ## 2026-12-14 Android 58.40 (101): 58.39 plus reliable PDF uploads, clear counters and screen fixes; Play internal track only, queued (tag `play/58.40-101`)
+- SUPERSEDED on 2026-12-15 by 58.41 (102), which contains it; never on production.
 - On the Play internal track since 2026-12-14 as a 0.99 release next to 58.36 (97) completed. Replaces 58.39 (100) there and in the release queue: 58.39 never reached production and its commits are all in this build. Queued behind 58.38 (99, production 20%, not touched); then the engine's own checks and the normal 48 h ladder. Owner approval 2026-12-14: yes to everything in 58.39 (entry below) and "yes, start the android fixes batch".
 - Source: origin/main `9f3468882736ca7c6d7f4c606e0fac95b0d50bed`. On top of 58.39: #205 (upload answers and the token refresh are read off the main thread, own ready texts for YouTube and document imports, the real version in the menu, one quiz counter and "Card 1 of N", the note's More sheet opens fully, dark status bar icons on Go Pro, Back closes Go Pro). Two new strings, machine translated, no native review. No manifest, permission, dependency, price or product change.
 - `FREE_DAILY_ALLOWANCE` stays OFF on the server until this release is completed on production. Install lifecycle built with the same switch, endpoint and key as 58.38 (checked in the generated BuildConfig).

@@ -83,13 +83,12 @@ class HttpAnswerTest {
         call(200, "x", failRead = true)
     }
 
-    /** The two places that did network work on the main thread. Neither can run on the JVM (Context, DataStore), so the source is checked. */
+    /** Did network work on the main thread. It cannot run on the JVM (Context), so the source is checked. Token refresh: see LoginSessionTest. */
     @Test
-    fun documentUploadAndTokenRefreshLeaveTheMainThread() {
+    fun documentUploadLeavesTheMainThread() {
         val upload = source("ui/screens/PDFUploadScreen.kt")
         assertFalse(upload.contains(".execute()"))
         assertFalse(upload.contains(".body?."))
-        assertTrue(source("utils/AuthManager.kt").contains("suspend fun refreshToken(): String? = withContext(Dispatchers.IO + NonCancellable)"))
     }
 
     private fun source(name: String) = File("src/main/java/com/kreativekoala/scribeai/$name").readText()

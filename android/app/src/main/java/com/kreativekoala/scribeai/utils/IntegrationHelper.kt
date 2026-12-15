@@ -1,5 +1,6 @@
 package com.kreativekoala.scribeai.utils
 
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import android.content.Context
 import android.widget.Toast
 import com.google.gson.JsonParser
@@ -18,7 +19,7 @@ import com.kreativekoala.scribeai.R
  * Helper for integration exports (Google Drive, Notion, Slack)
  */
 object IntegrationHelper {
-    private val client = OkHttpClient()
+    private val client = OkHttpClient.Builder().addInterceptor(FreshTokenInterceptor()).build()
 
     /** Whether the server can save to Google Drive now. Any failure means no, and is not reported: nothing is broken for the user. */
     suspend fun isGoogleDriveAvailable(token: String): Boolean = withContext(Dispatchers.IO) {

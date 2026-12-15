@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Kayıt</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Gönderilmemiş kayıtlar</string>
+    <string name="recording_unsent_info">Gönderilmemiş kayıtlar bu telefonda 30 gün kalır. Onları bu ekrandan gönderebilirsiniz.</string>
+    <string name="recording_leave_title">Göndermeden çıkılsın mı?</string>
+    <string name="recording_leave_stops">Kayıt duracak.</string>
+    <string name="recording_leave">Çık</string>
+    <string name="recording_cut_off">Uygulama kapandığında bu kayıt yarıda kesildi. Açılamıyor.</string>
 </resources>

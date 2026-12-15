@@ -26,6 +26,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.kreativekoala.scribeai.BuildConfig
 import com.kreativekoala.scribeai.data.models.Note
 import com.kreativekoala.scribeai.ui.theme.*
+import com.kreativekoala.scribeai.ui.components.WithFreshToken
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.utils.LearnSessionManager
 
@@ -34,7 +35,7 @@ import com.kreativekoala.scribeai.utils.LearnSessionManager
 fun LearnTab(
     note: Note,
     authToken: String?,
-    @Suppress("UNUSED_PARAMETER") authManager: AuthManager
+    authManager: AuthManager
 ) {
     // Read state from the process-lifetime manager, so switching tabs while
     // a lesson is being prepared doesn't lose the in-flight request — when
@@ -43,11 +44,8 @@ fun LearnTab(
 
     when (val state = sessionState) {
         is LearnSessionManager.State.Ready -> {
-            if (authToken == null) {
-                // Auth lost between the start call and now — fall back to landing
-                LearnLanding(note = note, authToken = authToken, state = state)
-            } else {
-                val learnUrl = "${BuildConfig.BASE_URL.trimEnd('/')}/learn/${state.sessionId}?token=$authToken"
+            WithFreshToken(authManager) { token ->
+                val learnUrl = "${BuildConfig.BASE_URL.trimEnd('/')}/learn/${state.sessionId}?token=$token"
                 AndroidView(
                     factory = { ctx ->
                         WebView(ctx).apply {

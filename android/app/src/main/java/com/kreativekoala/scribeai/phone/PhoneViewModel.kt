@@ -122,14 +122,19 @@ class PhoneViewModel(
         _uiState.value = _uiState.value.copy(selectedTab = tab)
     }
 
+    /** A token for something the person asked for; without one, says why. */
+    private suspend fun freshTokenOrError(): String? = authManager.getFreshToken().also { token ->
+        if (token == null) {
+            val reason = if (authManager.authToken.value == null) R.string.phone_error_sign_in else R.string.error_network
+            _uiState.value = _uiState.value.copy(error = AppStrings.get(reason))
+        }
+    }
+
     // MARK: - Loading
 
     fun loadData() {
         viewModelScope.launch {
-            val token = authManager.getFreshToken() ?: run {
-                _uiState.value = _uiState.value.copy(error = AppStrings.get(R.string.phone_error_sign_in))
-                return@launch
-            }
+            val token = freshTokenOrError() ?: return@launch
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
 
             repo.getVerifiedPhones(token).fold(
@@ -225,7 +230,7 @@ class PhoneViewModel(
             return
         }
         viewModelScope.launch {
-            val token = authManager.getFreshToken() ?: return@launch
+            val token = freshTokenOrError() ?: return@launch
             _uiState.value = _uiState.value.copy(verificationState = VerificationState.SENDING_CODE)
 
             repo.sendVerificationCode(token, phoneNumber).fold(
@@ -249,7 +254,7 @@ class PhoneViewModel(
             return
         }
         viewModelScope.launch {
-            val token = authManager.getFreshToken() ?: return@launch
+            val token = freshTokenOrError() ?: return@launch
             _uiState.value = _uiState.value.copy(verificationState = VerificationState.VERIFYING)
 
             repo.checkVerificationCode(token, _uiState.value.verificationPhoneNumber, code).fold(
@@ -291,7 +296,7 @@ class PhoneViewModel(
 
     fun deleteVerifiedPhone(phone: VerifiedPhone) {
         viewModelScope.launch {
-            val token = authManager.getFreshToken() ?: return@launch
+            val token = freshTokenOrError() ?: return@launch
             repo.deleteVerifiedPhone(token, phone.id).onSuccess {
                 val phones = _uiState.value.verifiedPhones.filter { it.id != phone.id }
                 val selected = if (_uiState.value.selectedPhone?.id == phone.id) {
@@ -369,10 +374,7 @@ class PhoneViewModel(
         }
 
         viewModelScope.launch {
-            val token = authManager.getFreshToken() ?: run {
-                _uiState.value = _uiState.value.copy(error = AppStrings.get(R.string.phone_error_sign_in))
-                return@launch
-            }
+            val token = freshTokenOrError() ?: return@launch
             _uiState.value = _uiState.value.copy(
                 activeCallState = ActiveCallState.INITIATING,
                 showRecordingConsentDialog = false

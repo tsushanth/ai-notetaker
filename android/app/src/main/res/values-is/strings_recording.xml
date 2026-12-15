@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Upptaka</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Ósendar upptökur</string>
+    <string name="recording_unsent_info">Ósendar upptökur geymast í þessum síma í 30 daga. Þú getur sent þær af þessum skjá.</string>
+    <string name="recording_leave_title">Fara án þess að senda?</string>
+    <string name="recording_leave_stops">Upptakan stöðvast.</string>
+    <string name="recording_leave">Fara</string>
+    <string name="recording_cut_off">Þessi upptaka rofnaði þegar forritið lokaðist. Ekki er hægt að opna hana.</string>
 </resources>

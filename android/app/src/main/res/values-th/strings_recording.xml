@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">การบันทึกเสียง</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">การบันทึกที่ยังไม่ได้ส่ง</string>
+    <string name="recording_unsent_info">การบันทึกที่ยังไม่ได้ส่งจะอยู่ในโทรศัพท์เครื่องนี้ 30 วัน คุณส่งได้จากหน้าจอนี้</string>
+    <string name="recording_leave_title">ออกโดยไม่ส่งใช่ไหม</string>
+    <string name="recording_leave_stops">การบันทึกจะหยุดลง</string>
+    <string name="recording_leave">ออก</string>
+    <string name="recording_cut_off">การบันทึกนี้ขาดตอนเมื่อแอปปิดลง จึงเปิดไม่ได้</string>
 </resources>

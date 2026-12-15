@@ -56,7 +56,7 @@ function decodeEntities(text) {
 
 function clean(text) {
   return decodeEntities(text)
-    .replace(/https?:\/\/\S+|www\.\S+|\S+@\S+\.\S+/g, ' ')
+    .replace(/https?:\/\/\S+|www\.\S+|[^\s@]{1,64}@[^\s@]{1,253}\.\S+/g, ' ')
     .replace(/\[[^\]\n]{0,40}\]|\([^)\n]{0,20}\)/g, ' ')   // [Music], [Applause], (laughs)
     // Symbols and punctuation are noise to the statistics (a title with "||" in it was read as Hindi); keep letters, marks, ' and -.
     .replace(/[^\p{L}\p{M}\s'’\-]+/gu, ' ')

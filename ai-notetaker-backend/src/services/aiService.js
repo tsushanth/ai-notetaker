@@ -745,7 +745,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
           contentData.audio_url = audioUrl;
           contentData.gender = gender;
 
-          logger.info('Podcast audio generated', { userId, noteId, audioUrl, gender });
+          logger.info('Podcast audio generated', { userId, noteId, gender });
         } catch (audioError) {
           logger.error('Failed to generate podcast audio', {
             error: audioError.message,
@@ -908,7 +908,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
           contentData.gender = gender;
           contentData.status = 'ready';
 
-          logger.info('Podcast audio generated', { userId, noteId, audioUrl, gender });
+          logger.info('Podcast audio generated', { userId, noteId, gender });
         } catch (audioError) {
           logger.error('Failed to generate podcast audio', {
             error: audioError.message,
@@ -1155,17 +1155,12 @@ RESPOND WITH ONLY THE SVG. NO OTHER TEXT.`;
       });
     if (uploadError) throw new Error(`SVG upload failed: ${uploadError.message}`);
 
-    const { data: urlData } = supabaseAdmin
-      .storage
-      .from('notetaker-files')
-      .getPublicUrl(fileName);
-
     // Patch the placeholder ai_content row in-place
     await supabaseAdmin
       .from('ai_content')
       .update({
         content: {
-          image_url: urlData.publicUrl,
+          image_url: require('./fileLinks').storedLink('notetaker-files', fileName),
           extracted_data: extractedData,
           style,
           model: 'claude-svg'

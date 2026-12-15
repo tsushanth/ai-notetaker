@@ -26,10 +26,10 @@ function isCleanPath(p) {
   return p.split('/').every((seg) => seg !== '' && seg !== '.' && seg !== '..');
 }
 
-/** Pull `<bucket>` and `<path>` out of a Supabase public object URL, or null. */
+/** Pull `<bucket>` and `<path>` out of a Supabase public object URL or a stored reference (services/fileLinks.js), or null. */
 function parsePublicUrl(url) {
   if (typeof url !== 'string') return null;
-  const m = /\/storage\/v1\/object\/public\/([^/]+)\/([^?#]+)/.exec(url);
+  const m = /(?:\/storage\/v1\/object\/public\/|^storage:\/\/)([^/]+)\/([^?#]+)/.exec(url);
   if (!m) return null;
   let path;
   try { path = decodeURIComponent(m[2]); } catch { return null; }

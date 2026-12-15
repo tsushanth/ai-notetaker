@@ -4,6 +4,7 @@ const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
 const storageService = require('./storageService');
 const { supabaseAdmin } = require('../config/supabase');
+const { storedLink } = require('./fileLinks');
 
 class PDFService {
   /**
@@ -27,8 +28,8 @@ class PDFService {
         throw new AppError('Could not extract text from document', 400);
       }
 
-      // Upload PDF to the public `documents` bucket via the service role so the
-      // resulting public URL is actually readable. The old path went through
+      // Upload PDF to the `documents` bucket via the service role (the link is made by
+      // services/fileLinks.js). The old path went through
       // storageService → `notetaker-files` bucket, where RLS or bucket privacy
       // blocked subsequent reads and the iOS app showed
       // "you don't have permission to view it". This mirrors what scanService
@@ -48,10 +49,7 @@ class PDFService {
         logger.error('PDF storage upload failed', { error: uploadError.message, userId, storagePath });
         throw new AppError('Failed to upload PDF', 500);
       }
-      const { data: urlData } = supabaseAdmin.storage
-        .from('documents')
-        .getPublicUrl(storagePath);
-      const uploadResult = { path: storagePath, url: urlData.publicUrl };
+      const uploadResult = { path: storagePath, url: storedLink('documents', storagePath) };
 
       // Get page count if PDF
       let pageCount = null;
@@ -133,13 +131,7 @@ class PDFService {
         }
       }
 
-      // Build source URL if storage path provided
-      let sourceUrl = null;
-      if (storagePath) {
-        // Construct Supabase storage URL
-        const supabaseUrl = process.env.SUPABASE_URL;
-        sourceUrl = `${supabaseUrl}/storage/v1/object/public/documents/${storagePath}`;
-      }
+      const sourceUrl = storagePath ? storedLink('documents', storagePath) : null;
 
       // Create note with extracted content
       const note = await noteService.createNote(userId, {

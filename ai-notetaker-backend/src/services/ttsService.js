@@ -6,6 +6,7 @@
 const crypto = require('crypto');
 const { spawn } = require('child_process');
 const { supabaseAdmin } = require('../config/supabase');
+const { storedLink } = require('./fileLinks');
 const { logger } = require('../utils/logger');
 const { reportFailure } = require('../utils/failureReporter');
 const { TtsError } = require('../utils/ttsError');
@@ -358,12 +359,8 @@ class TTSService {
       throw error;
     }
 
-    const { data: urlData } = supabaseAdmin.storage
-      .from('audio')
-      .getPublicUrl(storagePath);
-
-    logger.info('Audio uploaded successfully', { url: urlData.publicUrl });
-    return urlData.publicUrl;
+    logger.info('Audio uploaded successfully', { storagePath });
+    return storedLink('audio', storagePath);
   }
 
   /**
@@ -496,11 +493,7 @@ class TTSService {
       throw new TtsError('UPLOAD_FAILED', uploadError.message);
     }
 
-    const { data: urlData } = supabaseAdmin.storage
-      .from('audio')
-      .getPublicUrl(fileName);
-
-    const audioUrl = urlData.publicUrl;
+    const audioUrl = storedLink('audio', fileName);
 
     const { error: dbError } = await supabaseAdmin
       .from('ai_content')
@@ -531,7 +524,7 @@ class TTSService {
       });
       void reportFailure('tts_failed', new Error('Read Aloud failed: SAVE_FAILED'), { code: 'SAVE_FAILED', db_code: String(dbError.code || 'unknown') });
     } else {
-      logger.info('TTS saved to ai_content', { noteId: id, audioUrl });
+      logger.info('TTS saved to ai_content', { noteId: id, fileName });
     }
 
     return {
@@ -591,7 +584,7 @@ class TTSService {
       return null;
     }
 
-    logger.info('Found saved TTS', { noteId, audioUrl: data.content.audio_url });
+    logger.info('Found saved TTS', { noteId });
 
     return {
       audio_url: data.content.audio_url,

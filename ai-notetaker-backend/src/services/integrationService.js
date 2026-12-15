@@ -4,6 +4,7 @@ const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
 const axios = require('axios');
 const { checkPublicUrl, postJson } = require('../utils/safeOutbound');
+const { notConnectedError, reconnectError } = require('../utils/googleDriveConnect');
 
 class IntegrationService {
   // ============================================
@@ -50,13 +51,13 @@ class IntegrationService {
       .single();
 
     if (error || !data) {
-      throw new AppError('Google Drive not connected. Please connect in settings.', 400);
+      throw notConnectedError();
     }
 
     // Check if token is expired
     if (data.expires_at && new Date(data.expires_at) < new Date()) {
       if (!data.refresh_token) {
-        throw new AppError('Google Drive session expired. Please reconnect.', 401);
+        throw reconnectError();
       }
       // Refresh the token
       return this._refreshGoogleToken(userId, data.refresh_token);
@@ -80,7 +81,9 @@ class IntegrationService {
       return credentials.access_token;
     } catch (error) {
       logger.error('Failed to refresh Google token', { error: error.message, userId });
-      throw new AppError('Failed to refresh Google Drive connection', 401);
+      // invalid_grant: the person removed our access, or the grant expired. Anything else is ours or Google's fault.
+      if (/invalid_grant/.test(`${error.message} ${error.response?.data?.error}`)) throw reconnectError();
+      throw new AppError('Google Drive could not be reached. Please try again.', 502);
     }
   }
 
@@ -124,7 +127,12 @@ class IntegrationService {
           'Content-Type': `multipart/related; boundary=${boundary}`
         }
       }
-    );
+    ).catch((error) => {
+      const status = error.response?.status;
+      logger.error('Google Drive upload failed', { userId, noteId, status, error: error.response?.data?.error?.message || error.message });
+      if (status === 401) throw reconnectError();
+      throw new AppError('Google Drive did not accept the note. Please try again.', 502);
+    });
 
     logger.info('Note exported to Google Drive', { userId, noteId, fileId: response.data.id });
 

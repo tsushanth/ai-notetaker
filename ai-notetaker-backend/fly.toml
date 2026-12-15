@@ -12,6 +12,10 @@ primary_region = "iad"
   # YouTube videos without captions: let Supadata write the transcript (limits in src/services/transcriptGeneration.js:
   # 20 minute videos, 3 per user per day, 3,000 credits a month). Kill switch: set to "false" and deploy.
   YOUTUBE_GENERATE_ENABLED = "true"
+  # Connecting a Google Drive (web Settings). Set to "true" only after the Google Cloud steps listed in
+  # src/utils/googleDriveConnect.js are done:
+  # until then Google refuses every attempt, and the apps are told that saving to Drive is not available yet.
+  GOOGLE_DRIVE_CONNECT_ENABLED = "false"
 
 [http_service]
   internal_port = 8080

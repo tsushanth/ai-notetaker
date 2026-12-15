@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">筆記已就緒！</string>
     <string name="note_ready_description">我們已轉錄你的錄音並建立了學習資料。</string>
+    <string name="note_ready_video">我們已將影片轉換為筆記。</string>
+    <string name="note_ready_document">我們已將你的文件轉換為筆記。</string>
     <string name="view_note">檢視筆記</string>
     <string name="go_to_home">回到首頁</string>
 

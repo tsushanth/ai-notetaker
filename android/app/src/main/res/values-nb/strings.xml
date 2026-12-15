@@ -172,6 +172,8 @@
     <string name="processing_info">Det tar vanligvis noen minutter å lage notater. Du kan forlate denne skjermen og komme tilbake senere.</string>
     <string name="note_ready">Notatet ditt er klart!</string>
     <string name="note_ready_description">Vi har transkribert opptaket ditt og laget studiemateriell.</string>
+    <string name="note_ready_video">Vi har gjort videoen om til et notat.</string>
+    <string name="note_ready_document">Vi har gjort dokumentet ditt om til et notat.</string>
     <string name="view_note">Vis notat</string>
     <string name="go_to_home">Gå til startsiden</string>
     <string name="something_went_wrong">Noe gikk galt</string>

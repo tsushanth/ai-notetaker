@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">La tua nota e pronta!</string>
     <string name="note_ready_description">Abbiamo trascritto la registrazione e creato materiale di studio.</string>
+    <string name="note_ready_video">Abbiamo trasformato il video in una nota.</string>
+    <string name="note_ready_document">Abbiamo trasformato il tuo documento in una nota.</string>
     <string name="view_note">Visualizza Nota</string>
     <string name="go_to_home">Vai alla Home</string>
 

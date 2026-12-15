@@ -172,6 +172,8 @@
     <string name="processing_info">Նշումների ստեղծումը սովորաբար տևում է մի քանի րոպե։ Կարող եք լքել այս էկրանը և վերադառնալ ավելի ուշ։</string>
     <string name="note_ready">Ձեր նշումը պատրաստ է։</string>
     <string name="note_ready_description">Մենք տեքստավորեցինք ձեր ձայնագրությունը և ստեղծեցինք ուսումնական նյութեր։</string>
+    <string name="note_ready_video">Մենք տեսանյութը վերածեցինք նշման։</string>
+    <string name="note_ready_document">Մենք ձեր փաստաթուղթը վերածեցինք նշման։</string>
     <string name="view_note">Դիտել նշումը</string>
     <string name="go_to_home">Անցնել գլխավոր էջ</string>
     <string name="something_went_wrong">Ինչ-որ բան այնպես չգնաց</string>

@@ -172,6 +172,8 @@
     <string name="processing_info">Qeydlərin yaradılması adətən bir neçə dəqiqə çəkir. Bu ekrandan çıxıb sonra qayıda bilərsiniz.</string>
     <string name="note_ready">Qeydiniz hazırdır!</string>
     <string name="note_ready_description">Yazınızı mətnə çevirib öyrənmə materialları yaratdıq.</string>
+    <string name="note_ready_video">Videonu qeydə çevirdik.</string>
+    <string name="note_ready_document">Sənədinizi qeydə çevirdik.</string>
     <string name="view_note">Qeydə bax</string>
     <string name="go_to_home">Ana səhifəyə keç</string>
     <string name="something_went_wrong">Nəsə səhv getdi</string>

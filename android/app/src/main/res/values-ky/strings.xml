@@ -172,6 +172,8 @@
     <string name="processing_info">Эскертмелер адатта бир нече мүнөттө түзүлөт. Бул экрандан чыгып, кийинчерээк кайтып келсеңиз болот.</string>
     <string name="note_ready">Эскертмеңиз даяр!</string>
     <string name="note_ready_description">Биз жазууңузду тексттерге айландырып, окуу материалдарын түздүк.</string>
+    <string name="note_ready_video">Видеону эскертмеге айландырдык.</string>
+    <string name="note_ready_document">Документиңизди эскертмеге айландырдык.</string>
     <string name="view_note">Эскертмени көрүү</string>
     <string name="go_to_home">Башкы бетке өтүү</string>
     <string name="something_went_wrong">Бир нерсе туура эмес болду</string>

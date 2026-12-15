@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Twoja notatka jest gotowa!</string>
     <string name="note_ready_description">Dokonaliśmy transkrypcji nagrania i utworzyliśmy materiały do nauki.</string>
+    <string name="note_ready_video">Przekształciliśmy film w notatkę.</string>
+    <string name="note_ready_document">Przekształciliśmy Twój dokument w notatkę.</string>
     <string name="view_note">Zobacz notatkę</string>
     <string name="go_to_home">Przejdź do strony głównej</string>
 

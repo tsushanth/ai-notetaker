@@ -172,6 +172,8 @@
     <string name="processing_info">Les notes solen trigar uns minuts a generar-se. Pots sortir d\'aquesta pantalla i tornar més tard.</string>
     <string name="note_ready">La nota és a punt!</string>
     <string name="note_ready_description">Hem transcrit la gravació i hem creat materials d\'estudi.</string>
+    <string name="note_ready_video">Hem convertit el vídeo en una nota.</string>
+    <string name="note_ready_document">Hem convertit el teu document en una nota.</string>
     <string name="view_note">Mostra la nota</string>
     <string name="go_to_home">Ves a l\'inici</string>
     <string name="something_went_wrong">Alguna cosa ha anat malament</string>

@@ -172,6 +172,8 @@
     <string name="processing_info">Det tager normalt et par minutter at generere noter. Du kan forlade denne skærm og komme tilbage senere.</string>
     <string name="note_ready">Din note er klar!</string>
     <string name="note_ready_description">Vi har transskriberet din optagelse og lavet studiemateriale.</string>
+    <string name="note_ready_video">Vi har lavet videoen om til en note.</string>
+    <string name="note_ready_document">Vi har lavet dit dokument om til en note.</string>
     <string name="view_note">Se note</string>
     <string name="go_to_home">Gå til startsiden</string>
     <string name="something_went_wrong">Noget gik galt</string>

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -47,11 +48,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import com.kreativekoala.paywallkit.models.PaywallProduct
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.ui.theme.Purple80
@@ -99,6 +102,9 @@ fun PaywallScreen(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
+    if (activity != null) DarkStatusBarIcons(activity)
+    // The caller draws this over its own screen: without this, Back would leave that screen, or the app from Home.
+    BackHandler(onBack = onDismiss)
     val products by subscriptionManager.products.collectAsState()
     val subscriptionState by subscriptionManager.subscriptionState.collectAsState()
 
@@ -172,6 +178,18 @@ fun PaywallScreen(
             )
         }
     )
+}
+
+/** This screen is pale in every theme, so its status bar icons are dark; on leaving, they are put back as they were (Theme.kt). */
+@Composable
+private fun DarkStatusBarIcons(activity: Activity) {
+    val view = LocalView.current
+    DisposableEffect(activity, view) {
+        val bars = WindowCompat.getInsetsController(activity.window, view)
+        val before = bars.isAppearanceLightStatusBars
+        bars.isAppearanceLightStatusBars = true
+        onDispose { bars.isAppearanceLightStatusBars = before }
+    }
 }
 
 /**

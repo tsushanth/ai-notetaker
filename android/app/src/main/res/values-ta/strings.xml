@@ -172,6 +172,8 @@
     <string name="processing_info">குறிப்புகளை உருவாக்க பொதுவாக சில நிமிடங்கள் ஆகும். நீங்கள் இந்தத் திரையை விட்டு வெளியேறி பிறகு வரலாம்.</string>
     <string name="note_ready">உங்கள் குறிப்பு தயார்!</string>
     <string name="note_ready_description">உங்கள் பதிவை எழுத்தாக மாற்றி படிப்புப் பொருட்களை உருவாக்கியுள்ளோம்.</string>
+    <string name="note_ready_video">வீடியோவைக் குறிப்பாக மாற்றியுள்ளோம்.</string>
+    <string name="note_ready_document">உங்கள் ஆவணத்தைக் குறிப்பாக மாற்றியுள்ளோம்.</string>
     <string name="view_note">குறிப்பைப் பார்</string>
     <string name="go_to_home">முகப்புக்குச் செல்</string>
     <string name="something_went_wrong">ஏதோ தவறு நடந்துவிட்டது</string>

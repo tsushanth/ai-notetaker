@@ -172,6 +172,8 @@
     <string name="processing_info">កំណត់ចំណាំជាធម្មតាត្រូវការពេលពីរបីនាទីដើម្បីបង្កើត។ អ្នកអាចចាកចេញពីអេក្រង់នេះ ហើយត្រឡប់មកវិញពេលក្រោយ។</string>
     <string name="note_ready">កំណត់ចំណាំរបស់អ្នករួចរាល់ហើយ!</string>
     <string name="note_ready_description">យើងបានបំប្លែងការថតរបស់អ្នកជាអត្ថបទ និងបង្កើតសម្ភារៈសិក្សា។</string>
+    <string name="note_ready_video">យើងបានបំប្លែងវីដេអូទៅជាកំណត់ចំណាំ។</string>
+    <string name="note_ready_document">យើងបានបំប្លែងឯកសាររបស់អ្នកទៅជាកំណត់ចំណាំ។</string>
     <string name="view_note">មើលកំណត់ចំណាំ</string>
     <string name="go_to_home">ទៅទំព័រដើម</string>
     <string name="something_went_wrong">មានអ្វីមួយមិនប្រក្រតី</string>

@@ -172,6 +172,8 @@
     <string name="processing_info">ማስታወሻዎች ለመዘጋጀት ብዙውን ጊዜ ጥቂት ደቂቃዎች ይወስዳሉ። ከዚህ ማያ ገጽ ወጥተው በኋላ መመለስ ይችላሉ።</string>
     <string name="note_ready">ማስታወሻዎ ዝግጁ ነው!</string>
     <string name="note_ready_description">ቀረጻዎን ወደ ጽሑፍ ቀይረን የጥናት ቁሳቁሶችን ፈጥረናል።</string>
+    <string name="note_ready_video">ቪዲዮውን ወደ ማስታወሻ ቀይረነዋል።</string>
+    <string name="note_ready_document">ሰነድዎን ወደ ማስታወሻ ቀይረነዋል።</string>
     <string name="view_note">ማስታወሻ እይ</string>
     <string name="go_to_home">ወደ መነሻ ሂድ</string>
     <string name="something_went_wrong">የሆነ ችግር ተፈጥሯል</string>

@@ -172,6 +172,8 @@
     <string name="processing_info">ساخت یادداشت معمولاً چند دقیقه طول می‌کشد. می‌توانید از این صفحه خارج شوید و بعداً برگردید.</string>
     <string name="note_ready">یادداشت شما آماده است!</string>
     <string name="note_ready_description">ضبط شما را به متن تبدیل کردیم و مطالب مطالعه ساختیم.</string>
+    <string name="note_ready_video">ویدیو را به یادداشت تبدیل کردیم.</string>
+    <string name="note_ready_document">سند شما را به یادداشت تبدیل کردیم.</string>
     <string name="view_note">مشاهده یادداشت</string>
     <string name="go_to_home">رفتن به صفحه اصلی</string>
     <string name="something_went_wrong">مشکلی پیش آمد</string>

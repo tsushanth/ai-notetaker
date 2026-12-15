@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Notunuz hazır!</string>
     <string name="note_ready_description">Kaydınızı yazıya döktük ve çalışma materyalleri oluşturduk.</string>
+    <string name="note_ready_video">Videoyu nota dönüştürdük.</string>
+    <string name="note_ready_document">Belgenizi nota dönüştürdük.</string>
     <string name="view_note">Notu Görüntüle</string>
     <string name="go_to_home">Ana Sayfaya Git</string>
 

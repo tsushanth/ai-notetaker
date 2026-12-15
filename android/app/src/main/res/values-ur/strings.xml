@@ -172,6 +172,8 @@
     <string name="processing_info">نوٹس بننے میں عموماً کچھ منٹ لگتے ہیں۔ آپ اس اسکرین سے جا کر بعد میں واپس آ سکتے ہیں۔</string>
     <string name="note_ready">آپ کا نوٹ تیار ہے!</string>
     <string name="note_ready_description">ہم نے آپ کی ریکارڈنگ کی ٹرانسکرپشن کر لی ہے اور مطالعے کا مواد بنا دیا ہے۔</string>
+    <string name="note_ready_video">ہم نے ویڈیو کو نوٹ میں تبدیل کر دیا ہے۔</string>
+    <string name="note_ready_document">ہم نے آپ کی دستاویز کو نوٹ میں تبدیل کر دیا ہے۔</string>
     <string name="view_note">نوٹ دیکھیں</string>
     <string name="go_to_home">ہوم پر جائیں</string>
     <string name="something_went_wrong">کچھ غلط ہو گیا</string>

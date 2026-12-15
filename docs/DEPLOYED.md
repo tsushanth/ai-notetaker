@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v97 | `registry.fly.io/ai-notetaker-backend:deployment-01M9Y08Y2FTTSHBY8WDAVCCJEV` | `origin/main` at `84d14e8` (PR #178) | 2026-12-15 23:35 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v96 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XXJ1DMSKPP3VVG5Z2KNHJ4` | `origin/main` at `b5c342a` (PR #226) | 2026-12-15 22:35 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v95 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XWF584J174JY9FYVD0HR42` | `origin/main` at `e4b4d60` (PR #231) | 2026-12-15 22:17 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v94 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XRRYFYV91035QEJRWR0T88` | `origin/main` after PR #229 | 2026-12-15 21:13 UTC |
@@ -38,6 +39,12 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v97: usage_logs prices the model that answered; stricter creator link built but OFF (PR #178, main `84d14e8`)
+- `usage_logs` now records the model that actually answered (Haiku 5.5, the fallback, or a result-cache hit at zero cost) instead of pricing every row as the default model.
+- The creator link can require proof that the person controls the address (Google, Apple, an emailed code or link, or a password set from the reset mail). It is OFF: owner 2026-12-15, "just disable the stricter check for now", until sign-in emails go through Resend. Off, an unproven sign-in links as before (logged as proof `not_required`). Still in force either way: a linked creator is never moved to another account, and anonymous sessions never link. To turn it on: `CREATOR_LINK_REQUIRE_PROOF = "on"` in fly.toml and deploy.
+- Rollback image: v96 `registry.fly.io/ai-notetaker-backend:deployment-01M9XXJ1DMSKPP3VVG5Z2KNHJ4`.
+- Tests: 1152 passed, 1 skipped, 0 failed. Verified live: `/health/ready` 200, `/api/subscriptions/access` without a token 401. NOT verified live: a creator signing in and being linked.
 
 ## 2026-12-15 Backend v96: notes that are not in English are written by Sonnet 5.5 (PR #226, main `b5c342a`)
 - Haiku 5.5 made a serious error in 12 of 30 user notes, none of them in clear English. Anything not clearly English now goes to Sonnet 5.5; English stays on Haiku 5.5. Owner approval 2026-12-15, expected $18 to $24 more a month. To undo: `SONNET_FORMAT_LANGUAGES=none` in fly.toml and deploy.

@@ -1,8 +1,8 @@
 /**
  * Connecting a Google Drive: the on/off switch, the texts people see, and the signed `state` of the Google round trip.
  *
- * GOOGLE_DRIVE_CONNECT_ENABLED (fly.toml) stays "false" until this is done in the Google Cloud project that owns
- * GOOGLE_CLIENT_ID; before that Google refuses every connect attempt with redirect_uri_mismatch:
+ * GOOGLE_DRIVE_CONNECT_ENABLED (fly.toml) may be "true" only while this holds in the Google Cloud project that owns
+ * GOOGLE_CLIENT_ID; otherwise Google refuses every connect attempt with redirect_uri_mismatch:
  *   1. The OAuth client lists the redirect address https://ai-notetaker-backend.fly.dev/api/integrations/google-drive/callback
  *   2. GOOGLE_REDIRECT_URI holds exactly that address, and GOOGLE_CLIENT_SECRET belongs to the same client.
  *   3. The Google Drive API is enabled.

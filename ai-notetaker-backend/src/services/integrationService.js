@@ -564,12 +564,12 @@ class IntegrationService {
   }
 
   /**
-   * Disconnect an integration
+   * Disconnect an integration. The keys to the person's account are erased, not just marked unused; connecting again gets new ones.
    */
   async disconnectIntegration(userId, provider) {
     const { error } = await supabaseAdmin
       .from('user_integrations')
-      .update({ is_active: false })
+      .update({ is_active: false, access_token: null, refresh_token: null, expires_at: null, metadata: null, updated_at: new Date().toISOString() })
       .eq('user_id', userId)
       .eq('provider', provider);
 

@@ -1262,6 +1262,17 @@ private fun SummarySection(
                                 NoSummaryContent(onGenerateSummary)
                             }
                         }
+                        is AIContentState.Error -> {
+                            // Say why it did not work (a daily limit, for one) instead of only bringing the button back.
+                            Text(
+                                summaryState.message,
+                                fontSize = 13.sp,
+                                color = TextSecondary,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+                            )
+                            NoSummaryContent(onGenerateSummary)
+                        }
                         else -> {
                             NoSummaryContent(onGenerateSummary)
                         }
@@ -1271,6 +1282,11 @@ private fun SummarySection(
         }
     }
 }
+
+/** A daily limit is not an error: its message is shown as written. Anything else keeps the "Sorry, ..." wrapper. */
+internal fun chatFailureText(e: Throwable, wrap: (String) -> String = { AppStrings.get(R.string.note_chat_error, it) }): String =
+    if (e is com.kreativekoala.scribeai.utils.FreeTierErrors.DailyLimitException && !e.message.isNullOrBlank()) e.message!!
+    else wrap(e.message ?: "")
 
 @Composable
 private fun NoSummaryContent(onGenerateSummary: () -> Unit) {
@@ -2152,7 +2168,7 @@ private fun sendChatMessage(
         } catch (e: Exception) {
             val errorMessage = ChatMessage(
                 id = System.currentTimeMillis().toString(),
-                text = AppStrings.get(R.string.note_chat_error, e.message ?: ""),
+                text = chatFailureText(e),
                 isUser = false
             )
             onMessagesUpdate(messages + userMessage + errorMessage)
@@ -2370,7 +2386,7 @@ private fun sendChatMessage(
         } catch (e: Exception) {
             val errorMessage = ChatMessage(
                 id = System.currentTimeMillis().toString(),
-                text = AppStrings.get(R.string.note_chat_error, e.message ?: ""),
+                text = chatFailureText(e),
                 isUser = false
             )
             onMessagesUpdate(messages + userMessage + errorMessage)

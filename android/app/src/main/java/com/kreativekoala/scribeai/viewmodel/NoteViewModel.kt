@@ -388,6 +388,8 @@ class NoteViewModel(
                 Log.d(TAG, "Response code: ${response.code}")
 
                 if (!response.isSuccessful) {
+                    // Free daily allowance reached: also offer Go Pro. The text below is shown as before.
+                    if (response.code == 429) FreeTierErrors.offerUpgradeIfRequired(responseBody)
                     val errorMessage = try {
                         val errorJson = JSONObject(responseBody ?: "{}")
                         errorJson.optString("error", AppStrings.get(R.string.error_scan_upload))

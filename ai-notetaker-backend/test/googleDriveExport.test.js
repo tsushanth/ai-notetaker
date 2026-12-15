@@ -130,3 +130,13 @@ test('a fault that reconnecting cannot fix is a 502, not "reconnect"', async () 
   assert.equal(r.status, 502);
   assert.doesNotMatch(r.body.error, /project/);
 });
+
+test('disconnecting erases the keys to the person\'s Drive, and saving then asks to connect', async () => {
+  connect({ metadata: { x: 1 } });
+  const r = await h.call(server, 'DELETE', '/api/integrations/google_drive', { user: 'u1' });
+  assert.equal(r.status, 200);
+  const row = h.db.user_integrations[0];
+  assert.equal(row.is_active, false);
+  for (const key of ['access_token', 'refresh_token', 'expires_at', 'metadata']) assert.equal(row[key], null, key);
+  assert.equal((await exportNote()).body.code, 'GOOGLE_DRIVE_NOT_CONNECTED');
+});

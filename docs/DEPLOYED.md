@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v81 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VP3HH61H637X9285CKBC32` | `origin/main` at `09f115a` (PRs #192, #193) | 2026-12-15 01:47 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v80 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VKGVW8DBJ8HG7SAXC7QK6S` | `origin/main` at `eb9eec2` (PR #189) | 2026-12-15 01:02 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v79 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VJDNYGGY65SMW2F4AM638R` | `origin/main` at `97adc4b` (PRs #185, #186) | 2026-12-15 00:43 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v78 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VGTRJNAPGVBPJN67X2XF7E` | `origin/main` at `5011b6e` (PR #182) | 2026-12-15 00:15 UTC |
@@ -20,6 +21,14 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v81: monitoring gaps closed; free allowance defaults to 5 sources and failed attempts do not count (PRs #192, #193, main `09f115a`)
+- First real Haiku 5.5 traffic was seen before this release: from 01:09 UTC every live AI call ran on `claude-haiku-5-5` and succeeded (10 calls by 01:26, 0 failures, 0 fallbacks), including a sign-up, YouTube note, summary, quiz, flashcards, chat and mind map done by hand on a Galaxy S22 with the 58.38 build.
+- Monitoring (PR #193): Haiku fallbacks are counted per feature and reason in `cost_counters` (keys `sig:...`), mailed on the first one and again at 3 in an hour. A formatted note that is empty, a refusal or under 5% of its source is replaced by the basic format and reported; formatting that fails on both models is reported. The feature check gains rules for failing now, gone quiet while others have traffic, usage drop, and outcome recording stopped. A web checkout watch compares Stripe's completed checkouts with subscription rows every 10 minutes. `GET /api/admin/daily-summary` gives the last 24 hours against the 24 before. Admin signup counts read the sign-in service's user list.
+- Free allowance (PR #192), still OFF (`FREE_DAILY_ALLOWANCE` not set): default 5 new sources; an attempt that ends without a note gives its slot back (the attempt row is marked `metadata.outcome = "released"`); the older abuse cap still counts every attempt.
+- Rollback image: `registry.fly.io/ai-notetaker-backend:deployment-01M9VKGVW8DBJ8HG7SAXC7QK6S` (v80). Web unchanged (v37).
+- Tests on main `09f115a`: 968 tests; one run had a single failure in `test/readAloudRoute.test.js` (a 20 ms timing test) while the machine was under heavy load, and the file then passed 5 times in a row; neither PR touches that code.
+- Verified live: `/health` 200, prices endpoint returns two plans, no errors in the startup log. NOT verified: any of the new alerts firing, the checkout watch against Stripe, the daily summary endpoint (needs the admin secret).
 
 ## 2026-12-15 Backend v80: formatter prompt keeps the note's content (PR #189, main `eb9eec2`)
 - The formatter was summarising: it kept under half of a note's distinctive words and added about 3.5 wrong or invented details per note. The new prompt puts content rules first (keep every fact, step and number; add nothing) and tells long notes how much to write so the reply is not cut off.

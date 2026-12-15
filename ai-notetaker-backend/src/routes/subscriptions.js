@@ -1079,6 +1079,7 @@ router.post('/webhook/stripe', express.raw({ type: 'application/json' }), asyncH
   });
   if (!verified.ok) {
     logger.error('Stripe webhook rejected', { code: verified.code, error: verified.message });
+    require('../services/signals').count('webhook_stripe_rejected', [verified.code]);
     if (verified.code !== 'MISSING_SIGNATURE') {
       reportFailure('webhook_stripe', new Error(`Stripe webhook rejected: ${verified.code}`), { code: verified.code });
     }
@@ -1145,6 +1146,10 @@ async function handleStripeSubscriptionUpdate(subscription, eventType) {
 
     if (!existingSub) {
       logger.warn('Stripe subscription update: No user found', { customerId, subscriptionId: subscription.id });
+      // A paid or trialing subscription nobody here owns: the customer has no access. Ended ones are not worth a report.
+      if (['active', 'trialing', 'past_due'].includes(subscription.status)) {
+        reportCounted('web_checkout', 'Stripe subscription event has no user to attach to', { event_type: String(eventType), stripe_status: String(subscription.status) });
+      }
       return;
     }
   }
@@ -1178,6 +1183,8 @@ async function handleStripeSubscriptionUpdate(subscription, eventType) {
 
   if (error) {
     logger.error('Failed to update subscription from Stripe webhook', { error: error.message });
+    // The event was acknowledged, so Stripe will not send it again: without this report a paid customer silently had no access.
+    reportFailure('web_checkout', new Error('Stripe subscription could not be saved'), { event_type: String(eventType), db_code: String(error.code || 'unknown'), stripe_status: String(subscription.status) });
   } else {
     logger.info('Subscription updated from Stripe', {
       userId,

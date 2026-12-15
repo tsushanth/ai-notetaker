@@ -31,6 +31,12 @@ class YouTubeTranscriptService {
     return !!videoId && !!this.generation?.isRunning(userId, videoId.slice(0, 11));
   }
 
+  /** The running transcript job for this user and link on this machine (settles when it ends), or null. */
+  generationJob(userId, videoUrl) {
+    const videoId = typeof videoUrl === 'string' ? this.extractYouTubeId(videoUrl) : null;
+    return (videoId && this.generation?.job(userId, videoId.slice(0, 11))) || null;
+  }
+
   /**
    * Process YouTube video URL and create a note
    */
@@ -93,7 +99,8 @@ class YouTubeTranscriptService {
       // Asked again after "still writing": hand back that note. The vendor serves a transcript it has generated as if it
       // were captions, so going on would make a second copy.
       const saved = await this.generator().savedNote(userId, videoId);
-      if (saved) return answer(saved, 'supadata_generated');
+      // `reused` is not enumerable: it is for the route (no new allowance slot for a note that already exists), not for the response.
+      if (saved) return Object.defineProperty(answer(saved, 'supadata_generated'), 'reused', { value: true });
 
       const native = await this.getCaptions(videoId, Math.max(1000, began + budgetMs - Date.now()), { title: (await getInfo()).title });
       if (!native) {

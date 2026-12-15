@@ -14,12 +14,17 @@
  * AI actions) also gets the upgrade fields the Pro-feature gate returns (details.upgradeRequired true, details.feature,
  * details.reason) and a message that offers Pro; status and `code` stay the same, so older apps keep showing their plain
  * daily-limit text. A paying user at the higher cap, and anyone at a pure abuse cap, never gets an upgrade prompt.
+ * New sources under the allowance are counted by result: every attempt is still written and still counts against the abuse cap
+ * (10 free / 50 paid, and the cost guard's bookings), but an attempt that ends without a note gives its allowance slot back
+ * (the usage row is marked metadata.outcome "released"; see sourceSlot below). With the switch off nothing is marked or read.
  * A lookup that fails never blocks the user (fail open, logged): these are backstops, not the product gate.
  */
 const { logger } = require('../utils/logger');
+const { randomUUID } = require('node:crypto');
 const costGuard = require('../services/costGuard');
 const {
-  AI_FEATURE_TYPES, FEATURE_CAPS, UNINSTRUMENTED_UNIT_COST_USD, DAY_MS, getFreeTierConfig, effectiveLimit, isOverLimit, freeLimit, allowanceCovers
+  AI_FEATURE_TYPES, FEATURE_CAPS, UNINSTRUMENTED_UNIT_COST_USD, DAY_MS, getFreeTierConfig, effectiveLimit, isOverLimit, freeLimit, allowanceCovers,
+  OUTCOME_RELEASED, isReleasedAttempt
 } = require('../utils/freeTierPolicy');
 
 class SlidingWindow {
@@ -45,6 +50,12 @@ class SlidingWindow {
     this.hits.set(key, arr);
     if (++this.calls % 500 === 0) this.sweep(now);
   }
+  /** Takes back one hit recorded at `at` (an attempt that produced nothing). */
+  remove(key, at) {
+    const arr = this.hits.get(key);
+    const i = arr ? arr.lastIndexOf(at) : -1;
+    if (i >= 0) arr.splice(i, 1);
+  }
   sweep(now = Date.now()) {
     for (const [k, arr] of this.hits) { this.prune(arr, now); if (!arr.length) this.hits.delete(k); }
   }
@@ -64,6 +75,7 @@ const sharedBudgetCache = { at: 0, usd: 0, has: false, inflight: null };
 // The trailing average the shared limit follows only changes at UTC midnight: read it at most once an hour (a failed read is
 // retried after a minute), and only when spend has reached the configured alert level, so a normal day costs no extra query.
 const BASELINE_CACHE_MS = 60 * 60 * 1000;
+const USAGE_ROWS_MAX = 500; // far above any per-user daily cap (50 uploads for a paying user)
 const LLM_CALLS_PAGE = 1000;
 const LLM_CALLS_MAX_PAGES = 20; // reading more than this many rows returns Infinity, which the breaker treats as unknown
 
@@ -133,9 +145,31 @@ function defaultDeps() {
       if (error) throw new Error(error.message);
       return data?.[0]?.created_at || null;
     },
-    async recordUsage(userId, featureType, metadata) {
+    async recordUsage(userId, featureType, metadata, opts) {
       const { recordUsage } = require('./subscription');
-      return recordUsage(userId, featureType, metadata);
+      return recordUsage(userId, featureType, metadata, opts);
+    },
+    /** Every counted row in the window, oldest first: created_at and metadata (which carries the outcome of an upload attempt). */
+    async usageRows(userId, types, since) {
+      const { data, error } = await supabaseAdmin
+        .from('usage_tracking')
+        .select('created_at, metadata')
+        .eq('user_id', userId)
+        .in('feature_type', types)
+        .gte('created_at', since)
+        .order('created_at', { ascending: true })
+        .limit(USAGE_ROWS_MAX);
+      if (error) throw new Error(error.message);
+      return data || [];
+    },
+    /** Marks one usage row (by the id it was written with) as an attempt that produced no note. */
+    async releaseUsage(userId, rowId, reason) {
+      const { error } = await supabaseAdmin
+        .from('usage_tracking')
+        .update({ metadata: { via: 'daily_cap', outcome: OUTCOME_RELEASED, reason: String(reason || 'failed').slice(0, 60) } })
+        .eq('id', rowId)
+        .eq('user_id', userId);
+      if (error) throw new Error(error.message);
     },
     async recentMeetings(userId, since) {
       const { data, error } = await supabaseAdmin
@@ -428,47 +462,125 @@ async function evaluateLlmBudget(userId, { deps, env = process.env, cache = shar
  * record:true features, in usage_tracking), else a block descriptor. Attempts count, so a failing request cannot be retried
  * in a loop to burn money. Paid users get the 5x multiplier.
  */
-async function evaluateFeatureCap(feature, userId, { deps, window, env = process.env } = {}) {
+async function evaluateFeatureCap(feature, userId, opts = {}) {
+  return (await admitFeatureCap(feature, userId, opts)).block;
+}
+
+/**
+ * The check behind evaluateFeatureCap. Returns { block, slot }: `block` as above; `slot` only for an admitted attempt of a
+ * feature the free daily allowance counts by result (new sources): slot.giveBack(reason) takes the attempt out of the allowance
+ * count when it ends without a note. It stays in the abuse-cap count either way.
+ *
+ * Two counts while the allowance is on (it is one count, exactly as before, when the switch is off):
+ *   - attempts: every usage row and every hit in the in-process window. Compared with the abuse cap (free) or the paid limit.
+ *   - results: the same rows and hits minus the ones given back. Compared with the allowance.
+ * An attempt still in flight counts as a result until it is known to have failed, so a burst cannot get past the allowance.
+ */
+async function admitFeatureCap(feature, userId, { deps, window, env = process.env } = {}) {
   const spec = FEATURE_CAPS[feature];
   if (!spec) throw new Error(`unknown capped feature: ${feature}`);
   const d = deps || defaultDeps();
   const cfg = getFreeTierConfig(env);
   const now = d.now();
+  const abuseLimit = cfg[spec.limitKey];
   const base = freeLimit(spec.limitKey, cfg, env); // non-paying limit: the allowance when FREE_DAILY_ALLOWANCE is on and covers this cap
   // Pro users: an explicit Pro number where the feature has one (podcast 10, infographic 15), else the paid multiplier (of the abuse cap, never of the allowance).
-  const proLimit = spec.proLimitKey ? cfg[spec.proLimitKey] : effectiveLimit(cfg[spec.limitKey], true, cfg);
+  const proLimit = spec.proLimitKey ? cfg[spec.proLimitKey] : effectiveLimit(abuseLimit, true, cfg);
   const win = window || featureWindow(feature);
   const key = `${feature}:${userId}`;
+  // Count by result only where the allowance really is the lower number, and only for a cap whose rows this middleware writes.
+  const byResult = spec.record && base < abuseLimit && allowanceCovers(spec.limitKey, env) && typeof d.usageRows === 'function';
+  const okKey = `${feature}:ok:${userId}`;
 
-  const used = await safe(`${feature}-usage`, userId, () => d.countUsage(userId, spec.types, sinceIso(now)), 0);
-  const mem = win.peek(key, Math.max(base, proLimit), now);
-  let blocked = isOverLimit(used, base) || mem.used >= base;
-  let limit = base;
-  let paid = false;
-  if (blocked && await safe('tier', userId, () => d.isPaid(userId), false)) {
-    paid = true;
-    limit = proLimit;
-    blocked = isOverLimit(used, limit) || mem.used >= limit;
+  let used; // attempts in the table
+  let okRows = null; // rows that still hold an allowance slot (byResult only)
+  if (byResult) {
+    const rows = await safe(`${feature}-usage`, userId, () => d.usageRows(userId, spec.types, sinceIso(now)), []);
+    used = rows.length;
+    okRows = rows.filter((r) => !isReleasedAttempt(r));
+  } else {
+    used = await safe(`${feature}-usage`, userId, () => d.countUsage(userId, spec.types, sinceIso(now)), 0);
   }
-  if (blocked) {
-    logger.info('Feature daily limit reached', { userId, feature, used: Math.max(used, mem.used), limit, paid });
+  const mem = win.peek(key, Math.max(abuseLimit, proLimit), now);
+  const okUsed = byResult ? okRows.length : used;
+  const okMemUsed = byResult ? win.peek(okKey, base, now).used : mem.used;
+
+  // `hit` = the count that stopped a non-paying user: the allowance (results) first, else the abuse cap (attempts).
+  let hit = null;
+  if (isOverLimit(okUsed, base) || okMemUsed >= base) hit = { limit: base, used: okUsed, memUsed: okMemUsed, memKey: byResult ? okKey : key, allowance: true };
+  else if (byResult && (isOverLimit(used, abuseLimit) || mem.used >= abuseLimit)) hit = { limit: abuseLimit, used, memUsed: mem.used, memKey: key, allowance: false };
+  let paid = false;
+  if (hit && await safe('tier', userId, () => d.isPaid(userId), false)) {
+    paid = true;
+    hit = isOverLimit(used, proLimit) || mem.used >= proLimit ? { limit: proLimit, used, memUsed: mem.used, memKey: key, allowance: false } : null;
+  }
+  if (hit) {
+    const { limit } = hit;
+    const shown = Math.max(hit.used, hit.memUsed);
+    logger.info('Feature daily limit reached', { userId, feature, used: shown, limit, paid, attempts: Math.max(used, mem.used) });
     // Room opens when enough of the oldest uses are 24 hours old, in the table and in this process.
-    let freeAt = win.freeAt(key, limit, now) || 0;
-    if (used >= limit && d.usageAt) {
-      const at = await safe(`${feature}-reset`, userId, () => d.usageAt(userId, spec.types, sinceIso(now), used - limit), null);
+    let freeAt = win.freeAt(hit.memKey, limit, now) || 0;
+    if (hit.used >= limit) {
+      const at = byResult && hit.allowance
+        ? (okRows[hit.used - limit] || {}).created_at || null
+        : d.usageAt ? await safe(`${feature}-reset`, userId, () => d.usageAt(userId, spec.types, sinceIso(now), hit.used - limit), null) : null;
       if (at) freeAt = Math.max(freeAt, Date.parse(at) + DAY_MS);
     }
     const retryAfterSec = freeAt > now ? Math.ceil((freeAt - now) / 1000) : null;
-    if (!paid && proLimit > limit && allowanceCovers(spec.limitKey, env)) {
-      return capBlock(feature, upgradeMessage(limit, spec.freeLabel || spec.label, retryAfterSec), limit, Math.max(used, mem.used), retryAfterSec, { proLimit });
+    if (!paid && hit.allowance && proLimit > limit && allowanceCovers(spec.limitKey, env)) {
+      return { block: capBlock(feature, upgradeMessage(limit, spec.freeLabel || spec.label, retryAfterSec), limit, shown, retryAfterSec, { proLimit }), slot: null };
     }
     const when = retryAfterSec ? `You can try again in ${waitText(retryAfterSec)}.` : 'It resets on a rolling 24-hour basis, so please try again later.';
-    return capBlock(feature, `You have reached today's limit of ${limit} ${spec.label}. ${when}`,
-      limit, Math.max(used, mem.used), retryAfterSec);
+    return { block: capBlock(feature, `You have reached today's limit of ${limit} ${spec.label}. ${when}`, limit, shown, retryAfterSec), slot: null };
   }
   win.record(key, now);
-  if (spec.record) await safe(`${feature}-record`, userId, () => d.recordUsage(userId, spec.types[0], { via: 'daily_cap' }), null);
-  return null;
+  if (!byResult) {
+    if (spec.record) await safe(`${feature}-record`, userId, () => d.recordUsage(userId, spec.types[0], { via: 'daily_cap' }), null);
+    return { block: null, slot: null };
+  }
+  win.record(okKey, now);
+  const rowId = randomUUID();
+  const written = await safe(`${feature}-record`, userId, () => d.recordUsage(userId, spec.types[0], { via: 'daily_cap' }, { id: rowId }), null);
+  return { block: null, slot: sourceSlot({ d, win, okKey, at: now, userId, feature, rowId: written === false ? null : rowId }) };
+}
+
+/**
+ * The allowance slot one admitted attempt holds. giveBack(reason) is called when the attempt is known to have produced no note:
+ * the hit leaves the in-process results window and the usage row is marked released, so neither is counted against the allowance
+ * any more. Both stay in the attempt counts (abuse cap). Safe to call more than once; never throws. If the row cannot be marked,
+ * the slot stays used in the table (the behaviour before this existed) and it is logged.
+ */
+function sourceSlot({ d, win, okKey, at, userId, feature, rowId }) {
+  let released = false;
+  return {
+    get released() { return released; },
+    async giveBack(reason) {
+      if (released) return;
+      released = true;
+      win.remove(okKey, at);
+      logger.info('Allowance slot given back', { userId, feature, reason: String(reason) });
+      if (!rowId || typeof d.releaseUsage !== 'function') return;
+      try { await d.releaseUsage(userId, rowId, reason); } catch (e) {
+        logger.warn('Allowance slot could not be given back in the table', { userId, feature, error: e.message });
+      }
+    }
+  };
+}
+
+/**
+ * Gives the slot back when the response shows that the request ended without a note: any 4xx/5xx answer (a refused link, a file
+ * that could not be read, a transcript that could not be fetched, a failure after the paid work), or a held connection that was
+ * cut after a failure (utils/holdOpen.js sets res.locals.outcome). Kept: a 2xx answer, "still writing the transcript" (the route
+ * settles that one itself), and a connection the client dropped before the server knew the outcome.
+ */
+function releaseSlotOnFailure(res, slot) {
+  if (!slot || typeof res.once !== 'function') return;
+  res.once('close', () => {
+    const outcome = res.locals && res.locals.outcome;
+    if (outcome === 'pending') return;
+    if (outcome === 'client_error' || outcome === 'server_error') return void slot.giveBack(outcome);
+    if (res.writableFinished && res.statusCode >= 400) void slot.giveBack(`http_${res.statusCode}`);
+  });
 }
 
 function sendBlock(res, block, defaultCode = 'DAILY_LIMIT_REACHED') {
@@ -506,8 +618,10 @@ function featureDailyCap(feature, { deps, window, env = process.env, cache } = {
     const identityLimit = spec.proLimitKey ? cfg[spec.proLimitKey] : effectiveLimit(cfg[spec.limitKey], true, cfg);
     const durable = await costGuard.admit(req, feature, { identityLimit, failClosed: !!spec.llm, spends: !!spec.llm, env, now: deps ? deps.now() : Date.now() });
     if (!durable.allowed) return costGuard.sendDenial(res, durable);
-    const block = await evaluateFeatureCap(feature, userId, { deps, window, env });
+    const { block, slot } = await admitFeatureCap(feature, userId, { deps, window, env });
     if (block) { await costGuard.releaseBooking(req, feature, { env, now: deps ? deps.now() : Date.now() }); return sendBlock(res, block); }
+    // Free daily allowance, new sources: the route (or the response status) gives the slot back if no note comes out of this.
+    if (slot) { req.sourceSlot = slot; releaseSlotOnFailure(res, slot); }
     next();
   };
 }
@@ -584,6 +698,6 @@ module.exports = {
   waitText,
   SlidingWindow, aiDailyLimit, transcriptionGuard, defaultDeps,
   featureDailyCap, admitFeature, admitAutoFormatting, meetingBotGuard, llmSpendBreaker,
-  evaluateFeatureCap, evaluateLlmBudget, sendBlock, capBlock,
+  evaluateFeatureCap, admitFeatureCap, evaluateLlmBudget, sendBlock, capBlock,
   _resetBudgetCacheForTests() { sharedBudgetCache.has = false; sharedBudgetCache.at = 0; sharedBudgetCache.usd = 0; sharedBudgetCache.inflight = null; sharedBudgetCache.baseline = null; sharedBudgetCache.baselineInflight = null; }
 };

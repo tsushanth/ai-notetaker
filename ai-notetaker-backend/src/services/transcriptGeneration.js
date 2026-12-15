@@ -184,6 +184,8 @@ function createTranscriptGeneration({ supadata, ledger, env = process.env, now =
 
   return {
     isRunning: (userId, videoId) => jobs.has(key(userId, videoId)),
+    /** The running job's promise ({ note, reused } or a rejection), or null. */
+    job: (userId, videoId) => jobs.get(key(userId, videoId)) || null,
     /** The note already made from a generated transcript of this video in the last day, or null. Never throws. */
     async savedNote(userId, videoId) {
       try {

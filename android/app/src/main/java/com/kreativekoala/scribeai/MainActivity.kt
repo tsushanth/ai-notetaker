@@ -50,7 +50,6 @@ import com.kreativekoala.scribeai.viewmodel.AuthViewModelFactory
 
 class MainActivity : AppCompatActivity() {
 
-    // Create AuthManager at class level so it's a single instance
     private lateinit var authManager: AuthManager
     private lateinit var subscriptionManager: SubscriptionManager
 
@@ -59,7 +58,7 @@ class MainActivity : AppCompatActivity() {
         PromoCodeManager.handleIntent(intent)
 
         // Initialize managers ONCE - these are the single instances
-        authManager = AuthManager(applicationContext)
+        authManager = AuthManager.getInstance(applicationContext)
         subscriptionManager = SubscriptionManager(applicationContext)
 
         // Initialize error reporting service
@@ -117,6 +116,10 @@ class MainActivity : AppCompatActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    // A moment at start-up: until the stored sign-in is read, nobody knows whether to show Home or sign-in.
+                    val signInLoaded by authManager.loaded.collectAsState()
+                    if (!signInLoaded) return@Surface
+
                     // FIXED: Pass the SAME authManager instance to the factory
                     val authViewModel: AuthViewModel = ViewModelProvider(
                         this,

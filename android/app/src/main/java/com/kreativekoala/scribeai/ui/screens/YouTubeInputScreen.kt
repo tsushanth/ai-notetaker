@@ -110,15 +110,9 @@ fun YouTubeInputScreen(
         }
 
         val currentToken = authToken
-        if (currentToken == null || authManager.isTokenExpired(currentToken)) {
-            processingState = ProcessingState.Error(context.getString(R.string.error_session_expired))
+        if (currentToken == null) {
             // Keep the link so it starts after sign-in instead of being lost.
             IncomingYouTubeLink.offer(context, url, entry)
-            coroutineScope.launch {
-                authManager.clearAuth()
-                delay(1000)
-                onNavigateToLogin()
-            }
             return
         }
 
@@ -172,6 +166,8 @@ fun YouTubeInputScreen(
                     }
                 },
                 onError = { failure ->
+                    // The login turned out to be gone: keep the link so it starts after sign-in.
+                    if (authManager.authToken.value == null) IncomingYouTubeLink.offer(context, url, entry)
                     val message = failure.message { id, args -> context.getString(id, *args) }
                     processingState = ProcessingState.Error(message)
                     pending = failure.isPending

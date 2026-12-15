@@ -56,6 +56,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 import com.kreativekoala.scribeai.FailureReporterInterceptor
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import com.kreativekoala.scribeai.utils.ErrorReportingService
 
 // Processing steps for recording
@@ -988,6 +989,7 @@ private suspend fun uploadAudio(file: File, token: String, title: String): Strin
         try {
             val client = OkHttpClient.Builder()
                 .addInterceptor(FailureReporterInterceptor())
+                .addInterceptor(FreshTokenInterceptor())
                 .connectTimeout(60, TimeUnit.SECONDS)
                 .writeTimeout(120, TimeUnit.SECONDS)
                 .readTimeout(60, TimeUnit.SECONDS)
@@ -1041,6 +1043,7 @@ private suspend fun startTranscription(recordingId: String, token: String): Tran
         try {
             val client = OkHttpClient.Builder()
                 .addInterceptor(FailureReporterInterceptor())
+                .addInterceptor(FreshTokenInterceptor())
                 .connectTimeout(60, TimeUnit.SECONDS)
                 .readTimeout(300, TimeUnit.SECONDS) // 5 min for transcription
                 .build()

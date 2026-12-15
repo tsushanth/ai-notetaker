@@ -35,6 +35,7 @@ import java.util.concurrent.TimeUnit
 import com.kreativekoala.scribeai.utils.AppStrings
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.FailureReporterInterceptor
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 
 sealed class NoteUiState {
     object Loading : NoteUiState()
@@ -90,6 +91,7 @@ class NoteViewModel(
 
     private val client = OkHttpClient.Builder()
         .addInterceptor(FailureReporterInterceptor())
+        .addInterceptor(FreshTokenInterceptor())
         .connectTimeout(60, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)
         .writeTimeout(60, TimeUnit.SECONDS)
@@ -101,6 +103,10 @@ class NoteViewModel(
     val currentNote: StateFlow<Note?> = _currentNote.asStateFlow()
 
     private var currentUserId: String? = null
+
+    /** The list on screen is not the server's latest: Home asks again when the person comes back to the app. */
+    var lastLoadFailed = false
+        private set
 
     /**
      * Load notes from cache first, then fetch from server if needed
@@ -118,9 +124,11 @@ class NoteViewModel(
                     // Load from cache first for instant display
                     try {
                         val cachedNotes = localRepository.getAllNotes(userId).firstOrNull() ?: emptyList()
-                        if (cachedNotes.isNotEmpty()) {
+                        // The welcome note alone would look as if the person's own notes were gone.
+                        if (cachedNotes.any { it.id != TutorialContent.TUTORIAL_ID }) {
                             _uiState.value = NoteUiState.Success(
-                                notesForDisplay(cachedNotes.map { it.toNote() })
+                                notesForDisplay(cachedNotes.map { it.toNote() }),
+                                totalNotes = cachedNotes.size
                             )
                             Log.d(TAG, "📦 Loaded ${cachedNotes.size} notes from cache")
                         }
@@ -148,6 +156,7 @@ class NoteViewModel(
 
             repository.getNotes(token, page, pageSize).fold(
                 onSuccess = { response ->
+                    lastLoadFailed = false
                     val serverNotes = response.data ?: emptyList()
 
                     // Update pagination state
@@ -177,6 +186,7 @@ class NoteViewModel(
                 onFailure = { exception ->
                     Log.e(TAG, "Error fetching from server", exception)
 
+                    lastLoadFailed = true
                     val errorMessage = exception.message?.lowercase() ?: ""
                     val isEmptyStateError = exception is NotesNotFoundException ||
                             errorMessage.contains("no notes") ||
@@ -193,6 +203,7 @@ class NoteViewModel(
 
                     when {
                         isEmptyStateError -> {
+                            lastLoadFailed = false
                             hasMoreNotes = false
                             totalNotes = 0
                             _uiState.value = NoteUiState.Success(emptyList(), hasMoreNotes = false, totalNotes = 0)

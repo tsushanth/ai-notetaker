@@ -1,5 +1,6 @@
 package com.kreativekoala.scribeai.utils
 
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -66,7 +67,7 @@ object ShareLink {
         baseUrl: String,
         token: String,
         noteId: String,
-        client: OkHttpClient = OkHttpClient()
+        client: OkHttpClient = OkHttpClient.Builder().addInterceptor(FreshTokenInterceptor()).build()
     ): ShareLinkResult = withContext(Dispatchers.IO) {
         try {
             val request = Request.Builder()

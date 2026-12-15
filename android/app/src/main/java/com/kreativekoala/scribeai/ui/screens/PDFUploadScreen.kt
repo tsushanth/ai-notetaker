@@ -47,6 +47,7 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import com.kreativekoala.scribeai.utils.AppStrings
 import com.kreativekoala.scribeai.FailureReporterInterceptor
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import com.kreativekoala.scribeai.utils.DocumentTypes
 import com.kreativekoala.scribeai.utils.ErrorReportingService
 import com.kreativekoala.scribeai.utils.FreeTierErrors
@@ -104,11 +105,6 @@ fun PDFUploadScreen(
                 delay(1500)
                 onNavigateToLogin()
             }
-        } else if (authManager.isTokenExpired(authToken!!)) {
-            authManager.clearAuth()
-            errorMessage = AppStrings.get(R.string.error_session_expired)
-            delay(1500)
-            onNavigateToLogin()
         }
     }
 
@@ -801,6 +797,7 @@ private suspend fun startUploadFlow(
 ) {
     val client = OkHttpClient.Builder()
         .addInterceptor(FailureReporterInterceptor())
+        .addInterceptor(FreshTokenInterceptor())
         .connectTimeout(120, TimeUnit.SECONDS)
         .readTimeout(120, TimeUnit.SECONDS)
         .writeTimeout(120, TimeUnit.SECONDS)

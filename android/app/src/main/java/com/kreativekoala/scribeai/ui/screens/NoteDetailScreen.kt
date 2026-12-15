@@ -87,6 +87,7 @@ import com.kreativekoala.scribeai.utils.ExportFormat
 import com.kreativekoala.scribeai.utils.ExportResult
 import com.kreativekoala.scribeai.utils.IntegrationHelper
 import com.kreativekoala.scribeai.data.models.isWelcomeNote
+import com.kreativekoala.scribeai.ui.components.WithFreshToken
 import android.content.ClipData
 import android.content.ClipboardManager
 import coil.compose.AsyncImage
@@ -119,7 +120,7 @@ fun NoteDetailScreen(
     val authToken by authManager.authToken.collectAsState(initial = null)
     // Asked in the background when a note opens; until the server says yes the menu simply has no Google Drive item.
     var driveAvailable by remember { mutableStateOf(false) }
-    LaunchedEffect(note.id, authToken) {
+    LaunchedEffect(note.id, authToken != null) {
         val token = authToken
         driveAvailable = token != null && !note.isWelcomeNote && IntegrationHelper.isGoogleDriveAvailable(token)
     }
@@ -185,7 +186,8 @@ fun NoteDetailScreen(
         AnalyticsService.trackNoteViewed(note.id, note.sourceType ?: "unknown")
     }
 
-    LaunchedEffect(note.id, authToken) {
+    // Not again when the token is renewed: it would replace the state of a tab that is generating.
+    LaunchedEffect(note.id, authToken != null) {
         authToken?.let { token ->
             aiViewModel.loadExistingContent(token, note.id)
         }
@@ -442,8 +444,8 @@ fun NoteDetailScreen(
                         showChallengeFriends = featureFlags.compete
                     )
                     1 -> LearnTab(note, authToken, authManager)
-                    2 -> CreateTab(note, authToken)
-                    3 -> CompeteTab(note, authToken)
+                    2 -> WithFreshToken(authManager) { CreateTab(note, it) }
+                    3 -> WithFreshToken(authManager) { CompeteTab(note, it) }
                     4 -> ChatTab(note, aiViewModel, authToken, preferredLanguage)
                     5 -> QuizTab(note, aiViewModel, authToken, preferredLanguage)
                     6 -> FlashcardsTab(note, aiViewModel, authToken, preferredLanguage)

@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ہندی</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI سب کے لیے مفت ہے۔ Pro وہ تین خصوصیات فراہم کرتا ہے جن کو چلانے میں سب سے زیادہ لاگت آتی ہے۔</string>
+    <string name="pro_intro">ScribeAI سب کے لیے مفت ہے۔ Pro وہ تین خصوصیات فراہم کرتا ہے جن کو چلانے میں سب سے زیادہ لاگت آتی ہے، اور روزانہ کی بلند حدیں بھی دیتا ہے۔</string>
     <string name="pro_needed_podcast">پوڈکاسٹس ScribeAI Pro کا حصہ ہیں۔</string>
     <string name="pro_needed_infographic">انفوگرافکس ScribeAI Pro کا حصہ ہیں۔</string>
     <string name="pro_needed_meeting">میٹنگ بوٹ ScribeAI Pro کا حصہ ہے۔</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">اپنے نوٹس کو بصری خلاصے میں تبدیل کریں</string>
     <string name="pro_feature_meeting">میٹنگ بوٹ</string>
     <string name="pro_feature_meeting_desc">آپ کی آن لائن میٹنگز میں شامل ہوتا ہے اور نوٹس لکھتا ہے</string>
+    <string name="pro_feature_limits">روزانہ کی بلند حدیں</string>
+    <string name="pro_feature_limits_desc">ہر روز مزید نئے ذرائع اور AI کارروائیاں</string>
     <string name="pro_cancel_anytime">خودکار طور پر تجدید ہوتی ہے۔ Google Play میں کسی بھی وقت منسوخ کریں۔</string>
     <string name="pro_go_pro">Pro حاصل کریں</string>
     <string name="pro_terms">سروس کی شرائط</string>

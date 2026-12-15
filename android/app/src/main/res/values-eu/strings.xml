@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI doakoa da guztientzat. Pro-k exekutatzeko gehien kostatzen diren hiru eginbideak biltzen ditu.</string>
+    <string name="pro_intro">ScribeAI doakoa da guztientzat. Pro-k exekutatzeko gehien kostatzen diren hiru eginbideak biltzen ditu, eta eguneko muga handiagoak ere gehitzen ditu.</string>
     <string name="pro_needed_podcast">Podcastak ScribeAI Pro-ren zati dira.</string>
     <string name="pro_needed_infographic">Infografiak ScribeAI Pro-ren zati dira.</string>
     <string name="pro_needed_meeting">Bilera-bota ScribeAI Pro-ren zati da.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Bihurtu zure oharrak laburpen bisual</string>
     <string name="pro_feature_meeting">Bilera-bota</string>
     <string name="pro_feature_meeting_desc">Zure online bileretan sartzen da eta oharrak idazten ditu</string>
+    <string name="pro_feature_limits">Eguneko muga handiagoak</string>
+    <string name="pro_feature_limits_desc">Iturri berri eta IA ekintza gehiago egunero</string>
     <string name="pro_cancel_anytime">Automatikoki berritzen da. Utzi nahi duzunean Google Play-n.</string>
     <string name="pro_go_pro">Pasa Pro-ra</string>
     <string name="pro_terms">Zerbitzu-baldintzak</string>

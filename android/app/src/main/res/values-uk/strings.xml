@@ -262,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">\u0939\u093f\u0928\u094d\u0926\u0940</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI безкоштовний для всіх. Pro охоплює три функції, які найдорожчі в обслуговуванні.</string>
+    <string name="pro_intro">ScribeAI безкоштовний для всіх. Pro охоплює три функції, які найдорожчі в обслуговуванні, а також вищі щоденні ліміти.</string>
     <string name="pro_needed_podcast">Подкасти входять до ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Інфографіка входить до ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Бот для зустрічей входить до ScribeAI Pro.</string>
@@ -272,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Перетворюйте нотатки на візуальний підсумок</string>
     <string name="pro_feature_meeting">Бот для зустрічей</string>
     <string name="pro_feature_meeting_desc">Приєднується до ваших онлайн-зустрічей і веде нотатки</string>
+    <string name="pro_feature_limits">Вищі щоденні ліміти</string>
+    <string name="pro_feature_limits_desc">Більше нових джерел і дій ШІ щодня</string>
     <string name="pro_cancel_anytime">Поновлюється автоматично. Скасувати можна будь-коли в Google Play.</string>
     <string name="pro_go_pro">Перейти на Pro</string>
     <string name="pro_terms">Умови використання</string>

@@ -262,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">\u0939\u093f\u0928\u094d\u0926\u0940</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI je pro všechny zdarma. Pro pokrývá tři funkce, jejichž provoz stojí nejvíc.</string>
+    <string name="pro_intro">ScribeAI je pro všechny zdarma. Pro pokrývá tři funkce, jejichž provoz stojí nejvíc, a navíc nabízí vyšší denní limity.</string>
     <string name="pro_needed_podcast">Podcasty jsou součástí ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografiky jsou součástí ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot pro schůzky je součástí ScribeAI Pro.</string>
@@ -272,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Změň své poznámky na vizuální shrnutí</string>
     <string name="pro_feature_meeting">Bot pro schůzky</string>
     <string name="pro_feature_meeting_desc">Připojí se k tvým online schůzkám a napíše poznámky</string>
+    <string name="pro_feature_limits">Vyšší denní limity</string>
+    <string name="pro_feature_limits_desc">Každý den více nových zdrojů a akcí AI</string>
     <string name="pro_cancel_anytime">Obnovuje se automaticky. Zrušit můžeš kdykoli v Google Play.</string>
     <string name="pro_go_pro">Přejít na Pro</string>
     <string name="pro_terms">Smluvní podmínky</string>

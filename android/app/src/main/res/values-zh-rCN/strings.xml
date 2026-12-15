@@ -319,7 +319,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI 对所有人免费。Pro 涵盖运行成本最高的三项功能。</string>
+    <string name="pro_intro">ScribeAI 对所有人免费。Pro 涵盖运行成本最高的三项功能,并提供更高的每日限额。</string>
     <string name="pro_needed_podcast">播客属于 ScribeAI Pro。</string>
     <string name="pro_needed_infographic">信息图属于 ScribeAI Pro。</string>
     <string name="pro_needed_meeting">会议机器人属于 ScribeAI Pro。</string>
@@ -329,6 +329,8 @@
     <string name="pro_feature_infographic_desc">将笔记转换为可视化摘要</string>
     <string name="pro_feature_meeting">会议机器人</string>
     <string name="pro_feature_meeting_desc">加入你的在线会议并记录笔记</string>
+    <string name="pro_feature_limits">更高的每日限额</string>
+    <string name="pro_feature_limits_desc">每天可添加更多新来源并使用更多 AI 操作</string>
     <string name="pro_cancel_anytime">自动续订。可随时在 Google Play 中取消。</string>
     <string name="pro_go_pro">开通 Pro</string>
     <string name="pro_terms">服务条款</string>

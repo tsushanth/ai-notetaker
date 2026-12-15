@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI yra nemokama visiems. Pro apima tris funkcijas, kurias brangiausia išlaikyti.</string>
+    <string name="pro_intro">ScribeAI yra nemokama visiems. Pro apima tris funkcijas, kurias brangiausia išlaikyti, ir aukštesnius dienos limitus.</string>
     <string name="pro_needed_podcast">Tinklalaidės yra ScribeAI Pro dalis.</string>
     <string name="pro_needed_infographic">Infografikai yra ScribeAI Pro dalis.</string>
     <string name="pro_needed_meeting">Susitikimų botas yra ScribeAI Pro dalis.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Paverskite savo užrašus vaizdine santrauka</string>
     <string name="pro_feature_meeting">Susitikimų botas</string>
     <string name="pro_feature_meeting_desc">Prisijungia prie jūsų susitikimų internetu ir rašo užrašus</string>
+    <string name="pro_feature_limits">Aukštesni dienos limitai</string>
+    <string name="pro_feature_limits_desc">Daugiau naujų šaltinių ir AI veiksmų kiekvieną dieną</string>
     <string name="pro_cancel_anytime">Atnaujinama automatiškai. Bet kada atsisakykite per Google Play.</string>
     <string name="pro_go_pro">Pereiti į Pro</string>
     <string name="pro_terms">Paslaugų teikimo sąlygos</string>

@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI është falas për të gjithë. Pro mbulon tri veçoritë që kushtojnë më shumë për t\'u ofruar.</string>
+    <string name="pro_intro">ScribeAI është falas për të gjithë. Pro mbulon tri veçoritë që kushtojnë më shumë për t\'u ofruar, plus kufij ditorë më të lartë.</string>
     <string name="pro_needed_podcast">Podkastet janë pjesë e ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografikat janë pjesë e ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Boti i takimeve është pjesë e ScribeAI Pro.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Shndërroni shënimet tuaja në një përmbledhje vizuale</string>
     <string name="pro_feature_meeting">Boti i takimeve</string>
     <string name="pro_feature_meeting_desc">Bashkohet në takimet tuaja online dhe shkruan shënimet</string>
+    <string name="pro_feature_limits">Kufij ditorë më të lartë</string>
+    <string name="pro_feature_limits_desc">Më shumë burime të reja dhe veprime AI çdo ditë</string>
     <string name="pro_cancel_anytime">Rinovohet automatikisht. Anuloni në çdo kohë në Google Play.</string>
     <string name="pro_go_pro">Kalo në Pro</string>
     <string name="pro_terms">Kushtet e shërbimit</string>

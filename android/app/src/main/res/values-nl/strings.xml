@@ -319,7 +319,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI is gratis voor iedereen. Pro dekt de drie functies die het duurst zijn om te draaien.</string>
+    <string name="pro_intro">ScribeAI is gratis voor iedereen. Pro dekt de drie functies die het duurst zijn om te draaien, plus hogere dagelijkse limieten.</string>
     <string name="pro_needed_podcast">Podcasts maken deel uit van ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infographics maken deel uit van ScribeAI Pro.</string>
     <string name="pro_needed_meeting">De vergaderbot maakt deel uit van ScribeAI Pro.</string>
@@ -329,6 +329,8 @@
     <string name="pro_feature_infographic_desc">Zet je notities om in een visuele samenvatting</string>
     <string name="pro_feature_meeting">Vergaderbot</string>
     <string name="pro_feature_meeting_desc">Neemt deel aan je online vergaderingen en schrijft de notities</string>
+    <string name="pro_feature_limits">Hogere dagelijkse limieten</string>
+    <string name="pro_feature_limits_desc">Elke dag meer nieuwe bronnen en AI-acties</string>
     <string name="pro_cancel_anytime">Wordt automatisch verlengd. Op elk moment opzegbaar in Google Play.</string>
     <string name="pro_go_pro">Naar Pro</string>
     <string name="pro_terms">Servicevoorwaarden</string>

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Podcasts
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -295,6 +296,12 @@ private fun TurboPaywallContent(
                     icon = Icons.Filled.VideoCall,
                     title = stringResource(R.string.pro_feature_meeting),
                     subtitle = stringResource(R.string.pro_feature_meeting_desc)
+                )
+                // What a free user who reached the daily allowance is promised ("Upgrade to Pro for more").
+                TurboFeatureCard(
+                    icon = Icons.Filled.Speed,
+                    title = stringResource(R.string.pro_feature_limits),
+                    subtitle = stringResource(R.string.pro_feature_limits_desc)
                 )
             }
 

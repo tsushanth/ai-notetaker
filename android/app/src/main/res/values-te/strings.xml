@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">హిందీ</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI అందరికీ ఉచితం. నడపడానికి ఎక్కువ ఖర్చయ్యే మూడు ఫీచర్లను Pro అందిస్తుంది.</string>
+    <string name="pro_intro">ScribeAI అందరికీ ఉచితం. నడపడానికి ఎక్కువ ఖర్చయ్యే మూడు ఫీచర్లతో పాటు ఎక్కువ రోజువారీ పరిమితులను Pro అందిస్తుంది.</string>
     <string name="pro_needed_podcast">పాడ్‌కాస్ట్‌లు ScribeAI Pro లో భాగం.</string>
     <string name="pro_needed_infographic">ఇన్ఫోగ్రాఫిక్‌లు ScribeAI Pro లో భాగం.</string>
     <string name="pro_needed_meeting">మీటింగ్ బాట్ ScribeAI Pro లో భాగం.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">మీ నోట్స్‌ను విజువల్ సారాంశంగా మార్చండి</string>
     <string name="pro_feature_meeting">మీటింగ్ బాట్</string>
     <string name="pro_feature_meeting_desc">మీ ఆన్‌లైన్ మీటింగ్‌లలో చేరి నోట్స్ రాస్తుంది</string>
+    <string name="pro_feature_limits">ఎక్కువ రోజువారీ పరిమితులు</string>
+    <string name="pro_feature_limits_desc">ప్రతిరోజూ మరిన్ని కొత్త సోర్స్‌లు మరియు AI చర్యలు</string>
     <string name="pro_cancel_anytime">ఆటోమేటిక్‌గా రెన్యూ అవుతుంది. Google Play లో ఎప్పుడైనా రద్దు చేయవచ్చు.</string>
     <string name="pro_go_pro">Pro కి వెళ్లండి</string>
     <string name="pro_terms">సేవా నిబంధనలు</string>

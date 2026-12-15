@@ -319,7 +319,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI es gratis para todos. Pro cubre las tres funciones que más cuesta mantener.</string>
+    <string name="pro_intro">ScribeAI es gratis para todos. Pro cubre las tres funciones que más cuesta mantener, además de límites diarios más altos.</string>
     <string name="pro_needed_podcast">Los podcasts forman parte de ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Las infografías forman parte de ScribeAI Pro.</string>
     <string name="pro_needed_meeting">El bot de reuniones forma parte de ScribeAI Pro.</string>
@@ -329,6 +329,8 @@
     <string name="pro_feature_infographic_desc">Convierte tus notas en un resumen visual</string>
     <string name="pro_feature_meeting">Bot de reuniones</string>
     <string name="pro_feature_meeting_desc">Se une a tus reuniones en línea y escribe las notas</string>
+    <string name="pro_feature_limits">Límites diarios más altos</string>
+    <string name="pro_feature_limits_desc">Más fuentes nuevas y acciones de IA cada día</string>
     <string name="pro_cancel_anytime">Se renueva automáticamente. Cancela cuando quieras en Google Play.</string>
     <string name="pro_go_pro">Hazte Pro</string>
     <string name="pro_terms">Términos del servicio</string>

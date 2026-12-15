@@ -283,6 +283,7 @@ fun YouTubeInputScreen(
                         // DRAFT wording. The same link cannot work (no captions, too long, private) or nothing can be sent until the
                         // allowance resets: do not offer "Try Again", which only spent another try on the same answer.
                         showRetry = failed?.isCap != true,
+                        dailyLimit = failed?.isCap == true,
                         retryLabel = if (failed?.isPermanentForLink == true) stringResource(R.string.failure_try_another_video) else null,
                         onRetry = {
                             if (failed?.isPermanentForLink == true) youtubeUrl = ""

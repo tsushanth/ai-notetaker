@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI és gratuït per a tothom. Pro inclou les tres funcions que costen més de mantenir.</string>
+    <string name="pro_intro">ScribeAI és gratuït per a tothom. Pro inclou les tres funcions que costen més de mantenir, a més de límits diaris més alts.</string>
     <string name="pro_needed_podcast">Els pòdcasts formen part de ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Les infografies formen part de ScribeAI Pro.</string>
     <string name="pro_needed_meeting">El bot de reunions forma part de ScribeAI Pro.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Converteix les teves notes en un resum visual</string>
     <string name="pro_feature_meeting">Bot de reunions</string>
     <string name="pro_feature_meeting_desc">S\'uneix a les teves reunions en línia i escriu les notes</string>
+    <string name="pro_feature_limits">Límits diaris més alts</string>
+    <string name="pro_feature_limits_desc">Més fonts noves i accions d\'IA cada dia</string>
     <string name="pro_cancel_anytime">Es renova automàticament. Cancel·la quan vulguis a Google Play.</string>
     <string name="pro_go_pro">Passa a Pro</string>
     <string name="pro_terms">Condicions del servei</string>

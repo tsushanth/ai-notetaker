@@ -262,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">\u0939\u093f\u0928\u094d\u0926\u0940</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI är gratis för alla. Pro omfattar de tre funktioner som kostar mest att driva.</string>
+    <string name="pro_intro">ScribeAI är gratis för alla. Pro omfattar de tre funktioner som kostar mest att driva, plus högre dagliga gränser.</string>
     <string name="pro_needed_podcast">Podcasts ingår i ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografik ingår i ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Mötesboten ingår i ScribeAI Pro.</string>
@@ -272,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Förvandla dina anteckningar till en visuell sammanfattning</string>
     <string name="pro_feature_meeting">Mötesbot</string>
     <string name="pro_feature_meeting_desc">Ansluter till dina onlinemöten och skriver anteckningarna</string>
+    <string name="pro_feature_limits">Högre dagliga gränser</string>
+    <string name="pro_feature_limits_desc">Fler nya källor och AI-åtgärder varje dag</string>
     <string name="pro_cancel_anytime">Förnyas automatiskt. Avsluta när som helst i Google Play.</string>
     <string name="pro_go_pro">Skaffa Pro</string>
     <string name="pro_terms">Användarvillkor</string>

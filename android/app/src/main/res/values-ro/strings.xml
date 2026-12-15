@@ -262,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">\u0939\u093f\u0928\u094d\u0926\u0940</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI este gratuit pentru toată lumea. Pro acoperă cele trei funcții care costă cel mai mult să fie operate.</string>
+    <string name="pro_intro">ScribeAI este gratuit pentru toată lumea. Pro acoperă cele trei funcții care costă cel mai mult să fie operate, plus limite zilnice mai mari.</string>
     <string name="pro_needed_podcast">Podcasturile fac parte din ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infograficele fac parte din ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Botul pentru întâlniri face parte din ScribeAI Pro.</string>
@@ -272,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Transformă-ți notițele într-un rezumat vizual</string>
     <string name="pro_feature_meeting">Bot pentru întâlniri</string>
     <string name="pro_feature_meeting_desc">Intră în întâlnirile tale online și scrie notițele</string>
+    <string name="pro_feature_limits">Limite zilnice mai mari</string>
+    <string name="pro_feature_limits_desc">Mai multe surse noi și acțiuni AI în fiecare zi</string>
     <string name="pro_cancel_anytime">Se reînnoiește automat. Poți anula oricând în Google Play.</string>
     <string name="pro_go_pro">Treci la Pro</string>
     <string name="pro_terms">Termenii și condițiile</string>

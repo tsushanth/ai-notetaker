@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ni bure kwa kila mtu. Pro inajumuisha vipengele vitatu vinavyogharimu zaidi kuendesha.</string>
+    <string name="pro_intro">ScribeAI ni bure kwa kila mtu. Pro inajumuisha vipengele vitatu vinavyogharimu zaidi kuendesha, pamoja na viwango vya juu vya kila siku.</string>
     <string name="pro_needed_podcast">Podikasti ni sehemu ya ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografiki ni sehemu ya ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot ya mkutano ni sehemu ya ScribeAI Pro.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Geuza madokezo yako kuwa muhtasari wa kuona</string>
     <string name="pro_feature_meeting">Bot ya mkutano</string>
     <string name="pro_feature_meeting_desc">Hujiunga na mikutano yako ya mtandaoni na kuandika madokezo</string>
+    <string name="pro_feature_limits">Viwango vya juu vya kila siku</string>
+    <string name="pro_feature_limits_desc">Vyanzo vipya zaidi na vitendo zaidi vya AI kila siku</string>
     <string name="pro_cancel_anytime">Husasishwa kiotomatiki. Ghairi wakati wowote katika Google Play.</string>
     <string name="pro_go_pro">Pata Pro</string>
     <string name="pro_terms">Masharti ya Huduma</string>

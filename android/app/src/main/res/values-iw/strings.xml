@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">הינדי</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI חינמי לכולם. Pro כולל את שלוש התכונות שהפעלתן עולה הכי הרבה.</string>
+    <string name="pro_intro">ScribeAI חינמי לכולם. Pro כולל את שלוש התכונות שהפעלתן עולה הכי הרבה, וגם מגבלות יומיות גבוהות יותר.</string>
     <string name="pro_needed_podcast">פודקאסטים הם חלק מ-ScribeAI Pro.</string>
     <string name="pro_needed_infographic">אינפוגרפיקות הן חלק מ-ScribeAI Pro.</string>
     <string name="pro_needed_meeting">בוט הפגישות הוא חלק מ-ScribeAI Pro.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">הפכו את ההערות שלכם לסיכום חזותי</string>
     <string name="pro_feature_meeting">בוט פגישות</string>
     <string name="pro_feature_meeting_desc">מצטרף לפגישות המקוונות שלכם וכותב את ההערות</string>
+    <string name="pro_feature_limits">מגבלות יומיות גבוהות יותר</string>
+    <string name="pro_feature_limits_desc">יותר מקורות חדשים ופעולות AI בכל יום</string>
     <string name="pro_cancel_anytime">מתחדש אוטומטית. ניתן לבטל בכל עת ב-Google Play.</string>
     <string name="pro_go_pro">שדרגו ל-Pro</string>
     <string name="pro_terms">תנאי שימוש</string>

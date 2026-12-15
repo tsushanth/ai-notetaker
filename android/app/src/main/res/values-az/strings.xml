@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI hamı üçün pulsuzdur. Pro işlədilməsi ən baha başa gələn üç funksiyanı əhatə edir.</string>
+    <string name="pro_intro">ScribeAI hamı üçün pulsuzdur. Pro işlədilməsi ən baha başa gələn üç funksiyanı və daha yüksək gündəlik limitləri əhatə edir.</string>
     <string name="pro_needed_podcast">Podkastlar ScribeAI Pro-ya daxildir.</string>
     <string name="pro_needed_infographic">İnfoqrafikalar ScribeAI Pro-ya daxildir.</string>
     <string name="pro_needed_meeting">Görüş botu ScribeAI Pro-ya daxildir.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Qeydlərinizi vizual xülasəyə çevirin</string>
     <string name="pro_feature_meeting">Görüş botu</string>
     <string name="pro_feature_meeting_desc">Onlayn görüşlərinizə qoşulur və qeydləri yazır</string>
+    <string name="pro_feature_limits">Daha yüksək gündəlik limitlər</string>
+    <string name="pro_feature_limits_desc">Hər gün daha çox yeni mənbə və AI əməliyyatı</string>
     <string name="pro_cancel_anytime">Avtomatik yenilənir. İstədiyiniz vaxt Google Play-də ləğv edin.</string>
     <string name="pro_go_pro">Pro-ya keç</string>
     <string name="pro_terms">İstifadə şərtləri</string>

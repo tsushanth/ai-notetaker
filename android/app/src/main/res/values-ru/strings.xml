@@ -319,7 +319,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI бесплатен для всех. Pro включает три функции, которые дороже всего в обслуживании.</string>
+    <string name="pro_intro">ScribeAI бесплатен для всех. Pro включает три функции, которые дороже всего в обслуживании, а также более высокие дневные лимиты.</string>
     <string name="pro_needed_podcast">Подкасты входят в ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Инфографика входит в ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Бот для встреч входит в ScribeAI Pro.</string>
@@ -329,6 +329,8 @@
     <string name="pro_feature_infographic_desc">Превращайте заметки в наглядное резюме</string>
     <string name="pro_feature_meeting">Бот для встреч</string>
     <string name="pro_feature_meeting_desc">Подключается к вашим онлайн-встречам и пишет заметки</string>
+    <string name="pro_feature_limits">Более высокие дневные лимиты</string>
+    <string name="pro_feature_limits_desc">Больше новых источников и действий ИИ каждый день</string>
     <string name="pro_cancel_anytime">Продлевается автоматически. Отменить можно в любое время в Google Play.</string>
     <string name="pro_go_pro">Перейти на Pro</string>
     <string name="pro_terms">Условия использования</string>

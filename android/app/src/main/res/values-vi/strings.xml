@@ -318,7 +318,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI miễn phí cho mọi người. Pro bao gồm ba tính năng tốn chi phí vận hành nhất.</string>
+    <string name="pro_intro">ScribeAI miễn phí cho mọi người. Pro bao gồm ba tính năng tốn chi phí vận hành nhất, cùng giới hạn hằng ngày cao hơn.</string>
     <string name="pro_needed_podcast">Podcast là một phần của ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infographic là một phần của ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot cuộc họp là một phần của ScribeAI Pro.</string>
@@ -328,6 +328,8 @@
     <string name="pro_feature_infographic_desc">Biến ghi chú của bạn thành bản tóm tắt trực quan</string>
     <string name="pro_feature_meeting">Bot cuộc họp</string>
     <string name="pro_feature_meeting_desc">Tham gia các cuộc họp trực tuyến của bạn và viết ghi chú</string>
+    <string name="pro_feature_limits">Giới hạn hằng ngày cao hơn</string>
+    <string name="pro_feature_limits_desc">Thêm nhiều nguồn mới và tác vụ AI mỗi ngày</string>
     <string name="pro_cancel_anytime">Tự động gia hạn. Hủy bất cứ lúc nào trong Google Play.</string>
     <string name="pro_go_pro">Nâng cấp Pro</string>
     <string name="pro_terms">Điều khoản dịch vụ</string>

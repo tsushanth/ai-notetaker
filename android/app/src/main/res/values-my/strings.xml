@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ဟိန္ဒီ</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ကို လူတိုင်း အခမဲ့ အသုံးပြုနိုင်သည်။ Pro တွင် လည်ပတ်စရိတ် အများဆုံးကျသော အင်္ဂါရပ် သုံးခု ပါဝင်သည်။</string>
+    <string name="pro_intro">ScribeAI ကို လူတိုင်း အခမဲ့ အသုံးပြုနိုင်သည်။ Pro တွင် လည်ပတ်စရိတ် အများဆုံးကျသော အင်္ဂါရပ် သုံးခုနှင့် ပိုမြင့်သော နေ့စဉ်ကန့်သတ်ချက်များ ပါဝင်သည်။</string>
     <string name="pro_needed_podcast">ပေါ့ဒ်ကာစ်များသည် ScribeAI Pro တွင် ပါဝင်သည်။</string>
     <string name="pro_needed_infographic">အင်ဖိုဂရပ်ဖစ်များသည် ScribeAI Pro တွင် ပါဝင်သည်။</string>
     <string name="pro_needed_meeting">အစည်းအဝေး ဘော့သည် ScribeAI Pro တွင် ပါဝင်သည်။</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">သင့်မှတ်စုများကို ပုံဖော်အနှစ်ချုပ်အဖြစ် ပြောင်းပါ</string>
     <string name="pro_feature_meeting">အစည်းအဝေး ဘော့</string>
     <string name="pro_feature_meeting_desc">သင့်အွန်လိုင်းအစည်းအဝေးများတွင် ဝင်ရောက်ပြီး မှတ်စုများ ရေးပေးသည်</string>
+    <string name="pro_feature_limits">ပိုမြင့်သော နေ့စဉ်ကန့်သတ်ချက်</string>
+    <string name="pro_feature_limits_desc">နေ့စဉ် အရင်းအမြစ်သစ်များနှင့် AI လုပ်ဆောင်ချက်များ ပိုမိုရရှိမည်</string>
     <string name="pro_cancel_anytime">အလိုအလျောက် သက်တမ်းတိုးသည်။ Google Play တွင် အချိန်မရွေး ပယ်ဖျက်နိုင်သည်။</string>
     <string name="pro_go_pro">Pro သို့ ပြောင်းမည်</string>
     <string name="pro_terms">ဝန်ဆောင်မှု စည်းမျဉ်းများ</string>

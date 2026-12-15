@@ -319,7 +319,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI percuma untuk semua orang. Pro merangkumi tiga ciri yang paling mahal untuk dikendalikan.</string>
+    <string name="pro_intro">ScribeAI percuma untuk semua orang. Pro merangkumi tiga ciri yang paling mahal untuk dikendalikan, serta had harian yang lebih tinggi.</string>
     <string name="pro_needed_podcast">Podcast ialah sebahagian daripada ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografik ialah sebahagian daripada ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot mesyuarat ialah sebahagian daripada ScribeAI Pro.</string>
@@ -329,6 +329,8 @@
     <string name="pro_feature_infographic_desc">Tukarkan nota anda kepada ringkasan visual</string>
     <string name="pro_feature_meeting">Bot mesyuarat</string>
     <string name="pro_feature_meeting_desc">Menyertai mesyuarat dalam talian anda dan menulis nota</string>
+    <string name="pro_feature_limits">Had harian lebih tinggi</string>
+    <string name="pro_feature_limits_desc">Lebih banyak sumber baharu dan tindakan AI setiap hari</string>
     <string name="pro_cancel_anytime">Diperbaharui secara automatik. Batalkan pada bila-bila masa di Google Play.</string>
     <string name="pro_go_pro">Dapatkan Pro</string>
     <string name="pro_terms">Syarat Perkhidmatan</string>

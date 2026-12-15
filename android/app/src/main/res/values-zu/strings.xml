@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ayikho inkokhelo kwabo bonke. Pro iqukethe izici ezintathu ezibiza kakhulu ukuziqhuba.</string>
+    <string name="pro_intro">ScribeAI ayikho inkokhelo kwabo bonke. Pro iqukethe izici ezintathu ezibiza kakhulu ukuziqhuba, kanye nemikhawulo ephakeme yansuku zonke.</string>
     <string name="pro_needed_podcast">Ama-podcast angengxenye ye-ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Ama-infographic angengxenye ye-ScribeAI Pro.</string>
     <string name="pro_needed_meeting">I-bot yomhlangano iyingxenye ye-ScribeAI Pro.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Guqula amanothi akho abe yisifinyezo esibonakalayo</string>
     <string name="pro_feature_meeting">I-bot yomhlangano</string>
     <string name="pro_feature_meeting_desc">Ijoyina imihlangano yakho eku-inthanethi futhi ibhale amanothi</string>
+    <string name="pro_feature_limits">Imikhawulo ephakeme yansuku zonke</string>
+    <string name="pro_feature_limits_desc">Imithombo emisha eminingi nezenzo ze-AI eziningi nsuku zonke</string>
     <string name="pro_cancel_anytime">Iyavuselela ngokuzenzakalelayo. Khansela noma nini ku-Google Play.</string>
     <string name="pro_go_pro">Thola Pro</string>
     <string name="pro_terms">Imigomo Yesevisi</string>

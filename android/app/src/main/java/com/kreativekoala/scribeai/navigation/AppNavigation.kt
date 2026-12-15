@@ -403,5 +403,8 @@ fun AppNavigation(
 
         // Review prompt dialog (shown on top of navigation)
         ReviewPromptDialog()
+
+        // Free daily allowance reached: the server's message with a Go Pro button, over whatever screen is open.
+        com.kreativekoala.scribeai.ui.components.DailyAllowanceUpgradeHost(subscriptionManager)
     }
 }

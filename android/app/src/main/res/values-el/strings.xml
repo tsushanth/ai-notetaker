@@ -262,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">Το ScribeAI είναι δωρεάν για όλους. Το Pro καλύπτει τις τρεις λειτουργίες με το μεγαλύτερο κόστος λειτουργίας.</string>
+    <string name="pro_intro">Το ScribeAI είναι δωρεάν για όλους. Το Pro καλύπτει τις τρεις λειτουργίες με το μεγαλύτερο κόστος λειτουργίας, καθώς και υψηλότερα ημερήσια όρια.</string>
     <string name="pro_needed_podcast">Τα podcast είναι μέρος του ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Τα infographic είναι μέρος του ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Το bot σύσκεψης είναι μέρος του ScribeAI Pro.</string>
@@ -272,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Μετάτρεψε τις σημειώσεις σου σε οπτική περίληψη</string>
     <string name="pro_feature_meeting">Bot σύσκεψης</string>
     <string name="pro_feature_meeting_desc">Συμμετέχει στις online συσκέψεις σου και γράφει τις σημειώσεις</string>
+    <string name="pro_feature_limits">Υψηλότερα ημερήσια όρια</string>
+    <string name="pro_feature_limits_desc">Περισσότερες νέες πηγές και ενέργειες AI κάθε μέρα</string>
     <string name="pro_cancel_anytime">Ανανεώνεται αυτόματα. Ακύρωση οποιαδήποτε στιγμή στο Google Play.</string>
     <string name="pro_go_pro">Αναβάθμιση σε Pro</string>
     <string name="pro_terms">Όροι παροχής υπηρεσιών</string>

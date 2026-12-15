@@ -40,6 +40,8 @@ import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.viewmodel.AIViewModel
 import com.kreativekoala.scribeai.viewmodel.AIContentState
+import com.kreativekoala.scribeai.viewmodel.newResult
+import com.kreativekoala.scribeai.viewmodel.showsGenerationNotice
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.rememberCoroutineScope
 import okhttp3.MediaType.Companion.toMediaType
@@ -449,6 +451,17 @@ fun NoteDetailScreen(
                 // Every tab is free (the server only applies a daily abuse backstop) except Podcast; see selectTab.
                 onTabSelected = { tab -> selectTab(tab) }
             )
+        }
+    }
+
+    // A regenerate that did not happen (a daily limit, or a failure): the earlier result stays on screen and this says why.
+    // The free-allowance case is already said by the app-wide Go Pro dialog (DailyAllowanceUpgradeHost).
+    val generationNotice by aiViewModel.generationNotice.collectAsState()
+    generationNotice?.let { notice ->
+        if (showsGenerationNotice(notice, hasProAccess = subscriptionManager?.hasProAccess() == true)) {
+            com.kreativekoala.scribeai.ui.components.GenerationNoticeDialog(notice.message) { aiViewModel.clearGenerationNotice() }
+        } else {
+            LaunchedEffect(notice) { aiViewModel.clearGenerationNotice() }
         }
     }
 
@@ -1262,6 +1275,17 @@ private fun SummarySection(
                                 NoSummaryContent(onGenerateSummary)
                             }
                         }
+                        is AIContentState.Error -> {
+                            // Say why it did not work (a daily limit, for one) instead of only bringing the button back.
+                            Text(
+                                summaryState.message,
+                                fontSize = 13.sp,
+                                color = TextSecondary,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+                            )
+                            NoSummaryContent(onGenerateSummary)
+                        }
                         else -> {
                             NoSummaryContent(onGenerateSummary)
                         }
@@ -1271,6 +1295,11 @@ private fun SummarySection(
         }
     }
 }
+
+/** A daily limit is not an error: its message is shown as written. Anything else keeps the "Sorry, ..." wrapper. */
+internal fun chatFailureText(e: Throwable, wrap: (String) -> String = { AppStrings.get(R.string.note_chat_error, it) }): String =
+    if (e is com.kreativekoala.scribeai.utils.FreeTierErrors.DailyLimitException && !e.message.isNullOrBlank()) e.message!!
+    else wrap(e.message ?: "")
 
 @Composable
 private fun NoSummaryContent(onGenerateSummary: () -> Unit) {
@@ -1709,7 +1738,7 @@ fun SummaryTab(note: Note, aiViewModel: AIViewModel, authToken: String?, languag
                 }
             }
             is AIContentState.Error -> {
-                ErrorContent(state.message) {
+                ErrorContent(state.message, dailyLimit = state.dailyLimit, onDismiss = { aiViewModel.resetState("summary") }) {
                     if (authToken != null) {
                         aiViewModel.generateSummary(authToken, note.id, selectedLength, language)
                     }
@@ -2152,7 +2181,7 @@ private fun sendChatMessage(
         } catch (e: Exception) {
             val errorMessage = ChatMessage(
                 id = System.currentTimeMillis().toString(),
-                text = AppStrings.get(R.string.note_chat_error, e.message ?: ""),
+                text = chatFailureText(e),
                 isUser = false
             )
             onMessagesUpdate(messages + userMessage + errorMessage)
@@ -2370,7 +2399,7 @@ private fun sendChatMessage(
         } catch (e: Exception) {
             val errorMessage = ChatMessage(
                 id = System.currentTimeMillis().toString(),
-                text = AppStrings.get(R.string.note_chat_error, e.message ?: ""),
+                text = chatFailureText(e),
                 isUser = false
             )
             onMessagesUpdate(messages + userMessage + errorMessage)
@@ -2695,7 +2724,7 @@ fun InfographicTab(
                 }
             }
             is AIContentState.Error -> {
-                ErrorContent(state.message) {
+                ErrorContent(state.message, dailyLimit = state.dailyLimit, onDismiss = { aiViewModel.resetState("infographic") }) {
                     if (authToken != null) {
                         aiViewModel.generateInfographic(authToken, note.id, language = preferredLanguage)
                     }
@@ -3591,9 +3620,12 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
     var score by remember { mutableStateOf(0) }
     var quizCompleted by remember { mutableStateOf(false) }
 
-    // Reset state when quiz changes
+    // Start again only for a quiz this tab has not shown yet. A refused regenerate puts the same quiz back
+    // (afterFailedGeneration), and the answers given so far must stay.
+    var shownQuiz by remember { mutableStateOf<Any?>(null) }
     LaunchedEffect(quizState) {
-        if (quizState is AIContentState.Success<*>) {
+        newResult(shownQuiz, quizState)?.let { quiz ->
+            shownQuiz = quiz
             currentQuestionIndex = 0
             selectedAnswer = null
             showExplanation = false
@@ -3647,8 +3679,6 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                             quizCompleted = false
                         },
                         onGenerateNew = {
-                            // Reset state and generate new quiz
-                            aiViewModel.resetState("quiz")
                             if (authToken != null) {
                                 aiViewModel.generateQuiz(authToken, note.id, language = preferredLanguage)
                             }
@@ -3672,7 +3702,6 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                             )
                             TextButton(
                                 onClick = {
-                                    aiViewModel.resetState("quiz")
                                     if (authToken != null) {
                                         aiViewModel.generateQuiz(authToken, note.id, language = preferredLanguage)
                                     }
@@ -3728,7 +3757,7 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                 }
             }
             is AIContentState.Error -> {
-                ErrorContent(state.message) {
+                ErrorContent(state.message, dailyLimit = state.dailyLimit, onDismiss = { aiViewModel.resetState("quiz") }) {
                     if (authToken != null) {
                         aiViewModel.generateQuiz(authToken, note.id, language = preferredLanguage)
                     }
@@ -4285,7 +4314,6 @@ fun FlashcardsTab(
                             )
                             TextButton(
                                 onClick = {
-                                    aiViewModel.resetState("flashcards")
                                     if (authToken != null) {
                                         aiViewModel.generateFlashcards(authToken, note.id, language = preferredLanguage)
                                     }
@@ -4313,7 +4341,7 @@ fun FlashcardsTab(
                 }
             }
             is AIContentState.Error -> {
-                ErrorContent(state.message) {
+                ErrorContent(state.message, dailyLimit = state.dailyLimit, onDismiss = { aiViewModel.resetState("flashcards") }) {
                     if (authToken != null) {
                         aiViewModel.generateFlashcards(authToken, note.id, language = preferredLanguage)
                     }
@@ -4390,8 +4418,20 @@ fun LoadingContent(message: String) {
     }
 }
 
+/**
+ * A failed generation. A daily limit ([dailyLimit]) is not a failure: its message is shown plainly with OK ([onDismiss],
+ * back to the tab's start), without the red icon and without Retry, which cannot work until the limit resets.
+ */
 @Composable
-fun ErrorContent(message: String, onRetry: () -> Unit) {
+fun ErrorContent(message: String, dailyLimit: Boolean = false, onDismiss: () -> Unit = {}, onRetry: () -> Unit) {
+    if (dailyLimit) {
+        com.kreativekoala.scribeai.ui.components.DailyLimitNotice(
+            message = message,
+            actionLabel = stringResource(R.string.ok),
+            onAction = onDismiss
+        )
+        return
+    }
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -4592,7 +4632,6 @@ fun MindMapTab(
                                 )
                                 TextButton(
                                     onClick = {
-                                        aiViewModel.resetState("mindmap")
                                         if (authToken != null) {
                                             aiViewModel.generateMindMap(authToken, note.id, includeExploration, preferredLanguage)
                                         }
@@ -4665,6 +4704,7 @@ fun MindMapTab(
                     includeExploration = includeExploration,
                     onIncludeExplorationChange = { includeExploration = it },
                     errorMessage = state.message,
+                    errorIsDailyLimit = state.dailyLimit,
                     onGenerate = {
                         if (authToken != null) {
                             aiViewModel.generateMindMap(authToken, note.id, includeExploration, preferredLanguage)
@@ -4694,6 +4734,7 @@ private fun MindMapGeneratePrompt(
     includeExploration: Boolean,
     onIncludeExplorationChange: (Boolean) -> Unit,
     errorMessage: String?,
+    errorIsDailyLimit: Boolean = false,
     onGenerate: () -> Unit
 ) {
     Column(
@@ -4777,10 +4818,11 @@ private fun MindMapGeneratePrompt(
             Text(
                 errorMessage,
                 fontSize = 13.sp,
-                color = AccentRed,
+                // A daily limit is not an error: no red.
+                color = if (errorIsDailyLimit) TextSecondary else AccentRed,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(AccentRed.copy(alpha = 0.1f), RoundedCornerShape(8.dp))
+                    .background((if (errorIsDailyLimit) TextSecondary else AccentRed).copy(alpha = 0.1f), RoundedCornerShape(8.dp))
                     .padding(12.dp)
             )
         }

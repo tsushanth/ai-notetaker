@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хинди хэл</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI бүх хүнд үнэгүй. Pro нь ажиллуулахад хамгийн өртөгтэй гурван онцлогийг багтаасан.</string>
+    <string name="pro_intro">ScribeAI бүх хүнд үнэгүй. Pro нь ажиллуулахад хамгийн өртөгтэй гурван онцлогийг, мөн өдөр тутмын өндөр хязгаарыг багтаасан.</string>
     <string name="pro_needed_podcast">Подкаст нь ScribeAI Pro-д багтдаг.</string>
     <string name="pro_needed_infographic">Инфографик нь ScribeAI Pro-д багтдаг.</string>
     <string name="pro_needed_meeting">Уулзалтын бот нь ScribeAI Pro-д багтдаг.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Тэмдэглэлээ дүрслэл бүхий хураангуй болгоорой</string>
     <string name="pro_feature_meeting">Уулзалтын бот</string>
     <string name="pro_feature_meeting_desc">Таны онлайн уулзалтад нэгдэж, тэмдэглэл хөтөлнө</string>
+    <string name="pro_feature_limits">Өдрийн өндөр хязгаар</string>
+    <string name="pro_feature_limits_desc">Өдөр бүр илүү олон шинэ эх сурвалж, AI үйлдэл</string>
     <string name="pro_cancel_anytime">Автоматаар сунгагдана. Google Play-ээс хүссэн үедээ цуцлах боломжтой.</string>
     <string name="pro_go_pro">Pro болох</string>
     <string name="pro_terms">Үйлчилгээний нөхцөл</string>

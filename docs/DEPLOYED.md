@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v87 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W4N3X6X4QEGYYA8HWGQ9HR` | `origin/main` at `a126e85` (PR #215) | 2026-12-15 06:01 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v86 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W2DJVM5ZYC4HFK612XT9YX` | `origin/main` at `a1791c9` (PR #208) | 2026-12-15 05:28 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v85 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W1XD9BKKDNXD81KKGEEBQG` | `origin/main` at `d2774cf` (PR #206) | 2026-12-15 05:15 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v39 | `registry.fly.io/scribe-ai-web:deployment-01M9W1YVC47F2TBTR2C8F1A7FX` | `origin/main` at `d2774cf` (PR #206) | 2026-12-15 05:15 UTC |
@@ -28,6 +29,13 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v87: PDF and Word exports in every script (PR #215, main `a126e85`)
+- PDFs printed Hindi, Arabic, Chinese, Cyrillic and emoji as random symbols (101 of the 477 notes of the last 30 days hold such a script). They are now made by Typst 0.15.1 with bundled OFL fonts, both pinned by checksum and fetched at image build (the build needs github.com). Word files have real lists, tables and right-to-left text. `src/services/noteExport/`.
+- Limits: one export at a time outside the server's thread, 6 waiting (then 503), 40 s, 520 MB address space for Typst; a note that is too long gets a 413 with a message.
+- Image 275 MB (was 229 MB). Rollback image: v86 `registry.fly.io/ai-notetaker-backend:deployment-01M9W2DJVM5ZYC4HFK612XT9YX`.
+- Tests: backend 1027 of 1027; 17 sample languages looked at. Verified live: PDF (3.0 s, first one after the deploy) and Word (0.4 s) of a real note through the public API with the new file names, and a mixed Hindi, Arabic and Chinese note with emoji and a table on the running machine (0.4 to 0.5 s, about 680 MB free). NOT verified: the files in Microsoft Word; a download from the Android app; the 60 or so app languages without a sample.
+- Open: Android strips non-Latin letters from the saved file name (`ExportManager.kt`).
 
 ## 2026-12-15 Backend v86: notes saved to Google Drive as formatted documents (PR #208, main `a1791c9`)
 - First working Google Drive export ever: the owner connected a Drive at 05:17 UTC and notes were saved to it. The Drive API is enabled and the connection keeps a refresh token.

@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v84 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VZ6FZD6WA08HSA8C5QCB7F` | `origin/main` at `85b0c56` (PR #201) | 2026-12-15 04:26 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v83 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VVCXZNKVDPWB3J71C44NX6` | `origin/main` at `ca5b487` (PRs #197, #199) | 2026-12-15 03:20 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v38 | `registry.fly.io/scribe-ai-web:deployment-01M9VVD0JZHE6YW822X5BZ2F7Q` | `origin/main` at `ca5b487` (PR #197) | 2026-12-15 03:20 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v82 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VS7WCXQ25ZZG88XGRK2RZX` | `origin/main` at `1135f7e` (PR #195) | 2026-12-15 02:42 UTC |
@@ -24,6 +25,12 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v84: transcript generation limits for the 3,000-credit Supadata plan (PR #201, main `85b0c56`)
+- The owner moved Supadata to the $17 plan with auto-recharge. The vendor's balance answer confirms it: plan Pro, 3,000 credits, 337 used. fly.toml now sets `YOUTUBE_GENERATE_MONTHLY_CREDITS=700` (was the 3,000 default) and `YOUTUBE_GENERATE_MIN_BALANCE=550` (was 1,000).
+- The v83 credit check is confirmed: its first heartbeat reached the failure reporter at 2026-12-15 03:24:15 UTC. The reporter pages for used up and 90% used (app-failure-reporter PR #142).
+- Rollback image: v83 `registry.fly.io/ai-notetaker-backend:deployment-01M9VVCXZNKVDPWB3J71C44NX6`.
+- Tests: backend 1000 of 1000. Verified live: `/health` 200, both values present on the running machine. NOT verified: a generation stopped by either limit; auto-recharge (dashboard setting, not visible through the API).
 
 ## 2026-12-15 Backend v83 and web v38: transcript credit alert; Google Drive connect built and switched off (PRs #197, #199, main `ca5b487`)
 - Supadata credits (PR #199): an hourly check reads the balance and reports `transcript_credits_low` at 70% of the cycle used, `transcript_credits_critical` at 90%, `transcript_credits_unreadable` after 3 hours without a reading; `transcript_credits_exhausted` fires when a live request is refused for used-up credits (confirmed by reading the balance, because the vendor's `limit-exceeded` covers rate limits too) or a failed plan payment. Env: `TRANSCRIPT_CREDIT_WARN_PERCENT`, `TRANSCRIPT_CREDIT_CRITICAL_PERCENT`, `TRANSCRIPT_CREDIT_UNREADABLE_HOURS`, `TRANSCRIPT_CREDIT_WATCH_DISABLED`. The account is on the 30,000-credit plan (336 used on 2026-12-14); the owner will move to the 3,000 plan. On that plan `YOUTUBE_GENERATE_MIN_BALANCE=1000` stops generation for videos without captions at about 65% used; recommended `YOUTUBE_GENERATE_MONTHLY_CREDITS` about 700 and `YOUTUBE_GENERATE_MIN_BALANCE` about 550 (not set).

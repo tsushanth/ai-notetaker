@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v92 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XR0829PEM91K4FZQF770DS` | `origin/main` at `93e94ad` (PR #225) | 2026-12-15 20:59 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v91 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XP09T9V994FAV7XNS3XE6E` | `origin/main` at `303729f` (PR #223) | 2026-12-15 20:24 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v90 | same image as v89 (secret change only) | `origin/main` at `da3c7e4` | 2026-12-15 19:44 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v89 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XAQF3R5ZF70C5AHR8H38Q1` | `origin/main` at `da3c7e4` (PR #217) | 2026-12-15 17:08 UTC |
@@ -33,6 +34,11 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v92: the welcome note is not sent to the model (PR #225, main `93e94ad`)
+- The app's own welcome text was 48% of all notes formatted in a month (241 of 503). It is Markdown already and is now stored as formatted at once, recognised by the exact hash of the three texts the app has shipped. An edited or unknown text goes through the model as before. A new welcome text in the app needs its hash in `src/services/welcomeNote.js` (a test reminds of it).
+- Rollback image: v91 `registry.fly.io/ai-notetaker-backend:deployment-01M9XP09T9V994FAV7XNS3XE6E`.
+- Tests: 1073 passed, 1 skipped, 0 failed. Verified live with the test account: a new welcome note is `completed` in the same answer, with the same text. NOT verified: how it looks on a phone (the app shows the same text itself).
 
 ## 2026-12-15 Backend v91 and v90: PDFs with NUL characters give a note; the web's yearly price is $49.99
 - v91 (PR #223, main `303729f`): the text of some PDFs holds NUL characters, which Postgres refuses ("unsupported Unicode escape sequence"), so no note was made: 8 failures of 4 people between 2026-12-04 and 2026-12-08. They are removed before a note is stored or updated (`src/utils/storableText.js`). Tests: 1066 passed, 1 skipped, 0 failed. Verified live: `/health` 200. NOT verified: one of the failing PDFs since the deploy.

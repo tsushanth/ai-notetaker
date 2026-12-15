@@ -39,10 +39,11 @@ function modelFor(feature, defaultModel, env = process.env) {
   return haikuFeatures(env).has(feature) ? HAIKU_MODEL : defaultModel;
 }
 
-function haikuParams(params, { thinking = false } = {}) {
+function haikuParams(params, { thinking = false, effort } = {}) {
   // eslint-disable-next-line no-unused-vars
   const { temperature, top_p, top_k, ...rest } = params;
   const out = { ...rest, model: HAIKU_MODEL, thinking: { type: thinking ? 'adaptive' : 'disabled' } };
+  if (effort) out.output_config = { ...rest.output_config, effort };
   if (Number.isFinite(rest.max_tokens)) out.max_tokens = Math.min(Math.ceil(rest.max_tokens * TOKEN_PERCENT / 100) + (thinking ? THINKING_ROOM : 0), Math.max(MAX_TOKENS_CEILING, rest.max_tokens));
   return out;
 }
@@ -51,13 +52,14 @@ function haikuParams(params, { thinking = false } = {}) {
  * client.messages.create for a feature. Returns the completion with only its text blocks in `content`, so callers that read
  * content[0].text keep working whatever else the model returns. Haiku's thinking is left on (adaptive) with room added for it
  * unless the caller passes `thinking: false`; a reply that spends the whole budget thinking has no text and falls back like any other empty reply.
+ * `effort` ('low'...'max', the API's default is medium) limits how much of the budget goes to thinking; only Haiku gets it.
  * `fallbackParams` is the request the default model gets on a fallback when it should differ (its own prompt).
  */
-async function createFor(client, feature, params, { env = process.env, onFallback, thinking = true, fallbackParams = params } = {}) {
+async function createFor(client, feature, params, { env = process.env, onFallback, thinking = true, effort, fallbackParams = params } = {}) {
   if (!haikuFeatures(env).has(feature)) return client.messages.create(params);
   let reason;
   try {
-    const completion = await client.messages.create(haikuParams(params, { thinking }));
+    const completion = await client.messages.create(haikuParams(params, { thinking, effort }));
     const text = (completion?.content || []).filter((b) => b && b.type === 'text' && typeof b.text === 'string' && b.text.length > 0);
     if (completion?.stop_reason !== 'refusal' && text.length) return { ...completion, content: text };
     reason = completion?.stop_reason === 'refusal' ? 'refusal' : 'no-text';

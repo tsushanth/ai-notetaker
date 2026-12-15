@@ -86,6 +86,7 @@ import com.kreativekoala.scribeai.utils.ExportManager
 import com.kreativekoala.scribeai.utils.ExportFormat
 import com.kreativekoala.scribeai.utils.ExportResult
 import com.kreativekoala.scribeai.utils.IntegrationHelper
+import com.kreativekoala.scribeai.data.models.isWelcomeNote
 import android.content.ClipData
 import android.content.ClipboardManager
 import coil.compose.AsyncImage
@@ -116,6 +117,12 @@ fun NoteDetailScreen(
         if (!isTabAvailable(selectedTab, featureFlags)) selectedTab = 0
     }
     val authToken by authManager.authToken.collectAsState(initial = null)
+    // Asked in the background when a note opens; until the server says yes the menu simply has no Google Drive item.
+    var driveAvailable by remember { mutableStateOf(false) }
+    LaunchedEffect(note.id, authToken) {
+        val token = authToken
+        driveAvailable = token != null && !note.isWelcomeNote && IntegrationHelper.isGoogleDriveAvailable(token)
+    }
     val context = LocalContext.current
     val sharedPrefs = context.getSharedPreferences("scribe_prefs", Context.MODE_PRIVATE)
     val preferredLanguage = AiLanguage.preferred(context, sharedPrefs)
@@ -368,28 +375,30 @@ fun NoteDetailScreen(
                                     Icon(Icons.Default.Link, contentDescription = null, tint = TextSecondary)
                                 }
                             )
-                            HorizontalDivider(color = DarkSurfaceVariant)
-                            // Free: Google Drive
-                            DropdownMenuItem(
-                                text = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(stringResource(R.string.ui_save_to_google_drive), color = TextPrimary)
-                                    }
-                                },
-                                onClick = {
-                                    showMenu = false
-                                    scope.launch {
-                                            authToken?.let { token ->
-                                                Toast.makeText(context, context.getString(R.string.note_toast_exporting_drive), Toast.LENGTH_SHORT).show()
-                                                IntegrationHelper.exportToProvider(context, token, note.id, "google-drive/export")
-                                            }
+                            if (offersDriveExport(driveAvailable, note)) {
+                                HorizontalDivider(color = DarkSurfaceVariant)
+                                // Free: Google Drive
+                                DropdownMenuItem(
+                                    text = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Text(stringResource(R.string.ui_save_to_google_drive), color = TextPrimary)
                                         }
+                                    },
+                                    onClick = {
+                                        showMenu = false
+                                        scope.launch {
+                                                authToken?.let { token ->
+                                                    Toast.makeText(context, context.getString(R.string.note_toast_exporting_drive), Toast.LENGTH_SHORT).show()
+                                                    IntegrationHelper.exportToProvider(context, token, note.id, "google-drive/export")
+                                                }
+                                            }
                                     
-                                },
-                                leadingIcon = {
-                                    Icon(Icons.Default.CloudUpload, contentDescription = null, tint = Purple80)
-                                }
-                            )
+                                    },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.CloudUpload, contentDescription = null, tint = Purple80)
+                                    }
+                                )
+                            }
                             HorizontalDivider(color = DarkSurfaceVariant)
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.delete), color = AccentRed) },
@@ -1606,16 +1615,12 @@ private fun formatTTSTime(ms: Int): String {
     return "%d:%02d".format(minutes, seconds)
 }
 
-private fun formatNoteDate(dateString: String): String {
-    return try {
-        val inputFormat = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.getDefault())
-        val outputFormat = java.text.SimpleDateFormat("MMM d, yyyy 'at' h:mm a", java.util.Locale.getDefault())
-        val date = inputFormat.parse(dateString.substringBefore(".").substringBefore("Z"))
-        date?.let { outputFormat.format(it) } ?: dateString
-    } catch (e: Exception) {
-        dateString
-    }
-}
+/** "Save to Google Drive" needs the server's yes, and a note the server has: never the built-in welcome note. */
+internal fun offersDriveExport(driveAvailable: Boolean, note: Note): Boolean = driveAvailable && !note.isWelcomeNote
+
+/** Date and time of a note, in the phone's time zone. */
+internal fun formatNoteDate(dateString: String, zone: java.util.TimeZone = java.util.TimeZone.getDefault()): String =
+    com.kreativekoala.scribeai.utils.ServerTime.format(dateString, "MMM d, yyyy 'at' h:mm a", zone)
 
 /**
  * Get a user-friendly label for the source type

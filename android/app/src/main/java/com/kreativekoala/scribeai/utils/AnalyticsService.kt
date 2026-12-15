@@ -397,12 +397,8 @@ object AnalyticsService {
             val count = (prefs?.getInt(Keys.SUCCESS_ACTIONS_COUNT, 0) ?: 0) + 1
             prefs?.edit()?.putInt(Keys.SUCCESS_ACTIONS_COUNT, count)?.apply()
 
-            // Record successful action and check if we should prompt for review
+            // Only counted here. The rating question is asked later, on Home (see ReviewPromptPolicy), never over a new result.
             InAppReviewHelper.recordSuccessfulAction()
-
-            // Delay slightly then check for review prompt
-            kotlinx.coroutines.delay(1500)
-            InAppReviewHelper.checkAndShowPromptIfEligible()
         }
     }
 

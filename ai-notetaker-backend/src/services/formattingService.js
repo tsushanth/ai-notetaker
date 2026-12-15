@@ -5,6 +5,8 @@ const { logger } = require('../utils/logger');
 const { sourceLanguageRule } = require('../utils/outputLanguage');
 const { createFor } = require('../utils/cheapModel');
 const { reportCounted } = require('../utils/failureReporter');
+const signals = require('./signals');
+const { checkFormattedNote } = require('../utils/outputSanity');
 
 /**
  * Maximum characters to format at once
@@ -152,13 +154,18 @@ class FormattingService {
         temperature: 0.3,
         max_tokens: 16000
       }, {
-        onFallback: ({ feature, reason }) => {
-          logger.warn('Haiku 5.5 call fell back to the default model', { feature, reason });
-          reportCounted('haiku_fallback', `Haiku 5.5 fell back to the default model (${feature})`, { feature, reason });
-        }
+        onFallback: (info) => signals.haikuFallback(info)
       });
 
       const formattedContent = completion.content[0].text;
+
+      // A broken result (empty, a refusal, a fraction of the source) is not stored as the note: counted, reported, and the
+      // basic format is used, as it is when the call itself fails.
+      const problem = checkFormattedNote({ source: contentToFormat, formatted: formattedContent, stopReason: completion.stop_reason });
+      if (problem) {
+        signals.outputSanity('formatting', problem, { source_chars: contentToFormat.length, formatted_chars: String(formattedContent || '').length, source_type: sourceType, stop_reason: completion.stop_reason || 'none' });
+        return this.basicFormat(rawContent);
+      }
 
       if (completion.stop_reason === 'max_tokens') {
         // The notes stop mid-way. lengthRule() is meant to prevent this; a warning here means its estimate was too low.
@@ -175,6 +182,12 @@ class FormattingService {
 
     } catch (error) {
       logger.error('Error formatting note', { error: error.message });
+      // Both the Haiku call and the default model failed (or the reply could not be read): the user gets the basic format.
+      // Before this was counted nothing told anyone that notes were no longer being formatted.
+      const cause = error?.status ? `http-${error.status}` : String(error?.name || 'Error').slice(0, 40);
+      signals.count('formatting_failed', [cause]);
+      reportCounted('formatting_failed', `Note formatting failed, basic format used (${cause})`, { cause, source_type: String(sourceType) });
+      signals.burst('formatting_failed', cause, { message: (top) => `Note formatting keeps failing, basic format used (most: ${top})` });
       // Fall back to basic formatting on error
       return this.basicFormat(rawContent);
     }

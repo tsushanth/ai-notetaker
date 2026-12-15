@@ -79,6 +79,19 @@ router.get('/overview', async (req, res) => {
   });
 });
 
+// The last 24 hours against the 24 hours before: signups, people active, notes by source, AI requests, failures by feature,
+// Haiku calls and fallbacks, spend, and the web upgrade funnel (services/dailySummary.js). Counts only.
+router.get('/daily-summary', async (req, res) => {
+  try {
+    const { loadDailySummary } = require('../services/dailySummary');
+    const data = await loadDailySummary({ db: supabaseAdmin, store: require('../services/costGuard').getStore() });
+    res.set('Cache-Control', 'no-store').json({ success: true, data });
+  } catch (e) {
+    logger.error('admin daily-summary failed', { error: e.message });
+    res.status(500).json({ success: false, error: 'Could not load the daily summary' });
+  }
+});
+
 // Read-only: how the stored subscriptions stand against store verification. Counts only (no ids, emails or tokens).
 // `heldOnTrust` = rows that grant access today without a store check; `wouldRefuse` = new claims logged while SUBSCRIPTION_VERIFY_MODE=log
 // that enforcement would have held back.

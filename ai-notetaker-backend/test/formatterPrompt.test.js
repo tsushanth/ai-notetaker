@@ -79,9 +79,11 @@ test('estimateTokens: about 3 ASCII characters or 1.33 other characters per toke
 
 test('formatNoteContent sends the built prompt, and a reply cut off at the limit is still returned', async () => {
   const calls = [];
-  const svc = loadService(async (params) => { calls.push(params); return { content: [{ type: 'text', text: '## Notes\n\n• point' }], stop_reason: 'max_tokens' }; });
+  // A reply cut off at the limit is long; one of a few characters for this source would be rejected as broken (utils/outputSanity.js).
+  const cutOff = `## Notes\n\n${'• point about enzymes\n'.repeat(30)}`;
+  const svc = loadService(async (params) => { calls.push(params); return { content: [{ type: 'text', text: cutOff }], stop_reason: 'max_tokens' }; });
   const out = await svc.formatNoteContent(EN.repeat(10), 'video', 'Enzymes', 'en');
-  assert.equal(out, '## Notes\n\n• point');
+  assert.equal(out, cutOff);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].system, svc.buildSystemPrompt(EN.repeat(10), 'en'));
   assert.equal(calls[0].max_tokens >= 16000, true);

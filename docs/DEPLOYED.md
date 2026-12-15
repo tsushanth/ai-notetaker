@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v96 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XXJ1DMSKPP3VVG5Z2KNHJ4` | `origin/main` at `b5c342a` (PR #226) | 2026-12-15 22:35 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v95 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XWF584J174JY9FYVD0HR42` | `origin/main` at `e4b4d60` (PR #231) | 2026-12-15 22:17 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v94 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XRRYFYV91035QEJRWR0T88` | `origin/main` after PR #229 | 2026-12-15 21:13 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v93 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XRPJAKCMGQCS6FTPVKSGDW` | `origin/main` at `c14d081` (PR #228) | 2026-12-15 21:11 UTC |
@@ -37,6 +38,13 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v96: notes that are not in English are written by Sonnet 5.5 (PR #226, main `b5c342a`)
+- Haiku 5.5 made a serious error in 12 of 30 user notes, none of them in clear English. Anything not clearly English now goes to Sonnet 5.5; English stays on Haiku 5.5. Owner approval 2026-12-15, expected $18 to $24 more a month. To undo: `SONNET_FORMAT_LANGUAGES=none` in fly.toml and deploy.
+- Also fixed: the language check took about 10 s of blocked event loop on a 99,000 character Chinese or Thai text (a quadratic e-mail pattern, older than this PR). Now about 0.06 s, with a test.
+- Rollback image: v95 `registry.fly.io/ai-notetaker-backend:deployment-01M9XWF584J174JY9FYVD0HR42` (not older than v93).
+- Tests: 1130 passed, 1 skipped, 0 failed. Verified on the live machine: English went to `claude-haiku-5-5`, Hindi PDFs to `claude-sonnet-5-5` (75 to 199 s for 14,000 to 17,000 characters; one reply was cut off at the output limit and was done again in parts as designed). NOT measured yet: the real cost per day.
+- Data: three notes missing since the NUL character failures (see v91) were created for their owners from the stored PDFs, approved by the owner. One exam paper was read from its pages, because the PDF's text layer has lost Hindi letters; all 100 marked answers equal the source. A fourth person already had the same text from a Word file, so no note was made.
 
 ## 2026-12-15 Backend v95: PDFs are read reliably (PR #231, main `e4b4d60`)
 - Reading different PDFs one after the other failed about every second time with "bad XRef entry" on files that are fine (pdf.js 1.10 given a Node Buffer). The reader now gets its own plain bytes. Found in a phone check; older than the expiring links.

@@ -8,7 +8,8 @@ const { resolveNoteId } = require('./welcomeNote');
 const { resolveOutputLanguage } = require('../utils/outputLanguage');
 const promptCache = require('../utils/promptCache');
 const resultCache = require('./resultCache');
-const { createFor, modelFor } = require('../utils/cheapModel');
+const { createFor, modelFor, HAIKU_MODEL } = require('../utils/cheapModel');
+const studyPrompts = require('../utils/studyPrompts');
 const { reportCounted } = require('../utils/failureReporter');
 // A feature that runs on Haiku 5.5 (utils/cheapModel.js) fell back to the default model: log the cause (never content) and count it.
 const onHaikuFallback = ({ feature, reason }) => {
@@ -296,7 +297,10 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
         throw new AppError('Note not found', 404);
       }
 
-      const prompt = `Create ${num_questions} ${difficulty} multiple-choice quiz questions based on the following content. 
+      // On Haiku 5.5 the longer prompt in utils/studyPrompts.js is used. The default model keeps the prompt it was tested with,
+      // also when a Haiku call falls back to it: with the longer prompt Sonnet 4.6 made more mistakes (8 against 2 on 8 notes).
+      const quizOnHaiku = modelFor('quiz', MODELS.GPT4_MINI) === HAIKU_MODEL;
+      const defaultPrompt = `Create ${num_questions} ${difficulty} multiple-choice quiz questions based on the following content. 
       
 Format your response as a JSON array with this structure:
 [
@@ -310,19 +314,18 @@ Format your response as a JSON array with this structure:
 
 Content:
 ${truncateContent(note.content)}`;
+      const prompt = quizOnHaiku ? studyPrompts.quizPrompt({ count: num_questions, difficulty, content: truncateContent(note.content) }) : defaultPrompt;
+      const quizSystem = `You are an expert educator who creates engaging, educational quiz questions. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`;
 
       // About 250 tokens per question including the explanation; floor keeps small quizzes safe.
       const quizMaxTokens = Math.min(Math.max(num_questions * 250, 2000), 8000);
       const { value: parsedQuestions, usage, partial } = await requestStructured({
         maxTokens: quizMaxTokens,
         isComplete: enoughOf(num_questions),
-        request: ({ strictNote, maxTokens }) => anthropic.messages.create({
-          model: MODELS.GPT4_MINI,
-          system: `You are an expert educator who creates engaging, educational quiz questions. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
-          messages: [{ role: 'user', content: prompt + strictNote }],
-          temperature: 0.8,
-          max_tokens: maxTokens
-        }),
+        request: ({ strictNote, maxTokens }) => {
+          const params = (text) => ({ model: MODELS.GPT4_MINI, system: quizSystem, messages: [{ role: 'user', content: text + strictNote }], temperature: 0.8, max_tokens: maxTokens });
+          return createFor(anthropic, 'quiz', params(prompt), { onFallback: onHaikuFallback, thinking: true, fallbackParams: params(defaultPrompt) });
+        },
         parse: parseQuiz,
         onFailure: (info) => logger.warn('Quiz reply could not be parsed', { ...info, requested: num_questions, userId, noteId })
       });
@@ -333,7 +336,7 @@ ${truncateContent(note.content)}`;
         questions,
         difficulty,
         num_questions,
-        model: MODELS.GPT4_MINI
+        model: modelFor('quiz', MODELS.GPT4_MINI)
       });
 
       // Log usage
@@ -375,7 +378,8 @@ ${truncateContent(note.content)}`;
         throw new AppError('Note not found', 404);
       }
 
-      const prompt = `Create ${cardCount} flashcards based on the following content. Each flashcard should have a front (question/term) and back (answer/definition).
+      const cardsOnHaiku = modelFor('flashcards', MODELS.GPT4_MINI) === HAIKU_MODEL;
+      const prompt = cardsOnHaiku ? studyPrompts.flashcardsPrompt({ count: cardCount, content: truncateContent(note.content) }) : `Create ${cardCount} flashcards based on the following content. Each flashcard should have a front (question/term) and back (answer/definition).
 
 Format your response as a JSON array with this structure:
 [
@@ -389,18 +393,19 @@ Content:
 ${truncateContent(note.content)}`;
 
       // Scale max_tokens based on card count (approximately 100 tokens per card)
-      const maxTokens = Math.min(Math.max(cardCount * 100, 1500), 4000);
+      // The Haiku prompt allows a list on one card, so its cards run longer.
+      const maxTokens = cardsOnHaiku ? Math.min(Math.max(cardCount * 200, 3000), 6000) : Math.min(Math.max(cardCount * 100, 1500), 4000);
 
       const { value: parsedCards, usage, partial } = await requestStructured({
         maxTokens,
         isComplete: enoughOf(cardCount),
-        request: ({ strictNote, maxTokens: budget }) => anthropic.messages.create({
+        request: ({ strictNote, maxTokens: budget }) => createFor(anthropic, 'flashcards', {
           model: MODELS.GPT4_MINI,
           system: `You are an expert educator who creates effective flashcards for studying. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON. You MUST create exactly ${cardCount} flashcards - no more, no less.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
           messages: [{ role: 'user', content: prompt + strictNote }],
           temperature: 0.7,
           max_tokens: budget
-        }),
+        }, { onFallback: onHaikuFallback, thinking: true }),
         parse: parseFlashcards,
         onFailure: (info) => logger.warn('Flashcard reply could not be parsed', { ...info, requested: cardCount, userId, noteId })
       });
@@ -410,7 +415,7 @@ ${truncateContent(note.content)}`;
       const aiContent = await this.saveAIContent(noteId, 'flashcards', {
         flashcards,
         num_cards: cardCount,
-        model: MODELS.GPT4_MINI
+        model: modelFor('flashcards', MODELS.GPT4_MINI)
       });
 
       // Log usage

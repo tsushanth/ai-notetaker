@@ -89,8 +89,57 @@ test('quiz: missing note keeps its 404 instead of becoming a 500', async () => {
 
 test('quiz: an upstream API failure is still a 500', async () => {
   reset();
-  modelReplies.push(new Error('upstream down'));
+  modelReplies.push(new Error('upstream down'), new Error('upstream down')); // Haiku 5.5 first, then the default model
   await assert.rejects(aiService.generateQuiz('u1', 'n1', {}), (e) => e.statusCode === 500 && /Failed to generate quiz/.test(e.message));
+  assert.deepEqual(modelCalls.map((c) => c.model), ['claude-haiku-5-5', 'test-model']);
+  // the fallback is the default model's own request: its prompt, its temperature, its token budget
+  assert.match(modelCalls[1].messages[0].content, /^Create 5 medium multiple-choice quiz questions based on the following content\./);
+  assert.equal(modelCalls[1].temperature, 0.8);
+  assert.equal(modelCalls[1].max_tokens, 2000);
+});
+
+test('quiz and flashcards on Haiku 5.5: the longer prompt, thinking left on, room for it in max_tokens, model recorded', async () => {
+  reset();
+  modelReplies.push(text(JSON.stringify([{ from: 'beginning: light', ...quiz[0] }])));
+  const out = await aiService.generateQuiz('u1', 'n1', { num_questions: 1 });
+  assert.deepEqual(out.questions, quiz); // the "from" field never reaches the client
+  let req = modelCalls[0];
+  assert.equal(req.model, 'claude-haiku-5-5');
+  assert.deepEqual(req.thinking, { type: 'adaptive' });
+  assert.equal('temperature' in req, false);
+  assert.equal(req.max_tokens, 2700 + 12000);
+  assert.match(req.messages[0].content, /Put the correct option at these letters, in question order: [ABCD]\./);
+  assert.match(req.messages[0].content, /Content:\nPhotosynthesis converts light/);
+  assert.equal(inserts.find(([t]) => t === 'ai_content')[1].content.model, 'claude-haiku-5-5');
+
+  reset();
+  modelReplies.push(text(JSON.stringify([{ from: 'only section', front: 'a', back: 'b' }])));
+  const cards = await aiService.generateFlashcards('u1', 'n1', { num_cards: 1 });
+  assert.deepEqual(cards.flashcards, [{ front: 'a', back: 'b' }]);
+  req = modelCalls[0];
+  assert.deepEqual(req.thinking, { type: 'adaptive' });
+  assert.equal(req.max_tokens, 4050 + 12000);
+  assert.match(req.messages[0].content, /Every main section gets at least one card/);
+  assert.match(req.system, /exactly 1 flashcards/);
+});
+
+test('HAIKU_FEATURES without quiz and flashcards: the default model gets the prompt and settings it was tested with', async () => {
+  reset();
+  process.env.HAIKU_FEATURES = 'formatting,summary,chat,mindmap';
+  try {
+    modelReplies.push(text(JSON.stringify(quiz)), text(JSON.stringify([{ front: 'a', back: 'b' }])));
+    await aiService.generateQuiz('u1', 'n1', { num_questions: 1 });
+    await aiService.generateFlashcards('u1', 'n1', { num_cards: 1 });
+    const [q, f] = modelCalls;
+    assert.equal(q.model, 'test-model');
+    assert.equal(q.temperature, 0.8);
+    assert.equal(q.max_tokens, 2000);
+    assert.equal('thinking' in q, false);
+    assert.match(q.messages[0].content, /^Create 1 medium multiple-choice quiz questions based on the following content\./);
+    assert.equal(f.model, 'test-model');
+    assert.equal(f.max_tokens, 1500);
+    assert.match(f.messages[0].content, /^Create 1 flashcards based on the following content\./);
+  } finally { delete process.env.HAIKU_FEATURES; }
 });
 
 test('flashcards: fenced reply with wrapper key succeeds; failure twice gives 502', async () => {

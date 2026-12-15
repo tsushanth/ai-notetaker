@@ -4,6 +4,13 @@ const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
 const storageService = require('./storageService');
 const { supabaseAdmin } = require('../config/supabase');
+const { storedLink } = require('./fileLinks');
+
+/**
+ * The PDF reader (pdf.js 1.10 inside pdf-parse) must get its own plain bytes. Given a Node Buffer it failed about every second
+ * time with "bad XRef entry" as soon as different PDFs were read one after the other, on files that are fine.
+ */
+const readPdf = (buffer) => pdfParse(new Uint8Array(buffer));
 
 class PDFService {
   /**
@@ -27,8 +34,8 @@ class PDFService {
         throw new AppError('Could not extract text from document', 400);
       }
 
-      // Upload PDF to the public `documents` bucket via the service role so the
-      // resulting public URL is actually readable. The old path went through
+      // Upload PDF to the `documents` bucket via the service role (the link is made by
+      // services/fileLinks.js). The old path went through
       // storageService → `notetaker-files` bucket, where RLS or bucket privacy
       // blocked subsequent reads and the iOS app showed
       // "you don't have permission to view it". This mirrors what scanService
@@ -48,16 +55,13 @@ class PDFService {
         logger.error('PDF storage upload failed', { error: uploadError.message, userId, storagePath });
         throw new AppError('Failed to upload PDF', 500);
       }
-      const { data: urlData } = supabaseAdmin.storage
-        .from('documents')
-        .getPublicUrl(storagePath);
-      const uploadResult = { path: storagePath, url: urlData.publicUrl };
+      const uploadResult = { path: storagePath, url: storedLink('documents', storagePath) };
 
       // Get page count if PDF
       let pageCount = null;
       if (file.mimetype === 'application/pdf') {
         try {
-          const pdfData = await pdfParse(file.buffer);
+          const pdfData = await readPdf(file.buffer);
           pageCount = pdfData.numpages;
         } catch (e) {
           logger.warn('Could not get PDF page count', { error: e.message });
@@ -126,20 +130,14 @@ class PDFService {
       let pageCount = null;
       if (file.mimetype === 'application/pdf') {
         try {
-          const pdfData = await pdfParse(file.buffer);
+          const pdfData = await readPdf(file.buffer);
           pageCount = pdfData.numpages;
         } catch (e) {
           logger.warn('Could not get PDF page count', { error: e.message });
         }
       }
 
-      // Build source URL if storage path provided
-      let sourceUrl = null;
-      if (storagePath) {
-        // Construct Supabase storage URL
-        const supabaseUrl = process.env.SUPABASE_URL;
-        sourceUrl = `${supabaseUrl}/storage/v1/object/public/documents/${storagePath}`;
-      }
+      const sourceUrl = storagePath ? storedLink('documents', storagePath) : null;
 
       // Create note with extracted content
       const note = await noteService.createNote(userId, {
@@ -198,7 +196,7 @@ class PDFService {
     try {
       // PDF
       if (mimeType === 'application/pdf') {
-        const pdfData = await pdfParse(buffer);
+        const pdfData = await readPdf(buffer);
         return pdfData.text;
       }
 
@@ -241,7 +239,7 @@ class PDFService {
       // Unknown type - try PDF parse as fallback
       logger.warn('Unknown mime type, attempting PDF parse', { mimeType });
       try {
-        const pdfData = await pdfParse(buffer);
+        const pdfData = await readPdf(buffer);
         return pdfData.text;
       } catch (e) {
         throw new AppError(`Unsupported file type: ${mimeType}`, 400);

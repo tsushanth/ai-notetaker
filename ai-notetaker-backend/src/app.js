@@ -249,6 +249,8 @@ const limiter = rateLimit({
   }
 });
 app.use('/api/', limiter);
+// Stored-file links in answers (FILE_LINKS=signed makes them expire). Must stay before the routes.
+app.use('/api/', require('./services/fileLinks').signFileLinks());
 
 // Routes
 app.use('/health', healthRoutes);

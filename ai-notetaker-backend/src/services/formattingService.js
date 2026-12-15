@@ -7,6 +7,7 @@ const { isClearlyEnglish } = require('../utils/languageDetect');
 const { MAX_PART_TOKENS, estimateTokens, splitInto, splitSource, partRule, joinParts } = require('../utils/longNote');
 const { createFor, createOnSonnet, sonnetForNonEnglish } = require('../utils/cheapModel');
 const signals = require('./signals');
+const { isStockWelcomeNote } = require('./welcomeNote');
 const { checkFormattedNote } = require('../utils/outputSanity');
 
 /**
@@ -133,6 +134,10 @@ class FormattingService {
     if (rawContent.length < 200) {
       return this.basicFormat(rawContent);
     }
+
+    // The app's own welcome text is Markdown already. New copies are stored as formatted (noteService.createNote); this is for
+    // a copy that is formatted again by hand or by the batch.
+    if (isStockWelcomeNote({ source_type: sourceType, content: rawContent })) return rawContent;
 
     if (rawContent.length > MAX_FORMAT_CHARS) return this.formatInParts(rawContent, sourceType, title, languageHint);
 

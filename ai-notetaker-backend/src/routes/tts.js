@@ -123,7 +123,6 @@ router.post('/generate', authenticate, capUnlessRunning, asyncHandler(async (req
       userId: req.user.id,
       noteId: note_id,
       voice,
-      audioUrl: result.audio_url,
     });
 
     res.json({

@@ -66,6 +66,8 @@ private val TurboLightTextPrimary = Color(0xFF26232F)
 private val TurboLightTextSecondary = Color(0xFF6B6775)
 private val TurboLightAccent = Color(0xFF8A5BD3)
 private val TurboLightAccentLip = Color(0xFF7A4CC0)
+/** The purchase button while the plans load. Material's default is see-through, which left white text on a pale page. */
+internal val TurboLightAccentDisabled = Color(0xFF9F7DD2)
 private val TurboLightCardBorder = Color(0xFFE4E0EC)
 private val TurboLightIconTile = Color(0xFFEEE8FA)
 
@@ -379,7 +381,9 @@ internal fun TurboPaywallContent(
                 shape = RoundedCornerShape(28.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = TurboLightAccent,
-                    contentColor = Color.White
+                    contentColor = Color.White,
+                    disabledContainerColor = TurboLightAccentDisabled,
+                    disabledContentColor = Color.White
                 ),
                 border = BorderStroke(3.dp, TurboLightAccentLip),
                 modifier = Modifier

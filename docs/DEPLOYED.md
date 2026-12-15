@@ -4,6 +4,8 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v94 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XRRYFYV91035QEJRWR0T88` | `origin/main` after PR #229 | 2026-12-15 21:13 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v93 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XRPJAKCMGQCS6FTPVKSGDW` | `origin/main` at `c14d081` (PR #228) | 2026-12-15 21:11 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v92 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XR0829PEM91K4FZQF770DS` | `origin/main` at `93e94ad` (PR #225) | 2026-12-15 20:59 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v91 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XP09T9V994FAV7XNS3XE6E` | `origin/main` at `303729f` (PR #223) | 2026-12-15 20:24 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v90 | same image as v89 (secret change only) | `origin/main` at `da3c7e4` | 2026-12-15 19:44 UTC |
@@ -34,6 +36,12 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v93 and v94: links to stored files expire (PRs #228, #229); private files steps 1 and 2 of `docs/private-files-plan.md`
+- Every answer now carries links that expire after 24 hours, signed only for files under the signed-in account. New rows hold `storage://<bucket>/<path>`; old rows are translated on the way out. Owner approval 2026-12-15.
+- **Do not roll back to an image older than v93**: it cannot read the new rows. To undo, set `FILE_LINKS = "public"` in fly.toml and deploy.
+- STILL OPEN: the buckets `documents`, `notetaker-files` and `audio` are public until step 4, so old permanent links still open. Step 3: run the log query of the plan for 7 full days. Step 4, not before 2026-12-23 and only with the owner's go: make them private, one a day, with the check list after each.
+- Tests: backend 1099 passed, 1 skipped, 0 failed. Verified live with the test account: lists of notes and recordings (0.3 to 0.5 s, as before), old recordings open and seek, a new PDF and new read aloud audio open and are stored as references, an altered link answers 400, deleting a note deletes its file. NOT verified: "Source" and players on a phone; a new recording upload and a podcast after the switch.
 
 ## 2026-12-15 Backend v92: the welcome note is not sent to the model (PR #225, main `93e94ad`)
 - The app's own welcome text was 48% of all notes formatted in a month (241 of 503). It is Markdown already and is now stored as formatted at once, recognised by the exact hash of the three texts the app has shipped. An edited or unknown text goes through the model as before. A new welcome text in the app needs its hash in `src/services/welcomeNote.js` (a test reminds of it).

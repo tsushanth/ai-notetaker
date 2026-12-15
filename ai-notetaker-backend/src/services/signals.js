@@ -10,6 +10,8 @@
  *   reportCounted()  (utils/failureReporter) emails the first event of a class at once, then stays quiet for 24 hours.
  *   burst()  emails again when `threshold` events of one signal arrive within `windowMs`, at most once per `cooldownMs`, with
  *            a breakdown of what they were. This is what makes a sustained run loud after the first email has gone out.
+ *            The run is reported under its own flow name (`flow`, e.g. haiku_fallback_sustained), apart from the single event,
+ *            so the failure reporter can page for "it keeps happening" and only mail "it happened once".
  *
  * Counters hold names and numbers only: never user content, never user ids. Counting never throws and never delays a request.
  * Burst counts are per process (two machines serve the app), like reportCounted's.
@@ -63,9 +65,10 @@ function flush({ store } = {}) {
 /**
  * Records one event of `name` and reports when `threshold` of them fell inside `windowMs` (then not again for `cooldownMs`).
  * `detail` is a short fixed label ("formatting/http-400"); the report carries the count and the labels with their counts.
- * `message(topDetail)` must return a fixed string per class. Returns true when a report was sent.
+ * `message(topDetail)` must return a fixed string per class. `flow` is the flow name of the report (default: `name`); the
+ * events are still counted together under `name`. Returns true when a report was sent.
  */
-function burst(name, detail, { threshold = 3, windowMs = HOUR, cooldownMs = HOUR, message, context = {}, now = Date.now(), report = reportFailure } = {}) {
+function burst(name, detail, { threshold = 3, windowMs = HOUR, cooldownMs = HOUR, message, context = {}, now = Date.now(), report = reportFailure, flow = name } = {}) {
   try {
     const b = state.bursts.get(name) || { events: [], reportedAt: null };
     b.events.push({ t: now, detail: String(detail) });
@@ -76,12 +79,19 @@ function burst(name, detail, { threshold = 3, windowMs = HOUR, cooldownMs = HOUR
     const tally = {};
     for (const e of b.events) tally[e.detail] = (tally[e.detail] || 0) + 1;
     const top = Object.entries(tally).sort((x, y) => y[1] - x[1]);
-    void report(name, new Error(message ? message(top[0][0]) : `${name}: repeated`), {
+    void report(flow, new Error(message ? message(top[0][0]) : `${name}: repeated`), {
       ...context, count: String(b.events.length), window_min: String(Math.round(windowMs / 60_000)), breakdown: top.slice(0, 8).map(([k, n]) => `${k}=${n}`).join(' '),
     });
     return true;
   } catch { return false; }
 }
+
+/**
+ * Flow names of the "it keeps happening" reports (3 within an hour). The failure reporter Worker pages on exactly these names
+ * (app-failure-reporter worker/wrangler.toml, STATE_RULES and PAGE_RULES): renaming one here silently stops its page.
+ * The single-event reports keep the plain names (haiku_fallback, formatting_failed) and are mailed, never paged.
+ */
+const SUSTAINED_FLOWS = { haikuFallback: 'haiku_fallback_sustained', formattingFailed: 'formatting_failed_sustained' };
 
 const HAIKU_REASONS = {
   'http-400': 'the API rejected the request parameters: every request of this feature now runs on the default model at about 20 times the cost. Set HAIKU_FEATURES=none (or drop the feature from the list) until the request is fixed.',
@@ -103,6 +113,7 @@ function haikuFallback({ feature, reason }, opts = {}) {
   (opts.reportCounted || reportCounted)('haiku_fallback', `Haiku 5.5 fell back to the default model (${feature}, ${reason})`, { feature, reason, meaning });
   return burst('haiku_fallback', `${feature}/${reason}`, {
     ...opts,
+    flow: SUSTAINED_FLOWS.haikuFallback,
     context: { meaning },
     message: (top) => `Haiku 5.5 keeps falling back to the default model (most: ${top})`,
   });
@@ -122,4 +133,11 @@ function _resetForTests() {
   state.pending = new Map(); state.timer = null; state.flushing = null; state.warned = false; state.bursts = new Map();
 }
 
-module.exports = { count, flush, burst, haikuFallback, outputSanity, keyOf, HAIKU_REASONS, _resetForTests, _state: state };
+/** Note formatting failed on both models and the basic format was used. `cause` is a fixed word ("http-400", an error name). Never pass content. */
+function formattingFailed({ cause, sourceType }, opts = {}) {
+  count('formatting_failed', [cause], opts);
+  (opts.reportCounted || reportCounted)('formatting_failed', `Note formatting failed, basic format used (${cause})`, { cause, source_type: String(sourceType) });
+  return burst('formatting_failed', cause, { ...opts, flow: SUSTAINED_FLOWS.formattingFailed, message: (top) => `Note formatting keeps failing, basic format used (most: ${top})` });
+}
+
+module.exports = { count, flush, burst, haikuFallback, formattingFailed, outputSanity, keyOf, HAIKU_REASONS, SUSTAINED_FLOWS, _resetForTests, _state: state };

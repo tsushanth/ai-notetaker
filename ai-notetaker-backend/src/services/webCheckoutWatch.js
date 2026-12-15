@@ -8,11 +8,15 @@
  * sessions completed in the last six hours and reports each one that still has no row a few minutes after it was first seen
  * missing. Read-only on both sides: one Stripe list call per pass, one select per completed session.
  *
- * Reports carry counts and ages only (no customer, email or session id; those go to the log). One report per session per process.
+ * Each report's first line ends with the case it is about, "[case cs_...]" (the Stripe checkout session id: an identifier to
+ * look the payment up in Stripe, not a secret). The failure reporter keeps one open item per distinct first line, so without
+ * it a second customer in the same state would be counted under the first one's item and nobody would be told. Never an
+ * email address, a name or a card detail; the customer id stays in the log. One report per session per process.
  * WEB_CHECKOUT_WATCH_DISABLED=1 turns it off; without STRIPE_SECRET_KEY it does not start.
  */
 const { logger } = require('../utils/logger');
 const { reportFailure, heartbeat } = require('../utils/failureReporter');
+const { caseTag } = require('../utils/stripeWebhook');
 
 const MIN = 60_000;
 const CFG = { intervalMs: 10 * MIN, firstPassMs: 3 * MIN, lookbackMs: 6 * 60 * MIN, graceMs: 5 * MIN };
@@ -45,7 +49,7 @@ async function checkWebCheckouts({ stripe, db, now = Date.now(), report = report
       sent += 1;
       const ageMin = Math.round((now - (Number(s.created) || 0) * 1000) / MIN);
       logger.error('Completed Stripe checkout has no active web subscription row', { sessionId: s.id, subscriptionId: subId, rowStatus: row ? row.status : 'none', ageMin });
-      void report('web_checkout', new Error('Stripe checkout completed but no active web subscription was recorded'), {
+      void report('web_checkout', new Error(`Stripe checkout completed but no active web subscription was recorded${caseTag(s.id)}`), {
         row: row ? `status ${row.status}` : 'none', session_age_min: String(ageMin), completed_last_6h: String(sessions.length),
         likely: row ? 'the webhook wrote a status that grants no access' : 'the Stripe webhook did not arrive, was rejected, or its write failed',
       });

@@ -55,4 +55,14 @@ function invoiceSubscriptionId(invoice) {
   return null;
 }
 
-module.exports = { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId };
+/**
+ * " [case <id>]" for the end of a report's first line. Only a Stripe checkout session or subscription id is let through
+ * (cs_..., sub_...: letters, digits and underscores), so nothing else can reach a report by this route.
+ * The failure reporter pages web_checkout reports that carry this tag (its STATE_RULES match on "[case "): keep the wording.
+ */
+function caseTag(id) {
+  const s = String(id ?? '');
+  return ` [case ${/^(cs|sub)_[A-Za-z0-9_]{1,120}$/.test(s) ? s : 'unknown'}]`;
+}
+
+module.exports = { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag };

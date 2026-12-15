@@ -12,7 +12,7 @@ stub('../src/utils/failureReporter', {
   reportCounted: (flow, message, ctx) => reports.push({ flow, message, ctx }),
   heartbeat: (job) => beats.push(job),
 });
-const { createFeatureOutcomes, featureName, outcomeOf, clientKind } = require('../src/middleware/featureOutcomes');
+const { createFeatureOutcomes, featureName, paramSegments, asksForNothing, outcomeOf, clientKind } = require('../src/middleware/featureOutcomes');
 const health = require('../src/services/featureHealth');
 const { createProbeAlerts } = require('../src/services/llmMonitor');
 
@@ -29,6 +29,15 @@ router.post('/pending', (req, res) => { res.locals.outcome = 'pending'; res.stat
 let onHang;
 router.post('/hang', () => onHang());
 app.use('/api/ai', router);
+// Mounted like routes/sharing.js: a public route that takes a token and answers 404 through the error handler when it finds nothing.
+const SHARE = 'a3f09c1e5b7d42688e0f1a2b3c4d5e6f';
+const sharing = express.Router();
+sharing.get('/shared/:token', (req, res, next) => (req.params.token === SHARE ? res.json({ ok: true }) : next(Object.assign(new Error('Share link not found'), { status: 404 }))));
+sharing.delete('/integrations/:provider', (req, res) => res.status(req.params.provider === 'notion' ? 200 : 404).json({}));
+sharing.get('/echo/:token', (req, res) => res.json({ ok: true }));
+app.use('/api', sharing);
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => res.status(err.status || 500).json({ error: err.message }));
 let server;
 test.before(async () => { server = app.listen(0); await new Promise((r) => server.once('listening', r)); });
 test.after(() => server.close());
@@ -40,6 +49,55 @@ test('route names carry no ids or query strings', () => {
   assert.equal(featureName('GET', `/api/notes/${U}/export/pdf?token=abc`), 'GET /api/notes/:id/export/pdf');
   assert.equal(featureName('GET', '/api/shared/aZ09aZ09aZ09aZ09'), 'GET /api/shared/:id');
   assert.equal(featureName('POST', '/api/ai/flashcards/'), 'POST /api/ai/flashcards');
+});
+
+test('a route parameter is always ":id" in the name, whatever the caller put there', () => {
+  assert.equal(featureName('GET', '/api/shared/.env', '/shared/:token'), 'GET /api/shared/:id');
+  assert.equal(featureName('GET', '/api/shared/abc/', '/shared/:token'), 'GET /api/shared/:id');
+  assert.equal(featureName('POST', `/api/notes/${U}/share`, '/:noteId/share'), 'POST /api/notes/:id/share');
+  assert.equal(featureName('DELETE', '/api/integrations/notion', '/:provider'), 'DELETE /api/integrations/:id');
+  // Route words stay as they are, with or without a pattern, so the names already stored keep their meaning.
+  assert.equal(featureName('POST', '/api/subscriptions/webhook/stripe', '/webhook/stripe'), 'POST /api/subscriptions/webhook/stripe');
+  assert.equal(featureName('POST', '/api/integrations/google-drive/export/' + U, '/google-drive/export/:noteId'), 'POST /api/integrations/google-drive/export/:id');
+  assert.equal(featureName('GET', '/api/notes', '/'), 'GET /api/notes');
+  // A pattern that does not line up with the address (or is not plain text) changes nothing.
+  assert.equal(featureName('GET', '/api/shared/.env', '/other/:token'), 'GET /api/shared/.env');
+  assert.equal(featureName('GET', '/api/shared/.env', '/shared/:token?'), 'GET /api/shared/.env');
+  assert.equal(featureName('GET', '/api/shared/.env', /shared/), 'GET /api/shared/.env');
+  assert.deepEqual(paramSegments('/api/shared/.env?x=1', '/shared/:token'), [{ index: 3, name: 'token', value: '.env' }]);
+});
+
+test('asking a real route for an id that cannot exist is told apart from asking for one that is gone', () => {
+  for (const junk of ['.env', 'abc', '.git', 'wp-login.php', 'config.json']) assert.equal(asksForNothing(`/api/shared/${junk}`, '/shared/:token'), true, junk);
+  assert.equal(asksForNothing(`/api/shared/${'a3f09c1e5b7d42688e0f1a2b3c4d5e6f'}`, '/shared/:token'), false);
+  assert.equal(asksForNothing(`/api/notes/${U}`, '/:id'), false);
+  assert.equal(asksForNothing('/api/notes/12345/share', '/:noteId/share'), false);
+  assert.equal(asksForNothing('/api/ai/podcast/status/.env', '/podcast/status/:note_id'), true);
+  // A parameter that is a word by design (a provider name) is never judged by its shape.
+  assert.equal(asksForNothing('/api/integrations/notion', '/:provider'), false);
+  assert.equal(asksForNothing('/api/shared/.env', undefined), false);
+});
+
+test('scanner requests to a real route are not recorded and never become a feature; real 404s still are', async () => {
+  rows.length = 0;
+  await call('GET', '/api/shared/.env');               // scanner: 404 from the error handler
+  await call('GET', '/api/shared/abc');                // hand-typed: 404
+  await call('GET', `/api/shared/${SHARE}`);           // a real share link: 200
+  await call('GET', '/api/shared/0f1e2d3c4b5a69788796a5b4c3d2e1f0'); // a well-formed link that was revoked: 404, a person did not get the note
+  await call('GET', '/api/echo/.env');                 // answered 200: recorded, under the route's name
+  await call('DELETE', '/api/integrations/notion');    // word parameter, 200
+  await call('DELETE', '/api/integrations/slack');     // word parameter, 404: still recorded
+  await settle();
+  assert.deepEqual(rows.map((r) => [r.feature, r.outcome, r.status]), [
+    ['GET /api/shared/:id', 'ok', 200], ['GET /api/shared/:id', 'client_error', 404], ['GET /api/echo/:id', 'ok', 200],
+    ['DELETE /api/integrations/:id', 'ok', 200], ['DELETE /api/integrations/:id', 'client_error', 404]]);
+  assert.equal(JSON.stringify(rows).includes('.env'), false);
+  // What the hourly check sees for these rows: one feature that works, nothing named after the scanner's address.
+  const byFeature = new Map();
+  for (const r of rows) { const f = byFeature.get(r.feature) || { feature: r.feature, attempts_7d: 0, ok_7d: 0 }; f.attempts_7d += 1; f.ok_7d += r.outcome === 'ok' ? 1 : 0; byFeature.set(r.feature, f); }
+  assert.deepEqual(health.evaluate([...byFeature.values()]), []);
+  // The rows as they were stored before this change: the scanner's address was a feature of its own and was reported.
+  assert.deepEqual(health.evaluate([{ feature: 'GET /api/shared/.env', attempts_7d: 5, ok_7d: 0 }]).map((f) => f.code), ['NO_SUCCESS_7D']);
 });
 
 test('outcomes and clients', () => {

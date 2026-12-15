@@ -4,7 +4,6 @@ const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { sourceLanguageRule } = require('../utils/outputLanguage');
 const { createFor } = require('../utils/cheapModel');
-const { reportCounted } = require('../utils/failureReporter');
 const signals = require('./signals');
 const { checkFormattedNote } = require('../utils/outputSanity');
 
@@ -185,9 +184,8 @@ class FormattingService {
       // Both the Haiku call and the default model failed (or the reply could not be read): the user gets the basic format.
       // Before this was counted nothing told anyone that notes were no longer being formatted.
       const cause = error?.status ? `http-${error.status}` : String(error?.name || 'Error').slice(0, 40);
-      signals.count('formatting_failed', [cause]);
-      reportCounted('formatting_failed', `Note formatting failed, basic format used (${cause})`, { cause, source_type: String(sourceType) });
-      signals.burst('formatting_failed', cause, { message: (top) => `Note formatting keeps failing, basic format used (most: ${top})` });
+      // One failure is mailed (flow formatting_failed); three within an hour are reported as formatting_failed_sustained, which pages.
+      signals.formattingFailed({ cause, sourceType });
       // Fall back to basic formatting on error
       return this.basicFormat(rawContent);
     }

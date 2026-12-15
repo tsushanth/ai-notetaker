@@ -11,7 +11,7 @@ import { useFeatureFlags } from '@/lib/useFeatureFlags';
 import { downloadExport, exportFileName, PremiumRequiredError, type ExportFormat } from '@/lib/noteExport';
 import FormattedNote from '@/components/FormattedNote';
 import UpgradePrompt from '@/components/UpgradePrompt';
-import { upgradeOffer, type UpgradeOffer } from '@/lib/upgrade';
+import { upgradeOffer, type UpgradeOffer } from '@/lib/upgradeOffer';
 import { displayContent, hasFormattedContent, shouldPollFormatting, countWords, type ViewMode } from '@/lib/noteView';
 import {
   ArrowLeft,

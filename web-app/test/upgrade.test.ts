@@ -1,111 +1,133 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { notesApi, aiApi, ApiError, limitAwareMessage } from '../src/lib/api.ts';
-import { upgradeOffer, UPGRADE_PATH } from '../src/lib/upgrade.ts';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import {
+  parseUpgradeLink, upgradePath, signInThenCheckoutUrl, upgradePlans, perMonth, cleanSource, alreadySubscribed, manageHint,
+  visitorId, VISITOR_KEY, formatAmount,
+} from '../src/lib/upgrade.ts';
+import { safeNext } from '../src/lib/session.ts';
 
-function mockFetch(status: number, json: unknown) {
-  const original = globalThis.fetch;
-  globalThis.fetch = (async () => new Response(JSON.stringify(json), { status, headers: { 'Content-Type': 'application/json' } })) as typeof fetch;
-  return { restore: () => { globalThis.fetch = original; } };
-}
-async function failure(status: number, json: unknown, call: () => Promise<unknown>): Promise<unknown> {
-  const m = mockFetch(status, json);
-  try { await call(); } catch (e) { return e; } finally { m.restore(); }
-  throw new Error('the call did not fail');
-}
+const here = dirname(fileURLToPath(import.meta.url));
+const web = (p: string) => readFileSync(join(here, '..', 'src', p), 'utf8');
+const backend = (p: string) => readFileSync(join(here, '..', '..', 'ai-notetaker-backend', 'src', p), 'utf8');
 
-// The bodies the backend sends (ai-notetaker-backend/src/middleware/freeTierLimits.js and subscription.js).
-const SOURCES_MSG = "You have used today's 3 free new sources. Upgrade to Pro for more, or come back in about 5 hours.";
-const allowanceSources = { success: false, error: SOURCES_MSG, code: 'DAILY_LIMIT_REACHED', details: { scope: 'upload', limit: 3, used: 3, retryAfterSeconds: 18000, upgradeRequired: true, feature: 'upload', reason: 'daily_allowance_reached', proLimit: 50 } };
-const AI_MSG = "You have used today's 10 free AI actions. Upgrade to Pro for more, or come back in about 2 hours.";
-const allowanceAi = { success: false, error: AI_MSG, code: 'DAILY_LIMIT_REACHED', details: { scope: 'ai_generations', limit: 10, used: 10, retryAfterSeconds: 7200, upgradeRequired: true, feature: 'ai_generations', reason: 'daily_allowance_reached', proLimit: 300 } };
-const PAID_MSG = "You have reached today's limit of 50 uploads. You can try again in about 5 hours.";
-const paidCap = { success: false, error: PAID_MSG, code: 'DAILY_LIMIT_REACHED', details: { scope: 'upload', limit: 50, used: 50, retryAfterSeconds: 18000, upgradeRequired: false } };
-const proGate = { success: false, error: 'Podcast generation requires a premium subscription', code: 'SUBSCRIPTION_REQUIRED', details: { feature: 'podcast', upgradeRequired: true, reason: 'no_subscription', trialExpired: false } };
+const PRICES = [
+  { id: 'price_m', plan: 'monthly', amount: 999, currency: 'usd', interval: 'month', trialDays: 7 },
+  { id: 'price_y', plan: 'yearly', amount: 2999, currency: 'usd', interval: 'year', trialDays: 7 },
+];
 
-test('free allowance of new sources used up (YouTube link): the upgrade prompt, with the server message', async () => {
-  const err = await failure(429, allowanceSources, () => notesApi.processYoutube('tok', 'https://youtu.be/abc'));
-  assert.ok(err instanceof ApiError);
-  assert.equal(err.status, 429);
-  assert.equal(err.code, 'DAILY_LIMIT_REACHED');
-  assert.equal(err.details?.upgradeRequired, true);
-  const offer = upgradeOffer(err);
-  assert.ok(offer);
-  assert.equal(offer.kind, 'allowance');
-  assert.equal(offer.message, SOURCES_MSG);
-  assert.equal(offer.feature, 'upload');
-  assert.match(offer.title, /today's free allowance/);
-  // The page keeps the same text under the form after the prompt is closed.
-  assert.equal(limitAwareMessage(err, 'Failed to process YouTube video'), SOURCES_MSG);
+test('the email link is read: plan, source, and nothing else is trusted', () => {
+  assert.deepEqual(parseUpgradeLink('?plan=yearly&src=winback-email'), { plan: 'yearly', source: 'winback-email', checkout: false, cancelled: false });
+  assert.deepEqual(parseUpgradeLink('plan=monthly&src=Winback_Email'), { plan: 'monthly', source: 'winback_email', checkout: false, cancelled: false });
+  assert.deepEqual(parseUpgradeLink(''), { plan: null, source: null, checkout: false, cancelled: false });
+  assert.deepEqual(parseUpgradeLink('?plan=lifetime&src=<script>'), { plan: null, source: null, checkout: false, cancelled: false });
+  assert.equal(parseUpgradeLink('?cancelled=true').cancelled, true);
 });
 
-test('free allowance of new sources used up (PDF upload): the upgrade prompt', async () => {
-  const file = new File(['%PDF'], 'a.pdf', { type: 'application/pdf' });
-  const offer = upgradeOffer(await failure(429, allowanceSources, () => notesApi.uploadPdf('tok', file)));
-  assert.equal(offer?.kind, 'allowance');
+test('checkout=1 only counts together with a valid plan', () => {
+  assert.equal(parseUpgradeLink('?plan=yearly&checkout=1').checkout, true);
+  assert.equal(parseUpgradeLink('?checkout=1').checkout, false);
+  assert.equal(parseUpgradeLink('?plan=weekly&checkout=1').checkout, false);
 });
 
-test('free allowance of AI actions used up (summary, quiz, chat): the upgrade prompt', async () => {
-  for (const call of [
-    () => aiApi.generateSummary('tok', 'n1', 'english'),
-    () => aiApi.generateQuiz('tok', 'n1', 'english'),
-    () => aiApi.chat('tok', 'n1', 'hello', [], 'english'),
-  ]) {
-    const offer = upgradeOffer(await failure(429, allowanceAi, call));
-    assert.equal(offer?.kind, 'allowance');
-    assert.equal(offer?.message, AI_MSG);
-    assert.equal(offer?.feature, 'ai_generations');
+test('a source tag has the same shape the backend accepts', () => {
+  assert.equal(cleanSource('winback-email'), 'winback-email');
+  for (const bad of ['', '-x', 'a b', 'a/b', 'x'.repeat(65), null, undefined]) assert.equal(cleanSource(bad), null);
+  assert.ok(backend('utils/stripeCheckout.js').includes('/^[a-z0-9][a-z0-9._-]{0,63}$/'));
+  assert.ok(web('lib/upgrade.ts').includes('/^[a-z0-9][a-z0-9._-]{0,63}$/'));
+});
+
+test('a signed-out visitor is sent to the existing sign-in page and comes back into checkout for the same plan and source', () => {
+  const url = signInThenCheckoutUrl('yearly', 'winback-email');
+  assert.ok(url.startsWith('/login?next='));
+  const next = new URLSearchParams(url.split('?')[1]).get('next');
+  assert.equal(next, '/upgrade?plan=yearly&src=winback-email&checkout=1');
+  assert.equal(safeNext(next), next, 'the sign-in page must accept this return address');
+  assert.deepEqual(parseUpgradeLink(next!.split('?')[1]), { plan: 'yearly', source: 'winback-email', checkout: true, cancelled: false });
+  assert.equal(signInThenCheckoutUrl('monthly', null), `/login?next=${encodeURIComponent('/upgrade?plan=monthly&checkout=1')}`);
+});
+
+test('upgradePath builds the link and drops an unsafe source', () => {
+  assert.equal(upgradePath(), '/upgrade');
+  assert.equal(upgradePath({ plan: 'yearly', source: 'winback-email' }), '/upgrade?plan=yearly&src=winback-email');
+  assert.equal(upgradePath({ plan: 'yearly', source: 'a b' }), '/upgrade?plan=yearly');
+  assert.equal(upgradePath({ source: 'x', checkout: true }), '/upgrade?src=x');
+});
+
+test('plans show the amounts the prices endpoint returned, yearly first', () => {
+  const plans = upgradePlans(PRICES);
+  assert.deepEqual(plans.map((p) => [p.key, p.name, p.price, p.period, p.trialDays]), [
+    ['yearly', 'Yearly', '$29.99', '/year', 7],
+    ['monthly', 'Monthly', '$9.99', '/month', 7],
+  ]);
+  assert.equal(perMonth(PRICES), '$2.50/month');
+  assert.equal(formatAmount(4899, 'eur'), '€48.99');
+});
+
+test('an older backend answer without `plan` is matched by interval', () => {
+  const plans = upgradePlans([{ id: 'a', amount: 500, currency: 'usd', interval: 'month' }, { id: 'b', amount: 4000, currency: 'usd', interval: 'year' }]);
+  assert.deepEqual(plans.map((p) => p.price), ['$40.00', '$5.00']);
+});
+
+test('when the prices cannot be read both plans are still offered, with no amount and no trial claim', () => {
+  for (const input of [[], null, undefined, [{ id: 'x', amount: null, currency: null, interval: null }]]) {
+    const plans = upgradePlans(input as never);
+    assert.deepEqual(plans.map((p) => [p.key, p.price, p.trialDays]), [['yearly', null, null], ['monthly', null, null]]);
   }
+  assert.equal(perMonth([]), null);
 });
 
-test('a paying user at the higher limit gets the plain message and no upgrade prompt', async () => {
-  const err = await failure(429, paidCap, () => notesApi.processYoutube('tok', 'https://youtu.be/abc'));
-  assert.equal(upgradeOffer(err), null);
-  assert.equal(limitAwareMessage(err, 'x'), PAID_MSG);
+test('an account with an active subscription is recognised, whatever platform it came from', () => {
+  assert.equal(alreadySubscribed({ isSubscribed: true, platform: 'android' }), true);
+  assert.equal(alreadySubscribed({ isSubscribed: false }), false);
+  assert.equal(alreadySubscribed(null), false);
+  assert.match(manageHint('web'), /Settings/);
+  assert.match(manageHint('ios'), /App Store/);
+  assert.match(manageHint('android'), /Play Store/);
+  assert.match(manageHint(undefined), /app where you subscribed/);
 });
 
-test('a 429 from an older backend (no details at all) is no upgrade prompt', async () => {
-  const err = await failure(429, { success: false, error: 'Limit reached', code: 'DAILY_LIMIT_REACHED' }, () => aiApi.generateSummary('tok', 'n1', 'english'));
-  assert.ok(err instanceof ApiError);
-  assert.equal(err.details, undefined);
-  assert.equal(upgradeOffer(err), null);
+test('the visitor id is created once and reused; a broken storage gives null, never an error', () => {
+  const mem = new Map<string, string>();
+  const storage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v); } };
+  const first = visitorId(storage, () => 'abc-123-def-456');
+  assert.equal(first, 'abc-123-def-456');
+  assert.equal(mem.get(VISITOR_KEY), first);
+  assert.equal(visitorId(storage, () => 'another-id-000'), first);
+  assert.equal(visitorId(null, () => 'abc-123-def-456'), null);
+  assert.equal(visitorId({ getItem: () => { throw new Error('blocked'); }, setItem: () => {} }, () => 'abc-123-def-456'), null);
+  assert.equal(visitorId({ getItem: () => null, setItem: () => {} }, () => 'short'), null);
 });
 
-test('only a literal true opens the prompt: "true", 1, a missing flag, an array or a string for details do not', () => {
-  for (const details of [{ upgradeRequired: 'true' }, { upgradeRequired: 1 }, {}, undefined]) {
-    assert.equal(upgradeOffer(new ApiError('x', 429, 'DAILY_LIMIT_REACHED', details as Record<string, unknown> | undefined)), null);
-  }
+test('the page: one button per plan, none for a subscriber, checkout carries the source, the visit is counted', () => {
+  const page = web('app/(checkout)/upgrade/page.tsx');
+  assert.match(page, /subscribed \? \([\s\S]*You already have ScribeAI Premium/);
+  assert.match(page, /plans\.map\(\(plan\) =>[\s\S]*onClick=\{\(\) => choosePlan\(plan\.key\)\}/);
+  assert.match(page, /createCheckout\(token, plan, undefined, link\.source\)/);
+  assert.match(page, /signInThenCheckoutUrl\(plan, link\.source\)/);
+  assert.match(page, /trackUpgradeView\(/);
+  assert.match(page, /if \(!subscribed\) void startCheckout\(link\.plan\)/);
+  assert.match(page, /FREE_FOR_EVERYONE/);
+  assert.match(page, /PREMIUM_PERKS/);
 });
 
-test('a free user opening a Pro feature (403 SUBSCRIPTION_REQUIRED) gets the same prompt', async () => {
-  const offer = upgradeOffer(await failure(403, proGate, () => aiApi.generatePodcast('tok', 'n1', { language: 'english', voice: 'nova' })));
-  assert.equal(offer?.kind, 'pro_feature');
-  assert.equal(offer?.feature, 'podcast');
-  assert.match(offer!.message, /premium subscription/);
+test('the API client sends the visit to the public route and the source with the checkout', () => {
+  const api = web('lib/api.ts');
+  assert.match(api, /'\/api\/subscriptions\/track\/web'/);
+  assert.match(api, /eventType: 'paywall_viewed'/);
+  assert.match(api, /body: \{ plan, priceId, \.\.\.\(source \? \{ source \} : \{\}\) \}/);
+  assert.match(backend('routes/subscriptions.js'), /router\.post\('\/track\/web', optionalAuth/);
 });
 
-test('other failures are never an upgrade prompt', () => {
-  assert.equal(upgradeOffer(new Error('boom')), null);
-  assert.equal(upgradeOffer(null), null);
-  assert.equal(upgradeOffer(new ApiError('Server error', 500, undefined, { upgradeRequired: true })), null);
-  assert.equal(upgradeOffer(new ApiError('Paused', 503, 'TEMPORARILY_PAUSED', { scope: 'kill_switch', upgradeRequired: false })), null);
+test('/subscription (Stripe cancel link, old links) forwards to /upgrade with its query string', () => {
+  assert.match(web('app/(checkout)/subscription/page.tsx'), /window\.location\.replace\(`\/upgrade\$\{window\.location\.search\}`\)/);
+  assert.match(backend('routes/subscriptions.js'), /\/subscription\?cancelled=true/);
 });
 
-test('an empty server message still gives a usable prompt', () => {
-  const offer = upgradeOffer(new ApiError('  ', 429, 'DAILY_LIMIT_REACHED', { upgradeRequired: true }));
-  assert.match(offer!.message, /Upgrade to Pro for more, or come back tomorrow/);
-});
-
-test('the prompt leads to the plans page, and the pages that can hit the allowance show it', () => {
-  assert.equal(UPGRADE_PATH, '/subscription');
-  const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
-  assert.match(read('components/UpgradePrompt.tsx'), /href=\{UPGRADE_PATH\}/);
-  for (const page of ['app/(dashboard)/notes/new/youtube/page.tsx', 'app/(dashboard)/notes/new/upload/page.tsx', 'app/(dashboard)/notes/[id]/page.tsx']) {
-    const src = read(page);
-    assert.match(src, /<UpgradePrompt offer=\{offer\}/, page);
-    assert.match(src, /setOffer\(upgradeOffer\(err\)\)/, page);
-  }
-  // Summary, chat, quiz, flashcards, podcast and infographic on the note page.
-  assert.equal(read('app/(dashboard)/notes/[id]/page.tsx').split('setOffer(upgradeOffer(err))').length - 1, 6);
+test('Settings opens checkout for the plan of the button pressed (it used to send "monthly" for both)', () => {
+  const settings = web('app/(dashboard)/settings/page.tsx');
+  assert.doesNotMatch(settings, /createCheckout\(token, 'monthly'/);
+  assert.match(settings, /plan\.plan \|\| \(plan\.interval === 'year' \? 'yearly' : 'monthly'\)/);
 });

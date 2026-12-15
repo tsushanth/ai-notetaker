@@ -22,4 +22,37 @@ function verifyStripeWebhook({ stripe, rawBody, signature, secret }) {
   }
 }
 
-module.exports = { verifyStripeWebhook };
+/**
+ * Stripe's subscription status as a value the `subscriptions.status` column accepts (its CHECK allows only active,
+ * cancelled, expired, grace_period, pending). Before, any status other than active/trialing was written as is, so
+ * 'past_due', 'unpaid', 'canceled', 'incomplete' and 'paused' were rejected by the database and the row kept saying active.
+ *   past_due            -> grace_period (Stripe is retrying the card; paid through current_period_end)
+ *   incomplete          -> pending      (first payment not confirmed: grants nothing)
+ *   everything else     -> expired
+ */
+function mapStripeStatus(status) {
+  if (status === 'active' || status === 'trialing') return 'active';
+  if (status === 'past_due') return 'grace_period';
+  if (status === 'incomplete') return 'pending';
+  return 'expired';
+}
+
+/** Period bounds in seconds. Newer Stripe API versions carry them on the subscription item, not the subscription. */
+function stripePeriod(subscription) {
+  const item = subscription && subscription.items && subscription.items.data && subscription.items.data[0];
+  return {
+    start: (subscription && subscription.current_period_start) || (item && item.current_period_start) || null,
+    end: (subscription && subscription.current_period_end) || (item && item.current_period_end) || null,
+  };
+}
+
+/** The subscription id an invoice belongs to (old and new invoice shapes), or null. */
+function invoiceSubscriptionId(invoice) {
+  const direct = invoice && invoice.subscription;
+  if (direct) return typeof direct === 'string' ? direct : direct.id || null;
+  const nested = invoice && invoice.parent && invoice.parent.subscription_details && invoice.parent.subscription_details.subscription;
+  if (nested) return typeof nested === 'string' ? nested : nested.id || null;
+  return null;
+}
+
+module.exports = { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId };

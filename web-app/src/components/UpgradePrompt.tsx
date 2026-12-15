@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Sparkles, X } from 'lucide-react';
-import { UPGRADE_PATH, type UpgradeOffer } from '@/lib/upgrade';
+import { upgradeHref, type UpgradeOffer } from '@/lib/upgradeOffer';
 
 /** The upgrade prompt: shown when the free daily allowance is used up or a Pro feature is opened. Leads to the plans page. */
 export default function UpgradePrompt({ offer, onClose }: { offer: UpgradeOffer | null; onClose: () => void }) {
@@ -19,7 +19,7 @@ export default function UpgradePrompt({ offer, onClose }: { offer: UpgradeOffer 
         </h2>
         <p className="text-[var(--text-secondary)] mb-5">{offer.message}</p>
         <div className="flex flex-col sm:flex-row gap-3">
-          <Link href={UPGRADE_PATH} className="btn-primary flex-1 text-center">
+          <Link href={upgradeHref(offer)} className="btn-primary flex-1 text-center">
             See Pro plans
           </Link>
           <button onClick={onClose} className="btn-secondary flex-1">

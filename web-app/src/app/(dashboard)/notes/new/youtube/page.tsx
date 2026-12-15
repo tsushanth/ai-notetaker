@@ -7,7 +7,7 @@ import { useAuthStore } from '@/store/authStore';
 import { notesApi, limitAwareMessage } from '@/lib/api';
 import ProcessingSteps from '@/components/ProcessingSteps';
 import UpgradePrompt from '@/components/UpgradePrompt';
-import { upgradeOffer, type UpgradeOffer } from '@/lib/upgrade';
+import { upgradeOffer, type UpgradeOffer } from '@/lib/upgradeOffer';
 import { parseYoutubeDeepLink, findYoutubeVideoLink } from '@/lib/youtubeLink';
 import { chromeExtensionUrl } from '@/lib/chromeExtension';
 import {

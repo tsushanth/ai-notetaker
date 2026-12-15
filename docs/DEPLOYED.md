@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v87 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W4N3X6X4QEGYYA8HWGQ9HR` | `origin/main` at `a126e85` (PR #215) | 2026-12-15 06:01 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v86 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W2DJVM5ZYC4HFK612XT9YX` | `origin/main` at `a1791c9` (PR #208) | 2026-12-15 05:28 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v85 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W1XD9BKKDNXD81KKGEEBQG` | `origin/main` at `d2774cf` (PR #206) | 2026-12-15 05:15 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v39 | `registry.fly.io/scribe-ai-web:deployment-01M9W1YVC47F2TBTR2C8F1A7FX` | `origin/main` at `d2774cf` (PR #206) | 2026-12-15 05:15 UTC |
@@ -29,6 +30,13 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
 
+## 2026-12-15 Backend v87: PDF and Word exports in every script (PR #215, main `a126e85`)
+- PDFs printed Hindi, Arabic, Chinese, Cyrillic and emoji as random symbols (101 of the 477 notes of the last 30 days hold such a script). They are now made by Typst 0.15.1 with bundled OFL fonts, both pinned by checksum and fetched at image build (the build needs github.com). Word files have real lists, tables and right-to-left text. `src/services/noteExport/`.
+- Limits: one export at a time outside the server's thread, 6 waiting (then 503), 40 s, 520 MB address space for Typst; a note that is too long gets a 413 with a message.
+- Image 275 MB (was 229 MB). Rollback image: v86 `registry.fly.io/ai-notetaker-backend:deployment-01M9W2DJVM5ZYC4HFK612XT9YX`.
+- Tests: backend 1027 of 1027; 17 sample languages looked at. Verified live: PDF (3.0 s, first one after the deploy) and Word (0.4 s) of a real note through the public API with the new file names, and a mixed Hindi, Arabic and Chinese note with emoji and a table on the running machine (0.4 to 0.5 s, about 680 MB free). NOT verified: the files in Microsoft Word; a download from the Android app; the 60 or so app languages without a sample.
+- Open: Android strips non-Latin letters from the saved file name (`ExportManager.kt`).
+
 ## 2026-12-15 Backend v86: notes saved to Google Drive as formatted documents (PR #208, main `a1791c9`)
 - First working Google Drive export ever: the owner connected a Drive at 05:17 UTC and notes were saved to it. The Drive API is enabled and the connection keeps a refresh token.
 - The saved document showed raw `##` and `**`; formatted notes now go to Google as Markdown (`src/utils/driveDocument.js`).
@@ -42,7 +50,18 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 - Rollback: set the switch to `"false"` and deploy, or images backend v84 `registry.fly.io/ai-notetaker-backend:deployment-01M9VZ6FZD6WA08HSA8C5QCB7F`, web v38 `registry.fly.io/scribe-ai-web:deployment-01M9VVD0JZHE6YW822X5BZ2F7Q`.
 - Tests: backend 1001 of 1001, web 161 of 161, `tsc` clean. Verified live with a test account: `available.google_drive` true, the connect address asks for `drive.file` only and Google answers with its sign-in page. NOT verified when written: a completed connect, a saved note, whether the Drive API is enabled, how the saved document looks (the note's markdown is uploaded as plain text).
 
+## 2026-12-14 Android 58.40 (101): 58.39 plus reliable PDF uploads, clear counters and screen fixes; Play internal track only, queued (tag `play/58.40-101`)
+- On the Play internal track since 2026-12-14 as a 0.99 release next to 58.36 (97) completed. Replaces 58.39 (100) there and in the release queue: 58.39 never reached production and its commits are all in this build. Queued behind 58.38 (99, production 20%, not touched); then the engine's own checks and the normal 48 h ladder. Owner approval 2026-12-14: yes to everything in 58.39 (entry below) and "yes, start the android fixes batch".
+- Source: origin/main `9f3468882736ca7c6d7f4c606e0fac95b0d50bed`. On top of 58.39: #205 (upload answers and the token refresh are read off the main thread, own ready texts for YouTube and document imports, the real version in the menu, one quiz counter and "Card 1 of N", the note's More sheet opens fully, dark status bar icons on Go Pro, Back closes Go Pro). Two new strings, machine translated, no native review. No manifest, permission, dependency, price or product change.
+- `FREE_DAILY_ALLOWANCE` stays OFF on the server until this release is completed on production. Install lifecycle built with the same switch, endpoint and key as 58.38 (checked in the generated BuildConfig).
+- Tests: `:app:testDebugUnitTest` 246 tests, 0 failures, run 2026-12-14 on a clean worktree of `9f34688` with `--rerun --no-build-cache`. Device check on a Galaxy S22 with a renamed debug build of the same code: PDF upload over HTTP/1.1 (the old code fails the same upload), imports, quiz, cards, More sheet, Go Pro, forced token refreshes, sign-out and sign-in, chat; no crash or ANR.
+- AAB sha256 `51126eab1839fcb17655b6b81772505985f40722306382dd152b2a4385e6411f` (equals the sha256 Play returned), upload-key signature (jarsigner verified; certificate SHA-256 ED:D1:37:83:69:02:CD:88:8B:BF:97:4D:E4:BC:68:11:58:73:BC:A7:DB:F6:66:A3:CF:4D:86:AB:C8:75:52:F7), manifest 58.40 (101).
+- Waivers in the queue entry: the sensitivity check only, as for 58.39. No crash, ANR or test check is waived.
+- Not verified: the Play-installed build; a device run of this exact AAB; real plans and prices on Go Pro; translated screens. Known, older than this release, fix in PR #212 for the version after: a failed token refresh at app start shows the sign-in screen although the login is kept, and three import screens sign out on an expired token.
+- Rollback: Play cannot lower a completed rollout, so fix forward; before the ladder starts, remove the queue entry in release-approvals.
+
 ## 2026-12-14 Android 58.39 (100): View Note, local times, clearer Go Pro screen, upgrade prompt at the daily allowance; Play internal track only, queued (tag `play/58.39-100`)
+- SUPERSEDED the same day by 58.40 (101), which contains it; never on production.
 - On the Play internal track since 2026-12-14 as a 0.99 release next to 58.36 (97) completed; it replaced 58.38 (99) there, which is on production at 20% and was not touched. Queued in release-approvals behind 58.38: it goes to production once 58.38 is completed, on the engine's own checks and the normal 48 h ladder. Owner approval 2026-12-14, on the session page: yes to the release with the paywall change, the View Note fix, the three first-use fixes, the Go Pro screen and the machine-made translations.
 - Source: origin/main `cad085269e03b6cfb7f8abc1539c60e565f6bde4`. On top of 58.38: #191 (a Go Pro dialog when the server says the free daily allowance is used up, a plain notice for other daily limits, a blocked regenerate keeps the earlier result, daily limits are no longer sent as failure reports) and #198 (View Note opens the note after YouTube and PDF imports, rating prompt only on Home after reading an own note and with 2 notes, no "2 of 1 notes", times in the phone's zone, purchase button always in view with benefits and Try Again when plans do not load, Save to Google Drive hidden until the server offers it). New strings machine translated, no native review. No manifest, permission, dependency, price or product change.
 - The allowance itself is a server switch (`FREE_DAILY_ALLOWANCE`) and stays OFF until this release is completed on production.

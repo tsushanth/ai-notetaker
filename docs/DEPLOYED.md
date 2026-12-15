@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v80 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VKGVW8DBJ8HG7SAXC7QK6S` | `origin/main` at `eb9eec2` (PR #189) | 2026-12-15 01:02 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v79 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VJDNYGGY65SMW2F4AM638R` | `origin/main` at `97adc4b` (PRs #185, #186) | 2026-12-15 00:43 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v78 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VGTRJNAPGVBPJN67X2XF7E` | `origin/main` at `5011b6e` (PR #182) | 2026-12-15 00:15 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v37 | `registry.fly.io/scribe-ai-web:deployment-01M9VGTVE142JQW5GXWGJQ28RD` | `origin/main` at `5011b6e` (PR #182) | 2026-12-15 00:16 UTC |
@@ -19,6 +20,13 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v80: formatter prompt keeps the note's content (PR #189, main `eb9eec2`)
+- The formatter was summarising: it kept under half of a note's distinctive words and added about 3.5 wrong or invented details per note. The new prompt puts content rules first (keep every fact, step and number; add nothing) and tells long notes how much to write so the reply is not cut off.
+- Blind test on 40 held-out notes (Haiku 5.5, judge Opus 5.5): the new prompt won 35; distinctive words kept went from about 38% to 52%; invented or wrong items per note from about 3.5 to 2.5; the judged structure score fell from about 4.6 to 4.0; cost per note rose from about $0.002 to $0.003. The structure drop was beyond the test plan's limit; the owner chose to ship on 2026-12-15.
+- Known limits: very long notes are still condensed to about a third; worked maths from garbled speech is still sometimes wrong; a model refusal can still be saved as the note.
+- Rollback image: `registry.fly.io/ai-notetaker-backend:deployment-01M9VJDNYGGY65SMW2F4AM638R` (v79). Web unchanged (v37).
+- Tests: 923 of 923. Verified live: `/health` 200. NOT verified: a real formatting call in production (no user AI request has arrived since v73).
 
 ## 2026-12-15 Backend v79: quiz and flashcards on Claude Haiku 5.5 with new prompts; thinking left on for every Haiku feature (PRs #185, #186, main `97adc4b`)
 - Quiz and flashcards: with the new prompts in `utils/studyPrompts.js`, Haiku 5.5 beat Sonnet 4.6 with the current prompts on 16 held-out notes judged in both orders (quiz 24 of 32 judgings against 5; flashcards 27 against 4), with fewer wrong items and about a tenth of the cost per call. The server now chooses the letter of each correct quiz answer. If a quiz call falls back to Sonnet 4.6 it uses the old quiz prompt. The Haiku list is now `formatting,summary,chat,mindmap,quiz,flashcards`.

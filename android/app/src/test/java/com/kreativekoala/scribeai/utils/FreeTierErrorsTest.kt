@@ -182,4 +182,27 @@ class FreeTierErrorsTest {
         assertEquals("unknown", UpgradeOffer.cleanFeature("  "))
         assertEquals(40, UpgradeOffer.cleanFeature("a".repeat(100)).length)
     }
+
+    @Test
+    fun theFailureForALimitSaysWhetherTheGoProDialogWasQueued() {
+        val (seen, onUpgrade) = offers()
+        // Free daily allowance: the server's text, the offer is queued, and the failure knows the dialog shows it.
+        val allowance = FreeTierErrors.dailyLimitException(allowanceBody(), FALLBACK, onUpgrade)
+        assertEquals(ALLOWANCE_TEXT, allowance.message)
+        assertTrue(allowance.upgradeOffered)
+        assertEquals(1, seen.size)
+        // The older plain limit, an unreadable body and no body: the plain message, nothing queued.
+        val plain = FreeTierErrors.dailyLimitException(
+            """{"error":"You have reached today's limit of 40 uploads.","code":"DAILY_LIMIT_REACHED"}""", FALLBACK, onUpgrade
+        )
+        assertEquals("You have reached today's limit of 40 uploads.", plain.message)
+        assertFalse(plain.upgradeOffered)
+        listOf("not json", null).forEach {
+            val e = FreeTierErrors.dailyLimitException(it, FALLBACK, onUpgrade)
+            assertEquals(FALLBACK(), e.message)
+            assertFalse(e.upgradeOffered)
+        }
+        assertEquals(1, seen.size)
+        assertFalse(FreeTierErrors.DailyLimitException("x").upgradeOffered)
+    }
 }

@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI er ókeypis fyrir alla. Pro nær yfir þrjá eiginleika sem kosta mest í rekstri.</string>
+    <string name="pro_intro">ScribeAI er ókeypis fyrir alla. Pro nær yfir þrjá eiginleika sem kosta mest í rekstri, auk hærri daglegra takmarka.</string>
     <string name="pro_needed_podcast">Hlaðvörp eru hluti af ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Upplýsingamyndir eru hluti af ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Fundavélmennið er hluti af ScribeAI Pro.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Breyttu glósunum þínum í myndrænt yfirlit</string>
     <string name="pro_feature_meeting">Fundavélmenni</string>
     <string name="pro_feature_meeting_desc">Tekur þátt í netfundunum þínum og skrifar glósurnar</string>
+    <string name="pro_feature_limits">Hærri dagleg takmörk</string>
+    <string name="pro_feature_limits_desc">Fleiri nýjar heimildir og gervigreindaraðgerðir á hverjum degi</string>
     <string name="pro_cancel_anytime">Endurnýjast sjálfkrafa. Hægt er að segja upp hvenær sem er í Google Play.</string>
     <string name="pro_go_pro">Fá Pro</string>
     <string name="pro_terms">Þjónustuskilmálar</string>

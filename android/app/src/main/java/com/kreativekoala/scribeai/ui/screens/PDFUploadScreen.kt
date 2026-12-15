@@ -63,7 +63,8 @@ sealed class UploadScreenState {
     object Uploading : UploadScreenState()
     data class Processing(val currentStep: Int, val steps: List<PDFProcessingStep>) : UploadScreenState()
     data class Success(val noteId: String) : UploadScreenState()
-    data class Error(val message: String) : UploadScreenState()
+    /** [dailyLimit]: a daily limit stopped the upload; shown as a plain message, not as a failure. */
+    data class Error(val message: String, val dailyLimit: Boolean = false) : UploadScreenState()
 }
 
 data class PDFProcessingStep(
@@ -243,7 +244,14 @@ fun PDFUploadScreen(
             }
 
             is UploadScreenState.Error -> {
-                ErrorContent(
+                if (state.dailyLimit) {
+                    com.kreativekoala.scribeai.ui.components.DailyLimitNotice(
+                        message = state.message,
+                        actionLabel = stringResource(R.string.go_back),
+                        onAction = onNavigateBack,
+                        modifier = Modifier.padding(padding)
+                    )
+                } else ErrorContent(
                     modifier = Modifier.padding(padding),
                     message = state.message,
                     onRetry = {
@@ -875,7 +883,7 @@ private suspend fun startUploadFlow(
 
         if (processResponse.code == 429) {
             // Daily upload limit: say so; it is not a failure.
-            onStateChange(UploadScreenState.Error(FreeTierErrors.dailyLimitMessage(processResponse.body?.string())))
+            onStateChange(UploadScreenState.Error(FreeTierErrors.dailyLimitMessage(processResponse.body?.string()), dailyLimit = true))
             return
         }
         if (!processResponse.isSuccessful) {

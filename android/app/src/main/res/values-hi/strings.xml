@@ -319,7 +319,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI सभी के लिए मुफ़्त है। Pro उन तीन सुविधाओं के लिए है जिन्हें चलाने में सबसे ज़्यादा खर्च आता है।</string>
+    <string name="pro_intro">ScribeAI सभी के लिए मुफ़्त है। Pro उन तीन सुविधाओं के लिए है जिन्हें चलाने में सबसे ज़्यादा खर्च आता है, और इसमें रोज़ाना की ऊँची सीमाएँ भी मिलती हैं।</string>
     <string name="pro_needed_podcast">पॉडकास्ट ScribeAI Pro का हिस्सा हैं।</string>
     <string name="pro_needed_infographic">इन्फोग्राफ़िक ScribeAI Pro का हिस्सा हैं।</string>
     <string name="pro_needed_meeting">मीटिंग बॉट ScribeAI Pro का हिस्सा है।</string>
@@ -329,6 +329,8 @@
     <string name="pro_feature_infographic_desc">अपने नोट्स को विज़ुअल सारांश में बदलें</string>
     <string name="pro_feature_meeting">मीटिंग बॉट</string>
     <string name="pro_feature_meeting_desc">आपकी ऑनलाइन मीटिंग में शामिल होकर नोट्स लिखता है</string>
+    <string name="pro_feature_limits">रोज़ाना की ऊँची सीमाएँ</string>
+    <string name="pro_feature_limits_desc">हर दिन ज़्यादा नए स्रोत और AI कार्रवाइयाँ</string>
     <string name="pro_cancel_anytime">अपने आप रिन्यू होता है। Google Play में कभी भी रद्द करें।</string>
     <string name="pro_go_pro">Pro लें</string>
     <string name="pro_terms">सेवा की शर्तें</string>

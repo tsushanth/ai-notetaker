@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ჰინდი</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ყველასთვის უფასოა. Pro მოიცავს სამ ფუნქციას, რომელთა მუშაობა ყველაზე ძვირი ჯდება.</string>
+    <string name="pro_intro">ScribeAI ყველასთვის უფასოა. Pro მოიცავს სამ ფუნქციას, რომელთა მუშაობა ყველაზე ძვირი ჯდება, ასევე უფრო მაღალ დღიურ ლიმიტებს.</string>
     <string name="pro_needed_podcast">პოდკასტები ScribeAI Pro-ს ნაწილია.</string>
     <string name="pro_needed_infographic">ინფოგრაფიკები ScribeAI Pro-ს ნაწილია.</string>
     <string name="pro_needed_meeting">შეხვედრის ბოტი ScribeAI Pro-ს ნაწილია.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">გადააქციეთ თქვენი ჩანაწერები ვიზუალურ შეჯამებად</string>
     <string name="pro_feature_meeting">შეხვედრის ბოტი</string>
     <string name="pro_feature_meeting_desc">უერთდება თქვენს ონლაინ შეხვედრებს და წერს ჩანაწერებს</string>
+    <string name="pro_feature_limits">უფრო მაღალი დღიური ლიმიტები</string>
+    <string name="pro_feature_limits_desc">მეტი ახალი წყარო და AI მოქმედება ყოველდღე</string>
     <string name="pro_cancel_anytime">ახლდება ავტომატურად. შეგიძლიათ გააუქმოთ ნებისმიერ დროს Google Play-ში.</string>
     <string name="pro_go_pro">გადადით Pro-ზე</string>
     <string name="pro_terms">მომსახურების პირობები</string>

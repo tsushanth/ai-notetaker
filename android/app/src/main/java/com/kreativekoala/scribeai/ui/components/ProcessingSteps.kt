@@ -355,8 +355,19 @@ fun ProcessingErrorView(
     /** False when trying the same thing again cannot work (the buttons are then only "go back"). */
     showRetry: Boolean = true,
     /** Replaces "Try Again" (for example "Try another video"). */
-    retryLabel: String? = null
+    retryLabel: String? = null,
+    /** A daily limit, not a failure: only the message and "Go Back" (no red icon, no title, no retry). */
+    dailyLimit: Boolean = false
 ) {
+    if (dailyLimit) {
+        DailyLimitNotice(
+            message = message,
+            actionLabel = stringResource(R.string.go_back),
+            onAction = onGoBack,
+            modifier = modifier.background(DarkBackground)
+        )
+        return
+    }
     Column(
         modifier = modifier
             .fillMaxSize()

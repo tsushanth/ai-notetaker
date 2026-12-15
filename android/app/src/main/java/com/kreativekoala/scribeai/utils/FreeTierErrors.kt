@@ -92,6 +92,21 @@ object FreeTierErrors {
         return if (el != null && el.isJsonPrimitive && el.asJsonPrimitive.isString) el.asString else null
     }
 
-    /** Thrown for a 429 so callers can show the message as is, without a "failed" prefix. */
-    class DailyLimitException(message: String) : Exception(message)
+    /**
+     * The failure for a limit response: [dailyLimitMessage] as its message (so the Go Pro offer is queued the same way),
+     * and [DailyLimitException.upgradeOffered] true when that offer was made, which means the app-wide dialog already
+     * shows the message.
+     */
+    fun dailyLimitException(
+        errorBody: String?,
+        fallback: () -> String = ::defaultMessage,
+        onUpgrade: (UpgradeOffer) -> Unit = UpgradePrompts::offer
+    ): DailyLimitException =
+        DailyLimitException(limitMessageAndOffer(errorBody, fallback, onUpgrade), parse(errorBody).upgradeRequired)
+
+    /**
+     * Thrown for a 429 so callers can show the message as is: without a "failed" prefix, an error icon or a retry button
+     * (trying again cannot work until the limit resets). [upgradeOffered]: the Go Pro dialog was queued with this message.
+     */
+    class DailyLimitException(message: String, val upgradeOffered: Boolean = false) : Exception(message)
 }

@@ -260,7 +260,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI on kõigile tasuta. Pro katab kolm funktsiooni, mille käitamine on kõige kallim.</string>
+    <string name="pro_intro">ScribeAI on kõigile tasuta. Pro katab kolm funktsiooni, mille käitamine on kõige kallim, ning pakub kõrgemaid päevalimiite.</string>
     <string name="pro_needed_podcast">Podcastid kuuluvad ScribeAI Pro hulka.</string>
     <string name="pro_needed_infographic">Infograafikud kuuluvad ScribeAI Pro hulka.</string>
     <string name="pro_needed_meeting">Koosoleku robot kuulub ScribeAI Pro hulka.</string>
@@ -270,6 +270,8 @@
     <string name="pro_feature_infographic_desc">Muuda oma märkmed visuaalseks kokkuvõtteks</string>
     <string name="pro_feature_meeting">Koosoleku robot</string>
     <string name="pro_feature_meeting_desc">Liitub sinu veebikoosolekutega ja kirjutab märkmed</string>
+    <string name="pro_feature_limits">Kõrgemad päevalimiidid</string>
+    <string name="pro_feature_limits_desc">Iga päev rohkem uusi allikaid ja tehisintellekti toiminguid</string>
     <string name="pro_cancel_anytime">Uueneb automaatselt. Tühista millal tahes Google Plays.</string>
     <string name="pro_go_pro">Hakka Pro kasutajaks</string>
     <string name="pro_terms">Teenusetingimused</string>

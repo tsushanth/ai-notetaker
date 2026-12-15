@@ -80,7 +80,8 @@ sealed class RecordingScreenState {
         val uploadComplete: Boolean = false
     ) : RecordingScreenState()
     data class Success(val noteId: String) : RecordingScreenState()
-    data class Error(val message: String) : RecordingScreenState()
+    /** [dailyLimit]: a daily limit stopped the transcription; shown as a plain message, not as a failure. */
+    data class Error(val message: String, val dailyLimit: Boolean = false) : RecordingScreenState()
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -254,7 +255,8 @@ fun RecordingScreen(
                 if (result == null) {
                     // HTTP 429 = daily free-tier backstop: plain message from the server, not a generic failure.
                     screenState = RecordingScreenState.Error(
-                        outcome.limitMessage ?: context.getString(R.string.error_transcribe_failed)
+                        outcome.limitMessage ?: context.getString(R.string.error_transcribe_failed),
+                        dailyLimit = outcome.limitMessage != null
                     )
                     return@launch
                 }
@@ -396,7 +398,13 @@ fun RecordingScreen(
                 }
 
                 is RecordingScreenState.Error -> {
-                    ErrorContent(
+                    if (state.dailyLimit) {
+                        com.kreativekoala.scribeai.ui.components.DailyLimitNotice(
+                            message = state.message,
+                            actionLabel = stringResource(R.string.go_back),
+                            onAction = onNavigateBack
+                        )
+                    } else ErrorContent(
                         message = state.message,
                         onRetry = { screenState = RecordingScreenState.Idle },
                         onGoBack = onNavigateBack

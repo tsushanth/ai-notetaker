@@ -5,6 +5,7 @@ const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { hasStandardAccess } = require('../middleware/subscription');
 const { rejectLocalOnlyNote } = require('../middleware/localOnlyNote');
 const exportService = require('../services/exportService');
+const { contentDisposition } = require('../services/noteExport/fileName');
 const { logger } = require('../utils/logger');
 
 /**
@@ -41,7 +42,7 @@ router.get('/:id/export/pdf', authenticate, rejectLocalOnlyNote('id'), requireEx
   const { buffer, filename } = await exportService.generatePDF(userId, noteId);
 
   res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(filename)}"`);
+  res.setHeader('Content-Disposition', contentDisposition(filename));
   res.setHeader('Content-Length', buffer.length);
   res.send(buffer);
 }));
@@ -58,7 +59,7 @@ router.get('/:id/export/docx', authenticate, rejectLocalOnlyNote('id'), requireE
   const { buffer, filename } = await exportService.generateDOCX(userId, noteId);
 
   res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-  res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(filename)}"`);
+  res.setHeader('Content-Disposition', contentDisposition(filename));
   res.setHeader('Content-Length', buffer.length);
   res.send(buffer);
 }));

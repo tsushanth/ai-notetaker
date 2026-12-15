@@ -259,6 +259,7 @@ private fun UploadCompleteCard() {
 
 // MARK: - Success View
 
+/** Shown only after a YouTube import; the recording and document screens have their own. */
 @Composable
 fun ProcessingSuccessView(
     onViewNote: () -> Unit,
@@ -303,7 +304,7 @@ fun ProcessingSuccessView(
         Spacer(Modifier.height(12.dp))
 
         Text(
-            stringResource(R.string.note_ready_description),
+            stringResource(R.string.note_ready_video),
             fontSize = 16.sp,
             color = TextSecondary,
             textAlign = TextAlign.Center

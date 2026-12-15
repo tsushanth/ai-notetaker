@@ -4,6 +4,9 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v86 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W2DJVM5ZYC4HFK612XT9YX` | `origin/main` at `a1791c9` (PR #208) | 2026-12-15 05:28 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v85 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W1XD9BKKDNXD81KKGEEBQG` | `origin/main` at `d2774cf` (PR #206) | 2026-12-15 05:15 UTC |
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v39 | `registry.fly.io/scribe-ai-web:deployment-01M9W1YVC47F2TBTR2C8F1A7FX` | `origin/main` at `d2774cf` (PR #206) | 2026-12-15 05:15 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v84 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VZ6FZD6WA08HSA8C5QCB7F` | `origin/main` at `85b0c56` (PR #201) | 2026-12-15 04:26 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v83 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VVCXZNKVDPWB3J71C44NX6` | `origin/main` at `ca5b487` (PRs #197, #199) | 2026-12-15 03:20 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v38 | `registry.fly.io/scribe-ai-web:deployment-01M9VVD0JZHE6YW822X5BZ2F7Q` | `origin/main` at `ca5b487` (PR #197) | 2026-12-15 03:20 UTC |
@@ -25,6 +28,19 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v86: notes saved to Google Drive as formatted documents (PR #208, main `a1791c9`)
+- First working Google Drive export ever: the owner connected a Drive at 05:17 UTC and notes were saved to it. The Drive API is enabled and the connection keeps a refresh token.
+- The saved document showed raw `##` and `**`; formatted notes now go to Google as Markdown (`src/utils/driveDocument.js`).
+- Rollback image: v85 `registry.fly.io/ai-notetaker-backend:deployment-01M9W1XD9BKKDNXD81KKGEEBQG`.
+- Tests: backend 1004 of 1004. Verified live through the deployed code on the owner's Drive: all 24 headings, 2 tables and 76 list items, no raw symbols. NOT verified: a save started from the Android app; a token refresh after an hour.
+- Found on the way, not fixed here: PDF export prints non-Latin scripts and emoji as random symbols, and PDF and Word show tables as raw text (fix in progress).
+
+## 2026-12-15 Backend v85 and web v39: Google Drive connecting switched on (PR #206, main `d2774cf`)
+- The owner finished the Google Cloud steps on 2026-12-14 (project `summarizerproxy`, web client `917362189743-mllfqc...`: redirect address added, new client secret). The stored `GOOGLE_CLIENT_SECRET` had been invalid for that client (`invalid_client`), a second reason no connect could ever work; it was replaced at the owner's request (digest `8e932f5d0bc80098`, was `1f4f56e7fdaa3c4c`). Only the Drive code reads it.
+- `GOOGLE_DRIVE_CONNECT_ENABLED = "true"`. Disconnecting an integration now erases its keys (before, it only marked the row unused; the table was empty). Privacy policy has a Google Drive section.
+- Rollback: set the switch to `"false"` and deploy, or images backend v84 `registry.fly.io/ai-notetaker-backend:deployment-01M9VZ6FZD6WA08HSA8C5QCB7F`, web v38 `registry.fly.io/scribe-ai-web:deployment-01M9VVD0JZHE6YW822X5BZ2F7Q`.
+- Tests: backend 1001 of 1001, web 161 of 161, `tsc` clean. Verified live with a test account: `available.google_drive` true, the connect address asks for `drive.file` only and Google answers with its sign-in page. NOT verified when written: a completed connect, a saved note, whether the Drive API is enabled, how the saved document looks (the note's markdown is uploaded as plain text).
 
 ## 2026-12-14 Android 58.39 (100): View Note, local times, clearer Go Pro screen, upgrade prompt at the daily allowance; Play internal track only, queued (tag `play/58.39-100`)
 - On the Play internal track since 2026-12-14 as a 0.99 release next to 58.36 (97) completed; it replaced 58.38 (99) there, which is on production at 20% and was not touched. Queued in release-approvals behind 58.38: it goes to production once 58.38 is completed, on the engine's own checks and the normal 48 h ladder. Owner approval 2026-12-14, on the session page: yes to the release with the paywall change, the View Note fix, the three first-use fixes, the Go Pro screen and the machine-made translations.

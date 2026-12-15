@@ -172,6 +172,8 @@
     <string name="processing_info">සටහන් සෑදීමට සාමාන්‍යයෙන් මිනිත්තු කිහිපයක් ගතවේ. ඔබට මෙම තිරයෙන් ඉවත් වී පසුව නැවත පැමිණිය හැක.</string>
     <string name="note_ready">ඔබේ සටහන සූදානම්!</string>
     <string name="note_ready_description">අපි ඔබේ පටිගත කිරීම පිටපත් කර අධ්‍යයන ද්‍රව්‍ය සාදා ඇත.</string>
+    <string name="note_ready_video">අපි වීඩියෝව සටහනක් බවට පත් කර ඇත.</string>
+    <string name="note_ready_document">අපි ඔබේ ලේඛනය සටහනක් බවට පත් කර ඇත.</string>
     <string name="view_note">සටහන බලන්න</string>
     <string name="go_to_home">මුල් පිටුවට යන්න</string>
     <string name="something_went_wrong">යම් දෙයක් වැරදී ගියේය</string>

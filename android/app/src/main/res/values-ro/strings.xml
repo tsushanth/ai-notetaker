@@ -174,6 +174,8 @@
     <string name="processing_info">Generarea notițelor durează de obicei câteva minute. Poți părăsi acest ecran și reveni mai târziu.</string>
     <string name="note_ready">Notița ta este gata!</string>
     <string name="note_ready_description">Am transcris înregistrarea ta și am creat materiale de studiu.</string>
+    <string name="note_ready_video">Am transformat videoclipul într-o notiță.</string>
+    <string name="note_ready_document">Am transformat documentul tău într-o notiță.</string>
     <string name="view_note">Vezi notița</string>
     <string name="go_to_home">Mergi la pagina principală</string>
     <string name="something_went_wrong">Ceva nu a funcționat</string>

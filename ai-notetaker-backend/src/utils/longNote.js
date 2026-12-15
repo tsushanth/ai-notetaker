@@ -8,10 +8,11 @@
  *                    source's length for the notes; the old single request had 35% at 100,000 characters and stopped there.
  *   MAX_PART_TOKENS  40,000: a part may grow to this before anything is left out. 30% of it is still 12,000 tokens; above it
  *                    the 30% floor of the length rule would ask for more than a reply holds and the ending would be lost.
- *   MAX_PARTS        9, so 360,000 estimated tokens, over a million characters of English. Cost: about $0.13 a note at most on
- *                    Haiku 5.5, about $3.40 if every part falls back to Sonnet 4.6, which must stay well under the $10 daily alert.
+ *   MAX_PARTS        9, so 360,000 estimated tokens, over a million characters of English. Cost on Sonnet 5.5: $0.14 to $0.21 a
+ *                    part, so about $2.70 for the largest note; about $3.40 if every part falls back to Sonnet 4.6. One note must
+ *                    stay well under the $10 daily alert.
  *                    (A part whose reply is broken or cut off is done again in two halves, which adds two requests for that part.)
- *                    Time: with 3 at once it is three rounds of 20 to 80 seconds, the range one long note took on Sonnet.
+ *                    Time: with 3 at once it is three rounds of 50 to 155 seconds.
  */
 const PART_TOKENS = 27000;
 const MAX_PART_TOKENS = 40000;
@@ -102,7 +103,9 @@ const OVERVIEW_MARK = '@@';
 
 /** What a part is told on top of the normal instructions. `index` counts from 0. */
 function partRule(index, count) {
-  const common = `\n\nPART OF A LONGER SOURCE: The source is too long for one reply, so it was split into ${count} consecutive parts that are formatted separately and then joined into one document. You are given part ${index + 1} of ${count}. Format everything in it and nothing else. Never mention parts, the split, or anything missing before or after. The text may begin or end in the middle of a topic, a sentence or a problem: start and stop where it does, without a recap, an introduction or a guess about the rest. Use at most 10 ## sections for this text and put everything smaller under ### headings.`;
+  const common = `\n\nPART OF A LONGER SOURCE: The source is too long for one reply, so it was split into ${count} consecutive parts that are formatted separately and then joined into one document. You are given part ${index + 1} of ${count}. Format everything in it and nothing else. Never mention parts, the split, or anything missing before or after. The text may begin or end in the middle of a topic, a sentence or a problem: start and stop where it does, without a recap, an introduction or a guess about the rest. Use at most 10 ## sections for this text and put everything smaller under ### headings.
+
+ACCURACY: Knowing the subject makes it easy to fill a gap from memory without noticing. Do not: every number, name, term, property and cause in your notes must be stated in the text you are given. Where a word is garbled and the text does not settle what it was, keep the wording or stay general; never put a specific term, name or place in its stead. Before you reply, go through your notes once against the text and take out or correct every number and detail you cannot find there.`;
   if (index === 0) return `${common} Start with the overview section as described above.`;
   return `${common}
 The overview already stands at the start of the document, so do NOT write an overview, introduction or summary section, whatever the structure rules above say. Instead, begin your reply with one or two lines in exactly this form, each naming one main topic of this text in at most 15 words:
@@ -154,7 +157,7 @@ function joinParts(pieces, { coveredPercent = 100, language } = {}) {
   pieces.forEach((piece, i) => {
     let text;
     if (piece.raw !== undefined) {
-      text = `> ⚠️ ${notice('unformatted', language)}\n\n${piece.raw.trim()}`;
+      text = `${MARK}${notice('unformatted', language)}\n\n${piece.raw.trim()}`;
     } else {
       const part = readPart(piece.formatted);
       text = part.text;
@@ -168,32 +171,47 @@ function joinParts(pieces, { coveredPercent = 100, language } = {}) {
     else lastHeading = headingOf(out.split('\n').filter((l) => /^##\s/.test(l)).pop());
   });
   if (pieces[0] && pieces[0].raw === undefined) out = addToOverview(out, points);
-  if (coveredPercent < 100) {
-    const note = `> ⚠️ ${notice('capped', language).replace('{p}', coveredPercent)}`;
-    out = `${note}\n\n${out}\n\n---\n\n${note}`;
-  }
-  return out;
+  return coveredPercent < 100 ? addCappedNotice(out, coveredPercent, language) : out;
 }
 
 // Shown inside the note, so in the note's language (backend language key) where we have it, else English. The quoted word is the
 // label of the apps' switch to the original text (web: English only; Android: res/values-*/strings.xml "raw"). Both apps draw "> " as a quote box.
 const NOTICES = {
-  english: ['This text is very long, so only the first part (about {p}%) is formatted here. The complete original text is still in this note: choose “Raw” to read it.', 'This section could not be formatted, so it is shown as the original text.'],
-  spanish: ['Este texto es muy largo, así que aquí solo está formateada la primera parte (alrededor del {p} %). El texto original completo sigue en esta nota: elige «Sin formato» (Raw) para leerlo.', 'No se pudo dar formato a esta sección, por lo que se muestra el texto original.'],
-  portuguese: ['Este texto é muito longo, por isso só a primeira parte (cerca de {p}%) está formatada aqui. O texto original completo continua nesta nota: escolha “Bruto” (Raw) para ler.', 'Não foi possível formatar esta seção, por isso ela aparece com o texto original.'],
-  french: ['Ce texte est très long : seule la première partie (environ {p} %) est mise en forme ici. Le texte original complet est toujours dans cette note : choisissez « Brut » (Raw) pour le lire.', 'Cette section n’a pas pu être mise en forme ; le texte original est affiché.'],
-  german: ['Dieser Text ist sehr lang, deshalb ist hier nur der erste Teil (etwa {p} %) formatiert. Der vollständige Originaltext ist weiterhin in dieser Notiz: Wähle „Unformatiert“ (Raw), um ihn zu lesen.', 'Dieser Abschnitt konnte nicht formatiert werden und wird als Originaltext angezeigt.'],
-  russian: ['Этот текст очень длинный, поэтому здесь оформлена только первая часть (около {p}%). Полный исходный текст сохранён в этой заметке: выберите «Исходный» (Raw), чтобы прочитать его.', 'Этот раздел не удалось оформить, поэтому показан исходный текст.'],
-  hindi: ['यह टेक्स्ट बहुत लंबा है, इसलिए यहाँ केवल पहला हिस्सा (लगभग {p}%) फ़ॉर्मेट किया गया है। पूरा मूल टेक्स्ट इसी नोट में मौजूद है: उसे पढ़ने के लिए “कच्चा” (Raw) चुनें।', 'इस हिस्से को फ़ॉर्मेट नहीं किया जा सका, इसलिए मूल टेक्स्ट दिखाया गया है।'],
-  arabic: ['هذا النص طويل جدًا، لذلك تم تنسيق الجزء الأول فقط هنا (حوالي {p}%). النص الأصلي الكامل ما زال محفوظًا في هذه الملاحظة: اختر «خام» (Raw) لقراءته.', 'تعذر تنسيق هذا القسم، لذلك يظهر النص الأصلي.'],
-  tamil: ['இந்த உரை மிக நீளமானது, எனவே முதல் பகுதி (சுமார் {p}%) மட்டுமே இங்கே வடிவமைக்கப்பட்டுள்ளது. முழு மூல உரையும் இந்தக் குறிப்பில் உள்ளது: அதைப் படிக்க “மூலம்” (Raw) என்பதைத் தேர்ந்தெடுக்கவும்.', 'இந்தப் பகுதியை வடிவமைக்க முடியவில்லை, எனவே மூல உரை காட்டப்படுகிறது.'],
-  indonesian: ['Teks ini sangat panjang, jadi hanya bagian pertama (sekitar {p}%) yang diformat di sini. Teks asli lengkap tetap ada di catatan ini: pilih “Mentah” (Raw) untuk membacanya.', 'Bagian ini tidak dapat diformat, jadi teks aslinya yang ditampilkan.'],
-  chinese: ['这段文字很长，因此这里只整理了前面的部分（约 {p}%）。完整的原文仍保存在这条笔记中：选择“原文”(Raw) 即可阅读。', '这一部分无法整理，因此显示原文。'],
+  english: { capped: 'This text is very long, so only the first part (about {p}%) is formatted here. The complete original text is still in this note: choose “Raw” to read it.', unformatted: 'This section could not be formatted, so it is shown as the original text.' },
+  spanish: { capped: 'Este texto es muy largo, así que aquí solo está formateada la primera parte (alrededor del {p} %). El texto original completo sigue en esta nota: elige «Sin formato» (Raw) para leerlo.', unformatted: 'No se pudo dar formato a esta sección, por lo que se muestra el texto original.' },
+  portuguese: { capped: 'Este texto é muito longo, por isso só a primeira parte (cerca de {p}%) está formatada aqui. O texto original completo continua nesta nota: escolha “Bruto” (Raw) para ler.', unformatted: 'Não foi possível formatar esta seção, por isso ela aparece com o texto original.' },
+  french: { capped: 'Ce texte est très long : seule la première partie (environ {p} %) est mise en forme ici. Le texte original complet est toujours dans cette note : choisissez « Brut » (Raw) pour le lire.', unformatted: 'Cette section n’a pas pu être mise en forme ; le texte original est affiché.' },
+  german: { capped: 'Dieser Text ist sehr lang, deshalb ist hier nur der erste Teil (etwa {p} %) formatiert. Der vollständige Originaltext ist weiterhin in dieser Notiz: Wähle „Unformatiert“ (Raw), um ihn zu lesen.', unformatted: 'Dieser Abschnitt konnte nicht formatiert werden und wird als Originaltext angezeigt.' },
+  russian: { capped: 'Этот текст очень длинный, поэтому здесь оформлена только первая часть (около {p}%). Полный исходный текст сохранён в этой заметке: выберите «Исходный» (Raw), чтобы прочитать его.', unformatted: 'Этот раздел не удалось оформить, поэтому показан исходный текст.' },
+  hindi: { capped: 'यह टेक्स्ट बहुत लंबा है, इसलिए यहाँ केवल पहला हिस्सा (लगभग {p}%) फ़ॉर्मेट किया गया है। पूरा मूल टेक्स्ट इसी नोट में मौजूद है: उसे पढ़ने के लिए “कच्चा” (Raw) चुनें।', unformatted: 'इस हिस्से को फ़ॉर्मेट नहीं किया जा सका, इसलिए मूल टेक्स्ट दिखाया गया है।' },
+  arabic: { capped: 'هذا النص طويل جدًا، لذلك تم تنسيق الجزء الأول فقط هنا (حوالي {p}%). النص الأصلي الكامل ما زال محفوظًا في هذه الملاحظة: اختر «خام» (Raw) لقراءته.', unformatted: 'تعذر تنسيق هذا القسم، لذلك يظهر النص الأصلي.' },
+  tamil: { capped: 'இந்த உரை மிக நீளமானது, எனவே முதல் பகுதி (சுமார் {p}%) மட்டுமே இங்கே வடிவமைக்கப்பட்டுள்ளது. முழு மூல உரையும் இந்தக் குறிப்பில் உள்ளது: அதைப் படிக்க “மூலம்” (Raw) என்பதைத் தேர்ந்தெடுக்கவும்.', unformatted: 'இந்தப் பகுதியை வடிவமைக்க முடியவில்லை, எனவே மூல உரை காட்டப்படுகிறது.' },
+  indonesian: { capped: 'Teks ini sangat panjang, jadi hanya bagian pertama (sekitar {p}%) yang diformat di sini. Teks asli lengkap tetap ada di catatan ini: pilih “Mentah” (Raw) untuk membacanya.', unformatted: 'Bagian ini tidak dapat diformat, jadi teks aslinya yang ditampilkan.' },
+  chinese: { capped: '这段文字很长，因此这里只整理了前面的部分（约 {p}%）。完整的原文仍保存在这条笔记中：选择“原文”(Raw) 即可阅读。', unformatted: '这一部分无法整理，因此显示原文。' },
 };
 
+const MARK = '> ⚠️ ';
+
 function notice(kind, language) {
-  const entry = Object.prototype.hasOwnProperty.call(NOTICES, language || '') ? NOTICES[language] : NOTICES.english;
-  return entry[kind === 'capped' ? 0 : 1];
+  return (Object.prototype.hasOwnProperty.call(NOTICES, language || '') ? NOTICES[language] : NOTICES.english)[kind];
 }
 
-module.exports = { PART_TOKENS, MAX_PART_TOKENS, MAX_PARTS, estimateTokens, splitInto, splitSource, partRule, joinParts, notice, NOTICES };
+/** The formatted text with the "only the first part is formatted" notice at its top and end. */
+function addCappedNotice(formatted, coveredPercent, language) {
+  const note = MARK + notice('capped', language).replace('{p}', coveredPercent);
+  // A code block left open (a reply cut off at its size limit) would swallow the closing notice.
+  const open = formatted.split('\n').filter((l) => l.trim().startsWith('```')).length % 2;
+  return `${note}\n\n${formatted.trim()}${open ? '\n```' : ''}\n\n---\n\n${note}`;
+}
+
+const escaped = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ANY_CAPPED = `${MARK}(?:${Object.values(NOTICES).map((n) => n.capped.split('{p}').map(escaped).join('\\d+')).join('|')})`;
+const AT_TOP = new RegExp(`^${ANY_CAPPED}\\s*`);
+const AT_END = new RegExp(`\\s*---\\s*${ANY_CAPPED}\\s*$`);
+
+/** The note without that notice, for uses where it is not content: the source text of a generated game, page or lesson, and a short preview. */
+function withoutNotice(text) {
+  return text.replace(AT_TOP, '').replace(AT_END, '');
+}
+
+module.exports = { PART_TOKENS, MAX_PART_TOKENS, MAX_PARTS, estimateTokens, splitInto, splitSource, partRule, joinParts, notice, addCappedNotice, withoutNotice, NOTICES };

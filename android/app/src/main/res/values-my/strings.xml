@@ -172,6 +172,8 @@
     <string name="processing_info">မှတ်စုများ ဖန်တီးရန် များသောအားဖြင့် မိနစ်အနည်းငယ် ကြာပါသည်။ ဤစခရင်မှ ထွက်ပြီး နောက်မှ ပြန်လာနိုင်ပါသည်။</string>
     <string name="note_ready">သင့်မှတ်စု အဆင်သင့်ဖြစ်ပါပြီ။</string>
     <string name="note_ready_description">သင့်အသံဖမ်းချက်ကို စာသားပြောင်းပြီး လေ့လာရေးပစ္စည်းများ ဖန်တီးပေးထားပါသည်။</string>
+    <string name="note_ready_video">ဗီဒီယိုကို မှတ်စုအဖြစ် ပြောင်းပေးထားပါသည်။</string>
+    <string name="note_ready_document">သင့်စာရွက်စာတမ်းကို မှတ်စုအဖြစ် ပြောင်းပေးထားပါသည်။</string>
     <string name="view_note">မှတ်စု ကြည့်ရန်</string>
     <string name="go_to_home">ပင်မစာမျက်နှာသို့ သွားရန်</string>
     <string name="something_went_wrong">တစ်စုံတစ်ခု မှားယွင်းသွားပါသည်</string>

@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">노트가 준비되었습니다!</string>
     <string name="note_ready_description">녹음을 전사하고 학습 자료를 만들었습니다.</string>
+    <string name="note_ready_video">동영상을 노트로 만들었습니다.</string>
+    <string name="note_ready_document">문서를 노트로 만들었습니다.</string>
     <string name="view_note">노트 보기</string>
     <string name="go_to_home">홈으로</string>
 

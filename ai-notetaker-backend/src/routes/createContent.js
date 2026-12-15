@@ -5,6 +5,7 @@ const { authenticate } = require('../middleware/auth');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { hasStandardAccess } = require('../middleware/subscription');
 const { sourceLanguageRule } = require('../utils/outputLanguage');
+const { withoutNotice } = require('../utils/longNote');
 const noteService = require('../services/noteService');
 const { logger } = require('../utils/logger');
 const axios = require('axios');
@@ -33,7 +34,7 @@ router.post('/:noteId', authenticate, asyncHandler(async (req, res) => {
   // Daily cap (counts only requests that will actually call the model)
   if (!(await admitFeature('create', req, res))) return;
 
-  const content = note.formatted_content || note.content || '';
+  const content = note.formatted_content ? withoutNotice(note.formatted_content) : note.content || '';
 
   logger.info('Creating custom content', { userId: req.userId, noteId, prompt: prompt.substring(0, 100) });
 

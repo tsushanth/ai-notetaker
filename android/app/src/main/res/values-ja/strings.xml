@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">ノートが完成しました！</string>
     <string name="note_ready_description">録音を書き起こし、学習資料を作成しました。</string>
+    <string name="note_ready_video">動画をノートにまとめました。</string>
+    <string name="note_ready_document">ドキュメントをノートにまとめました。</string>
     <string name="view_note">ノートを見る</string>
     <string name="go_to_home">ホームへ</string>
 

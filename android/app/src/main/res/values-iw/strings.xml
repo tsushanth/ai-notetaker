@@ -172,6 +172,8 @@
     <string name="processing_info">יצירת ההערות אורכת בדרך כלל כמה דקות. אפשר לצאת מהמסך הזה ולחזור מאוחר יותר.</string>
     <string name="note_ready">ההערה שלך מוכנה!</string>
     <string name="note_ready_description">תמללנו את ההקלטה שלך ויצרנו חומרי לימוד.</string>
+    <string name="note_ready_video">הפכנו את הסרטון להערה.</string>
+    <string name="note_ready_document">הפכנו את המסמך שלך להערה.</string>
     <string name="view_note">הצגת ההערה</string>
     <string name="go_to_home">מעבר לדף הבית</string>
     <string name="something_went_wrong">משהו השתבש</string>

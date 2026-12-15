@@ -104,18 +104,22 @@ const HAIKU_REASONS = {
   'no-text': 'the reply had no text (the whole budget may have gone to thinking)',
 };
 
-/** A feature that runs on Haiku 5.5 (utils/cheapModel.js) answered from the default model instead. Never pass content. */
-function haikuFallback({ feature, reason }, opts = {}) {
-  const meaning = HAIKU_REASONS[reason] || (/^http-5/.test(String(reason)) ? 'the provider failed' : 'see the reason');
-  logger.warn('Haiku 5.5 call fell back to the default model', { feature, reason });
+/**
+ * A feature that runs on Haiku 5.5 (utils/cheapModel.js) answered from the default model instead. Never pass content.
+ * `model` is set for the one use that asks another model first (parts of a long note).
+ */
+function haikuFallback({ feature, reason, model }, opts = {}) {
+  const name = model || 'Haiku 5.5';
+  const meaning = (model && reason === 'http-400' ? 'the API rejected the request parameters: every request of this kind now runs on the default model' : HAIKU_REASONS[reason]) || (/^http-5/.test(String(reason)) ? 'the provider failed' : 'see the reason');
+  logger.warn(`${name} call fell back to the default model`, { feature, reason });
   count('haiku_fallback', [feature, reason], opts);
   // The reason is part of the message, so a new reason for a feature is emailed at once instead of hiding behind an earlier one.
-  (opts.reportCounted || reportCounted)('haiku_fallback', `Haiku 5.5 fell back to the default model (${feature}, ${reason})`, { feature, reason, meaning });
+  (opts.reportCounted || reportCounted)('haiku_fallback', `${name} fell back to the default model (${feature}, ${reason})`, { feature, reason, meaning });
   return burst('haiku_fallback', `${feature}/${reason}`, {
     ...opts,
     flow: SUSTAINED_FLOWS.haikuFallback,
     context: { meaning },
-    message: (top) => `Haiku 5.5 keeps falling back to the default model (most: ${top})`,
+    message: (top) => `${name} keeps falling back to the default model (most: ${top})`,
   });
 }
 

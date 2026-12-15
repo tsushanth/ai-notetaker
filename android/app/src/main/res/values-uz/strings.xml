@@ -172,6 +172,8 @@
     <string name="processing_info">Qaydni yaratish odatda bir necha daqiqa oladi. Bu ekrandan chiqib, keyinroq qaytishingiz mumkin.</string>
     <string name="note_ready">Qaydingiz tayyor!</string>
     <string name="note_ready_description">Yozuvingizni matnga aylantirdik va o\'quv materiallarini yaratdik.</string>
+    <string name="note_ready_video">Videoni qaydga aylantirdik.</string>
+    <string name="note_ready_document">Hujjatingizni qaydga aylantirdik.</string>
     <string name="view_note">Qaydni ko\'rish</string>
     <string name="go_to_home">Bosh sahifaga o\'tish</string>
     <string name="something_went_wrong">Nimadir xato ketdi</string>

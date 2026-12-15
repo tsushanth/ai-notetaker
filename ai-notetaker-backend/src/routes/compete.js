@@ -6,6 +6,7 @@ const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { hasStandardAccess } = require('../middleware/subscription');
 const { supabaseAdmin } = require('../config/supabase');
 const { sourceLanguageRule } = require('../utils/outputLanguage');
+const { withoutNotice } = require('../utils/longNote');
 const noteService = require('../services/noteService');
 const { logger } = require('../utils/logger');
 const axios = require('axios');
@@ -31,7 +32,7 @@ router.post('/:noteId/create', authenticate, asyncHandler(async (req, res) => {
   // Daily cap (counts only requests that will actually call the model)
   if (!(await admitFeature('compete', req, res))) return;
 
-  const content = note.formatted_content || note.content || '';
+  const content = note.formatted_content ? withoutNotice(note.formatted_content) : note.content || '';
 
   logger.info('Creating challenge', { userId: req.userId, noteId, challengeType });
 

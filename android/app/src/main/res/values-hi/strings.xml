@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">\u0906\u092a\u0915\u093e \u0928\u094b\u091f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948!</string>
     <string name="note_ready_description">\u0939\u092e\u0928\u0947 \u0906\u092a\u0915\u0940 \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u091f\u094d\u0930\u093e\u0902\u0938\u094d\u0915\u094d\u0930\u093e\u0907\u092c \u0915\u0930 \u0926\u0940 \u0939\u0948 \u0914\u0930 \u0905\u0927\u094d\u092f\u092f\u0928 \u0938\u093e\u092e\u0917\u094d\u0930\u0940 \u092c\u0928\u093e \u0926\u0940 \u0939\u0948\u0964</string>
+    <string name="note_ready_video">हमने वीडियो को नोट में बदल दिया है।</string>
+    <string name="note_ready_document">हमने आपके दस्तावेज़ को नोट में बदल दिया है।</string>
     <string name="view_note">\u0928\u094b\u091f \u0926\u0947\u0916\u0947\u0902</string>
     <string name="go_to_home">\u0939\u094b\u092e \u092a\u0930 \u091c\u093e\u090f\u0902</string>
 

@@ -172,6 +172,8 @@
     <string name="processing_info">Märkme loomine võtab tavaliselt paar minutit. Võite sellelt ekraanilt lahkuda ja hiljem tagasi tulla.</string>
     <string name="note_ready">Teie märge on valmis!</string>
     <string name="note_ready_description">Transkribeerisime teie salvestuse ja lõime õppematerjalid.</string>
+    <string name="note_ready_video">Muutsime video märkmeks.</string>
+    <string name="note_ready_document">Muutsime teie dokumendi märkmeks.</string>
     <string name="view_note">Vaata märget</string>
     <string name="go_to_home">Avalehele</string>
     <string name="something_went_wrong">Midagi läks valesti</string>

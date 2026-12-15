@@ -172,6 +172,8 @@
     <string name="processing_info">Pastabos paprastai sukuriamos per kelias minutes. Galite išeiti iš šio ekrano ir grįžti vėliau.</string>
     <string name="note_ready">Jūsų pastaba paruošta!</string>
     <string name="note_ready_description">Transkribavome jūsų įrašą ir sukūrėme mokymosi medžiagą.</string>
+    <string name="note_ready_video">Vaizdo įrašą pavertėme pastaba.</string>
+    <string name="note_ready_document">Jūsų dokumentą pavertėme pastaba.</string>
     <string name="view_note">Peržiūrėti pastabą</string>
     <string name="go_to_home">Eiti į pradžią</string>
     <string name="something_went_wrong">Kažkas nepavyko</string>

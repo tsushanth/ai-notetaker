@@ -16,10 +16,9 @@ primary_region = "iad"
   # while fewer than 550 are left, so ordinary YouTube notes (1 credit each) always come first. Raise both with a bigger plan.
   YOUTUBE_GENERATE_MONTHLY_CREDITS = "700"
   YOUTUBE_GENERATE_MIN_BALANCE = "550"
-  # Connecting a Google Drive (web Settings). Set to "true" only after the Google Cloud steps listed in
-  # src/utils/googleDriveConnect.js are done:
-  # until then Google refuses every attempt, and the apps are told that saving to Drive is not available yet.
-  GOOGLE_DRIVE_CONNECT_ENABLED = "false"
+  # Connecting a Google Drive (web Settings). On since 2026-12-14, when the Google Cloud steps listed in
+  # src/utils/googleDriveConnect.js were done. "false" hides it everywhere and tells the apps it is not available.
+  GOOGLE_DRIVE_CONNECT_ENABLED = "true"
 
 [http_service]
   internal_port = 8080

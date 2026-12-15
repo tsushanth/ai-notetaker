@@ -4,7 +4,7 @@ const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { sourceLanguageRule, resolveOutputLanguage } = require('../utils/outputLanguage');
 const { estimateTokens, splitInto, splitSource, partRule, joinParts } = require('../utils/longNote');
-const { createFor } = require('../utils/cheapModel');
+const { createFor, createForLongNote } = require('../utils/cheapModel');
 const signals = require('./signals');
 const { checkFormattedNote } = require('../utils/outputSanity');
 
@@ -16,11 +16,9 @@ const MAX_FORMAT_CHARS = 100000;
 // Parts of one note formatted at the same time.
 const PART_CONCURRENCY = 3;
 // No request of a split note starts later than this after the first one, so a provider that is slow or failing adds at most
-// this much to the time one request could already take. Parts not started by then are kept as the original text.
-const PART_START_LIMIT_MS = 6 * 60_000;
-// Thinking and the notes share the 20,000 tokens of one reply. At the default effort Haiku 5.5 spent up to 18,000 of them
-// thinking about a part of a real note and the notes were cut off; at low effort the same part took 700 and was complete.
-const PART_EFFORT = 'low';
+// this much to the time one request could already take. Parts not started by then are kept as the original text. Parts of real
+// notes took 47 to 155 seconds, and up to 5 minutes when done again in halves; nine parts are three rounds of that.
+const PART_START_LIMIT_MS = 10 * 60_000;
 
 /**
  * The formatter's instructions. Blind tests on real notes (2026-12-14) found the earlier wording ("Keep ALL original
@@ -174,9 +172,9 @@ class FormattingService {
     }
   }
 
-  /** One formatting request. Runs on Haiku 5.5 (utils/cheapModel.js); falls back to the default model if that call fails. */
-  requestFormat(system, prompt, options = {}) {
-    return createFor(anthropic, 'formatting', {
+  /** One formatting request, on Haiku 5.5, or with `create` on another choice from utils/cheapModel.js; falls back to the default model if that call fails. */
+  requestFormat(system, prompt, { create = createFor, onFallback = (info) => signals.haikuFallback(info) } = {}) {
+    return create(anthropic, 'formatting', {
       model: MODELS.GPT4_MINI,
       system,
       messages: [
@@ -187,7 +185,7 @@ class FormattingService {
       ],
       temperature: 0.3,
       max_tokens: 16000
-    }, { onFallback: (info) => signals.haikuFallback(info), ...options });
+    }, { onFallback });
   }
 
   /**
@@ -215,7 +213,7 @@ class FormattingService {
         const completion = await this.requestFormat(
           this.buildSystemPrompt(rawContent, languageHint, text, partRule(lead ? 0 : Math.max(index, 1), parts.length)),
           this.buildFormattingPrompt(text, sourceType, title),
-          { effort: PART_EFFORT, onFallback: (info) => once(`fallback ${info.reason}`, () => signals.haikuFallback(info)) }
+          { create: createForLongNote, onFallback: (info) => once(`fallback ${info.reason}`, () => signals.haikuFallback(info)) }
         );
         const formatted = completion.content[0].text;
         const problem = checkFormattedNote({ source: text, formatted, stopReason: completion.stop_reason });

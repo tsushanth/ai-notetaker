@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">ملاحظتك جاهزة!</string>
     <string name="note_ready_description">لقد قمنا بنسخ تسجيلك وإنشاء مواد دراسية.</string>
+    <string name="note_ready_video">لقد حوّلنا الفيديو إلى ملاحظة.</string>
+    <string name="note_ready_document">لقد حوّلنا مستندك إلى ملاحظة.</string>
     <string name="view_note">عرض الملاحظة</string>
     <string name="go_to_home">الذهاب إلى الرئيسية</string>
 

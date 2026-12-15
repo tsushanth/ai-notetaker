@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Catatan Anda siap!</string>
     <string name="note_ready_description">Kami telah mentranskrip rekaman Anda dan membuat materi belajar.</string>
+    <string name="note_ready_video">Kami telah mengubah video menjadi catatan.</string>
+    <string name="note_ready_document">Kami telah mengubah dokumen Anda menjadi catatan.</string>
     <string name="view_note">Lihat Catatan</string>
     <string name="go_to_home">Ke Beranda</string>
 

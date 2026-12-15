@@ -172,6 +172,8 @@
     <string name="processing_info">Vytvorenie poznámok zvyčajne trvá niekoľko minút. Túto obrazovku môžete opustiť a vrátiť sa neskôr.</string>
     <string name="note_ready">Vaša poznámka je pripravená!</string>
     <string name="note_ready_description">Prepísali sme vašu nahrávku a vytvorili študijné materiály.</string>
+    <string name="note_ready_video">Premenili sme video na poznámku.</string>
+    <string name="note_ready_document">Premenili sme váš dokument na poznámku.</string>
     <string name="view_note">Zobraziť poznámku</string>
     <string name="go_to_home">Prejsť na domovskú obrazovku</string>
     <string name="something_went_wrong">Niečo sa pokazilo</string>

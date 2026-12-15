@@ -172,6 +172,8 @@
     <string name="processing_info">കുറിപ്പുകൾ തയ്യാറാകാൻ സാധാരണയായി കുറച്ച് മിനിറ്റുകൾ എടുക്കും. നിങ്ങൾക്ക് ഈ സ്ക്രീൻ വിട്ട് പിന്നീട് തിരികെ വരാം.</string>
     <string name="note_ready">നിങ്ങളുടെ കുറിപ്പ് തയ്യാറായി!</string>
     <string name="note_ready_description">ഞങ്ങൾ നിങ്ങളുടെ റെക്കോർഡിംഗ് ട്രാൻസ്ക്രൈബ് ചെയ്ത് പഠന സാമഗ്രികൾ തയ്യാറാക്കിയിട്ടുണ്ട്.</string>
+    <string name="note_ready_video">ഞങ്ങൾ വീഡിയോ ഒരു കുറിപ്പാക്കി മാറ്റി.</string>
+    <string name="note_ready_document">ഞങ്ങൾ നിങ്ങളുടെ ഡോക്യുമെന്റ് ഒരു കുറിപ്പാക്കി മാറ്റി.</string>
     <string name="view_note">കുറിപ്പ് കാണുക</string>
     <string name="go_to_home">ഹോമിലേക്ക് പോകുക</string>
     <string name="something_went_wrong">എന്തോ പിശക് സംഭവിച്ചു</string>

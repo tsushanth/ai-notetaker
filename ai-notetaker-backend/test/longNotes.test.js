@@ -105,7 +105,7 @@ test('join: the added overview points use the overview\'s own bullet', () => {
 });
 
 test('notices: in the note\'s language, as a quote box both apps draw, never with a table character', () => {
-  for (const [capped, failed] of Object.values(NOTICES)) {
+  for (const { capped, unformatted: failed } of Object.values(NOTICES)) {
     assert.ok(capped.includes('{p}') && capped.includes('Raw') || capped.includes('“Raw”'));
     assert.equal(/[|\n]/.test(capped + failed), false);
   }
@@ -135,7 +135,7 @@ test('one character more is split: whole source sent, three requests at a time, 
   const out = await svc.formatNoteContent(text, 'video', 'Enzymes', 'en');
   assert.equal(calls.length, 5);
   assert.equal(peak, 3);
-  for (const c of calls) { assert.deepEqual(c.output_config, { effort: 'low' }); assert.equal(c.max_tokens, 20000); }
+  for (const c of calls) { assert.equal(c.model, 'claude-sonnet-5-5'); assert.equal(c.max_tokens, 21333); assert.equal('temperature' in c, false); }
   const inOrder = [...calls].sort((a, b) => partOf(a) - partOf(b));
   assert.equal(inOrder.map(sourceOf).join(''), text);
   assert.equal(new Set(calls.map((c) => c.system.split('\n\nIMPORTANT: ')[1])).size, 1);
@@ -208,7 +208,7 @@ test('no request starts after the time limit; the parts left are kept as origina
   t.mock.timers.enable({ apis: ['Date'] });
   const text = many(EN, 400000);
   let calls = 0;
-  const svc = loadService(async (p) => { calls++; if (calls === 3) t.mock.timers.tick(6 * 60_000 + 1); return good(p); });
+  const svc = loadService(async (p) => { calls++; if (calls === 3) t.mock.timers.tick(10 * 60_000 + 1); return good(p); });
   const out = await svc.formatNoteContent(text, 'video', '', 'en');
   assert.equal(calls, 3);
   assert.ok(out.includes(text.slice(-5000).trim()));
@@ -227,4 +227,8 @@ test('above the cap: nine requests at most, and the note says that only the firs
 test('part rule: only the first part writes the overview', () => {
   assert.match(partRule(0, 3), /part 1 of 3.*Start with the overview section/s);
   assert.match(partRule(2, 3), /part 3 of 3.*do NOT write an overview/s);
+});
+
+test('part rule: every part is told to state only what its text states', () => {
+  for (const i of [0, 1]) assert.match(partRule(i, 2), /every number, name, term, property and cause in your notes must be stated in the text/);
 });

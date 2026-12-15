@@ -172,6 +172,8 @@
     <string name="processing_info">Notas neem gewoonlik \'n paar minute om te genereer. Jy kan hierdie skerm verlaat en later terugkom.</string>
     <string name="note_ready">Jou nota is gereed!</string>
     <string name="note_ready_description">Ons het jou opname getranskribeer en studiemateriaal geskep.</string>
+    <string name="note_ready_video">Ons het die video in \'n nota omgeskakel.</string>
+    <string name="note_ready_document">Ons het jou dokument in \'n nota omgeskakel.</string>
     <string name="view_note">Bekyk nota</string>
     <string name="go_to_home">Gaan na Tuis</string>
     <string name="something_went_wrong">Iets het skeefgeloop</string>

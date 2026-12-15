@@ -172,6 +172,8 @@
     <string name="processing_info">ಟಿಪ್ಪಣಿಗಳನ್ನು ರಚಿಸಲು ಸಾಮಾನ್ಯವಾಗಿ ಕೆಲವು ನಿಮಿಷಗಳು ಬೇಕಾಗುತ್ತದೆ. ನೀವು ಈ ಪರದೆಯಿಂದ ಹೊರಹೋಗಿ ನಂತರ ಮರಳಿ ಬರಬಹುದು.</string>
     <string name="note_ready">ನಿಮ್ಮ ಟಿಪ್ಪಣಿ ಸಿದ್ಧವಾಗಿದೆ!</string>
     <string name="note_ready_description">ನಾವು ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಲಿಪ್ಯಂತರ ಮಾಡಿ ಅಧ್ಯಯನ ಸಾಮಗ್ರಿಗಳನ್ನು ರಚಿಸಿದ್ದೇವೆ.</string>
+    <string name="note_ready_video">ನಾವು ವೀಡಿಯೊವನ್ನು ಟಿಪ್ಪಣಿಯಾಗಿ ಪರಿವರ್ತಿಸಿದ್ದೇವೆ.</string>
+    <string name="note_ready_document">ನಾವು ನಿಮ್ಮ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಟಿಪ್ಪಣಿಯಾಗಿ ಪರಿವರ್ತಿಸಿದ್ದೇವೆ.</string>
     <string name="view_note">ಟಿಪ್ಪಣಿ ವೀಕ್ಷಿಸಿ</string>
     <string name="go_to_home">ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ</string>
     <string name="something_went_wrong">ಏನೋ ತಪ್ಪಾಗಿದೆ</string>

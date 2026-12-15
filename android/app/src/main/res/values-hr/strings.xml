@@ -172,6 +172,8 @@
     <string name="processing_info">Izrada bilješki obično traje nekoliko minuta. Možete napustiti ovaj zaslon i vratiti se kasnije.</string>
     <string name="note_ready">Vaša bilješka je spremna!</string>
     <string name="note_ready_description">Transkribirali smo vašu snimku i izradili materijale za učenje.</string>
+    <string name="note_ready_video">Pretvorili smo video u bilješku.</string>
+    <string name="note_ready_document">Pretvorili smo vaš dokument u bilješku.</string>
     <string name="view_note">Prikaži bilješku</string>
     <string name="go_to_home">Idi na početnu</string>
     <string name="something_went_wrong">Nešto je pošlo po zlu</string>

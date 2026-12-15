@@ -172,6 +172,8 @@
     <string name="processing_info">As notas adoitan tardar uns minutos en xerarse. Podes saír desta pantalla e volver máis tarde.</string>
     <string name="note_ready">A túa nota está lista!</string>
     <string name="note_ready_description">Transcribimos a túa gravación e creamos materiais de estudo.</string>
+    <string name="note_ready_video">Convertemos o vídeo nunha nota.</string>
+    <string name="note_ready_document">Convertemos o teu documento nunha nota.</string>
     <string name="view_note">Ver nota</string>
     <string name="go_to_home">Ir ao inicio</string>
     <string name="something_went_wrong">Algo saíu mal</string>

@@ -172,6 +172,8 @@
     <string name="processing_info">Жазбаны жасау әдетте бірнеше минут алады. Бұл экраннан шығып, кейін қайта оралуыңызға болады.</string>
     <string name="note_ready">Жазбаңыз дайын!</string>
     <string name="note_ready_description">Жазбаңызды мәтінге айналдырып, оқу материалдарын жасадық.</string>
+    <string name="note_ready_video">Бейнені жазбаға айналдырдық.</string>
+    <string name="note_ready_document">Құжатыңызды жазбаға айналдырдық.</string>
     <string name="view_note">Жазбаны ашу</string>
     <string name="go_to_home">Басты бетке өту</string>
     <string name="something_went_wrong">Бірдеңе дұрыс болмады</string>

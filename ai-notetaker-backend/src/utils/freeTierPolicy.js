@@ -140,8 +140,17 @@ function getFreeTierConfig(env = process.env) {
  * upgrade prompt. Paying, trial and creator users are untouched: their limit is still the abuse default times paidMultiplier.
  * Only an explicit on/true/1/yes turns it on (a typo or an empty value keeps today's behaviour). The allowance can only lower
  * a free limit, never raise it above the abuse cap. Formatting, transcription and every other cap are not part of it.
+ *
+ * New sources are counted by RESULT, not by attempt: an attempt that ends without a note (a refused link, a transcript or
+ * document that could not be fetched, a failure after the paid work) gives its slot back, see middleware/freeTierLimits.js.
+ * The abuse cap (uploadsPerDay, 10 free / 50 paid) still counts every attempt, so bad input cannot be retried without end.
  */
-const ALLOWANCE_DEFAULTS = Object.freeze({ uploadsPerDay: 3, aiGenerationsPerDay: 10 });
+const ALLOWANCE_DEFAULTS = Object.freeze({ uploadsPerDay: 5, aiGenerationsPerDay: 10 });
+
+// usage_tracking.metadata.outcome of an `upload` attempt that produced no note. Such a row still counts against the abuse cap.
+const OUTCOME_RELEASED = 'released';
+/** true for a usage row whose attempt gave its allowance slot back. */
+const isReleasedAttempt = (row) => !!row && !!row.metadata && row.metadata.outcome === OUTCOME_RELEASED;
 
 function freeDailyAllowance(env = process.env) {
   const v = String(env.FREE_DAILY_ALLOWANCE ?? '').trim().toLowerCase();
@@ -185,6 +194,8 @@ module.exports = {
   legacyLimitsEnabled,
   getFreeTierConfig,
   ALLOWANCE_DEFAULTS,
+  OUTCOME_RELEASED,
+  isReleasedAttempt,
   freeDailyAllowance,
   allowanceCovers,
   freeLimit,

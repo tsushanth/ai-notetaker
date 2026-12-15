@@ -3,8 +3,8 @@ process.env.SUPABASE_URL = process.env.SUPABASE_URL || 'http://localhost:54321';
 process.env.SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || 'test-key';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { SlidingWindow, aiDailyLimit, featureDailyCap, admitAutoFormatting, transcriptionGuard } = require('../src/middleware/freeTierLimits');
-const { DEFAULTS, getFreeTierConfig, freeDailyAllowance, freeLimit, allowanceCovers } = require('../src/utils/freeTierPolicy');
+const { SlidingWindow, aiDailyLimit, featureDailyCap, admitFeatureCap, admitAutoFormatting, transcriptionGuard } = require('../src/middleware/freeTierLimits');
+const { DEFAULTS, ALLOWANCE_DEFAULTS, getFreeTierConfig, freeDailyAllowance, freeLimit, allowanceCovers } = require('../src/utils/freeTierPolicy');
 
 const NOW = 1_000_000_000_000;
 const HOUR = 3600_000;
@@ -43,16 +43,17 @@ test('switch: only on/true/1/yes turn it on; a typo, "off" or an empty value kee
   for (const v of ['', 'off', 'false', '0', 'no', 'enabled', 'onn', undefined]) assert.equal(freeDailyAllowance({ FREE_DAILY_ALLOWANCE: v }).on, false, String(v));
 });
 
-test('switch on: 3 new sources and 10 AI actions for non-paying users, both overridable; nothing else moves', () => {
+test('switch on: 5 new sources and 10 AI actions for non-paying users, both overridable; nothing else moves', () => {
   const cfg = getFreeTierConfig(ON);
-  assert.equal(freeLimit('uploadsPerDay', cfg, ON), 3);
+  assert.deepEqual({ ...ALLOWANCE_DEFAULTS }, { uploadsPerDay: 5, aiGenerationsPerDay: 10 });
+  assert.equal(freeLimit('uploadsPerDay', cfg, ON), 5);
   assert.equal(freeLimit('aiGenerationsPerDay', cfg, ON), 10);
   for (const key of ['formattingPerDay', 'transcriptionsPerDay', 'ttsPerDay', 'suggestionsPerDay', 'learnPerDay']) {
     assert.equal(freeLimit(key, cfg, ON), DEFAULTS[key], key);
     assert.equal(allowanceCovers(key, ON), false, key);
   }
-  const env = { ...ON, FREE_DAILY_ALLOWANCE_SOURCES: '5', FREE_DAILY_ALLOWANCE_AI_ACTIONS: '20' };
-  assert.equal(freeLimit('uploadsPerDay', getFreeTierConfig(env), env), 5);
+  const env = { ...ON, FREE_DAILY_ALLOWANCE_SOURCES: '3', FREE_DAILY_ALLOWANCE_AI_ACTIONS: '20' };
+  assert.equal(freeLimit('uploadsPerDay', getFreeTierConfig(env), env), 3);
   assert.equal(freeLimit('aiGenerationsPerDay', getFreeTierConfig(env), env), 20);
   // The paid base is not touched by the switch.
   assert.equal(cfg.uploadsPerDay, 10);
@@ -63,14 +64,14 @@ test('switch on: the allowance can only lower a free limit, and a bad number fal
   const high = { ...ON, FREE_DAILY_ALLOWANCE_SOURCES: '500' };
   assert.equal(freeLimit('uploadsPerDay', getFreeTierConfig(high), high), 10);
   const bad = { ...ON, FREE_DAILY_ALLOWANCE_SOURCES: 'abc', FREE_DAILY_ALLOWANCE_AI_ACTIONS: '0' };
-  assert.equal(freeLimit('uploadsPerDay', getFreeTierConfig(bad), bad), 3);
+  assert.equal(freeLimit('uploadsPerDay', getFreeTierConfig(bad), bad), 5);
   assert.equal(freeLimit('aiGenerationsPerDay', getFreeTierConfig(bad), bad), 10);
 });
 
 // ---- new sources --------------------------------------------------------------------------------------------------------
-test('sources, switch on: a free user passes at 2 used and is stopped at 3 with the upgrade fields', async () => {
-  assert.equal((await run(cap('upload', ON, { countUsage: async () => 2 }))).nexted, true);
-  const d = { countUsage: async () => 3, usageAt: async () => new Date(NOW - 19 * HOUR).toISOString() };
+test('sources, switch on: a free user passes at 4 used and is stopped at 5 with the upgrade fields', async () => {
+  assert.equal((await run(cap('upload', ON, { countUsage: async () => 4 }))).nexted, true);
+  const d = { countUsage: async () => 5, usageAt: async () => new Date(NOW - 19 * HOUR).toISOString() };
   const { res, nexted } = await run(cap('upload', ON, d));
   assert.equal(nexted, false);
   // What released mobile apps already parse stays as it was.
@@ -79,8 +80,8 @@ test('sources, switch on: a free user passes at 2 used and is stopped at 3 with 
   assert.equal(res.body.code, 'DAILY_LIMIT_REACHED');
   assert.deepEqual(Object.keys(res.body).sort(), ['code', 'details', 'error', 'success']);
   assert.equal(res.body.details.scope, 'upload');
-  assert.equal(res.body.details.limit, 3);
-  assert.equal(res.body.details.used, 3);
+  assert.equal(res.body.details.limit, 5);
+  assert.equal(res.body.details.used, 5);
   assert.equal(res.body.details.retryAfterSeconds, 5 * 3600);
   assert.equal(res.headers['Retry-After'], String(5 * 3600));
   // What the Pro-feature gate returns (details.feature, upgradeRequired, reason), so a client can open the paywall.
@@ -88,18 +89,18 @@ test('sources, switch on: a free user passes at 2 used and is stopped at 3 with 
   assert.equal(res.body.details.feature, 'upload');
   assert.equal(res.body.details.reason, 'daily_allowance_reached');
   assert.equal(res.body.details.proLimit, 50);
-  assert.equal(res.body.error, "You have used today's 3 free new sources. Upgrade to Pro for more, or come back in about 5 hours.");
+  assert.equal(res.body.error, "You have used today's 5 free new sources. Upgrade to Pro for more, or come back in about 5 hours.");
 });
 
 test('sources, switch on: a blocked request is not recorded as a use', async () => {
   const rec = [];
-  await run(cap('upload', ON, { countUsage: async () => 3, recordUsage: async (u, t) => { rec.push(t); } }));
+  await run(cap('upload', ON, { countUsage: async () => 5, recordUsage: async (u, t) => { rec.push(t); } }));
   assert.deepEqual(rec, []);
 });
 
 test('sources, switch on: a paying user keeps 50 a day and never gets an upgrade prompt', async () => {
   const paid = { isPaid: async () => true };
-  assert.equal((await run(cap('upload', ON, { ...paid, countUsage: async () => 3 }))).nexted, true);
+  assert.equal((await run(cap('upload', ON, { ...paid, countUsage: async () => 5 }))).nexted, true);
   assert.equal((await run(cap('upload', ON, { ...paid, countUsage: async () => 49 }))).nexted, true);
   const { res } = await run(cap('upload', ON, { ...paid, countUsage: async () => 50 }));
   assert.equal(res.code, 429);
@@ -117,6 +118,118 @@ test('sources, switch off: the free cap is 10, with the plain message and no upg
   assert.equal(res.body.details.limit, 10);
   assert.equal(res.body.details.upgradeRequired, false);
   assert.doesNotMatch(res.body.error, /upgrade/i);
+});
+
+// ---- new sources are counted by result, attempts still count against the abuse cap ------------------------------------------
+// A fake usage_tracking table: what defaultDeps reads and writes in production (usageRows, recordUsage with an id, releaseUsage).
+const tableDeps = (rows = [], o = {}) => deps({
+  countUsage: async () => rows.length,
+  usageRows: async () => rows.map((r) => ({ created_at: r.created_at, metadata: r.metadata })),
+  usageAt: async (u, t, since, i) => (rows[i] || {}).created_at || null,
+  recordUsage: async (u, type, metadata, opts = {}) => { rows.push({ id: opts.id, type, metadata, created_at: new Date(NOW).toISOString() }); return true; },
+  releaseUsage: async (u, id, reason) => { const r = rows.find((x) => x.id === id); r.metadata = { via: 'daily_cap', outcome: 'released', reason }; },
+  ...o
+});
+const row = (hoursAgo, released = false) => ({ id: `old-${hoursAgo}-${released}`, type: 'upload', created_at: new Date(NOW - hoursAgo * HOUR).toISOString(), metadata: released ? { via: 'daily_cap', outcome: 'released', reason: 'http_400' } : { via: 'daily_cap' } });
+const attempt = (rows, window, env = ON, o = {}) => admitFeatureCap('upload', 'u1', { deps: tableDeps(rows, o), window, env });
+
+test('by result: an attempt that fails gives its slot back, so five bad links do not use up the allowance', async () => {
+  const rows = []; const window = new SlidingWindow();
+  for (let i = 0; i < 5; i++) {
+    const { block, slot } = await attempt(rows, window);
+    assert.equal(block, null);
+    await slot.giveBack('http_400'); // the route answered 400: no note
+  }
+  assert.equal(rows.length, 5, 'every attempt is still written');
+  assert.ok(rows.every((r) => r.metadata.outcome === 'released' && r.metadata.reason === 'http_400'));
+  // The sixth attempt is admitted: no result has been counted yet. Same after a restart (a new window, only the table).
+  assert.equal((await attempt(rows, window)).block, null);
+  assert.equal((await attempt(rows, new SlidingWindow())).block, null);
+});
+
+test('by result: five notes use up the allowance; failed attempts in between do not', async () => {
+  const rows = []; const window = new SlidingWindow();
+  for (let i = 0; i < 4; i++) assert.equal((await attempt(rows, window)).block, null); // 4 notes
+  await (await attempt(rows, window)).slot.giveBack('http_404');                       // 1 failure
+  await (await attempt(rows, window)).slot.giveBack('http_502');                       // 1 failure after paid work
+  assert.equal((await attempt(rows, window)).block, null);                             // 5th note
+  const { block, slot } = await attempt(rows, window);
+  assert.equal(slot, null);
+  assert.equal(block.limit, 5);
+  assert.equal(block.used, 5, 'the two failed attempts are not in the count the user is shown');
+  assert.equal(block.upgrade.proLimit, 50);
+  assert.match(block.message, /^You have used today's 5 free new sources\. Upgrade to Pro for more/);
+  assert.equal(rows.length, 7, 'a blocked request writes nothing');
+});
+
+test('by result: an attempt in flight holds a slot, so a burst cannot get past the allowance', async () => {
+  const rows = []; const window = new SlidingWindow();
+  const slots = [];
+  for (let i = 0; i < 5; i++) slots.push((await attempt(rows, window)).slot);
+  assert.equal((await attempt(rows, window)).block.limit, 5); // five still running: stopped
+  await slots[0].giveBack('http_400');
+  await slots[0].giveBack('http_400'); // twice is once
+  assert.equal((await attempt(rows, window)).block, null);
+  assert.equal((await attempt(rows, window)).block.limit, 5);
+});
+
+test('by result: the wait shown is until the oldest COUNTED source is 24 hours old, not the oldest failed attempt', async () => {
+  const rows = [row(23, true), row(22, true), row(20), row(8), row(6), row(4), row(2)];
+  const { block } = await attempt(rows, new SlidingWindow());
+  assert.equal(block.limit, 5);
+  assert.equal(block.retryAfterSec, 4 * 3600);
+  assert.match(block.message, /come back in about 4 hours/);
+});
+
+test('abuse cap: failed attempts still count there; ten attempts stop a free user with the plain message and no upgrade prompt', async () => {
+  const rows = []; const window = new SlidingWindow();
+  for (let i = 0; i < 10; i++) await (await attempt(rows, window)).slot.giveBack('http_400');
+  for (const win of [window, new SlidingWindow()]) { // in this process, and from the table alone after a restart
+    const { block, slot } = await attempt(rows, win);
+    assert.equal(slot, null);
+    assert.equal(block.limit, 10);
+    assert.equal(block.used, 10);
+    assert.equal(block.upgrade, undefined);
+    assert.match(block.message, /^You have reached today's limit of 10 uploads\./);
+  }
+  assert.equal(rows.length, 10);
+});
+
+test('abuse cap: a paying user is stopped at 50 attempts, failed ones included', async () => {
+  const rows = Array.from({ length: 50 }, (_, i) => row(1 + i / 10, i % 2 === 0)); // half of them failed
+  const paid = { isPaid: async () => true };
+  const { block } = await attempt(rows, new SlidingWindow(), ON, paid);
+  assert.equal(block.limit, 50);
+  assert.equal(block.upgrade, undefined);
+  assert.equal((await attempt(rows.slice(0, 49), new SlidingWindow(), ON, paid)).block, null);
+});
+
+test('by result: a row that cannot be marked keeps its slot used in the table (as before), and nothing throws', async () => {
+  const rows = []; const window = new SlidingWindow();
+  const o = { releaseUsage: async () => { throw new Error('db down'); } };
+  for (let i = 0; i < 5; i++) await (await attempt(rows, window, ON, o)).slot.giveBack('http_400');
+  assert.equal((await attempt(rows, new SlidingWindow(), ON, o)).block.limit, 5);
+});
+
+test('switch off: one count as before; nothing is read or marked by result, and failed attempts use up the cap of 10', async () => {
+  const rows = []; const window = new SlidingWindow();
+  const o = { usageRows: async () => { throw new Error('must not be read'); }, releaseUsage: async () => { throw new Error('must not be marked'); } };
+  for (let i = 0; i < 10; i++) {
+    const { block, slot } = await attempt(rows, window, {}, o);
+    assert.equal(block, null);
+    assert.equal(slot, null, 'no slot to give back');
+  }
+  assert.ok(rows.every((r) => r.id === undefined && JSON.stringify(r.metadata) === '{"via":"daily_cap"}'), 'the row is written exactly as before');
+  const { block } = await attempt(rows, window, {}, o);
+  assert.equal(block.limit, 10);
+  assert.equal(block.upgrade, undefined);
+});
+
+test('by result applies to new sources only: formatting has no slot, and an allowance at or above the abuse cap is the plain cap', async () => {
+  const d = tableDeps([]);
+  assert.equal((await admitFeatureCap('formatting', 'u1', { deps: d, window: new SlidingWindow(), env: ON })).slot, null);
+  const high = { ...ON, FREE_DAILY_ALLOWANCE_SOURCES: '10' };
+  assert.equal((await attempt([], new SlidingWindow(), high)).slot, null);
 });
 
 // ---- AI actions ---------------------------------------------------------------------------------------------------------
@@ -199,8 +312,8 @@ test('switch on: manual formatting and voice transcription keep their own limits
 // ---- released apps ------------------------------------------------------------------------------------------------------
 test('the upgrade message has none of the fragments the released iOS YouTube screen turns into a video error', async () => {
   const fragments = ['transcript', 'caption', 'subtitle', 'video id', 'extract', 'private', 'unavailable', 'age', 'restricted', 'live', 'stream'];
-  const up = await run(cap('upload', ON, { countUsage: async () => 3, usageAt: async () => new Date(NOW - 19 * HOUR).toISOString() }));
-  const noWait = await run(cap('upload', ON, { countUsage: async () => 3 }));
+  const up = await run(cap('upload', ON, { countUsage: async () => 5, usageAt: async () => new Date(NOW - 19 * HOUR).toISOString() }));
+  const noWait = await run(cap('upload', ON, { countUsage: async () => 5 }));
   const a = await run(ai(ON, { countAiUsage: async () => 10 }));
   for (const msg of [up.res.body.error, noWait.res.body.error, a.res.body.error]) {
     for (const f of fragments) assert.equal(msg.toLowerCase().includes(f), false, `${f} in: ${msg}`);

@@ -356,11 +356,13 @@ async function getSubscriptionStatus(userId) {
  * Link a creator row to the signed-in account when the creator registered on the website
  * (which has no sign-in, so creators.user_id starts empty) and then signed in with the same email.
  * Without the link, getCreatorPremiumAccess never finds the creator and the account stays Free.
- * Same trust rule as POST /api/creators/login: the account's email equals the creator's email.
+ * Trust rule, shared with POST /api/creators/login: the account's email equals the creator's email AND the caller
+ * shows that this sign-in proved the address (`proof` from utils/emailProof.js). Email + password sign-up never checks
+ * the address, so a matching email alone would hand a creator's record to whoever signs up with it first.
  * Never throws; returns true only when a row was linked.
  */
-async function linkCreatorByEmail(userId, email) {
-  if (!userId || !email) return false;
+async function linkCreatorByEmail(userId, email, { proof } = {}) {
+  if (!userId || !email || !proof) return false;
   try {
     // % and _ are wildcards in ILIKE; escape them so the match is exact apart from letter case
     const pattern = String(email).trim().replace(/[\\%_]/g, '\\$&');
@@ -388,7 +390,7 @@ async function linkCreatorByEmail(userId, email) {
       logger.warn('Could not link creator to account', { userId, creatorId: unlinked[0].id, error: error.message });
       return false;
     }
-    logger.info('Linked creator to account by email', { userId, creatorId: unlinked[0].id });
+    logger.info('Linked creator to account by email', { userId, creatorId: unlinked[0].id, proof });
     return true;
   } catch (err) {
     logger.warn('Creator link check failed', { userId, error: err.message });

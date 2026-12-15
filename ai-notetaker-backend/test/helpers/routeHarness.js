@@ -77,6 +77,11 @@ const auth = (req, res, next) => {
   const id = req.headers['x-test-user'];
   if (!id) return res.status(401).json({ success: false, error: 'Authentication required' });
   req.userId = id; req.user = { id };
+  // Optional: x-test-email sets the account's email, x-test-email-proof marks the sign-in as one that proved it (utils/emailProof.js).
+  const email = req.headers['x-test-email'];
+  if (email) { req.userEmail = email; req.user.email = email; }
+  const proof = req.headers['x-test-email-proof'];
+  if (proof) { req.authMethod = 'custom_jwt'; req.user.email_proof = proof; }
   next();
 };
 
@@ -132,9 +137,11 @@ function makeApp(mounts) {
 
 const listen = (app) => new Promise((resolve) => { const s = http.createServer(app).listen(0, '127.0.0.1', () => resolve(s)); });
 
-async function call(server, method, p, { user, body } = {}) {
+async function call(server, method, p, { user, body, email, emailProof } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (user) headers['x-test-user'] = user;
+  if (email) headers['x-test-email'] = email;
+  if (emailProof) headers['x-test-email-proof'] = emailProof;
   const res = await fetch(`http://127.0.0.1:${server.address().port}${p}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' });
   let json = null;
   try { json = await res.json(); } catch { /* binary or empty body */ }

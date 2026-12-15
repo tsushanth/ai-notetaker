@@ -10,8 +10,12 @@ primary_region = "iad"
   # release that sends the purchase token is out (see src/utils/subscriptionTrust.js).
   SUBSCRIPTION_VERIFY_MODE = "log"
   # YouTube videos without captions: let Supadata write the transcript (limits in src/services/transcriptGeneration.js:
-  # 20 minute videos, 3 per user per day, 3,000 credits a month). Kill switch: set to "false" and deploy.
+  # 20 minute videos, 3 per user per day). Kill switch: set to "false" and deploy.
   YOUTUBE_GENERATE_ENABLED = "true"
+  # Sized for the 3,000-credit Supadata plan (since 2026-12-14): generation may use 700 credits a calendar month and stops
+  # while fewer than 550 are left, so ordinary YouTube notes (1 credit each) always come first. Raise both with a bigger plan.
+  YOUTUBE_GENERATE_MONTHLY_CREDITS = "700"
+  YOUTUBE_GENERATE_MIN_BALANCE = "550"
   # Connecting a Google Drive (web Settings). Set to "true" only after the Google Cloud steps listed in
   # src/utils/googleDriveConnect.js are done:
   # until then Google refuses every attempt, and the apps are told that saving to Drive is not available yet.

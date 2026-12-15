@@ -2,7 +2,7 @@
  * Writes a transcript for a YouTube video that has no captions (Supadata, mode=generate), within hard limits:
  *   - videos up to 20 minutes (length unknown = refused)
  *   - 3 per user per rolling 24 hours
- *   - 3,000 credits per calendar month (UTC), counted in public.transcript_generations
+ *   - YOUTUBE_GENERATE_MONTHLY_CREDITS credits per calendar month (UTC; default 3,000, production value in fly.toml), counted in public.transcript_generations
  *   - only while the plan keeps at least YOUTUBE_GENERATE_MIN_BALANCE credits spare, so it never runs into extra charges
  *   - OFF unless YOUTUBE_GENERATE_ENABLED=true (the kill switch)
  * The per-user and monthly limits are reserved in one database call (reserve_transcript_generation) BEFORE any

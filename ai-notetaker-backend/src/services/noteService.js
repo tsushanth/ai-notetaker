@@ -2,6 +2,7 @@ const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const { collectNoteFiles, removeFiles } = require('./noteFileCleanup');
+const { toStored } = require('./fileLinks');
 const { storable } = require('../utils/storableText');
 const { isStockWelcomeNote } = require('./welcomeNote');
 
@@ -31,6 +32,8 @@ class NoteService {
       const { id: _ignored, ...rest } = insertPayload;
       insertPayload = rest;
     }
+    // Never store an expiring link, or (with signing on) a public one: an older recording row may still hold it.
+    if (insertPayload.source_url) insertPayload.source_url = toStored(insertPayload.source_url);
     // The app's own welcome text is Markdown already (the app shows the same text itself): stored as formatted, without a model
     // call and without using up the person's formatting allowance. It was 48% of all notes formatted in a month.
     const welcome = isStockWelcomeNote(noteData);

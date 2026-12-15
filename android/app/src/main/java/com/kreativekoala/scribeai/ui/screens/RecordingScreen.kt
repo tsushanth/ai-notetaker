@@ -1014,7 +1014,7 @@ private suspend fun uploadAudio(file: File, token: String, title: String): Strin
             val response = client.newCall(request).execute()
             val responseBody = response.body?.string()
 
-            Log.d("RecordingScreen", "Upload response: ${response.code} - $responseBody")
+            Log.d("RecordingScreen", "Upload response: ${response.code}")
 
             if (response.isSuccessful && responseBody != null) {
                 val json = JSONObject(responseBody)
@@ -1062,7 +1062,7 @@ private suspend fun startTranscription(recordingId: String, token: String): Tran
             val response = client.newCall(request).execute()
             val responseBody = response.body?.string()
 
-            Log.d("RecordingScreen", "Transcription response: ${response.code} - $responseBody")
+            Log.d("RecordingScreen", "Transcription response: ${response.code}")
 
             if (response.isSuccessful && responseBody != null) {
                 val responseJson = JSONObject(responseBody)

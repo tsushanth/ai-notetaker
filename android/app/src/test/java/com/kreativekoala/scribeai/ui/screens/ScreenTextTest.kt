@@ -21,6 +21,9 @@ class ScreenTextTest {
         for ((file, expected) in texts) {
             val used = Regex("R\\.string\\.(note_ready_\\w+)").findAll(source(file)).map { it.groupValues[1] }.toList()
             assertEquals(file, listOf(expected), used)
+            // The sentence can wrap to two lines: centred, like the heading above it.
+            val text = source(file).substringAfter("R.string.$expected)").substringBefore("\n        )")
+            assertTrue(file, text.contains("textAlign = TextAlign.Center"))
         }
     }
 
@@ -40,5 +43,11 @@ class ScreenTextTest {
         assertEquals(listOf("number, total"), arguments("flashcard_count_format"))
         assertTrue(detail.contains("questionNumber = currentQuestionIndex + 1"))
         assertTrue(detail.contains("FlashcardItem(index + 1, flashcards.size,"))
+    }
+
+    /** Go Pro is drawn over the screen that opened it: Back closes Go Pro, not that screen or the app. */
+    @Test
+    fun backClosesGoPro() {
+        assertTrue(source("screens/PaywallScreen.kt").contains("BackHandler(onBack = onDismiss)"))
     }
 }

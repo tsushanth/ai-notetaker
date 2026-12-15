@@ -702,7 +702,8 @@ private fun SuccessContent(
         Text(
             stringResource(R.string.note_ready_document),
             fontSize = 16.sp,
-            color = TextSecondary
+            color = TextSecondary,
+            textAlign = TextAlign.Center
         )
 
         Spacer(Modifier.height(48.dp))

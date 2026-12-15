@@ -75,4 +75,18 @@ function emailProof(req) {
   return null;
 }
 
-module.exports = { emailProof, amrMethods, openedFromEmail, tokenPayload, EMAIL_PROVEN_KEY };
+/**
+ * The proof the creator link asks for. The check is switched OFF until sign-in emails go through Resend (owner, 2026-12-15:
+ * "just disable the stricter check for now"): password reset mails are what an email + password creator needs to prove the
+ * address, and they are not reliable yet. Off: an unproven sign-in still links, as before this check existed, and is logged
+ * as 'not_required'. On: CREATOR_LINK_REQUIRE_PROOF=on in fly.toml.
+ */
+const creatorProofRequired = (env = process.env) => String(env.CREATOR_LINK_REQUIRE_PROOF || '').toLowerCase() === 'on';
+function creatorLinkProof(req, env = process.env) {
+  const proof = emailProof(req);
+  if (proof) return proof;
+  if (!req || !req.user || req.user.is_anonymous) return null;
+  return creatorProofRequired(env) ? null : 'not_required';
+}
+
+module.exports = { emailProof, creatorLinkProof, creatorProofRequired, amrMethods, openedFromEmail, tokenPayload, EMAIL_PROVEN_KEY };

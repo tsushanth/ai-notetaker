@@ -301,7 +301,7 @@ router.get('/status', authenticate, asyncHandler(async (req, res) => {
 router.get('/access', authenticate, asyncHandler(async (req, res) => {
   const userId = req.userId;
   const { getSubscriptionStatus, linkCreatorByEmail, FREE_TIER_LIMITS } = require('../middleware/subscription');
-  const { emailProof } = require('../utils/emailProof');
+  const { creatorLinkProof } = require('../utils/emailProof');
   const { legacyLimitsEnabled, getFreeTierConfig, freeExceptCostly, PRO_FEATURES } = require('../utils/freeTierPolicy');
   const legacyLimits = legacyLimitsEnabled();
   // Real subscription state stays in hasAccess/isSubscribed/isInTrial above; only the feature flags below follow FREE_EXCEPT_COSTLY.
@@ -310,7 +310,7 @@ router.get('/access', authenticate, asyncHandler(async (req, res) => {
   // A creator who registered on the website and then signed in with the same email gets linked here,
   // so the complimentary creator access below applies without a visit to the creator dashboard.
   // Only when this sign-in proves the address (Google, Apple, an emailed code or link): no proof, no link.
-  await linkCreatorByEmail(userId, req.userEmail || (req.user && req.user.email), { proof: emailProof(req) });
+  await linkCreatorByEmail(userId, req.userEmail || (req.user && req.user.email), { proof: creatorLinkProof(req) });
 
   // Get comprehensive subscription status
   const status = await getSubscriptionStatus(userId);

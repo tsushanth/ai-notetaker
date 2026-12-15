@@ -10,7 +10,7 @@ const { logger } = require('../utils/logger');
 const { supabaseAdmin } = require('../config/supabase');
 const creatorService = require('../services/creatorService');
 const { linkCreatorByEmail } = require('../middleware/subscription');
-const { emailProof } = require('../utils/emailProof');
+const { creatorLinkProof } = require('../utils/emailProof');
 const payoutService = require('../services/payoutService');
 const earningMaturityService = require('../services/earningMaturityService');
 const creatorUsageService = require('../services/creatorUsageService');
@@ -165,7 +165,7 @@ router.post('/login', authenticate, asyncHandler(async (req, res) => {
   // proves the address (utils/emailProof.js): sign-up with email and password never checks it, so without that anyone
   // could sign up with a creator's address and take the record (earnings, payout onboarding, free Premium).
   // A record that is already linked is never moved to another account here.
-  const proof = emailProof(req);
+  const proof = creatorLinkProof(req);
   if (await linkCreatorByEmail(userId, userEmail, { proof })) {
     creator = await creatorService.getCreatorByUserId(userId);
 

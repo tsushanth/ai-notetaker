@@ -3,6 +3,8 @@
 // sign-in proves the address: email + password sign-up never checks it, so a matching email alone is not enough.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+// These tests are about the strict check, which is behind a switch (off in production until sign-in mail goes through Resend).
+process.env.CREATOR_LINK_REQUIRE_PROOF = 'on';
 const h = require('./helpers/routeHarness');
 h.install();
 
@@ -163,3 +165,36 @@ test('Supabase sessions: an identity for another address, an unverified one, or 
   assert.equal(emailProof(supabaseReq(['oauth'], { identities: [] })), null);
   assert.equal(emailProof(supabaseReq(['otp'], { phone: '15550100' })), null);
 });
+
+// ---- the switch (CREATOR_LINK_REQUIRE_PROOF), off in production for now ----
+
+const withSwitch = async (value, fn) => {
+  const before = process.env.CREATOR_LINK_REQUIRE_PROOF;
+  process.env.CREATOR_LINK_REQUIRE_PROOF = value;
+  try { await fn(); } finally { process.env.CREATOR_LINK_REQUIRE_PROOF = before; }
+};
+
+test('switch off: an email + password sign-in links the creator, as before the check existed', () => withSwitch('', async () => {
+  h.db.creators = [creator()];
+  const r = await h.call(server, 'GET', '/api/subscriptions/access', { user: 'u1', email: 'maker@example.com' });
+  assert.equal(r.body.data.isCreator, true);
+  assert.equal(h.db.creators[0].user_id, 'u1');
+}));
+
+test('switch off: the creator dashboard login links instead of answering EMAIL_NOT_VERIFIED', () => withSwitch('off', async () => {
+  h.db.creators = [creator()];
+  const r = await h.call(server, 'POST', '/api/creators/login', { user: 'u1', email: 'maker@example.com', body: {} });
+  assert.equal(r.status, 200);
+  assert.equal(h.db.creators[0].user_id, 'u1');
+}));
+
+test('switch off: a linked creator is still never moved, and an anonymous session never links', () => withSwitch('', async () => {
+  const { creatorLinkProof } = require('../src/utils/emailProof');
+  assert.equal(creatorLinkProof({ authMethod: 'supabase', user: { id: 'a', is_anonymous: true } }), null);
+  assert.equal(creatorLinkProof({ authMethod: 'supabase', user: { id: 'u1', email: 'm@x.test' } }), 'not_required');
+  assert.equal(creatorLinkProof({ authMethod: 'supabase', user: { id: 'u1', email: 'm@x.test' } }, { CREATOR_LINK_REQUIRE_PROOF: 'ON' }), null);
+  h.db.creators = [creator({ user_id: 'owner' })];
+  const r = await h.call(server, 'POST', '/api/creators/login', { user: 'other', email: 'maker@example.com', body: {} });
+  assert.equal(r.status, 404);
+  assert.equal(h.db.creators[0].user_id, 'owner');
+}));

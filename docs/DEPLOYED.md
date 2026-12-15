@@ -4,13 +4,13 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v79 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VJDNYGGY65SMW2F4AM638R` | `origin/main` at `97adc4b` (PRs #185, #186) | 2026-12-15 00:53 UTC |
-| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v78 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VGTRJNAPGVBPJN67X2XF7E` | `origin/main` at `5011b6e` (PR #182) | 2026-12-15 00:22 UTC |
-| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v37 | `registry.fly.io/scribe-ai-web:deployment-01M9VGTVE142JQW5GXWGJQ28RD` | `origin/main` at `5011b6e` (PR #182) | 2026-12-15 00:22 UTC |
-| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v76 (v77 = secret change only) | `registry.fly.io/ai-notetaker-backend:deployment-01M9VGEFA2KMDHFYAJT5Y9TN2J` | `origin/main` at `df5b241` (PR #183) | 2026-12-15 00:09 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v79 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VJDNYGGY65SMW2F4AM638R` | `origin/main` at `97adc4b` (PRs #185, #186) | 2026-12-15 00:43 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v78 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VGTRJNAPGVBPJN67X2XF7E` | `origin/main` at `5011b6e` (PR #182) | 2026-12-15 00:15 UTC |
+| Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v37 | `registry.fly.io/scribe-ai-web:deployment-01M9VGTVE142JQW5GXWGJQ28RD` | `origin/main` at `5011b6e` (PR #182) | 2026-12-15 00:16 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v76 (v77 = secret change only) | `registry.fly.io/ai-notetaker-backend:deployment-01M9VGEFA2KMDHFYAJT5Y9TN2J` | `origin/main` at `df5b241` (PR #183) | 2026-12-15 00:08 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v75 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VG0A4K4MCHY5240N72DSJD` | `origin/main` at `78a753c` (PRs #180, #181) | 2026-12-15 00:01 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v36 | `registry.fly.io/scribe-ai-web:deployment-01M9VG0CBSV9F40QE76QHA6ET4` | `origin/main` at `78a753c` (PR #181) | 2026-12-15 00:05 UTC |
-| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v74 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VFF7S9FKN4AZEVJDJ532AT` | `origin/main` at `f398365` (PR #177) | 2026-12-14 23:58 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v74 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VFF7S9FKN4AZEVJDJ532AT` | `origin/main` at `f398365` (PR #177) | 2026-12-14 23:52 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v73 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VBM5W07KY6H9ZSYVCHM1CR` | `origin/main` at `2e6926c` (PR #175) | 2026-12-14 22:44 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v35 | `registry.fly.io/scribe-ai-web:deployment-01M9V7AJDQS0CBW6FVJZ862R5J` | `origin/main` at `387536b` (PR #173) | 2026-12-14 21:30 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v72 | `registry.fly.io/ai-notetaker-backend:deployment-01M9V7AG27ZWA0ZK9039FVWY3T` | `origin/main` at `387536b` (PR #173) | 2026-12-14 21:30 UTC |

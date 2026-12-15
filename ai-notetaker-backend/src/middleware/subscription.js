@@ -236,7 +236,7 @@ const checkUsageLimits = (featureType, { dailyLimiter, breaker } = {}) => {
 /**
  * Record usage after successful operation
  */
-const recordUsage = async (userId, featureType, metadata = {}) => {
+const recordUsage = async (userId, featureType, metadata = {}, { id } = {}) => {
   try {
     const now = new Date();
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -245,6 +245,7 @@ const recordUsage = async (userId, featureType, metadata = {}) => {
     const { error } = await supabase
       .from('usage_tracking')
       .insert({
+        ...(id ? { id } : {}), // the caller chose the row id, so it can mark this row later (freeTierLimits: slot given back)
         user_id: userId,
         feature_type: featureType,
         month_year: monthStart.toISOString().slice(0, 7), // "2024-01"

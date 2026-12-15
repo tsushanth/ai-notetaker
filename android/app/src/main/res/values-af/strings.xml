@@ -172,6 +172,8 @@
     <string name="processing_info">Notas neem gewoonlik \'n paar minute om te genereer. Jy kan hierdie skerm verlaat en later terugkom.</string>
     <string name="note_ready">Jou nota is gereed!</string>
     <string name="note_ready_description">Ons het jou opname getranskribeer en studiemateriaal geskep.</string>
+    <string name="note_ready_video">Ons het die video in \'n nota omgeskakel.</string>
+    <string name="note_ready_document">Ons het jou dokument in \'n nota omgeskakel.</string>
     <string name="view_note">Bekyk nota</string>
     <string name="go_to_home">Gaan na Tuis</string>
     <string name="something_went_wrong">Iets het skeefgeloop</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI is gratis vir almal. Pro dek die drie kenmerke wat die duurste is om te bedryf.</string>
+    <string name="pro_intro">ScribeAI is gratis vir almal. Pro dek die drie kenmerke wat die duurste is om te bedryf, plus hoër daaglikse limiete.</string>
     <string name="pro_needed_podcast">Podsendings is deel van ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografika is deel van ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Die vergaderingbot is deel van ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Verander jou notas in \'n visuele opsomming</string>
     <string name="pro_feature_meeting">Vergaderingbot</string>
     <string name="pro_feature_meeting_desc">Sluit by jou aanlynvergaderings aan en skryf die notas</string>
+    <string name="pro_feature_limits">Hoër daaglikse limiete</string>
+    <string name="pro_feature_limits_desc">Meer nuwe bronne en KI-aksies elke dag</string>
     <string name="pro_cancel_anytime">Hernu outomaties. Kanselleer enige tyd in Google Play.</string>
     <string name="pro_go_pro">Kry Pro</string>
     <string name="pro_terms">Diensvoorwaardes</string>

@@ -172,6 +172,8 @@
     <string name="processing_info">Izrada bilješki obično traje nekoliko minuta. Možete napustiti ovaj ekran i vratiti se kasnije.</string>
     <string name="note_ready">Vaša bilješka je spremna!</string>
     <string name="note_ready_description">Transkribovali smo vaš snimak i kreirali materijale za učenje.</string>
+    <string name="note_ready_video">Pretvorili smo video u bilješku.</string>
+    <string name="note_ready_document">Pretvorili smo vaš dokument u bilješku.</string>
     <string name="view_note">Prikaži bilješku</string>
     <string name="go_to_home">Idi na početnu</string>
     <string name="something_went_wrong">Nešto je pošlo po zlu</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI je besplatan za sve. Pro pokriva tri funkcije čije je pokretanje najskuplje.</string>
+    <string name="pro_intro">ScribeAI je besplatan za sve. Pro pokriva tri funkcije čije je pokretanje najskuplje, plus veća dnevna ograničenja.</string>
     <string name="pro_needed_podcast">Podcasti su dio paketa ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografike su dio paketa ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot za sastanke je dio paketa ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Pretvorite svoje bilješke u vizuelni sažetak</string>
     <string name="pro_feature_meeting">Bot za sastanke</string>
     <string name="pro_feature_meeting_desc">Pridružuje se vašim online sastancima i piše bilješke</string>
+    <string name="pro_feature_limits">Veća dnevna ograničenja</string>
+    <string name="pro_feature_limits_desc">Više novih izvora i AI radnji svaki dan</string>
     <string name="pro_cancel_anytime">Obnavlja se automatski. Otkažite bilo kada u Google Play.</string>
     <string name="pro_go_pro">Pređi na Pro</string>
     <string name="pro_terms">Uslovi korištenja</string>

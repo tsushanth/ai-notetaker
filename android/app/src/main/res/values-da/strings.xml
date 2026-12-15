@@ -172,6 +172,8 @@
     <string name="processing_info">Det tager normalt et par minutter at generere noter. Du kan forlade denne skærm og komme tilbage senere.</string>
     <string name="note_ready">Din note er klar!</string>
     <string name="note_ready_description">Vi har transskriberet din optagelse og lavet studiemateriale.</string>
+    <string name="note_ready_video">Vi har lavet videoen om til en note.</string>
+    <string name="note_ready_document">Vi har lavet dit dokument om til en note.</string>
     <string name="view_note">Se note</string>
     <string name="go_to_home">Gå til startsiden</string>
     <string name="something_went_wrong">Noget gik galt</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI er gratis for alle. Pro dækker de tre funktioner, der er dyrest at drive.</string>
+    <string name="pro_intro">ScribeAI er gratis for alle. Pro dækker de tre funktioner, der er dyrest at drive, plus højere daglige grænser.</string>
     <string name="pro_needed_podcast">Podcasts er en del af ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografikker er en del af ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Mødebotten er en del af ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Gør dine noter til en visuel oversigt</string>
     <string name="pro_feature_meeting">Mødebot</string>
     <string name="pro_feature_meeting_desc">Deltager i dine onlinemøder og skriver noterne</string>
+    <string name="pro_feature_limits">Højere daglige grænser</string>
+    <string name="pro_feature_limits_desc">Flere nye kilder og AI-handlinger hver dag</string>
     <string name="pro_cancel_anytime">Fornyes automatisk. Du kan opsige når som helst i Google Play.</string>
     <string name="pro_go_pro">Skift til Pro</string>
     <string name="pro_terms">Servicevilkår</string>

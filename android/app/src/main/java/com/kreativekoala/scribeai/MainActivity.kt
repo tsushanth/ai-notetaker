@@ -25,8 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.kreativekoala.scribeai.data.local.NoteCacheRepository
 import com.kreativekoala.scribeai.data.local.ScribeDatabase
@@ -50,7 +48,6 @@ import com.kreativekoala.scribeai.viewmodel.AuthViewModelFactory
 
 class MainActivity : AppCompatActivity() {
 
-    // Create AuthManager at class level so it's a single instance
     private lateinit var authManager: AuthManager
     private lateinit var subscriptionManager: SubscriptionManager
 
@@ -59,7 +56,7 @@ class MainActivity : AppCompatActivity() {
         PromoCodeManager.handleIntent(intent)
 
         // Initialize managers ONCE - these are the single instances
-        authManager = AuthManager(applicationContext)
+        authManager = AuthManager.getInstance(applicationContext)
         subscriptionManager = SubscriptionManager(applicationContext)
 
         // Initialize error reporting service
@@ -104,11 +101,9 @@ class MainActivity : AppCompatActivity() {
             subscriptionManager.refreshAccessStatus()
         }
 
-        // Identify RC user when auth is available
+        // Pro belongs to the account: ask again for each one that signs in, and forget it on sign-out.
         lifecycleScope.launch {
-            authManager.userId.filterNotNull().first().let { userId ->
-                subscriptionManager.identify(userId)
-            }
+            authManager.userId.collect { subscriptionManager.identify(it) }
         }
 
         setContent {
@@ -117,6 +112,10 @@ class MainActivity : AppCompatActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    // A moment at start-up: until the stored sign-in is read, nobody knows whether to show Home or sign-in.
+                    val signInLoaded by authManager.loaded.collectAsState()
+                    if (!signInLoaded) return@Surface
+
                     // FIXED: Pass the SAME authManager instance to the factory
                     val authViewModel: AuthViewModel = ViewModelProvider(
                         this,

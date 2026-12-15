@@ -56,10 +56,27 @@ class VideoErrorsTest {
         assertEquals("id ${R.string.error_video_process_code} 502", f.message { id, args -> "id $id ${args.single()}" })
     }
 
-    @Test fun aLimitMessageThatSellsAnUpgradeIsReplaced() {
+    @Test fun aLimitMessageThatSellsAnUpgradeIsReplacedUnlessTheServerSaysUpgradeRequired() {
+        UpgradePrompts.clear()
+        // An older server, a paying user at their cap or an abuse cap: the plain local text, and no offer.
         val f = VideoErrors.fromResponse(429, body("Upgrade to Pro for more videos.", "DAILY_LIMIT_REACHED"))
         assertEquals(R.string.error_daily_limit, f.textRes)
         assertNull(f.serverMessage)
+        val notRequired = """{"success":false,"error":"Upgrade to Pro for more videos.","code":"DAILY_LIMIT_REACHED","details":{"scope":"upload","upgradeRequired":false}}"""
+        assertNull(VideoErrors.fromResponse(429, notRequired).serverMessage)
+        // The Pro-feature gate (403) is not a daily allowance either.
+        val gate = """{"success":false,"error":"Podcasts requires a premium subscription","code":"SUBSCRIPTION_REQUIRED","details":{"feature":"podcast","upgradeRequired":true}}"""
+        assertNull(VideoErrors.fromResponse(403, gate).serverMessage)
+        assertNull(UpgradePrompts.pending.value)
+
+        // The free daily allowance: the server's words are shown and the Go Pro offer is queued.
+        val text = "You have used today's 5 free new sources. Upgrade to Pro for more, or come back in about 5 hours."
+        val allowance = """{"success":false,"error":"$text","code":"DAILY_LIMIT_REACHED","details":{"scope":"upload","limit":5,"used":5,"retryAfterSeconds":18000,"upgradeRequired":true,"feature":"upload","reason":"daily_allowance_reached","proLimit":40}}"""
+        val g = VideoErrors.fromResponse(429, allowance)
+        assertEquals(text, g.serverMessage)
+        assertEquals("daily_cap", g.reason)
+        assertEquals(UpgradeOffer(text, "upload"), UpgradePrompts.pending.value)
+        UpgradePrompts.clear()
     }
 
     /** The server holds the request open instead of answering "still writing" unless the app says it can show that. */

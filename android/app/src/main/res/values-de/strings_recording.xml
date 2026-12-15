@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Aufnahme</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Nicht gesendete Aufnahmen</string>
+    <string name="recording_unsent_info">Nicht gesendete Aufnahmen bleiben 30 Tage auf diesem Handy. Du kannst sie von diesem Bildschirm aus senden.</string>
+    <string name="recording_leave_title">Ohne Senden verlassen?</string>
+    <string name="recording_leave_stops">Die Aufnahme wird beendet.</string>
+    <string name="recording_leave">Verlassen</string>
+    <string name="recording_cut_off">Diese Aufnahme wurde abgebrochen, als die App geschlossen wurde. Sie kann nicht geöffnet werden.</string>
 </resources>

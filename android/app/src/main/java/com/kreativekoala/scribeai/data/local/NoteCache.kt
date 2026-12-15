@@ -5,6 +5,8 @@ import androidx.room.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.kreativekoala.scribeai.data.models.Note
+import com.kreativekoala.scribeai.utils.ServerTime
+import com.kreativekoala.scribeai.utils.TutorialContent
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -68,6 +70,8 @@ fun Note.toEntity(userId: String): NoteEntity {
 }
 
 fun NoteEntity.toNote(): Note {
+    // Earlier versions stamped the welcome note in the phone's own time without saying so.
+    val isWelcomeNote = id == TutorialContent.TUTORIAL_ID
     return Note(
         id = this.id,
         title = this.title,
@@ -77,8 +81,8 @@ fun NoteEntity.toNote(): Note {
         sourceType = this.sourceType ?: "text",
         sourceUrl = this.sourceUrl,
         metadata = this.metadata,
-        createdAt = this.createdAt,
-        updatedAt = this.updatedAt,
+        createdAt = if (isWelcomeNote) ServerTime.localStampToUtc(this.createdAt) else this.createdAt,
+        updatedAt = if (isWelcomeNote) ServerTime.localStampToUtc(this.updatedAt) else this.updatedAt,
         userId = this.userId
     )
 }

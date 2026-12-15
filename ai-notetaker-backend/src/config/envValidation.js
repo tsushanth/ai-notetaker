@@ -56,6 +56,8 @@ const optionalEnvVars = [
 
   // Storage
   { name: 'SUPABASE_STORAGE_BUCKET', description: 'Supabase storage bucket name', default: 'notetaker-files' },
+  { name: 'FILE_LINKS', description: "'signed': links to stored files expire; 'public': permanent links (docs/private-files-plan.md)", default: 'public' },
+  { name: 'FILE_LINK_TTL_SECONDS', description: 'Lifetime of signed file links, 3600 to 604800', default: '86400' },
 
   // External Services
   { name: 'YOUTUBE_COOKIES', description: 'YouTube cookies for yt-dlp', default: '' },

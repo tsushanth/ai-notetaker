@@ -172,6 +172,8 @@
     <string name="processing_info">Жазбаны жасау әдетте бірнеше минут алады. Бұл экраннан шығып, кейін қайта оралуыңызға болады.</string>
     <string name="note_ready">Жазбаңыз дайын!</string>
     <string name="note_ready_description">Жазбаңызды мәтінге айналдырып, оқу материалдарын жасадық.</string>
+    <string name="note_ready_video">Бейнені жазбаға айналдырдық.</string>
+    <string name="note_ready_document">Құжатыңызды жазбаға айналдырдық.</string>
     <string name="view_note">Жазбаны ашу</string>
     <string name="go_to_home">Басты бетке өту</string>
     <string name="something_went_wrong">Бірдеңе дұрыс болмады</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хинди</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI барлығына тегін. Pro ең көп шығынды қажет ететін үш функцияны қамтиды.</string>
+    <string name="pro_intro">ScribeAI барлығына тегін. Pro ең көп шығынды қажет ететін үш функцияны және жоғарырақ күндік шектеулерді қамтиды.</string>
     <string name="pro_needed_podcast">Подкасттар ScribeAI Pro құрамына кіреді.</string>
     <string name="pro_needed_infographic">Инфографика ScribeAI Pro құрамына кіреді.</string>
     <string name="pro_needed_meeting">Кездесу боты ScribeAI Pro құрамына кіреді.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Жазбаларыңызды көрнекі қорытындыға айналдырыңыз</string>
     <string name="pro_feature_meeting">Кездесу боты</string>
     <string name="pro_feature_meeting_desc">Онлайн кездесулеріңізге қосылып, жазбаларды жазады</string>
+    <string name="pro_feature_limits">Жоғарырақ күндік шектеулер</string>
+    <string name="pro_feature_limits_desc">Күн сайын көбірек жаңа дереккөздер мен AI әрекеттері</string>
     <string name="pro_cancel_anytime">Автоматты түрде жаңарады. Google Play-де кез келген уақытта бас тартуға болады.</string>
     <string name="pro_go_pro">Pro-ға көшу</string>
     <string name="pro_terms">Қызмет көрсету шарттары</string>

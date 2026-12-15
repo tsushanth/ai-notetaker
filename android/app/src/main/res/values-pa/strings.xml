@@ -172,6 +172,8 @@
     <string name="processing_info">ਨੋਟਸ ਬਣਨ ਵਿੱਚ ਆਮ ਤੌਰ \'ਤੇ ਕੁਝ ਮਿੰਟ ਲੱਗਦੇ ਹਨ। ਤੁਸੀਂ ਇਸ ਸਕ੍ਰੀਨ ਤੋਂ ਬਾਹਰ ਜਾ ਕੇ ਬਾਅਦ ਵਿੱਚ ਵਾਪਸ ਆ ਸਕਦੇ ਹੋ।</string>
     <string name="note_ready">ਤੁਹਾਡਾ ਨੋਟ ਤਿਆਰ ਹੈ!</string>
     <string name="note_ready_description">ਅਸੀਂ ਤੁਹਾਡੀ ਰਿਕਾਰਡਿੰਗ ਟ੍ਰਾਂਸਕ੍ਰਾਈਬ ਕਰ ਕੇ ਅਧਿਐਨ ਸਮੱਗਰੀ ਬਣਾ ਦਿੱਤੀ ਹੈ।</string>
+    <string name="note_ready_video">ਅਸੀਂ ਵੀਡੀਓ ਨੂੰ ਨੋਟ ਵਿੱਚ ਬਦਲ ਦਿੱਤਾ ਹੈ।</string>
+    <string name="note_ready_document">ਅਸੀਂ ਤੁਹਾਡੇ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਨੋਟ ਵਿੱਚ ਬਦਲ ਦਿੱਤਾ ਹੈ।</string>
     <string name="view_note">ਨੋਟ ਦੇਖੋ</string>
     <string name="go_to_home">ਹੋਮ \'ਤੇ ਜਾਓ</string>
     <string name="something_went_wrong">ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ਹਿੰਦੀ</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ਹਰ ਕਿਸੇ ਲਈ ਮੁਫ਼ਤ ਹੈ। Pro ਉਹ ਤਿੰਨ ਫ਼ੀਚਰ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਚਲਾਉਣ ਦੀ ਲਾਗਤ ਸਭ ਤੋਂ ਵੱਧ ਹੈ।</string>
+    <string name="pro_intro">ScribeAI ਹਰ ਕਿਸੇ ਲਈ ਮੁਫ਼ਤ ਹੈ। Pro ਉਹ ਤਿੰਨ ਫ਼ੀਚਰ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਚਲਾਉਣ ਦੀ ਲਾਗਤ ਸਭ ਤੋਂ ਵੱਧ ਹੈ, ਨਾਲ ਹੀ ਰੋਜ਼ਾਨਾ ਵੱਧ ਸੀਮਾਵਾਂ ਵੀ।</string>
     <string name="pro_needed_podcast">ਪੌਡਕਾਸਟ ScribeAI Pro ਦਾ ਹਿੱਸਾ ਹਨ।</string>
     <string name="pro_needed_infographic">ਇਨਫੋਗ੍ਰਾਫਿਕ ScribeAI Pro ਦਾ ਹਿੱਸਾ ਹਨ।</string>
     <string name="pro_needed_meeting">ਮੀਟਿੰਗ ਬੋਟ ScribeAI Pro ਦਾ ਹਿੱਸਾ ਹੈ।</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">ਆਪਣੇ ਨੋਟਸ ਨੂੰ ਵਿਜ਼ੂਅਲ ਸਾਰ ਵਿੱਚ ਬਦਲੋ</string>
     <string name="pro_feature_meeting">ਮੀਟਿੰਗ ਬੋਟ</string>
     <string name="pro_feature_meeting_desc">ਤੁਹਾਡੀਆਂ ਔਨਲਾਈਨ ਮੀਟਿੰਗਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ ਅਤੇ ਨੋਟਸ ਲਿਖਦਾ ਹੈ</string>
+    <string name="pro_feature_limits">ਵੱਧ ਰੋਜ਼ਾਨਾ ਸੀਮਾਵਾਂ</string>
+    <string name="pro_feature_limits_desc">ਹਰ ਰੋਜ਼ ਹੋਰ ਨਵੇਂ ਸਰੋਤ ਅਤੇ AI ਕਾਰਵਾਈਆਂ</string>
     <string name="pro_cancel_anytime">ਆਪਣੇ-ਆਪ ਨਵਿਆਇਆ ਜਾਂਦਾ ਹੈ। Google Play ਵਿੱਚ ਕਿਸੇ ਵੀ ਸਮੇਂ ਰੱਦ ਕਰੋ।</string>
     <string name="pro_go_pro">Pro ਲਵੋ</string>
     <string name="pro_terms">ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ</string>

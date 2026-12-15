@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Înregistrare</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Înregistrări netrimise</string>
+    <string name="recording_unsent_info">Înregistrările netrimise rămân pe acest telefon 30 de zile. Le poți trimite din acest ecran.</string>
+    <string name="recording_leave_title">Ieși fără să trimiți?</string>
+    <string name="recording_leave_stops">Înregistrarea se va opri.</string>
+    <string name="recording_leave">Ieși</string>
+    <string name="recording_cut_off">Această înregistrare s-a întrerupt când aplicația s-a închis. Nu poate fi deschisă.</string>
 </resources>

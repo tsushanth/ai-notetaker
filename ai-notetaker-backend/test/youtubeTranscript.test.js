@@ -128,14 +128,22 @@ test('a slow generation answers "still writing", then asking again joins it, the
   await rejects(service.processVideoUrl('u1', URL_, undefined, { budgetMs: 20 }), 'TRANSCRIPT_PENDING');
   assert.equal(service.isGenerating('u1', URL_), true);
   assert.equal(service.isGenerating('u2', URL_), false);
+  // The route follows this job to settle the free-allowance slot of the request that started it.
+  const job = service.generationJob('u1', URL_);
+  assert.equal(typeof job.then, 'function');
+  assert.equal(service.generationJob('u2', URL_), null);
   await rejects(service.processVideoUrl('u1', URL_, undefined, { budgetMs: 20 }), 'TRANSCRIPT_PENDING');
   assert.equal(calls.filter((c) => c === 'native').length, 1, 'joining costs no request');
   finish({ content: 'late words', lang: 'en' });
   await new Promise((r) => setTimeout(r, 20));
   assert.equal(rows[0].status, 'done');
   assert.equal(notes.length, before + 1, 'the note is saved with nobody waiting');
+  assert.equal((await job).note.content, 'late words');
+  assert.equal(service.generationJob('u1', URL_), null);
   const again = await service.processVideoUrl('u1', URL_);
   assert.equal(again.note.content, 'late words');
+  assert.equal(again.reused, true, 'marked for the route: no second allowance slot for the same note');
+  assert.equal(JSON.stringify(again).includes('reused'), false, 'and never sent to the client');
   assert.equal(notes.length, before + 1);
   assert.equal(calls.filter((c) => c === 'generate').length, 1);
 });
@@ -148,6 +156,7 @@ test('after a generation the vendor answers the captions request with it: the sa
     generate: async () => { generated = true; return { content: 'spoken words here', lang: 'dz', billed: 4 }; },
   });
   const first = await service.processVideoUrl('u1', URL_);
+  assert.equal(first.reused, undefined);
   const before = notes.length;
   const paid = calls.length;
   const again = await service.processVideoUrl('u1', URL_);

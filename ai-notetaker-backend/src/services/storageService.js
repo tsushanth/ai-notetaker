@@ -2,6 +2,7 @@ const { createClient } = require('@supabase/supabase-js');
 const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const { v4: uuidv4 } = require('uuid');
+const { storedLink } = require('./fileLinks');
 
 // DON'T create admin client here - do it lazily
 let _supabaseAdmin = null;
@@ -94,16 +95,7 @@ class StorageService {
         throw new AppError('Failed to upload audio file', 500);
       }
 
-      // Get public URL
-      const { data: { publicUrl } } = supabaseAdmin
-        .storage
-        .from(this.bucket)
-        .getPublicUrl(fileName);
-
-      logger.info('Recording uploaded to storage', { 
-        fileName,
-        publicUrl 
-      });
+      logger.info('Recording uploaded to storage', { fileName });
 
       // Create recording record in database using admin client
       const { data: recording, error: dbError } = await supabaseAdmin
@@ -114,7 +106,7 @@ class StorageService {
           note_id: note_id || null,
           title: title || 'Voice Recording',
           storage_path: fileName,
-          file_url: publicUrl,
+          file_url: storedLink(this.bucket, fileName),
           file_size: file.size || file.buffer?.length,
           format: fileExt,
           status: 'uploaded'
@@ -260,7 +252,7 @@ class StorageService {
 
       return {
         path: fileName,
-        url: this.getPublicUrl(fileName, userToken)
+        url: storedLink(this.bucket, fileName)
       };
     } catch (error) {
       logger.error('Error uploading file', { error: error.message, userId });
@@ -300,22 +292,6 @@ class StorageService {
     // If it's a filename, extract extension
     const parts = filenameOrMime.split('.');
     return parts.length > 1 ? parts.pop().toLowerCase() : 'bin';
-  }
-
-  /**
-   * Get public URL for a file
-   */
-  getPublicUrl(filePath, userToken = null) {
-    const supabase = userToken 
-      ? this.getUserClient(userToken)
-      : createClient(this.supabaseUrl, this.supabaseAnonKey);
-
-    const { data } = supabase
-      .storage
-      .from(this.bucket)
-      .getPublicUrl(filePath);
-
-    return data.publicUrl;
   }
 }
 

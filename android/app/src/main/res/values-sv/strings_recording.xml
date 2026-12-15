@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Inspelning</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Ej skickade inspelningar</string>
+    <string name="recording_unsent_info">Ej skickade inspelningar finns kvar på den här telefonen i 30 dagar. Du kan skicka dem från den här skärmen.</string>
+    <string name="recording_leave_title">Lämna utan att skicka?</string>
+    <string name="recording_leave_stops">Inspelningen stoppas.</string>
+    <string name="recording_leave">Lämna</string>
+    <string name="recording_cut_off">Den här inspelningen avbröts när appen stängdes. Den kan inte öppnas.</string>
 </resources>

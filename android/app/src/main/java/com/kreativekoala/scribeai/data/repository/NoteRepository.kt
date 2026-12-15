@@ -182,7 +182,7 @@ class NoteRepository {
                 } else {
                     val errorBody = response.errorBody()?.string()
                     Log.e("NoteRepository", "Upload failed: ${response.code()} - $errorBody")
-                    Result.failure(Exception(errorBody ?: AppStrings.get(R.string.error_upload_generic)))
+                    Result.failure(generationFailure(response.code(), errorBody) { Exception(errorBody ?: AppStrings.get(R.string.error_upload_generic)) })
                 }
             } catch (e: Exception) {
                 Log.e("NoteRepository", "Exception uploading recording", e)
@@ -213,11 +213,7 @@ class NoteRepository {
                 } else {
                     val errorBody = response.errorBody()?.string()
                     Log.e("NoteRepository", "Transcription failed: ${response.code()} - $errorBody")
-                    if (response.code() == 429) {
-                        Result.failure(FreeTierErrors.DailyLimitException(FreeTierErrors.dailyLimitMessage(errorBody)))
-                    } else {
-                        Result.failure(Exception(errorBody ?: AppStrings.get(R.string.error_transcription_generic)))
-                    }
+                    Result.failure(generationFailure(response.code(), errorBody) { Exception(errorBody ?: AppStrings.get(R.string.error_transcription_generic)) })
                 }
             } catch (e: Exception) {
                 Log.e("NoteRepository", "Exception during transcription", e)
@@ -239,7 +235,7 @@ class NoteRepository {
                 if (response.isSuccessful && response.body()?.data != null) {
                     Result.success(response.body()!!.data!!)
                 } else {
-                    Result.failure(Exception(AppStrings.get(R.string.error_pdf_upload)))
+                    Result.failure(generationFailure(response.code(), response.errorBody()?.string()) { Exception(AppStrings.get(R.string.error_pdf_upload)) })
                 }
             } catch (e: Exception) {
                 Result.failure(e)
@@ -281,12 +277,12 @@ class NoteRepository {
                         401 -> AppStrings.get(R.string.error_session_expired)
                         // Everything except podcasts, infographics and the meeting bot is free: no upgrade prompt here.
                         402, 403 -> AppStrings.get(R.string.error_try_again_later)
-                        429 -> FreeTierErrors.dailyLimitMessage(errorBody)
+                        429 -> "" // a daily limit: generationFailure reads the message
                         500, 502, 503, 504 -> AppStrings.get(R.string.error_server)
                         else -> AppStrings.get(R.string.error_generate_content)
                     }
                     Log.e(TAG, "❌ generateAIContent failed: ${response.code()} - $errorBody")
-                    Result.failure(SubscriptionException(errorMessage, response.code()))
+                    Result.failure(generationFailure(response.code(), errorBody) { SubscriptionException(errorMessage, response.code()) })
                 }
             } catch (e: ClassCastException) {
                 Log.e(TAG, "❌ generateAIContent ClassCastException - possible API response format mismatch", e)
@@ -315,11 +311,11 @@ class NoteRepository {
                     val errorMessage = when (response.code()) {
                         401 -> AppStrings.get(R.string.error_session_expired)
                         403, 402 -> AppStrings.get(R.string.error_infographic_pro)
-                        429 -> FreeTierErrors.dailyLimitMessage(errorBody)
+                        429 -> "" // a daily limit: generationFailure reads the message
                         else -> AppStrings.get(R.string.error_infographic_generate)
                     }
                     Log.e(TAG, "❌ generateInfographic failed: ${response.code()} - $errorBody")
-                    Result.failure(SubscriptionException(errorMessage, response.code()))
+                    Result.failure(generationFailure(response.code(), errorBody) { SubscriptionException(errorMessage, response.code()) })
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "❌ generateInfographic exception", e)
@@ -327,6 +323,14 @@ class NoteRepository {
             }
         }
     }
+
+    /**
+     * The failure of a refused upload, transcription, generate or chat request. A daily limit (429) is always a
+     * [FreeTierErrors.DailyLimitException]: the screens can tell it from something that broke (they keep the result
+     * already shown and offer no retry), and it is never reported as a failed flow (ReportRules.isDailyLimit).
+     */
+    private fun generationFailure(status: Int, errorBody: String?, other: () -> Exception): Exception =
+        if (status == 429) FreeTierErrors.dailyLimitException(errorBody) else other()
 
     /**
      * Custom exception for subscription-related errors
@@ -351,11 +355,11 @@ class NoteRepository {
                     val errorMessage = when (response.code()) {
                         401 -> AppStrings.get(R.string.error_session_expired)
                         403, 402 -> AppStrings.get(R.string.error_podcast_pro)
-                        429 -> FreeTierErrors.dailyLimitMessage(errorBody)
+                        429 -> "" // a daily limit: generationFailure reads the message
                         else -> AppStrings.get(R.string.error_podcast_start)
                     }
                     Log.e(TAG, "❌ startPodcastGeneration failed: ${response.code()} - $errorBody")
-                    Result.failure(SubscriptionException(errorMessage, response.code()))
+                    Result.failure(generationFailure(response.code(), errorBody) { SubscriptionException(errorMessage, response.code()) })
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "❌ startPodcastGeneration exception", e)
@@ -402,12 +406,12 @@ class NoteRepository {
                     val errorMessage = when (response.code()) {
                         401 -> AppStrings.get(R.string.error_session_expired)
                         402, 403 -> AppStrings.get(R.string.error_try_again_later)
-                        429 -> FreeTierErrors.dailyLimitMessage(errorBody)
+                        429 -> "" // a daily limit: generationFailure reads the message
                         else -> AppStrings.get(R.string.error_mind_map_generate)
                     }
                     Log.e(TAG, "❌ generateMindMap failed: ${response.code()} - $errorBody")
                     ErrorReportingService.reportHttp(ErrorReportingService.UserFlow.GENERATE_MINDMAP, response.code())
-                    Result.failure(Exception(errorMessage))
+                    Result.failure(generationFailure(response.code(), errorBody) { Exception(errorMessage) })
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "❌ generateMindMap exception", e)
@@ -545,11 +549,7 @@ class NoteRepository {
                 val errorBody = response.errorBody()?.string()
                 Log.e("NoteRepository", "Chat failed: ${response.code()} - $errorBody")
                 ErrorReportingService.reportHttp(ErrorReportingService.UserFlow.CHAT_WITH_NOTE, response.code())
-                if (response.code() == 429) {
-                    Result.failure(FreeTierErrors.DailyLimitException(FreeTierErrors.dailyLimitMessage(errorBody)))
-                } else {
-                    Result.failure(Exception(errorBody ?: AppStrings.get(R.string.error_note_chat)))
-                }
+                Result.failure(generationFailure(response.code(), errorBody) { Exception(errorBody ?: AppStrings.get(R.string.error_note_chat)) })
             }
         } catch (e: Exception) {
             Log.e("NoteRepository", "Error in chat", e)

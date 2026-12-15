@@ -31,8 +31,21 @@ object ReportRules {
     /** A refused backend request. 5xx is left to FailureReporterInterceptor, so one failure is one report. */
     fun shouldReportHttp(httpStatus: Int): Boolean = httpStatus < 500 && httpStatus !in setOf(401, 402, 403, 429)
 
+    /**
+     * A daily limit (HTTP 429: the free daily allowance or the plain limit) is the product working as designed. No
+     * screen reports it as a failed flow; both reporters ask here (ErrorReportingService.reportError, FailureReporter.failure).
+     */
+    fun isDailyLimit(error: Throwable?): Boolean {
+        var e = error
+        repeat(5) {
+            if (e is FreeTierErrors.DailyLimitException) return true
+            e = e?.cause ?: return false
+        }
+        return false
+    }
+
     fun shouldReportException(error: Throwable): Boolean =
-        error !is ExpectedFailure && error !is FreeTierErrors.DailyLimitException &&
+        error !is ExpectedFailure && !isDailyLimit(error) &&
             error !is UnknownHostException && error !is ConnectException &&
             error.javaClass.simpleName != "CancellationException" && error.javaClass.simpleName != "JobCancellationException"
 

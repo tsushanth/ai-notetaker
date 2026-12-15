@@ -62,4 +62,42 @@ class ReportRulesTest {
         )
         assertEquals("https://scribeai.online/reset-password", PasswordResetLink.webUrl(null, null))
     }
+
+    @Test
+    fun aDailyLimitOfEitherKindIsNeverAFailedFlow() {
+        val allowance = FreeTierErrors.dailyLimitException(
+            """{"error":"You have used today's 10 free AI actions. Upgrade to Pro for more, or come back in about 5 hours.",""" +
+                """"code":"DAILY_LIMIT_REACHED","details":{"upgradeRequired":true,"feature":"ai_generations"}}""",
+            { "fallback" }, {}
+        )
+        val plain = FreeTierErrors.dailyLimitException(
+            """{"error":"You have reached today's limit of 60 AI generations.","code":"DAILY_LIMIT_REACHED"}""", { "fallback" }, {}
+        )
+        for (limit in listOf(allowance, plain, FreeTierErrors.DailyLimitException("limit"))) {
+            assertTrue(ReportRules.isDailyLimit(limit))
+            assertTrue(ReportRules.isDailyLimit(RuntimeException("wrapped", limit)))
+            assertFalse(ReportRules.shouldReportException(limit))
+            assertFalse(ReportRules.shouldReportException(RuntimeException("wrapped", limit)))
+        }
+        assertFalse(ReportRules.isDailyLimit(null))
+        assertFalse(ReportRules.isDailyLimit(Exception("You have used today's 10 free AI actions")))
+        assertFalse(ReportRules.isDailyLimit(IllegalStateException("boom", Exception("inner"))))
+        assertFalse(ReportRules.shouldReportHttp(429))
+    }
+
+    @Test
+    fun bothReportersDropADailyLimitBeforeAnythingIsSent() {
+        val root = java.io.File("src/main/java/com/kreativekoala/scribeai")
+        // ErrorReportingService.reportError(flow, Throwable): the guard is the first statement.
+        val service = java.io.File(root, "utils/ErrorReportingService.kt").readText()
+        val reportError = service.substringAfter("fun reportError(flow: UserFlow, error: Throwable, additionalInfo: String? = null) {")
+        assertTrue(reportError.trimStart().lines().first { !it.trim().startsWith("//") }.trim() == "if (ReportRules.isDailyLimit(error)) return")
+        // FailureReporter.failure(flow, Throwable): the same guard before send().
+        val reporter = java.io.File(root, "FailureReporter.kt").readText()
+        val failure = reporter.substringAfter("fun failure(flow: String, t: Throwable? = null").substringBefore("fun backendError(")
+        assertTrue(failure.indexOf("ReportRules.isDailyLimit(t)) return") in 0 until failure.indexOf("send("))
+        // No screen builds a report from the text of a limit: a 429 body never reaches a string-message report.
+        val callers = root.walkTopDown().filter { it.extension == "kt" }.map { it.readText() }.joinToString("\n")
+        assertFalse(Regex("""report(Error|Http)\([^)]*dailyLimitMessage""").containsMatchIn(callers))
+    }
 }

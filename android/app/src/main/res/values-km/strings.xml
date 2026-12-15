@@ -172,6 +172,8 @@
     <string name="processing_info">កំណត់ចំណាំជាធម្មតាត្រូវការពេលពីរបីនាទីដើម្បីបង្កើត។ អ្នកអាចចាកចេញពីអេក្រង់នេះ ហើយត្រឡប់មកវិញពេលក្រោយ។</string>
     <string name="note_ready">កំណត់ចំណាំរបស់អ្នករួចរាល់ហើយ!</string>
     <string name="note_ready_description">យើងបានបំប្លែងការថតរបស់អ្នកជាអត្ថបទ និងបង្កើតសម្ភារៈសិក្សា។</string>
+    <string name="note_ready_video">យើងបានបំប្លែងវីដេអូទៅជាកំណត់ចំណាំ។</string>
+    <string name="note_ready_document">យើងបានបំប្លែងឯកសាររបស់អ្នកទៅជាកំណត់ចំណាំ។</string>
     <string name="view_note">មើលកំណត់ចំណាំ</string>
     <string name="go_to_home">ទៅទំព័រដើម</string>
     <string name="something_went_wrong">មានអ្វីមួយមិនប្រក្រតី</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ហិណ្ឌី</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ឥតគិតថ្លៃសម្រាប់គ្រប់គ្នា។ Pro គ្របដណ្តប់លើមុខងារទាំងបីដែលមានតម្លៃចំណាយខ្ពស់បំផុតក្នុងការដំណើរការ។</string>
+    <string name="pro_intro">ScribeAI ឥតគិតថ្លៃសម្រាប់គ្រប់គ្នា។ Pro គ្របដណ្តប់លើមុខងារទាំងបីដែលមានតម្លៃចំណាយខ្ពស់បំផុតក្នុងការដំណើរការ ព្រមទាំងដែនកំណត់ប្រចាំថ្ងៃខ្ពស់ជាង។</string>
     <string name="pro_needed_podcast">ផតខាស្ត់ជាផ្នែកមួយនៃ ScribeAI Pro។</string>
     <string name="pro_needed_infographic">អ៊ីនហ្វូក្រាហ្វិកជាផ្នែកមួយនៃ ScribeAI Pro។</string>
     <string name="pro_needed_meeting">បូតការប្រជុំជាផ្នែកមួយនៃ ScribeAI Pro។</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">បំប្លែងកំណត់ត្រារបស់អ្នកទៅជាសេចក្តីសង្ខេបជារូបភាព</string>
     <string name="pro_feature_meeting">បូតការប្រជុំ</string>
     <string name="pro_feature_meeting_desc">ចូលរួមការប្រជុំអនឡាញរបស់អ្នក ហើយសរសេរកំណត់ត្រា</string>
+    <string name="pro_feature_limits">ដែនកំណត់ប្រចាំថ្ងៃខ្ពស់ជាង</string>
+    <string name="pro_feature_limits_desc">ប្រភពថ្មី និងសកម្មភាព AI កាន់តែច្រើនជារៀងរាល់ថ្ងៃ</string>
     <string name="pro_cancel_anytime">បន្តដោយស្វ័យប្រវត្តិ។ បោះបង់បានគ្រប់ពេលក្នុង Google Play។</string>
     <string name="pro_go_pro">ប្តូរទៅ Pro</string>
     <string name="pro_terms">លក្ខខណ្ឌប្រើប្រាស់សេវាកម្ម</string>

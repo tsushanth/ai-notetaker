@@ -10,6 +10,7 @@ import com.kreativekoala.scribeai.data.models.*
 import com.kreativekoala.scribeai.data.repository.NoteRepository
 import com.kreativekoala.scribeai.data.repository.NotesNotFoundException
 import com.kreativekoala.scribeai.utils.AnalyticsService
+import com.kreativekoala.scribeai.utils.CreatedNote
 import com.kreativekoala.scribeai.utils.ErrorReportingService
 import com.kreativekoala.scribeai.utils.FreeTierErrors
 import com.kreativekoala.scribeai.utils.SubscriptionManager
@@ -34,6 +35,7 @@ import java.util.concurrent.TimeUnit
 import com.kreativekoala.scribeai.utils.AppStrings
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.FailureReporterInterceptor
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 
 sealed class NoteUiState {
     object Loading : NoteUiState()
@@ -89,6 +91,7 @@ class NoteViewModel(
 
     private val client = OkHttpClient.Builder()
         .addInterceptor(FailureReporterInterceptor())
+        .addInterceptor(FreshTokenInterceptor())
         .connectTimeout(60, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)
         .writeTimeout(60, TimeUnit.SECONDS)
@@ -100,6 +103,10 @@ class NoteViewModel(
     val currentNote: StateFlow<Note?> = _currentNote.asStateFlow()
 
     private var currentUserId: String? = null
+
+    /** The list on screen is not the server's latest: Home asks again when the person comes back to the app. */
+    var lastLoadFailed = false
+        private set
 
     /**
      * Load notes from cache first, then fetch from server if needed
@@ -117,9 +124,11 @@ class NoteViewModel(
                     // Load from cache first for instant display
                     try {
                         val cachedNotes = localRepository.getAllNotes(userId).firstOrNull() ?: emptyList()
-                        if (cachedNotes.isNotEmpty()) {
+                        // The welcome note alone would look as if the person's own notes were gone.
+                        if (cachedNotes.any { it.id != TutorialContent.TUTORIAL_ID }) {
                             _uiState.value = NoteUiState.Success(
-                                cachedNotes.map { it.toNote() }
+                                notesForDisplay(cachedNotes.map { it.toNote() }),
+                                totalNotes = cachedNotes.size
                             )
                             Log.d(TAG, "📦 Loaded ${cachedNotes.size} notes from cache")
                         }
@@ -147,6 +156,7 @@ class NoteViewModel(
 
             repository.getNotes(token, page, pageSize).fold(
                 onSuccess = { response ->
+                    lastLoadFailed = false
                     val serverNotes = response.data ?: emptyList()
 
                     // Update pagination state
@@ -161,16 +171,8 @@ class NoteViewModel(
                     // Update cache with server notes only
                     localRepository.cacheNotes(userId, serverNotes)
 
-                    // Server now also stores a copy of the tutorial note (so chat
-                    // works) under a generated UUID with source_type=tutorial.
-                    // Hide that copy from the list — the local sentinel-id
-                    // version is the canonical one for display.
-                    val serverNotesNoTutorial = serverNotes.filter { it.sourceType != "tutorial" }
-
                     // Merge tutorial notes with server notes for display
-                    val allNotes = (tutorialNotes.map { it.toNote() } + serverNotesNoTutorial)
-                        .distinctBy { it.id }
-                        .sortedByDescending { it.createdAt }
+                    val allNotes = notesForDisplay(tutorialNotes.map { it.toNote() } + serverNotes)
 
                     // Update UI with merged list and pagination info
                     _uiState.value = NoteUiState.Success(
@@ -184,6 +186,7 @@ class NoteViewModel(
                 onFailure = { exception ->
                     Log.e(TAG, "Error fetching from server", exception)
 
+                    lastLoadFailed = true
                     val errorMessage = exception.message?.lowercase() ?: ""
                     val isEmptyStateError = exception is NotesNotFoundException ||
                             errorMessage.contains("no notes") ||
@@ -200,6 +203,7 @@ class NoteViewModel(
 
                     when {
                         isEmptyStateError -> {
+                            lastLoadFailed = false
                             hasMoreNotes = false
                             totalNotes = 0
                             _uiState.value = NoteUiState.Success(emptyList(), hasMoreNotes = false, totalNotes = 0)
@@ -250,9 +254,7 @@ class NoteViewModel(
                         // Get current notes and append new ones (avoiding duplicates)
                         val currentState = _uiState.value
                         if (currentState is NoteUiState.Success) {
-                            val existingIds = currentState.notes.map { it.id }.toSet()
-                            val filteredNewNotes = newNotes.filter { it.id !in existingIds }
-                            val allNotes = currentState.notes + filteredNewNotes
+                            val allNotes = notesForDisplay(currentState.notes + newNotes)
 
                             _uiState.value = NoteUiState.Success(
                                 notes = allNotes,
@@ -260,7 +262,7 @@ class NoteViewModel(
                                 totalNotes = totalNotes
                             )
 
-                            Log.d(TAG, "✅ Loaded ${filteredNewNotes.size} more notes (page $nextPage, total: ${allNotes.size})")
+                            Log.d(TAG, "✅ Loaded ${newNotes.size} more notes (page $nextPage, total: ${allNotes.size})")
                         }
                     },
                     onFailure = { exception ->
@@ -388,6 +390,8 @@ class NoteViewModel(
                 Log.d(TAG, "Response code: ${response.code}")
 
                 if (!response.isSuccessful) {
+                    // Free daily allowance reached: also offer Go Pro. The text below is shown as before.
+                    if (response.code == 429) FreeTierErrors.offerUpgradeIfRequired(responseBody)
                     val errorMessage = try {
                         val errorJson = JSONObject(responseBody ?: "{}")
                         errorJson.optString("error", AppStrings.get(R.string.error_scan_upload))
@@ -414,8 +418,8 @@ class NoteViewModel(
                         title = noteJson.optString("title", AppStrings.get(R.string.source_scanned_document)),
                         content = noteJson.optString("content", ""),
                         sourceType = noteJson.optString("sourceType", "scan"),
-                        createdAt = noteJson.optString("createdAt", ""),
-                        updatedAt = noteJson.optString("updatedAt", "")
+                        createdAt = noteJson.optString("created_at", ""),
+                        updatedAt = noteJson.optString("updated_at", "")
                     )
 
                     // Add to cache
@@ -460,12 +464,12 @@ class NoteViewModel(
     }
 
     /**
-     * Process YouTube video URL
+     * Process YouTube video URL. [onSuccess] gets the id of the new note (null if the answer had none).
      */
     fun processVideoUrl(
         token: String,
         url: String,
-        onSuccess: () -> Unit,
+        onSuccess: (noteId: String?) -> Unit,
         onError: (VideoFailure) -> Unit
     ) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -523,7 +527,7 @@ class NoteViewModel(
                 Log.d(TAG, "✅ Video processed successfully")
                 AnalyticsService.trackYoutubeResult(null)
                 withContext(Dispatchers.Main) {
-                    onSuccess()
+                    onSuccess(CreatedNote.idFromVideoResponse(responseBody))
                     loadNotes(token)
                 }
 

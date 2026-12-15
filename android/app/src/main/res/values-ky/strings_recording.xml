@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Жазуу</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Жөнөтүлбөгөн жазуулар</string>
+    <string name="recording_unsent_info">Жөнөтүлбөгөн жазуулар бул телефондо 30 күн сакталат. Аларды ушул экрандан жөнөтө аласыз.</string>
+    <string name="recording_leave_title">Жөнөтпөй чыгасызбы?</string>
+    <string name="recording_leave_stops">Жазуу токтойт.</string>
+    <string name="recording_leave">Чыгуу</string>
+    <string name="recording_cut_off">Колдонмо жабылганда бул жазуу үзүлүп калган. Аны ачуу мүмкүн эмес.</string>
 </resources>

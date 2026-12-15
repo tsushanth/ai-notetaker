@@ -172,6 +172,8 @@
     <string name="processing_info">සටහන් සෑදීමට සාමාන්‍යයෙන් මිනිත්තු කිහිපයක් ගතවේ. ඔබට මෙම තිරයෙන් ඉවත් වී පසුව නැවත පැමිණිය හැක.</string>
     <string name="note_ready">ඔබේ සටහන සූදානම්!</string>
     <string name="note_ready_description">අපි ඔබේ පටිගත කිරීම පිටපත් කර අධ්‍යයන ද්‍රව්‍ය සාදා ඇත.</string>
+    <string name="note_ready_video">අපි වීඩියෝව සටහනක් බවට පත් කර ඇත.</string>
+    <string name="note_ready_document">අපි ඔබේ ලේඛනය සටහනක් බවට පත් කර ඇත.</string>
     <string name="view_note">සටහන බලන්න</string>
     <string name="go_to_home">මුල් පිටුවට යන්න</string>
     <string name="something_went_wrong">යම් දෙයක් වැරදී ගියේය</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">හින්දි</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI සැමට නොමිලේ. ධාවනයට වැඩිම වියදම් වන විශේෂාංග තුන Pro මගින් ලැබේ.</string>
+    <string name="pro_intro">ScribeAI සැමට නොමිලේ. ධාවනයට වැඩිම වියදම් වන විශේෂාංග තුන සහ ඉහළ දෛනික සීමා Pro මගින් ලැබේ.</string>
     <string name="pro_needed_podcast">පොඩ්කාස්ට් ScribeAI Pro හි කොටසකි.</string>
     <string name="pro_needed_infographic">ඉන්ෆොග්‍රැෆික් ScribeAI Pro හි කොටසකි.</string>
     <string name="pro_needed_meeting">රැස්වීම් බොට් ScribeAI Pro හි කොටසකි.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">ඔබේ සටහන් දෘශ්‍ය සාරාංශයක් බවට පත් කරන්න</string>
     <string name="pro_feature_meeting">රැස්වීම් බොට්</string>
     <string name="pro_feature_meeting_desc">ඔබේ මාර්ගගත රැස්වීම්වලට සම්බන්ධ වී සටහන් ලියයි</string>
+    <string name="pro_feature_limits">ඉහළ දෛනික සීමා</string>
+    <string name="pro_feature_limits_desc">සෑම දිනකම වැඩි නව මූලාශ්‍ර සහ AI ක්‍රියා</string>
     <string name="pro_cancel_anytime">ස්වයංක්‍රීයව අලුත් වේ. Google Play හි ඕනෑම වේලාවක අවලංගු කරන්න.</string>
     <string name="pro_go_pro">Pro වෙත මාරු වන්න</string>
     <string name="pro_terms">සේවා කොන්දේසි</string>

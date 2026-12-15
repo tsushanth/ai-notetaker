@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Ieraksts</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Nenosūtītie ieraksti</string>
+    <string name="recording_unsent_info">Nenosūtītie ieraksti šajā tālrunī glabājas 30 dienas. Varat tos nosūtīt no šī ekrāna.</string>
+    <string name="recording_leave_title">Iziet bez nosūtīšanas?</string>
+    <string name="recording_leave_stops">Ierakstīšana tiks apturēta.</string>
+    <string name="recording_leave">Iziet</string>
+    <string name="recording_cut_off">Šis ieraksts pārtrūka, kad lietotne aizvērās. To nevar atvērt.</string>
 </resources>

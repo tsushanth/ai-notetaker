@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">筆記已就緒！</string>
     <string name="note_ready_description">我們已轉錄你的錄音並創建了學習資料。</string>
+    <string name="note_ready_video">我們已將影片轉換為筆記。</string>
+    <string name="note_ready_document">我們已將你的文檔轉換為筆記。</string>
     <string name="view_note">查看筆記</string>
     <string name="go_to_home">回到首頁</string>
 
@@ -319,7 +321,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI 對所有人免費。Pro 涵蓋運行成本最高的三項功能。</string>
+    <string name="pro_intro">ScribeAI 對所有人免費。Pro 涵蓋運行成本最高的三項功能,並提供更高的每日使用上限。</string>
     <string name="pro_needed_podcast">播客屬於 ScribeAI Pro。</string>
     <string name="pro_needed_infographic">信息圖屬於 ScribeAI Pro。</string>
     <string name="pro_needed_meeting">會議機器人屬於 ScribeAI Pro。</string>
@@ -329,6 +331,8 @@
     <string name="pro_feature_infographic_desc">將筆記轉換為可視化摘要</string>
     <string name="pro_feature_meeting">會議機器人</string>
     <string name="pro_feature_meeting_desc">加入你的在線會議並記錄筆記</string>
+    <string name="pro_feature_limits">更高的每日上限</string>
+    <string name="pro_feature_limits_desc">每天可新增更多來源及使用更多 AI 操作</string>
     <string name="pro_cancel_anytime">自動續訂。可隨時在 Google Play 中取消。</string>
     <string name="pro_go_pro">開通 Pro</string>
     <string name="pro_terms">服務條款</string>

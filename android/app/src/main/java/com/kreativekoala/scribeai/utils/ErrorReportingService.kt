@@ -93,6 +93,8 @@ object ErrorReportingService {
      * @param additionalInfo Any additional context
      */
     fun reportError(flow: UserFlow, error: Throwable, additionalInfo: String? = null) {
+        // A daily limit is not a failed flow, on any screen: no alert, no "last error", no feedback question.
+        if (ReportRules.isDailyLimit(error)) return
         val errorMessage = buildString {
             append(error.message ?: error.javaClass.simpleName)
             if (additionalInfo != null) {

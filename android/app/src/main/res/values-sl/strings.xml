@@ -172,6 +172,8 @@
     <string name="processing_info">Ustvarjanje zapiskov običajno traja nekaj minut. Zaslon lahko zapustite in se vrnete pozneje.</string>
     <string name="note_ready">Vaš zapisek je pripravljen!</string>
     <string name="note_ready_description">Prepisali smo vaš posnetek in ustvarili gradivo za učenje.</string>
+    <string name="note_ready_video">Videoposnetek smo pretvorili v zapisek.</string>
+    <string name="note_ready_document">Vaš dokument smo pretvorili v zapisek.</string>
     <string name="view_note">Ogled zapiska</string>
     <string name="go_to_home">Na začetni zaslon</string>
     <string name="something_went_wrong">Nekaj je šlo narobe</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI je brezplačen za vse. Pro zajema tri funkcije, ki so najdražje za delovanje.</string>
+    <string name="pro_intro">ScribeAI je brezplačen za vse. Pro zajema tri funkcije, ki so najdražje za delovanje, in višje dnevne omejitve.</string>
     <string name="pro_needed_podcast">Podkasti so del paketa ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografike so del paketa ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot za sestanke je del paketa ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Pretvorite zapiske v vizualni povzetek</string>
     <string name="pro_feature_meeting">Bot za sestanke</string>
     <string name="pro_feature_meeting_desc">Se pridruži vašim spletnim sestankom in napiše zapiske</string>
+    <string name="pro_feature_limits">Višje dnevne omejitve</string>
+    <string name="pro_feature_limits_desc">Več novih virov in dejanj UI vsak dan</string>
     <string name="pro_cancel_anytime">Samodejno se obnovi. Kadar koli prekličite v Google Play.</string>
     <string name="pro_go_pro">Preklopi na Pro</string>
     <string name="pro_terms">Pogoji storitve</string>

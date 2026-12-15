@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Deine Notiz ist fertig!</string>
     <string name="note_ready_description">Wir haben deine Aufnahme transkribiert und Lernmaterialien erstellt.</string>
+    <string name="note_ready_video">Wir haben das Video in eine Notiz umgewandelt.</string>
+    <string name="note_ready_document">Wir haben dein Dokument in eine Notiz umgewandelt.</string>
     <string name="view_note">Notiz anzeigen</string>
     <string name="go_to_home">Zur Startseite</string>
 
@@ -319,7 +321,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ist für alle kostenlos. Pro deckt die drei Funktionen ab, die im Betrieb am meisten kosten.</string>
+    <string name="pro_intro">ScribeAI ist für alle kostenlos. Pro deckt die drei Funktionen ab, die im Betrieb am meisten kosten, und bietet zusätzlich höhere Tageslimits.</string>
     <string name="pro_needed_podcast">Podcasts sind Teil von ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografiken sind Teil von ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Der Meeting-Bot ist Teil von ScribeAI Pro.</string>
@@ -329,6 +331,8 @@
     <string name="pro_feature_infographic_desc">Verwandle deine Notizen in eine visuelle Zusammenfassung</string>
     <string name="pro_feature_meeting">Meeting-Bot</string>
     <string name="pro_feature_meeting_desc">Tritt deinen Online-Meetings bei und schreibt die Notizen</string>
+    <string name="pro_feature_limits">Höhere Tageslimits</string>
+    <string name="pro_feature_limits_desc">Jeden Tag mehr neue Quellen und KI-Aktionen</string>
     <string name="pro_cancel_anytime">Verlängert sich automatisch. Jederzeit in Google Play kündbar.</string>
     <string name="pro_go_pro">Pro holen</string>
     <string name="pro_terms">Nutzungsbedingungen</string>

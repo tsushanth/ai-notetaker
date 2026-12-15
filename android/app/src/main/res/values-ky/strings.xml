@@ -172,6 +172,8 @@
     <string name="processing_info">Эскертмелер адатта бир нече мүнөттө түзүлөт. Бул экрандан чыгып, кийинчерээк кайтып келсеңиз болот.</string>
     <string name="note_ready">Эскертмеңиз даяр!</string>
     <string name="note_ready_description">Биз жазууңузду тексттерге айландырып, окуу материалдарын түздүк.</string>
+    <string name="note_ready_video">Видеону эскертмеге айландырдык.</string>
+    <string name="note_ready_document">Документиңизди эскертмеге айландырдык.</string>
     <string name="view_note">Эскертмени көрүү</string>
     <string name="go_to_home">Башкы бетке өтүү</string>
     <string name="something_went_wrong">Бир нерсе туура эмес болду</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хиндчe</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI баарына акысыз. Pro иштетүүгө эң кымбат үч функцияны камтыйт.</string>
+    <string name="pro_intro">ScribeAI баарына акысыз. Pro иштетүүгө эң кымбат үч функцияны жана жогорураак күндүк чектөөлөрдү камтыйт.</string>
     <string name="pro_needed_podcast">Подкасттар ScribeAI Pro пакетине кирет.</string>
     <string name="pro_needed_infographic">Инфографикалар ScribeAI Pro пакетине кирет.</string>
     <string name="pro_needed_meeting">Жолугушуу боту ScribeAI Pro пакетине кирет.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Жазууларыңызды визуалдык кыскача мазмунга айландырыңыз</string>
     <string name="pro_feature_meeting">Жолугушуу боту</string>
     <string name="pro_feature_meeting_desc">Онлайн жолугушууларыңызга кошулуп, жазууларды жазат</string>
+    <string name="pro_feature_limits">Жогорураак күндүк чектөөлөр</string>
+    <string name="pro_feature_limits_desc">Күн сайын көбүрөөк жаңы булактар жана AI аракеттери</string>
     <string name="pro_cancel_anytime">Автоматтык түрдө узартылат. Google Play аркылуу каалаган убакта токтотсоңуз болот.</string>
     <string name="pro_go_pro">Pro\'го өтүү</string>
     <string name="pro_terms">Тейлөө шарттары</string>

@@ -152,5 +152,5 @@ const nowIso = (offsetMs = 0) => new Date(Date.now() + offsetMs).toISOString();
 /** n usage_tracking rows for a user (created now unless an offset is given). */
 const usage = (userId, type, n, offsetMs = -1000) => Array.from({ length: n }, () => ({ user_id: userId, feature_type: type, created_at: nowIso(offsetMs) }));
 
-Object.assign(harness, { makeApp, listen, call, nowIso, usage });
+Object.assign(harness, { makeApp, listen, call, nowIso, usage, table, auth });
 module.exports = harness;

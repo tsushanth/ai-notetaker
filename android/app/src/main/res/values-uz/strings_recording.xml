@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Yozib olish</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Yuborilmagan yozuvlar</string>
+    <string name="recording_unsent_info">Yuborilmagan yozuvlar bu telefonda 30 kun saqlanadi. Ularni shu ekrandan yuborishingiz mumkin.</string>
+    <string name="recording_leave_title">Yubormasdan chiqilsinmi?</string>
+    <string name="recording_leave_stops">Yozish to\'xtaydi.</string>
+    <string name="recording_leave">Chiqish</string>
+    <string name="recording_cut_off">Ilova yopilganda bu yozuv uzilib qolgan. Uni ochib bo\'lmaydi.</string>
 </resources>

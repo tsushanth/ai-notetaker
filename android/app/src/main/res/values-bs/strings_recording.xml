@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Snimanje</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Neposlani snimci</string>
+    <string name="recording_unsent_info">Neposlani snimci ostaju na ovom telefonu 30 dana. Možete ih poslati s ovog ekrana.</string>
+    <string name="recording_leave_title">Izaći bez slanja?</string>
+    <string name="recording_leave_stops">Snimanje će se zaustaviti.</string>
+    <string name="recording_leave">Izađi</string>
+    <string name="recording_cut_off">Ovaj snimak je prekinut kada se aplikacija zatvorila. Ne može se otvoriti.</string>
 </resources>

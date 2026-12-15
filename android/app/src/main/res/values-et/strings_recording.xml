@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Salvestamine</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Saatmata salvestised</string>
+    <string name="recording_unsent_info">Saatmata salvestised jäävad sellesse telefoni 30 päevaks. Saad need saata sellelt ekraanilt.</string>
+    <string name="recording_leave_title">Kas lahkuda saatmata?</string>
+    <string name="recording_leave_stops">Salvestamine peatub.</string>
+    <string name="recording_leave">Lahku</string>
+    <string name="recording_cut_off">See salvestis katkes, kui rakendus sulgus. Seda ei saa avada.</string>
 </resources>

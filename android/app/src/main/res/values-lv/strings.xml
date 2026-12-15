@@ -172,6 +172,8 @@
     <string name="processing_info">Piezīmju izveide parasti aizņem dažas minūtes. Varat atstāt šo ekrānu un atgriezties vēlāk.</string>
     <string name="note_ready">Jūsu piezīme ir gatava!</string>
     <string name="note_ready_description">Mēs pārrakstījām jūsu ierakstu un izveidojām mācību materiālus.</string>
+    <string name="note_ready_video">Mēs pārvērtām video piezīmē.</string>
+    <string name="note_ready_document">Mēs pārvērtām jūsu dokumentu piezīmē.</string>
     <string name="view_note">Skatīt piezīmi</string>
     <string name="go_to_home">Uz sākumu</string>
     <string name="something_went_wrong">Radās kļūda</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ir bezmaksas visiem. Pro aptver trīs funkcijas, kuru darbināšana izmaksā visvairāk.</string>
+    <string name="pro_intro">ScribeAI ir bezmaksas visiem. Pro aptver trīs funkcijas, kuru darbināšana izmaksā visvairāk, un augstākus dienas ierobežojumus.</string>
     <string name="pro_needed_podcast">Aplādes ir daļa no ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografikas ir daļa no ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Sanāksmju robots ir daļa no ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Pārvērtiet savas piezīmes vizuālā kopsavilkumā</string>
     <string name="pro_feature_meeting">Sanāksmju robots</string>
     <string name="pro_feature_meeting_desc">Pievienojas jūsu tiešsaistes sanāksmēm un raksta piezīmes</string>
+    <string name="pro_feature_limits">Augstāki dienas ierobežojumi</string>
+    <string name="pro_feature_limits_desc">Katru dienu vairāk jaunu avotu un AI darbību</string>
     <string name="pro_cancel_anytime">Atjaunojas automātiski. Atceliet jebkurā laikā pakalpojumā Google Play.</string>
     <string name="pro_go_pro">Pāriet uz Pro</string>
     <string name="pro_terms">Pakalpojumu sniegšanas noteikumi</string>

@@ -172,6 +172,8 @@
     <string name="processing_info">Генерисање белешки обично траје неколико минута. Можете напустити овај екран и вратити се касније.</string>
     <string name="note_ready">Ваша белешка је спремна!</string>
     <string name="note_ready_description">Преписали смо ваш снимак и направили материјале за учење.</string>
+    <string name="note_ready_video">Претворили смо видео у белешку.</string>
+    <string name="note_ready_document">Претворили смо ваш документ у белешку.</string>
     <string name="view_note">Прикажи белешку</string>
     <string name="go_to_home">Иди на почетну</string>
     <string name="something_went_wrong">Нешто је пошло наопако</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хинди</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI је бесплатан за све. Pro покрива три функције које су најскупље за одржавање.</string>
+    <string name="pro_intro">ScribeAI је бесплатан за све. Pro покрива три функције које су најскупље за одржавање, као и веће дневне границе.</string>
     <string name="pro_needed_podcast">Подкасти су део ScribeAI Pro пакета.</string>
     <string name="pro_needed_infographic">Инфографике су део ScribeAI Pro пакета.</string>
     <string name="pro_needed_meeting">Бот за састанке је део ScribeAI Pro пакета.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Претворите белешке у визуелни резиме</string>
     <string name="pro_feature_meeting">Бот за састанке</string>
     <string name="pro_feature_meeting_desc">Придружује се вашим онлајн састанцима и пише белешке</string>
+    <string name="pro_feature_limits">Веће дневне границе</string>
+    <string name="pro_feature_limits_desc">Више нових извора и AI радњи сваког дана</string>
     <string name="pro_cancel_anytime">Обнавља се аутоматски. Откажите у било ком тренутку у Google Play-у.</string>
     <string name="pro_go_pro">Пређи на Pro</string>
     <string name="pro_terms">Услови коришћења</string>

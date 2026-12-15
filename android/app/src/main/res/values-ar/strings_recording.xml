@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">التسجيل</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">تسجيلات لم تُرسل</string>
+    <string name="recording_unsent_info">تبقى التسجيلات غير المرسلة على هذا الهاتف لمدة 30 يومًا. يمكنك إرسالها من هذه الشاشة.</string>
+    <string name="recording_leave_title">هل تريد المغادرة دون إرسال؟</string>
+    <string name="recording_leave_stops">سيتوقف التسجيل.</string>
+    <string name="recording_leave">مغادرة</string>
+    <string name="recording_cut_off">انقطع هذا التسجيل عند إغلاق التطبيق. لا يمكن فتحه.</string>
 </resources>

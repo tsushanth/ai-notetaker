@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">บันทึกของคุณพร้อมแล้ว!</string>
     <string name="note_ready_description">เราได้ถอดความการบันทึกของคุณและสร้างสื่อการเรียนแล้ว</string>
+    <string name="note_ready_video">เราได้เปลี่ยนวิดีโอเป็นบันทึกแล้ว</string>
+    <string name="note_ready_document">เราได้เปลี่ยนเอกสารของคุณเป็นบันทึกแล้ว</string>
     <string name="view_note">ดูบันทึก</string>
     <string name="go_to_home">ไปที่หน้าหลัก</string>
 
@@ -319,7 +321,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ใช้ฟรีสำหรับทุกคน Pro ครอบคลุมสามฟีเจอร์ที่มีต้นทุนการให้บริการสูงที่สุด</string>
+    <string name="pro_intro">ScribeAI ใช้ฟรีสำหรับทุกคน Pro ครอบคลุมสามฟีเจอร์ที่มีต้นทุนการให้บริการสูงที่สุด พร้อมขีดจำกัดรายวันที่สูงขึ้น</string>
     <string name="pro_needed_podcast">พอดแคสต์เป็นส่วนหนึ่งของ ScribeAI Pro</string>
     <string name="pro_needed_infographic">อินโฟกราฟิกเป็นส่วนหนึ่งของ ScribeAI Pro</string>
     <string name="pro_needed_meeting">บอทประชุมเป็นส่วนหนึ่งของ ScribeAI Pro</string>
@@ -329,6 +331,8 @@
     <string name="pro_feature_infographic_desc">เปลี่ยนโน้ตของคุณเป็นสรุปแบบภาพ</string>
     <string name="pro_feature_meeting">บอทประชุม</string>
     <string name="pro_feature_meeting_desc">เข้าร่วมการประชุมออนไลน์ของคุณและเขียนโน้ตให้</string>
+    <string name="pro_feature_limits">ขีดจำกัดรายวันที่สูงขึ้น</string>
+    <string name="pro_feature_limits_desc">เพิ่มแหล่งข้อมูลใหม่และการดำเนินการ AI ได้มากขึ้นในแต่ละวัน</string>
     <string name="pro_cancel_anytime">ต่ออายุอัตโนมัติ ยกเลิกได้ทุกเมื่อใน Google Play</string>
     <string name="pro_go_pro">สมัคร Pro</string>
     <string name="pro_terms">ข้อกำหนดในการให้บริการ</string>

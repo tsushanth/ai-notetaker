@@ -21,6 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -34,6 +37,7 @@ import com.kreativekoala.scribeai.data.api.RetrofitClient
 import com.kreativekoala.scribeai.data.models.DeletionReason
 import com.kreativekoala.scribeai.data.models.Note
 import com.kreativekoala.scribeai.data.models.UserStats
+import com.kreativekoala.scribeai.data.models.notesCountLine
 import com.kreativekoala.scribeai.data.repository.AccountRepository
 import com.kreativekoala.scribeai.ui.components.DeleteAccountRetentionDialog
 import com.kreativekoala.scribeai.ui.components.SignOutRetentionDialog
@@ -45,7 +49,6 @@ import com.kreativekoala.scribeai.ui.theme.*
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.viewmodel.NoteUiState
 import com.kreativekoala.scribeai.viewmodel.NoteViewModel
-import java.text.SimpleDateFormat
 import java.util.*
 import com.kreativekoala.scribeai.ui.components.YouTubeFrontDoor
 import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
@@ -53,6 +56,8 @@ import com.kreativekoala.scribeai.ui.lifecycle.LifecycleNoticeHost
 import com.kreativekoala.scribeai.ui.lifecycle.LifecycleSwitchDialog
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.FeatureFlags
+import com.kreativekoala.scribeai.utils.RecordingStore
+import com.kreativekoala.scribeai.utils.ServerTime
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import kotlinx.coroutines.launch
 
@@ -115,21 +120,20 @@ fun HomeScreen(
         if (authToken != null) AnalyticsService.flushPendingEvents()
     }
 
-    // Load notes when screen appears - use getFreshToken for network calls
+    // Load notes when the screen appears, and again on coming back to the app if that did not work. With an expired token the
+    // saved notes are shown first, because renewing it can take a while or fail (FreshTokenInterceptor does that).
+    val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(Unit) {
-        Log.d("HomeScreen", "🔵 LaunchedEffect(Unit) triggered - loading notes")
-        val token = authManager.getFreshToken()
-        Log.d("HomeScreen", "🔵 Token retrieved: ${token?.take(20)}...")
-        if (token != null) {
-            viewModel.loadNotes(token, forceRefresh = true)
-        } else {
-            Log.e("HomeScreen", "❌ No token available for loading notes")
+        var firstTime = true
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            val token = authManager.authToken.value
+            if (token != null && (firstTime || viewModel.lastLoadFailed)) {
+                viewModel.loadNotes(token, forceRefresh = !authManager.isTokenExpired(token))
+                // Asked once at start-up, which failed too.
+                if (!firstTime) subscriptionManager.refreshAccessStatus()
+            }
+            firstTime = false
         }
-    }
-
-   // DEBUG: Track when authToken changes (but don't load notes here!)
-    LaunchedEffect(authToken) {
-        Log.d("HomeScreen", "🟡 authToken changed: ${authToken?.take(20)}...")
     }
 
     LaunchedEffect(Unit) {
@@ -313,7 +317,7 @@ fun HomeScreen(
                         )
                         HorizontalDivider()
                         DropdownMenuItem(
-                            text = { Text("v1.0.0", color = Color.Gray) },
+                            text = { Text("v${com.kreativekoala.scribeai.BuildConfig.VERSION_NAME}", color = Color.Gray) },
                             onClick = {},
                             leadingIcon = {
                                 Icon(Icons.Default.Info, contentDescription = null, tint = Color.Gray)
@@ -437,10 +441,10 @@ fun HomeScreen(
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 // Notes count header
-                                if (state.totalNotes > 0) {
+                                notesCountLine(state.notes.size, state.totalNotes, state.hasMoreNotes)?.let { (listed, total) ->
                                     item {
                                         Text(
-                                            stringResource(R.string.notes_count_format, state.notes.size, state.totalNotes),
+                                            stringResource(R.string.notes_count_format, listed, total),
                                             fontSize = 13.sp,
                                             color = TextSecondary,
                                             modifier = Modifier.padding(bottom = 4.dp)
@@ -661,9 +665,10 @@ fun HomeScreen(
                 isDeletingAccount = true
                 coroutineScope.launch {
                     // Delete on the server first; only sign out once the server confirms the account is gone.
+                    val account = authManager.getCurrentUserId()
                     val token = authManager.getFreshToken()
                     val result: Result<Unit> = if (token == null) {
-                        Result.failure(Exception("Session expired. Please log in again."))
+                        Result.failure(Exception(context.getString(R.string.error_network)))
                     } else {
                         AccountRepository().deleteAccount(token, reason)
                     }
@@ -671,6 +676,7 @@ fun HomeScreen(
                     result.fold(
                         onSuccess = {
                             showDeleteAccountDialog = false
+                            account?.let { RecordingStore.getInstance(context).deleteAll(it) }
                             Toast.makeText(context, context.getString(R.string.account_deletion_requested), Toast.LENGTH_LONG).show()
                             onSignOut()
                         },
@@ -1139,16 +1145,9 @@ fun CreateOption(
     }
 }
 
-fun formatDate(dateString: String): String {
-    return try {
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
-        val outputFormat = SimpleDateFormat("MMM d", Locale.getDefault())
-        val date = inputFormat.parse(dateString)
-        outputFormat.format(date ?: Date())
-    } catch (e: Exception) {
-        dateString
-    }
-}
+/** Day label of a note ("Dec 14"), in the phone's time zone. */
+internal fun formatDate(dateString: String, zone: TimeZone = TimeZone.getDefault()): String =
+    ServerTime.format(dateString, "MMM d", zone)
 
 /**
  * Load user stats for retention dialogs

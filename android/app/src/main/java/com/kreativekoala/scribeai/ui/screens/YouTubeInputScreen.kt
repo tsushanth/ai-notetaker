@@ -42,7 +42,8 @@ fun YouTubeInputScreen(
     authManager: AuthManager,
     onNavigateBack: () -> Unit,
     onNavigateToLogin: () -> Unit = {},
-    onSuccess: () -> Unit = {},
+    onViewNote: (noteId: String?) -> Unit = {},
+    onGoHome: () -> Unit = {},
     subscriptionManager: SubscriptionManager
 ) {
     var youtubeUrl by remember { mutableStateOf("") }
@@ -109,15 +110,9 @@ fun YouTubeInputScreen(
         }
 
         val currentToken = authToken
-        if (currentToken == null || authManager.isTokenExpired(currentToken)) {
-            processingState = ProcessingState.Error(context.getString(R.string.error_session_expired))
+        if (currentToken == null) {
             // Keep the link so it starts after sign-in instead of being lost.
             IncomingYouTubeLink.offer(context, url, entry)
-            coroutineScope.launch {
-                authManager.clearAuth()
-                delay(1000)
-                onNavigateToLogin()
-            }
             return
         }
 
@@ -144,7 +139,7 @@ fun YouTubeInputScreen(
             viewModel.processVideoUrl(
                 token = currentToken,
                 url = url,
-                onSuccess = {
+                onSuccess = { noteId ->
                     coroutineScope.launch {
                         // Complete step 1
                         processingSteps = updateStepInList(processingSteps, 0, StepStatus.COMPLETED)
@@ -165,12 +160,14 @@ fun YouTubeInputScreen(
 
                         // Show success
                         delay(YouTubeSuccessAnimation.FINAL_PAUSE_MS)
-                        processingState = ProcessingState.Success()
+                        processingState = ProcessingState.Success(noteId)
                         AnalyticsService.trackNoteCreated("youtube")
                         AnalyticsService.trackYoutubeSummaryCreated(entry)
                     }
                 },
                 onError = { failure ->
+                    // The login turned out to be gone: keep the link so it starts after sign-in.
+                    if (authManager.authToken.value == null) IncomingYouTubeLink.offer(context, url, entry)
                     val message = failure.message { id, args -> context.getString(id, *args) }
                     processingState = ProcessingState.Error(message)
                     pending = failure.isPending
@@ -264,12 +261,8 @@ fun YouTubeInputScreen(
 
                 is ProcessingState.Success -> {
                     ProcessingSuccessView(
-                        onViewNote = {
-                            onSuccess()
-                        },
-                        onGoHome = {
-                            onSuccess()
-                        }
+                        onViewNote = { onViewNote(state.noteId) },
+                        onGoHome = onGoHome
                     )
                 }
 
@@ -283,6 +276,7 @@ fun YouTubeInputScreen(
                         // DRAFT wording. The same link cannot work (no captions, too long, private) or nothing can be sent until the
                         // allowance resets: do not offer "Try Again", which only spent another try on the same answer.
                         showRetry = failed?.isCap != true,
+                        dailyLimit = failed?.isCap == true,
                         retryLabel = if (failed?.isPermanentForLink == true) stringResource(R.string.failure_try_another_video) else null,
                         onRetry = {
                             if (failed?.isPermanentForLink == true) youtubeUrl = ""

@@ -172,6 +172,8 @@
     <string name="processing_info">નોંધ બનાવવામાં સામાન્ય રીતે થોડી મિનિટ લાગે છે. તમે આ સ્ક્રીન છોડીને પછીથી પાછા આવી શકો છો.</string>
     <string name="note_ready">તમારી નોંધ તૈયાર છે!</string>
     <string name="note_ready_description">અમે તમારું રેકોર્ડિંગ ટ્રાન્સક્રાઇબ કર્યું છે અને અભ્યાસ સામગ્રી બનાવી છે.</string>
+    <string name="note_ready_video">અમે વિડિયોને નોંધમાં ફેરવી દીધો છે.</string>
+    <string name="note_ready_document">અમે તમારા દસ્તાવેજને નોંધમાં ફેરવી દીધો છે.</string>
     <string name="view_note">નોંધ જુઓ</string>
     <string name="go_to_home">હોમ પર જાઓ</string>
     <string name="something_went_wrong">કંઈક ખોટું થયું</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">હિન્દી</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI દરેક માટે મફત છે. Pro ચલાવવામાં સૌથી વધુ ખર્ચ થતી ત્રણ સુવિધાઓને આવરી લે છે.</string>
+    <string name="pro_intro">ScribeAI દરેક માટે મફત છે. Pro ચલાવવામાં સૌથી વધુ ખર્ચ થતી ત્રણ સુવિધાઓને આવરી લે છે અને દૈનિક મર્યાદા પણ વધારે આપે છે.</string>
     <string name="pro_needed_podcast">પોડકાસ્ટ ScribeAI Proનો ભાગ છે.</string>
     <string name="pro_needed_infographic">ઇન્ફોગ્રાફિક્સ ScribeAI Proનો ભાગ છે.</string>
     <string name="pro_needed_meeting">મીટિંગ બોટ ScribeAI Proનો ભાગ છે.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">તમારી નોંધોને વિઝ્યુઅલ સારાંશમાં ફેરવો</string>
     <string name="pro_feature_meeting">મીટિંગ બોટ</string>
     <string name="pro_feature_meeting_desc">તમારી ઑનલાઇન મીટિંગમાં જોડાય છે અને નોંધ લખે છે</string>
+    <string name="pro_feature_limits">વધુ દૈનિક મર્યાદા</string>
+    <string name="pro_feature_limits_desc">દરરોજ વધુ નવા સ્રોત અને AI ક્રિયાઓ</string>
     <string name="pro_cancel_anytime">આપમેળે રિન્યૂ થાય છે. Google Playમાં ગમે ત્યારે રદ કરો.</string>
     <string name="pro_go_pro">Pro મેળવો</string>
     <string name="pro_terms">સેવાની શરતો</string>

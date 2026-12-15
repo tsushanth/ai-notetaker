@@ -116,16 +116,11 @@ router.post('/webhook/infographic-ready', asyncHandler(async (req, res) => {
     return res.json({ success: false, error: 'Upload failed' });
   }
 
-  const { data: urlData } = supabaseAdmin
-    .storage
-    .from('notetaker-files')
-    .getPublicUrl(fileName);
-
   // Save as AI content
   const noteService = require('../services/noteService');
   const aiService = require('../services/aiService');
   await aiService.saveAIContent(noteId, 'infographic', {
-    image_url: urlData.publicUrl,
+    image_url: require('../services/fileLinks').storedLink('notetaker-files', fileName),
     extracted_data: extractedData || {},
     style: style || 'modern',
     model: 'claude-cli-svg'

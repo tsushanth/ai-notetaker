@@ -172,6 +172,8 @@
     <string name="processing_info">Vytvorenie poznámok zvyčajne trvá niekoľko minút. Túto obrazovku môžete opustiť a vrátiť sa neskôr.</string>
     <string name="note_ready">Vaša poznámka je pripravená!</string>
     <string name="note_ready_description">Prepísali sme vašu nahrávku a vytvorili študijné materiály.</string>
+    <string name="note_ready_video">Premenili sme video na poznámku.</string>
+    <string name="note_ready_document">Premenili sme váš dokument na poznámku.</string>
     <string name="view_note">Zobraziť poznámku</string>
     <string name="go_to_home">Prejsť na domovskú obrazovku</string>
     <string name="something_went_wrong">Niečo sa pokazilo</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI je pre všetkých zadarmo. Pro zahŕňa tri funkcie, ktorých prevádzka stojí najviac.</string>
+    <string name="pro_intro">ScribeAI je pre všetkých zadarmo. Pro zahŕňa tri funkcie, ktorých prevádzka stojí najviac, a vyššie denné limity.</string>
     <string name="pro_needed_podcast">Podcasty sú súčasťou ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografiky sú súčasťou ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot na schôdze je súčasťou ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Premeňte svoje poznámky na vizuálne zhrnutie</string>
     <string name="pro_feature_meeting">Bot na schôdze</string>
     <string name="pro_feature_meeting_desc">Pripojí sa na vaše online schôdze a napíše poznámky</string>
+    <string name="pro_feature_limits">Vyššie denné limity</string>
+    <string name="pro_feature_limits_desc">Každý deň viac nových zdrojov a akcií AI</string>
     <string name="pro_cancel_anytime">Obnovuje sa automaticky. Môžete ho kedykoľvek zrušiť v Google Play.</string>
     <string name="pro_go_pro">Prejsť na Pro</string>
     <string name="pro_terms">Podmienky služby</string>

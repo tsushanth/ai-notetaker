@@ -79,6 +79,19 @@ router.get('/overview', async (req, res) => {
   });
 });
 
+// The last 24 hours against the 24 hours before: signups, people active, notes by source, AI requests, failures by feature,
+// Haiku calls and fallbacks, spend, and the web upgrade funnel (services/dailySummary.js). Counts only.
+router.get('/daily-summary', async (req, res) => {
+  try {
+    const { loadDailySummary } = require('../services/dailySummary');
+    const data = await loadDailySummary({ db: supabaseAdmin, store: require('../services/costGuard').getStore() });
+    res.set('Cache-Control', 'no-store').json({ success: true, data });
+  } catch (e) {
+    logger.error('admin daily-summary failed', { error: e.message });
+    res.status(500).json({ success: false, error: 'Could not load the daily summary' });
+  }
+});
+
 // Read-only: how the stored subscriptions stand against store verification. Counts only (no ids, emails or tokens).
 // `heldOnTrust` = rows that grant access today without a store check; `wouldRefuse` = new claims logged while SUBSCRIPTION_VERIFY_MODE=log
 // that enforcement would have held back.
@@ -112,11 +125,16 @@ router.get('/cost', async (req, res) => {
     const cg = require('../services/costGuard');
     const day = cg.utcDay();
     const prefix = typeof req.query.prefix === 'string' ? req.query.prefix.slice(0, 60) : 'usd:';
-    const [counters, ledger] = await Promise.allSettled([cg.getStore().get(day, prefix), cg.ledgerToday()]);
+    const [counters, ledger, average] = await Promise.allSettled([cg.getStore().get(day, prefix), cg.ledgerToday(), cg.ledgerTrailingAverage()]);
+    const ft = require('../utils/freeTierPolicy').getFreeTierConfig();
+    const floors = { alert: ft.llmBudgetAlertUsd, soft: ft.llmBudgetSoftUsd, hard: ft.llmBudgetHardUsd };
     res.set('Cache-Control', 'no-store').json({ success: true, data: {
       day, guardMode: cg.guardMode(), ledgerMode: cg.ledgerMode(), killSwitch: cg.killSwitchOn(), stats: cg.stats,
       counters: counters.status === 'fulfilled' ? counters.value : { error: 'unavailable' },
       ledger: ledger.status === 'fulfilled' ? { usd: ledger.value.usd, rows: ledger.value.rows } : { error: 'unavailable' },
+      // The shared breaker's levels: the configured values, the 7-day average they follow, and what applies now (before any account cap).
+      sharedLimit: { configured: floors, follow: cg.followConfig(), trailingAverage: average.status === 'fulfilled' ? average.value : { error: 'unavailable' },
+        effective: cg.followingLimits(floors, average.status === 'fulfilled' ? average.value.usd : null) },
     } });
   } catch (e) {
     logger.error('admin cost failed', { error: e.message });

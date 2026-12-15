@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">در حال ضبط</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">ضبط‌های ارسال‌نشده</string>
+    <string name="recording_unsent_info">ضبط‌های ارسال‌نشده ۳۰ روز در این تلفن می‌مانند. می‌توانید آن‌ها را از همین صفحه ارسال کنید.</string>
+    <string name="recording_leave_title">بدون ارسال خارج می‌شوید؟</string>
+    <string name="recording_leave_stops">ضبط متوقف می‌شود.</string>
+    <string name="recording_leave">خروج</string>
+    <string name="recording_cut_off">این ضبط هنگام بسته شدن برنامه قطع شد. باز کردن آن ممکن نیست.</string>
 </resources>

@@ -172,6 +172,8 @@
     <string name="processing_info">As notas adoitan tardar uns minutos en xerarse. Podes saír desta pantalla e volver máis tarde.</string>
     <string name="note_ready">A túa nota está lista!</string>
     <string name="note_ready_description">Transcribimos a túa gravación e creamos materiais de estudo.</string>
+    <string name="note_ready_video">Convertemos o vídeo nunha nota.</string>
+    <string name="note_ready_document">Convertemos o teu documento nunha nota.</string>
     <string name="view_note">Ver nota</string>
     <string name="go_to_home">Ir ao inicio</string>
     <string name="something_went_wrong">Algo saíu mal</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI é gratuíto para todos. Pro cobre as tres funcións que máis custan de manter.</string>
+    <string name="pro_intro">ScribeAI é gratuíto para todos. Pro cobre as tres funcións que máis custan de manter e ofrece límites diarios máis altos.</string>
     <string name="pro_needed_podcast">Os podcasts forman parte de ScribeAI Pro.</string>
     <string name="pro_needed_infographic">As infografías forman parte de ScribeAI Pro.</string>
     <string name="pro_needed_meeting">O bot de reunións forma parte de ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Converte as túas notas nun resumo visual</string>
     <string name="pro_feature_meeting">Bot de reunións</string>
     <string name="pro_feature_meeting_desc">Únese ás túas reunións en liña e escribe as notas</string>
+    <string name="pro_feature_limits">Límites diarios máis altos</string>
+    <string name="pro_feature_limits_desc">Máis fontes novas e accións de IA cada día</string>
     <string name="pro_cancel_anytime">Renóvase automaticamente. Cancela cando queiras en Google Play.</string>
     <string name="pro_go_pro">Pasar a Pro</string>
     <string name="pro_terms">Termos do servizo</string>

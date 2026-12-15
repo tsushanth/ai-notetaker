@@ -37,7 +37,13 @@ import androidx.compose.ui.unit.dp
 import com.kreativekoala.scribeai.data.local.ScribeDatabase
 import com.kreativekoala.scribeai.onboarding.OnboardingManager
 import com.kreativekoala.scribeai.onboarding.OnboardingScreen
+import com.kreativekoala.scribeai.utils.CreatedNote
+import com.kreativekoala.scribeai.utils.InAppReviewHelper
 import com.kreativekoala.scribeai.utils.IncomingYouTubeLink
+import com.kreativekoala.scribeai.utils.UpgradePrompts
+import com.kreativekoala.scribeai.data.models.isWelcomeNote
+import com.kreativekoala.scribeai.viewmodel.NoteUiState
+import kotlinx.coroutines.delay
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import com.kreativekoala.scribeai.viewmodel.NoteDetailState
 import com.kreativekoala.scribeai.ui.components.ReviewPromptDialog
@@ -50,6 +56,9 @@ sealed class Screen(val route: String) {
     object Home : Screen("home")
     object NoteDetail : Screen("note/{noteId}") {
         fun createRoute(noteId: String) = "note/$noteId"
+
+        /** Where "View Note" goes for a note that was just made. Null without a usable id: there is nothing to open. */
+        fun routeForCreated(noteId: String?): String? = CreatedNote.usableId(noteId)?.let(::createRoute)
     }
     object Recording : Screen("recording")
     object YouTube : Screen("youtube")
@@ -59,6 +68,8 @@ sealed class Screen(val route: String) {
     object Phone : Screen("phone")
     object DebugToken : Screen("debug-token")
 }
+
+private const val REVIEW_PROMPT_DELAY_MS = 1_500L
 
 @Composable
 fun AppNavigation(
@@ -101,10 +112,9 @@ fun AppNavigation(
 
         // Sync onboarding preferences to backend after successful authentication
         if (authState is AuthState.Authenticated) {
-            val token = (authState as AuthState.Authenticated).token
             if (onboardingManager.needsSync()) {
                 Log.d("AppNavigation", "Syncing onboarding preferences to backend")
-                onboardingManager.syncPreferencesToBackend(token)
+                authManager.getFreshToken()?.let { onboardingManager.syncPreferencesToBackend(it) }
             }
         }
     }
@@ -126,17 +136,39 @@ fun AppNavigation(
         }
     }
 
+    // "Go to Home" and "View Note" on every "Your note is ready!" screen. Back from the note then leads to Home.
+    fun goHome() { navController.popBackStack(Screen.Home.route, inclusive = false) }
+    fun openCreatedNote(noteId: String?) {
+        val route = Screen.NoteDetail.routeForCreated(noteId)
+        if (route == null) goHome() else navController.navigate(route) { popUpTo(Screen.Home.route) }
+    }
+
     // Initialize NoteViewModel with dependencies
     val localNoteRepository = remember {
         LocalNoteRepository(ScribeDatabase.getInstance(context).noteCacheDao())
     }
 
+    // One per account: nothing of the previous account can show up, not even from a request that finishes late.
+    val userId by authManager.userId.collectAsState()
     val noteViewModel: NoteViewModel = viewModel(
+        key = "notes-$userId",
         factory = NoteViewModelFactory(
             localRepository = localNoteRepository,
             subscriptionManager = subscriptionManager
         )
     )
+
+    // The rating question is only considered a moment after the user is on Home; leaving Home within it cancels this.
+    LaunchedEffect(currentRoute) {
+        if (currentRoute != Screen.Home.route) {
+            InAppReviewHelper.homeLeft()
+            return@LaunchedEffect
+        }
+        delay(REVIEW_PROMPT_DELAY_MS)
+        val notes = (noteViewModel.uiState.value as? NoteUiState.Success)?.notes.orEmpty()
+        val somethingElseToShow = IncomingYouTubeLink.pending.value != null || UpgradePrompts.pending.value != null
+        if (!somethingElseToShow) InAppReviewHelper.homeShown(ownNotes = notes.count { !it.isWelcomeNote })
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
@@ -234,8 +266,8 @@ fun AppNavigation(
             val noteId = backStackEntry.arguments?.getString("noteId") ?: return@composable
             val authToken by authManager.authToken.collectAsState(initial = null)
 
-            // Load the note when screen opens
-            LaunchedEffect(noteId, authToken) {
+            // Load the note when screen opens, not again when the token is renewed: that would close what the person is doing.
+            LaunchedEffect(noteId, authToken != null) {
                 if (authToken != null) {
                     noteViewModel.loadNoteById(authToken!!, noteId)
                 }
@@ -255,6 +287,9 @@ fun AppNavigation(
                         }
                     }
                     is NoteDetailState.Success -> {
+                        LaunchedEffect(state.note.id) {
+                            if (state.note.id == noteId && !state.note.isWelcomeNote) InAppReviewHelper.ownNoteOpened()
+                        }
                         NoteDetailScreen(
                             authManager = authManager,
                             note = state.note,
@@ -262,6 +297,7 @@ fun AppNavigation(
                             subscriptionManager = subscriptionManager,
                             onNavigateBack = { navController.popBackStack() },
                             onNoteDeleted = {
+                                InAppReviewHelper.ownNoteDeleted()
                                 navController.popBackStack()
                             }
                         )
@@ -305,20 +341,10 @@ fun AppNavigation(
         // Recording Screen
         composable(Screen.Recording.route) {
             RecordingScreen(
-                authManager = authManager,
                 subscriptionManager = subscriptionManager,
                 onNavigateBack = { navController.navigateUp() },
-                onNavigateToNote = { noteId ->
-                    navController.navigate(Screen.NoteDetail.createRoute(noteId)) {
-                        popUpTo(Screen.Home.route)
-                    }
-                },
-                onSuccess = { noteId ->
-                    // Refresh home screen when returning
-                    navController.navigate(Screen.Home.route) {
-                        popUpTo(Screen.Home.route) { inclusive = true }
-                    }
-                }
+                onNavigateToNote = ::openCreatedNote,
+                onGoHome = ::goHome
             )
         }
 
@@ -334,7 +360,8 @@ fun AppNavigation(
                         popUpTo(Screen.Home.route) { inclusive = true }
                     }
                 },
-                onSuccess = { navController.popBackStack() }
+                onViewNote = ::openCreatedNote,
+                onGoHome = ::goHome
             )
         }
 
@@ -350,7 +377,7 @@ fun AppNavigation(
                         popUpTo(Screen.Home.route) { inclusive = true }
                     }
                 },
-                onSuccess = { navController.popBackStack() }
+                onViewNote = ::openCreatedNote
             )
         }
 
@@ -402,6 +429,9 @@ fun AppNavigation(
         }
 
         // Review prompt dialog (shown on top of navigation)
-        ReviewPromptDialog()
+        if (currentRoute == Screen.Home.route) ReviewPromptDialog()
+
+        // Free daily allowance reached: the server's message with a Go Pro button, over whatever screen is open.
+        com.kreativekoala.scribeai.ui.components.DailyAllowanceUpgradeHost(subscriptionManager)
     }
 }

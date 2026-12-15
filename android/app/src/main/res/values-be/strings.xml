@@ -172,6 +172,8 @@
     <string name="processing_info">Стварэнне нататак звычайна займае некалькі хвілін. Вы можаце пакінуць гэты экран і вярнуцца пазней.</string>
     <string name="note_ready">Ваша нататка гатова!</string>
     <string name="note_ready_description">Мы стварылі транскрыпцыю вашага запісу і матэрыялы для навучання.</string>
+    <string name="note_ready_video">Мы ператварылі відэа ў нататку.</string>
+    <string name="note_ready_document">Мы ператварылі ваш дакумент у нататку.</string>
     <string name="view_note">Праглядзець нататку</string>
     <string name="go_to_home">На галоўную</string>
     <string name="something_went_wrong">Нешта пайшло не так</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хіндзі</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI бясплатны для ўсіх. Pro пакрывае тры функцыі, якія найбольш дорага ўтрымліваць.</string>
+    <string name="pro_intro">ScribeAI бясплатны для ўсіх. Pro пакрывае тры функцыі, якія найбольш дорага ўтрымліваць, і дае вышэйшыя штодзённыя ліміты.</string>
     <string name="pro_needed_podcast">Падкасты ўваходзяць у ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Інфаграфіка ўваходзіць у ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Бот для сустрэч уваходзіць у ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Ператварайце свае нататкі ў візуальны канспект</string>
     <string name="pro_feature_meeting">Бот для сустрэч</string>
     <string name="pro_feature_meeting_desc">Далучаецца да вашых анлайн-сустрэч і піша нататкі</string>
+    <string name="pro_feature_limits">Вышэйшыя штодзённыя ліміты</string>
+    <string name="pro_feature_limits_desc">Больш новых крыніц і AI-дзеянняў кожны дзень</string>
     <string name="pro_cancel_anytime">Падаўжаецца аўтаматычна. Скасаваць можна ў любы час у Google Play.</string>
     <string name="pro_go_pro">Перайсці на Pro</string>
     <string name="pro_terms">Умовы выкарыстання</string>

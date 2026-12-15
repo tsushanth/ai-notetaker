@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Handa na ang iyong tala!</string>
     <string name="note_ready_description">Na-transcribe namin ang iyong recording at gumawa ng mga pang-aral na materyales.</string>
+    <string name="note_ready_video">Ginawa naming tala ang video.</string>
+    <string name="note_ready_document">Ginawa naming tala ang iyong dokumento.</string>
     <string name="view_note">Tingnan ang Tala</string>
     <string name="go_to_home">Pumunta sa Home</string>
 
@@ -319,7 +321,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">Libre ang ScribeAI para sa lahat. Saklaw ng Pro ang tatlong feature na pinakamahal patakbuhin.</string>
+    <string name="pro_intro">Libre ang ScribeAI para sa lahat. Saklaw ng Pro ang tatlong feature na pinakamahal patakbuhin, pati na ang mas mataas na pang-araw-araw na limitasyon.</string>
     <string name="pro_needed_podcast">Bahagi ng ScribeAI Pro ang mga podcast.</string>
     <string name="pro_needed_infographic">Bahagi ng ScribeAI Pro ang mga infographic.</string>
     <string name="pro_needed_meeting">Bahagi ng ScribeAI Pro ang meeting bot.</string>
@@ -329,6 +331,8 @@
     <string name="pro_feature_infographic_desc">Gawing visual na buod ang iyong mga tala</string>
     <string name="pro_feature_meeting">Meeting bot</string>
     <string name="pro_feature_meeting_desc">Sumasali sa iyong mga online na meeting at nagsusulat ng mga tala</string>
+    <string name="pro_feature_limits">Mas mataas na pang-araw-araw na limitasyon</string>
+    <string name="pro_feature_limits_desc">Mas maraming bagong source at AI action bawat araw</string>
     <string name="pro_cancel_anytime">Awtomatikong nagre-renew. Maaaring kanselahin anumang oras sa Google Play.</string>
     <string name="pro_go_pro">Mag-Pro</string>
     <string name="pro_terms">Mga Tuntunin ng Serbisyo</string>

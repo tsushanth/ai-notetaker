@@ -3,9 +3,10 @@ package com.kreativekoala.scribeai.ui.screens
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import android.Manifest
 import android.content.pm.PackageManager
-import android.media.MediaRecorder
+import android.media.MediaPlayer
 import android.os.Build
 import android.util.Log
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,17 +36,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.ui.components.TurboRecordButton
 import com.kreativekoala.scribeai.ui.components.TurboWaveform
 import com.kreativekoala.scribeai.ui.components.turboLip
 import com.kreativekoala.scribeai.ui.theme.*
-import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.utils.FreeTierErrors
+import com.kreativekoala.scribeai.utils.RecordingStore
 import com.kreativekoala.scribeai.utils.SubscriptionManager
+import com.kreativekoala.scribeai.utils.TranscriptionOutcome
+import com.kreativekoala.scribeai.utils.UnsentRecording
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.*
 import okhttp3.MediaType.Companion.toMediaType
@@ -52,10 +55,12 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.File
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 import com.kreativekoala.scribeai.FailureReporterInterceptor
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import com.kreativekoala.scribeai.utils.ErrorReportingService
 
 // Processing steps for recording
@@ -80,26 +85,39 @@ sealed class RecordingScreenState {
         val uploadComplete: Boolean = false
     ) : RecordingScreenState()
     data class Success(val noteId: String) : RecordingScreenState()
-    data class Error(val message: String) : RecordingScreenState()
+    /** [dailyLimit]: a daily limit, or the size limit, stopped it; shown as a plain message without Try Again, not as a failure. */
+    data class Error(val message: String, val dailyLimit: Boolean = false) : RecordingScreenState()
+}
+
+/** Try Again goes back to the finished recording, so a failed upload does not cost the person what they recorded. */
+internal fun stateForRetry(stopped: Boolean, bytes: Long): RecordingScreenState =
+    if (stopped && bytes > 0) RecordingScreenState.ReviewingRecording else RecordingScreenState.Idle
+
+/**
+ * Back and Go Back ask once while there is a recording that has not been sent. Not for one [reopened] from the list: the
+ * person has seen that it is kept.
+ */
+internal fun asksBeforeLeaving(state: RecordingScreenState, hasRecording: Boolean, reopened: Boolean): Boolean = when (state) {
+    is RecordingScreenState.Recording, is RecordingScreenState.Paused -> true
+    is RecordingScreenState.ReviewingRecording -> !reopened
+    is RecordingScreenState.Processing -> !state.uploadComplete && !reopened
+    is RecordingScreenState.Error -> hasRecording && !reopened
+    is RecordingScreenState.Idle, is RecordingScreenState.Success -> false
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecordingScreen(
-    authManager: AuthManager,
     subscriptionManager: SubscriptionManager,
     onNavigateBack: () -> Unit,
     onNavigateToNote: (String) -> Unit = {},
-    onSuccess: (noteId: String) -> Unit = {}
+    onGoHome: () -> Unit = {}
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-
-    var screenState by remember { mutableStateOf<RecordingScreenState>(RecordingScreenState.Idle) }
-    var recordingDuration by remember { mutableLongStateOf(0L) }
-    var audioFile by remember { mutableStateOf<File?>(null) }
-    var mediaRecorder by remember { mutableStateOf<MediaRecorder?>(null) }
-    var recordingTitle by remember { mutableStateOf("") }
+    val recording: RecordingViewModel = viewModel()
+    val screenState = recording.screenState
+    var confirmLeaving by rememberSaveable { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf<File?>(null) }
 
     // Permission handling
     var hasPermission by remember {
@@ -117,16 +135,6 @@ fun RecordingScreen(
         hasPermission = granted
     }
 
-    // Timer for recording duration
-    LaunchedEffect(screenState) {
-        if (screenState == RecordingScreenState.Recording) {
-            while (screenState == RecordingScreenState.Recording) {
-                delay(1000)
-                recordingDuration += 1000
-            }
-        }
-    }
-
     // Request permission on launch if needed
     LaunchedEffect(Unit) {
         if (!hasPermission) {
@@ -134,168 +142,37 @@ fun RecordingScreen(
         }
     }
 
-    // Cleanup on dispose
-    DisposableEffect(Unit) {
-        onDispose {
-            mediaRecorder?.release()
-            mediaRecorder = null
+    fun asks() = asksBeforeLeaving(recording.screenState, recording.audioFile != null, recording.reopened)
+    // Reads the state when Back is pressed, and is passed as { back() }: Compose takes two ::back for equal and keeps the
+    // first, which still saw the start screen and left a running recording without asking.
+    fun back() {
+        when {
+            asks() -> confirmLeaving = true
+            recording.screenState is RecordingScreenState.ReviewingRecording -> recording.showStart() // back to the list it came from
+            else -> onNavigateBack()
         }
     }
+    BackHandler { back() }
 
-    fun startRecording() {
-        try {
-            val fileName = "recording_${System.currentTimeMillis()}.m4a"
-            val file = File(context.cacheDir, fileName)
-            audioFile = file
-
-            mediaRecorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                MediaRecorder(context)
-            } else {
-                @Suppress("DEPRECATION")
-                MediaRecorder()
-            }.apply {
-                setAudioSource(MediaRecorder.AudioSource.MIC)
-                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-                setAudioEncodingBitRate(128000)
-                setAudioSamplingRate(44100)
-                setOutputFile(file.absolutePath)
-                prepare()
-                start()
-            }
-
-            recordingDuration = 0L
-            screenState = RecordingScreenState.Recording
-            Log.d("RecordingScreen", "Recording started: ${file.absolutePath}")
-        } catch (e: Exception) {
-            Log.e("RecordingScreen", "Failed to start recording", e)
-            screenState = RecordingScreenState.Error(context.getString(R.string.error_start_recording, e.message))
-        }
+    if (confirmLeaving && asks()) { // sending may finish while the question is open
+        val running = screenState is RecordingScreenState.Recording || screenState is RecordingScreenState.Paused
+        val kept = stringResource(R.string.recording_unsent_info)
+        ConfirmDialog(
+            title = stringResource(R.string.recording_leave_title),
+            text = if (running) stringResource(R.string.recording_leave_stops) + "\n\n" + kept else kept,
+            confirm = stringResource(R.string.recording_leave),
+            onDismiss = { confirmLeaving = false },
+            onConfirm = onNavigateBack // the view model ends the recording and keeps it
+        )
     }
-
-    fun pauseRecording() {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                mediaRecorder?.pause()
-                screenState = RecordingScreenState.Paused
-            }
-        } catch (e: Exception) {
-            Log.e("RecordingScreen", "Failed to pause recording", e)
-        }
-    }
-
-    fun resumeRecording() {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                mediaRecorder?.resume()
-                screenState = RecordingScreenState.Recording
-            }
-        } catch (e: Exception) {
-            Log.e("RecordingScreen", "Failed to resume recording", e)
-        }
-    }
-
-    fun stopRecording() {
-        try {
-            mediaRecorder?.apply {
-                stop()
-                release()
-            }
-            mediaRecorder = null
-            screenState = RecordingScreenState.ReviewingRecording
-            Log.d("RecordingScreen", "Recording stopped. File size: ${audioFile?.length() ?: 0}")
-        } catch (e: Exception) {
-            Log.e("RecordingScreen", "Failed to stop recording", e)
-            screenState = RecordingScreenState.Error(context.getString(R.string.error_stop_recording, e.message))
-        }
-    }
-
-    fun discardRecording() {
-        audioFile?.delete()
-        audioFile = null
-        recordingDuration = 0L
-        recordingTitle = ""
-        screenState = RecordingScreenState.Idle
-    }
-
-    fun processRecording() {
-        val file = audioFile ?: return
-        val token = authManager.getCurrentToken() ?: run {
-            screenState = RecordingScreenState.Error(context.getString(R.string.error_not_authenticated))
-            return
-        }
-
-        scope.launch {
-            try {
-                // Start processing UI
-                screenState = RecordingScreenState.Processing(
-                    currentStep = RecordingStep.UPLOADING_AUDIO
-                )
-
-                // Step 1: Upload audio
-                val recordingId = uploadAudio(file, token, recordingTitle)
-
-                if (recordingId == null) {
-                    screenState = RecordingScreenState.Error(context.getString(R.string.error_upload_failed))
-                    return@launch
-                }
-
-                // Update to show upload complete
-                screenState = RecordingScreenState.Processing(
-                    currentStep = RecordingStep.TRANSCRIBING_AUDIO,
-                    completedSteps = setOf(RecordingStep.UPLOADING_AUDIO),
-                    uploadComplete = true
-                )
-
-                // Step 2: Start transcription
-                val outcome = startTranscription(recordingId, token)
-                val result = outcome.data
-
-                if (result == null) {
-                    // HTTP 429 = daily free-tier backstop: plain message from the server, not a generic failure.
-                    screenState = RecordingScreenState.Error(
-                        outcome.limitMessage ?: context.getString(R.string.error_transcribe_failed)
-                    )
-                    return@launch
-                }
-
-                // Animate through remaining steps
-                val steps = listOf(
-                    RecordingStep.TRANSCRIBING_AUDIO,
-                    RecordingStep.IDENTIFYING_SPEAKERS,
-                    RecordingStep.ANALYZING_CONTENT,
-                    RecordingStep.SUMMARIZING_KEY_POINTS,
-                    RecordingStep.FINALIZING_NOTE
-                )
-
-                val completedSteps = mutableSetOf(RecordingStep.UPLOADING_AUDIO)
-
-                for (step in steps) {
-                    screenState = RecordingScreenState.Processing(
-                        currentStep = step,
-                        completedSteps = completedSteps.toSet(),
-                        uploadComplete = true
-                    )
-                    delay(800) // Brief delay to show progress
-                    completedSteps.add(step)
-                }
-
-                // Success!
-                val noteId = result.optString("note_id", "")
-
-                // Increment lifetime notebooks counter
-                subscriptionManager.incrementLifetimeNotebooks()
-
-                screenState = RecordingScreenState.Success(noteId)
-
-                // Cleanup
-                file.delete()
-
-            } catch (e: Exception) {
-                Log.e("RecordingScreen", "Processing failed", e)
-                screenState = RecordingScreenState.Error(e.message ?: context.getString(R.string.error_processing_failed))
-            }
-        }
+    confirmDelete?.let { file ->
+        ConfirmDialog(
+            title = stringResource(R.string.discard_recording),
+            text = null,
+            confirm = stringResource(R.string.discard),
+            onDismiss = { confirmDelete = null },
+            onConfirm = { recording.delete(file) }
+        )
     }
 
     Scaffold(
@@ -310,19 +187,7 @@ fun RecordingScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        when (screenState) {
-                            is RecordingScreenState.Recording,
-                            is RecordingScreenState.Paused -> {
-                                // Stop and discard if recording
-                                mediaRecorder?.release()
-                                mediaRecorder = null
-                                audioFile?.delete()
-                            }
-                            else -> { }
-                        }
-                        onNavigateBack()
-                    }) {
+                    IconButton(onClick = { back() }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
@@ -347,7 +212,10 @@ fun RecordingScreen(
                     IdleContent(
                         hasPermission = hasPermission,
                         onRequestPermission = { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
-                        onStartRecording = { startRecording() }
+                        onStartRecording = recording::start,
+                        unsent = recording.unsent,
+                        onOpen = recording::reopen,
+                        onDelete = { confirmDelete = it.file }
                     )
                 }
 
@@ -355,21 +223,22 @@ fun RecordingScreen(
                 is RecordingScreenState.Paused -> {
                     RecordingContent(
                         isRecording = state == RecordingScreenState.Recording,
-                        duration = recordingDuration,
-                        onPause = { pauseRecording() },
-                        onResume = { resumeRecording() },
-                        onStop = { stopRecording() },
-                        onDiscard = { discardRecording() }
+                        duration = recording.duration,
+                        onPause = recording::pause,
+                        onResume = recording::resume,
+                        onStop = recording::stop,
+                        onDiscard = { confirmDelete = recording.audioFile }
                     )
                 }
 
                 is RecordingScreenState.ReviewingRecording -> {
                     ReviewContent(
-                        duration = recordingDuration,
-                        title = recordingTitle,
-                        onTitleChange = { recordingTitle = it },
-                        onProcess = { processRecording() },
-                        onDiscard = { discardRecording() }
+                        duration = recording.duration,
+                        file = recording.audioFile,
+                        title = recording.title,
+                        onTitleChange = { recording.title = it },
+                        onProcess = { recording.send(subscriptionManager) },
+                        onDiscard = { confirmDelete = recording.audioFile }
                     )
                 }
 
@@ -384,26 +253,55 @@ fun RecordingScreen(
                 is RecordingScreenState.Success -> {
                     SuccessContent(
                         noteId = state.noteId,
-                        onViewNote = {
-                            onSuccess(state.noteId)
-                            onNavigateToNote(state.noteId)
-                        },
-                        onGoHome = {
-                            onSuccess(state.noteId)
-                            onNavigateBack()
-                        }
+                        onViewNote = { onNavigateToNote(state.noteId) },
+                        onGoHome = onGoHome
                     )
                 }
 
                 is RecordingScreenState.Error -> {
-                    ErrorContent(
+                    if (state.dailyLimit) {
+                        com.kreativekoala.scribeai.ui.components.DailyLimitNotice(
+                            message = state.message,
+                            actionLabel = stringResource(R.string.go_back),
+                            onAction = { back() }
+                        )
+                    } else ErrorContent(
                         message = state.message,
-                        onRetry = { screenState = RecordingScreenState.Idle },
-                        onGoBack = onNavigateBack
+                        onRetry = recording::retry,
+                        onGoBack = { back() }
                     )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ConfirmDialog(title: String, text: String?, confirm: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title, color = TextPrimary) },
+        text = text?.let { { Text(it, color = TextSecondary) } },
+        confirmButton = { TextButton(onClick = { onDismiss(); onConfirm() }) { Text(confirm, color = AccentRed) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = TextSecondary) } },
+        containerColor = CardBackground
+    )
+}
+
+/** Fills the screen, and scrolls when there is too little room, as with the phone on its side. */
+@Composable
+private fun ScreenColumn(verticalArrangement: Arrangement.Vertical = Arrangement.Top, content: @Composable ColumnScope.() -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
+                .heightIn(min = maxHeight)
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = verticalArrangement,
+            content = content
+        )
     }
 }
 
@@ -416,14 +314,12 @@ private fun clockText(millis: Long): String {
 private fun IdleContent(
     hasPermission: Boolean,
     onRequestPermission: () -> Unit,
-    onStartRecording: () -> Unit
+    onStartRecording: () -> Unit,
+    unsent: List<UnsentRecording>,
+    onOpen: (UnsentRecording) -> Unit,
+    onDelete: (UnsentRecording) -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    ScreenColumn {
         Spacer(Modifier.weight(1f))
         Text(
             clockText(0),
@@ -472,6 +368,75 @@ private fun IdleContent(
             )
         }
         Spacer(Modifier.height(16.dp))
+        if (unsent.isNotEmpty()) UnsentList(unsent, onOpen, onDelete)
+    }
+}
+
+/** Tapping one opens it as if it had just been recorded: play, send or discard. One that was cut off can only be discarded. */
+@Composable
+private fun UnsentList(unsent: List<UnsentRecording>, onOpen: (UnsentRecording) -> Unit, onDelete: (UnsentRecording) -> Unit) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.recording_unsent_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+        Text(stringResource(R.string.recording_unsent_info), fontSize = 13.sp, color = TextSecondary)
+        for (item in unsent) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(CardBackground)
+                    .clickable(enabled = item.durationMs != null) { onOpen(item) }
+                    .padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(item.startedAt)),
+                        fontSize = 15.sp,
+                        color = TextPrimary
+                    )
+                    Text(
+                        item.durationMs?.let { stringResource(R.string.duration_format, formatDuration(it)) }
+                            ?: stringResource(R.string.recording_cut_off),
+                        fontSize = 13.sp,
+                        color = TextSecondary
+                    )
+                }
+                IconButton(onClick = { onDelete(item) }) {
+                    Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.discard), tint = TextSecondary)
+                }
+            }
+        }
+    }
+}
+
+/** Plays the recording on this phone, so the person can hear what they are about to send or discard. */
+@Composable
+private fun PlayButton(file: File) {
+    var player by remember(file) { mutableStateOf<MediaPlayer?>(null) }
+    fun stop() {
+        player?.release()
+        player = null
+    }
+    DisposableEffect(file) { onDispose { stop() } }
+    OutlinedButton(onClick = {
+        if (player != null) stop()
+        else {
+            val next = MediaPlayer()
+            try {
+                next.setDataSource(file.path)
+                next.setOnCompletionListener { stop() }
+                next.prepare()
+                next.start()
+                player = next
+            } catch (e: Exception) {
+                Log.e("RecordingScreen", "Cannot play the recording", e)
+                next.release()
+            }
+        }
+    }) {
+        Icon(if (player != null) Icons.Default.Stop else Icons.Default.PlayArrow, contentDescription = null)
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(if (player != null) R.string.stop else R.string.note_play))
     }
 }
 
@@ -484,12 +449,7 @@ private fun RecordingContent(
     onStop: () -> Unit,
     onDiscard: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    ScreenColumn {
         Spacer(Modifier.weight(1f))
         Text(
             clockText(duration),
@@ -578,17 +538,13 @@ private fun RecordingContent(
 @Composable
 private fun ReviewContent(
     duration: Long,
+    file: File?,
     title: String,
     onTitleChange: (String) -> Unit,
     onProcess: () -> Unit,
     onDiscard: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    ScreenColumn {
         Spacer(Modifier.height(32.dp))
 
         Icon(
@@ -615,6 +571,11 @@ private fun ReviewContent(
             color = TextSecondary
         )
 
+        if (file != null) {
+            Spacer(Modifier.height(16.dp))
+            PlayButton(file)
+        }
+
         Spacer(Modifier.height(32.dp))
 
         // Title input
@@ -636,6 +597,7 @@ private fun ReviewContent(
             singleLine = true
         )
 
+        Spacer(Modifier.height(16.dp))
         Spacer(Modifier.weight(1f))
 
         // Process button
@@ -913,13 +875,7 @@ private fun ErrorContent(
     onRetry: () -> Unit,
     onGoBack: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    ScreenColumn(Arrangement.Center) {
         Icon(
             Icons.Default.Error,
             contentDescription = null,
@@ -981,11 +937,12 @@ private fun formatDuration(millis: Long): String {
     }
 }
 
-private suspend fun uploadAudio(file: File, token: String, title: String): String? {
+internal suspend fun uploadAudio(file: File, token: String, title: String): String? {
     return withContext(Dispatchers.IO) {
         try {
             val client = OkHttpClient.Builder()
                 .addInterceptor(FailureReporterInterceptor())
+                .addInterceptor(FreshTokenInterceptor())
                 .connectTimeout(60, TimeUnit.SECONDS)
                 .writeTimeout(120, TimeUnit.SECONDS)
                 .readTimeout(60, TimeUnit.SECONDS)
@@ -995,11 +952,11 @@ private suspend fun uploadAudio(file: File, token: String, title: String): Strin
                 .setType(MultipartBody.FORM)
                 .addFormDataPart(
                     "audio",
-                    file.name,
+                    file.name.removeSuffix(".part"),
                     file.asRequestBody("audio/mp4".toMediaType())
                 )
                 .addFormDataPart("title", title.ifEmpty {
-                    "Recording ${SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date())}"
+                    "Recording ${SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date(RecordingStore.startedAt(file)))}"
                 })
                 .build()
 
@@ -1012,7 +969,7 @@ private suspend fun uploadAudio(file: File, token: String, title: String): Strin
             val response = client.newCall(request).execute()
             val responseBody = response.body?.string()
 
-            Log.d("RecordingScreen", "Upload response: ${response.code} - $responseBody")
+            Log.d("RecordingScreen", "Upload response: ${response.code}")
 
             if (response.isSuccessful && responseBody != null) {
                 val json = JSONObject(responseBody)
@@ -1032,13 +989,12 @@ private suspend fun uploadAudio(file: File, token: String, title: String): Strin
     }
 }
 
-private class TranscriptionOutcome(val data: JSONObject?, val limitMessage: String? = null)
-
-private suspend fun startTranscription(recordingId: String, token: String): TranscriptionOutcome {
+internal suspend fun startTranscription(recordingId: String, token: String): TranscriptionOutcome {
     return withContext(Dispatchers.IO) {
         try {
             val client = OkHttpClient.Builder()
                 .addInterceptor(FailureReporterInterceptor())
+                .addInterceptor(FreshTokenInterceptor())
                 .connectTimeout(60, TimeUnit.SECONDS)
                 .readTimeout(300, TimeUnit.SECONDS) // 5 min for transcription
                 .build()
@@ -1060,11 +1016,11 @@ private suspend fun startTranscription(recordingId: String, token: String): Tran
             val response = client.newCall(request).execute()
             val responseBody = response.body?.string()
 
-            Log.d("RecordingScreen", "Transcription response: ${response.code} - $responseBody")
+            Log.d("RecordingScreen", "Transcription response: ${response.code}")
 
             if (response.isSuccessful && responseBody != null) {
                 val responseJson = JSONObject(responseBody)
-                TranscriptionOutcome(responseJson.optJSONObject("data"))
+                TranscriptionOutcome(responseJson.optJSONObject("data")?.optString("note_id", ""))
             } else {
                 Log.e("RecordingScreen", "Transcription failed: ${response.code}")
                 if (response.code == 429) {
@@ -1074,7 +1030,7 @@ private suspend fun startTranscription(recordingId: String, token: String): Tran
                     if (response.code != 422 && response.code < 500) {
                         ErrorReportingService.reportHttp(ErrorReportingService.UserFlow.TRANSCRIPTION, response.code)
                     }
-                    TranscriptionOutcome(null)
+                    TranscriptionOutcome(null, unknownRecording = response.code == 404)
                 }
             }
         } catch (e: Exception) {

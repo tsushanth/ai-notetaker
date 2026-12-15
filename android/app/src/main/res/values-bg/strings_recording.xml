@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Запис</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Неизпратени записи</string>
+    <string name="recording_unsent_info">Неизпратените записи остават на този телефон 30 дни. Можете да ги изпратите от този екран.</string>
+    <string name="recording_leave_title">Изход без изпращане?</string>
+    <string name="recording_leave_stops">Записът ще спре.</string>
+    <string name="recording_leave">Изход</string>
+    <string name="recording_cut_off">Този запис е прекъснат при затварянето на приложението. Не може да бъде отворен.</string>
 </resources>

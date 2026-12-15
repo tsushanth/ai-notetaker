@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Запись</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Неотправленные записи</string>
+    <string name="recording_unsent_info">Неотправленные записи хранятся на этом телефоне 30 дней. Их можно отправить с этого экрана.</string>
+    <string name="recording_leave_title">Выйти без отправки?</string>
+    <string name="recording_leave_stops">Запись остановится.</string>
+    <string name="recording_leave">Выйти</string>
+    <string name="recording_cut_off">Эта запись оборвалась, когда приложение закрылось. Открыть её нельзя.</string>
 </resources>

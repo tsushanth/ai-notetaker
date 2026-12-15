@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Notunuz hazır!</string>
     <string name="note_ready_description">Kaydınızı yazıya döktük ve çalışma materyalleri oluşturduk.</string>
+    <string name="note_ready_video">Videoyu nota dönüştürdük.</string>
+    <string name="note_ready_document">Belgenizi nota dönüştürdük.</string>
     <string name="view_note">Notu Görüntüle</string>
     <string name="go_to_home">Ana Sayfaya Git</string>
 
@@ -319,7 +321,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI herkes için ücretsizdir. Pro, işletmesi en pahalı olan üç özelliği kapsar.</string>
+    <string name="pro_intro">ScribeAI herkes için ücretsizdir. Pro, işletmesi en pahalı olan üç özelliği ve daha yüksek günlük limitleri kapsar.</string>
     <string name="pro_needed_podcast">Podcast\'ler ScribeAI Pro\'nun bir parçasıdır.</string>
     <string name="pro_needed_infographic">İnfografikler ScribeAI Pro\'nun bir parçasıdır.</string>
     <string name="pro_needed_meeting">Toplantı botu ScribeAI Pro\'nun bir parçasıdır.</string>
@@ -329,6 +331,8 @@
     <string name="pro_feature_infographic_desc">Notlarınızı görsel bir özete dönüştürün</string>
     <string name="pro_feature_meeting">Toplantı botu</string>
     <string name="pro_feature_meeting_desc">Çevrim içi toplantılarınıza katılır ve notları yazar</string>
+    <string name="pro_feature_limits">Daha yüksek günlük limitler</string>
+    <string name="pro_feature_limits_desc">Her gün daha fazla yeni kaynak ve yapay zekâ işlemi</string>
     <string name="pro_cancel_anytime">Otomatik olarak yenilenir. Google Play\'den istediğiniz zaman iptal edebilirsiniz.</string>
     <string name="pro_go_pro">Pro\'ya geç</string>
     <string name="pro_terms">Hizmet Şartları</string>

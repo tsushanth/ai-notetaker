@@ -8,13 +8,13 @@ const { resolveNoteId } = require('./welcomeNote');
 const { resolveOutputLanguage } = require('../utils/outputLanguage');
 const promptCache = require('../utils/promptCache');
 const resultCache = require('./resultCache');
-const { createFor, modelFor } = require('../utils/cheapModel');
-const { reportCounted } = require('../utils/failureReporter');
-// A feature that runs on Haiku 5.5 (utils/cheapModel.js) fell back to the default model: log the cause (never content) and count it.
-const onHaikuFallback = ({ feature, reason }) => {
-  logger.warn('Haiku 5.5 call fell back to the default model', { feature, reason });
-  reportCounted('haiku_fallback', `Haiku 5.5 fell back to the default model (${feature})`, { feature, reason });
-};
+const { createFor, modelFor, HAIKU_MODEL } = require('../utils/cheapModel');
+const studyPrompts = require('../utils/studyPrompts');
+const signals = require('./signals');
+const { checkTextAnswer } = require('../utils/outputSanity');
+// A feature that runs on Haiku 5.5 (utils/cheapModel.js) fell back to the default model: logged (never content), counted per
+// feature and reason, emailed on the first one and again when they keep coming (services/signals.js).
+const onHaikuFallback = (info) => signals.haikuFallback(info);
 const { StructuredOutputError, parseQuiz, parseFlashcards, parseMindMap, salvageMindMap, requestStructured, enoughOf } = require('../utils/aiOutput');
 
 /**
@@ -128,6 +128,11 @@ Answer questions based on these notes. Be concise, clear, and educational.${this
       }, { onFallback: onHaikuFallback });
 
       const answer = completion.content[0].text;
+      const chatProblem = checkTextAnswer({ text: answer, stopReason: completion.stop_reason });
+      if (chatProblem) {
+        signals.outputSanity('chat', chatProblem, { stop_reason: completion.stop_reason || 'none' });
+        if (chatProblem === 'empty') throw new Error('Chat reply was empty');
+      }
 
       // Log usage
       await this.logUsage(userId, 'chat', completion.usage, completion.model);
@@ -262,6 +267,12 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
           temperature: 0.7,
           max_tokens: maxTokens
         }, { onFallback: onHaikuFallback });
+        const problem = checkTextAnswer({ text: completion?.content?.[0]?.text, stopReason: completion?.stop_reason });
+        if (problem) {
+          // Never cache or store an empty or declined summary: the request fails as it did before for an unreadable reply.
+          signals.outputSanity('summary', problem, { stop_reason: completion?.stop_reason || 'none' });
+          throw new Error(`Summary reply unusable: ${problem}`);
+        }
         await resultCache.store(cacheKey, 'summary', { summary: completion.content[0].text });
       }
 
@@ -307,7 +318,10 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
         throw new AppError('Note not found', 404);
       }
 
-      const prompt = `Create ${num_questions} ${difficulty} multiple-choice quiz questions based on the following content. 
+      // On Haiku 5.5 the longer prompt in utils/studyPrompts.js is used. The default model keeps the prompt it was tested with,
+      // also when a Haiku call falls back to it: with the longer prompt Sonnet 4.6 made more mistakes (8 against 2 on 8 notes).
+      const quizOnHaiku = modelFor('quiz', MODELS.GPT4_MINI) === HAIKU_MODEL;
+      const defaultPrompt = `Create ${num_questions} ${difficulty} multiple-choice quiz questions based on the following content. 
       
 Format your response as a JSON array with this structure:
 [
@@ -321,30 +335,30 @@ Format your response as a JSON array with this structure:
 
 Content:
 ${truncateContent(note.content)}`;
+      const prompt = quizOnHaiku ? studyPrompts.quizPrompt({ count: num_questions, difficulty, content: truncateContent(note.content) }) : defaultPrompt;
+      const quizSystem = `You are an expert educator who creates engaging, educational quiz questions. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`;
 
       // About 250 tokens per question including the explanation; floor keeps small quizzes safe.
       const quizMaxTokens = Math.min(Math.max(num_questions * 250, 2000), 8000);
       const { value: parsedQuestions, usage, calls, partial } = await requestStructured({
         maxTokens: quizMaxTokens,
         isComplete: enoughOf(num_questions),
-        request: ({ strictNote, maxTokens }) => anthropic.messages.create({
-          model: MODELS.GPT4_MINI,
-          system: `You are an expert educator who creates engaging, educational quiz questions. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
-          messages: [{ role: 'user', content: prompt + strictNote }],
-          temperature: 0.8,
-          max_tokens: maxTokens
-        }),
+        request: ({ strictNote, maxTokens }) => {
+          const params = (text) => ({ model: MODELS.GPT4_MINI, system: quizSystem, messages: [{ role: 'user', content: text + strictNote }], temperature: 0.8, max_tokens: maxTokens });
+          return createFor(anthropic, 'quiz', params(prompt), { onFallback: onHaikuFallback, thinking: true, fallbackParams: params(defaultPrompt) });
+        },
         parse: parseQuiz,
         onFailure: (info) => logger.warn('Quiz reply could not be parsed', { ...info, requested: num_questions, userId, noteId })
       });
       const questions = parsedQuestions.slice(0, num_questions);
+      if (partial) signals.outputSanity('quiz', 'partial', { requested: num_questions, returned: questions.length });
 
       // Save AI content
       const aiContent = await this.saveAIContent(noteId, 'quiz', {
         questions,
         difficulty,
         num_questions,
-        model: MODELS.GPT4_MINI
+        model: modelFor('quiz', MODELS.GPT4_MINI)
       });
 
       // Log usage
@@ -364,7 +378,7 @@ ${truncateContent(note.content)}`;
 
     } catch (error) {
       logger.error('Error generating quiz', { error: error.message, userId, noteId });
-      if (error instanceof StructuredOutputError) throw structuredFailure('a quiz');
+      if (error instanceof StructuredOutputError) { signals.outputSanity('quiz', 'unusable'); throw structuredFailure('a quiz'); }
       if (error instanceof AppError) throw error;
       throw new AppError('Failed to generate quiz', 500);
     }
@@ -386,7 +400,8 @@ ${truncateContent(note.content)}`;
         throw new AppError('Note not found', 404);
       }
 
-      const prompt = `Create ${cardCount} flashcards based on the following content. Each flashcard should have a front (question/term) and back (answer/definition).
+      const cardsOnHaiku = modelFor('flashcards', MODELS.GPT4_MINI) === HAIKU_MODEL;
+      const prompt = cardsOnHaiku ? studyPrompts.flashcardsPrompt({ count: cardCount, content: truncateContent(note.content) }) : `Create ${cardCount} flashcards based on the following content. Each flashcard should have a front (question/term) and back (answer/definition).
 
 Format your response as a JSON array with this structure:
 [
@@ -400,28 +415,30 @@ Content:
 ${truncateContent(note.content)}`;
 
       // Scale max_tokens based on card count (approximately 100 tokens per card)
-      const maxTokens = Math.min(Math.max(cardCount * 100, 1500), 4000);
+      // The Haiku prompt allows a list on one card, so its cards run longer.
+      const maxTokens = cardsOnHaiku ? Math.min(Math.max(cardCount * 200, 3000), 6000) : Math.min(Math.max(cardCount * 100, 1500), 4000);
 
       const { value: parsedCards, usage, calls, partial } = await requestStructured({
         maxTokens,
         isComplete: enoughOf(cardCount),
-        request: ({ strictNote, maxTokens: budget }) => anthropic.messages.create({
+        request: ({ strictNote, maxTokens: budget }) => createFor(anthropic, 'flashcards', {
           model: MODELS.GPT4_MINI,
           system: `You are an expert educator who creates effective flashcards for studying. Always respond with valid JSON only: a single JSON array, no markdown fences and no text outside the JSON. You MUST create exactly ${cardCount} flashcards - no more, no less.${this.outputLanguage(note, language, languageSource, uiLocale).instruction}`,
           messages: [{ role: 'user', content: prompt + strictNote }],
           temperature: 0.7,
           max_tokens: budget
-        }),
+        }, { onFallback: onHaikuFallback, thinking: true }),
         parse: parseFlashcards,
         onFailure: (info) => logger.warn('Flashcard reply could not be parsed', { ...info, requested: cardCount, userId, noteId })
       });
       const flashcards = parsedCards.slice(0, cardCount);
+      if (partial) signals.outputSanity('flashcards', 'partial', { requested: cardCount, returned: flashcards.length });
 
       // Save AI content
       const aiContent = await this.saveAIContent(noteId, 'flashcards', {
         flashcards,
         num_cards: cardCount,
-        model: MODELS.GPT4_MINI
+        model: modelFor('flashcards', MODELS.GPT4_MINI)
       });
 
       // Log usage
@@ -440,7 +457,7 @@ ${truncateContent(note.content)}`;
 
     } catch (error) {
       logger.error('Error generating flashcards', { error: error.message, userId, noteId });
-      if (error instanceof StructuredOutputError) throw structuredFailure('flashcards');
+      if (error instanceof StructuredOutputError) { signals.outputSanity('flashcards', 'unusable'); throw structuredFailure('flashcards'); }
       if (error instanceof AppError) throw error;
       throw new AppError('Failed to generate flashcards', 500);
     }
@@ -542,7 +559,7 @@ ${truncateContent(note.content)}`;
 
     } catch (error) {
       logger.error('Error generating mind map', { error: error.message, userId, noteId, stack: error.stack });
-      if (error instanceof StructuredOutputError) throw structuredFailure('a mind map');
+      if (error instanceof StructuredOutputError) { signals.outputSanity('mindmap', 'unusable'); throw structuredFailure('a mind map'); }
       if (error instanceof AppError) throw error;
       throw new AppError('Failed to generate mind map', 500);
     }
@@ -739,7 +756,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
           contentData.audio_url = audioUrl;
           contentData.gender = gender;
 
-          logger.info('Podcast audio generated', { userId, noteId, audioUrl, gender });
+          logger.info('Podcast audio generated', { userId, noteId, gender });
         } catch (audioError) {
           logger.error('Failed to generate podcast audio', {
             error: audioError.message,
@@ -902,7 +919,7 @@ IMPORTANT: Write dialogue for BOTH hosts alternating throughout. Do NOT write a 
           contentData.gender = gender;
           contentData.status = 'ready';
 
-          logger.info('Podcast audio generated', { userId, noteId, audioUrl, gender });
+          logger.info('Podcast audio generated', { userId, noteId, gender });
         } catch (audioError) {
           logger.error('Failed to generate podcast audio', {
             error: audioError.message,
@@ -1149,17 +1166,12 @@ RESPOND WITH ONLY THE SVG. NO OTHER TEXT.`;
       });
     if (uploadError) throw new Error(`SVG upload failed: ${uploadError.message}`);
 
-    const { data: urlData } = supabaseAdmin
-      .storage
-      .from('notetaker-files')
-      .getPublicUrl(fileName);
-
     // Patch the placeholder ai_content row in-place
     await supabaseAdmin
       .from('ai_content')
       .update({
         content: {
-          image_url: urlData.publicUrl,
+          image_url: require('./fileLinks').storedLink('notetaker-files', fileName),
           extracted_data: extractedData,
           style,
           model: 'claude-svg'

@@ -172,6 +172,8 @@
     <string name="processing_info">ປົກກະຕິການສ້າງບັນທຶກໃຊ້ເວລາສອງສາມນາທີ. ທ່ານສາມາດອອກຈາກໜ້ານີ້ ແລ້ວກັບມາໃໝ່ພາຍຫຼັງໄດ້.</string>
     <string name="note_ready">ບັນທຶກຂອງທ່ານພ້ອມແລ້ວ!</string>
     <string name="note_ready_description">ພວກເຮົາໄດ້ຖອດຂໍ້ຄວາມຈາກການບັນທຶກຂອງທ່ານ ແລະ ສ້າງເອກະສານການຮຽນແລ້ວ.</string>
+    <string name="note_ready_video">ພວກເຮົາໄດ້ປ່ຽນວິດີໂອເປັນບັນທຶກແລ້ວ.</string>
+    <string name="note_ready_document">ພວກເຮົາໄດ້ປ່ຽນເອກະສານຂອງທ່ານເປັນບັນທຶກແລ້ວ.</string>
     <string name="view_note">ເບິ່ງບັນທຶກ</string>
     <string name="go_to_home">ໄປໜ້າຫຼັກ</string>
     <string name="something_went_wrong">ມີບາງຢ່າງຜິດພາດ</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ພາສາຮິນດີ</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ໃຊ້ຟຣີສຳລັບທຸກຄົນ. Pro ຄອບຄຸມສາມຄຸນສົມບັດທີ່ມີຄ່າໃຊ້ຈ່າຍສູງສຸດ.</string>
+    <string name="pro_intro">ScribeAI ໃຊ້ຟຣີສຳລັບທຸກຄົນ. Pro ຄອບຄຸມສາມຄຸນສົມບັດທີ່ມີຄ່າໃຊ້ຈ່າຍສູງສຸດ ແລະ ຂີດຈຳກັດປະຈຳວັນທີ່ສູງຂຶ້ນ.</string>
     <string name="pro_needed_podcast">ພອດແຄສຕ໌ເປັນສ່ວນໜຶ່ງຂອງ ScribeAI Pro.</string>
     <string name="pro_needed_infographic">ອິນໂຟກຣາຟິກເປັນສ່ວນໜຶ່ງຂອງ ScribeAI Pro.</string>
     <string name="pro_needed_meeting">ບອດການປະຊຸມເປັນສ່ວນໜຶ່ງຂອງ ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">ປ່ຽນບັນທຶກຂອງທ່ານເປັນສະຫຼຸບແບບພາບ</string>
     <string name="pro_feature_meeting">ບອດການປະຊຸມ</string>
     <string name="pro_feature_meeting_desc">ເຂົ້າຮ່ວມການປະຊຸມອອນລາຍຂອງທ່ານ ແລະ ຂຽນບັນທຶກໃຫ້</string>
+    <string name="pro_feature_limits">ຂີດຈຳກັດປະຈຳວັນທີ່ສູງຂຶ້ນ</string>
+    <string name="pro_feature_limits_desc">ແຫຼ່ງຂໍ້ມູນໃໝ່ ແລະ ການດຳເນີນການ AI ຫຼາຍຂຶ້ນໃນແຕ່ລະມື້</string>
     <string name="pro_cancel_anytime">ຕໍ່ອາຍຸອັດຕະໂນມັດ. ຍົກເລີກໄດ້ທຸກເວລາໃນ Google Play.</string>
     <string name="pro_go_pro">ອັບເກຣດເປັນ Pro</string>
     <string name="pro_terms">ເງື່ອນໄຂການໃຫ້ບໍລິການ</string>

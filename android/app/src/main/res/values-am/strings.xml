@@ -172,6 +172,8 @@
     <string name="processing_info">ማስታወሻዎች ለመዘጋጀት ብዙውን ጊዜ ጥቂት ደቂቃዎች ይወስዳሉ። ከዚህ ማያ ገጽ ወጥተው በኋላ መመለስ ይችላሉ።</string>
     <string name="note_ready">ማስታወሻዎ ዝግጁ ነው!</string>
     <string name="note_ready_description">ቀረጻዎን ወደ ጽሑፍ ቀይረን የጥናት ቁሳቁሶችን ፈጥረናል።</string>
+    <string name="note_ready_video">ቪዲዮውን ወደ ማስታወሻ ቀይረነዋል።</string>
+    <string name="note_ready_document">ሰነድዎን ወደ ማስታወሻ ቀይረነዋል።</string>
     <string name="view_note">ማስታወሻ እይ</string>
     <string name="go_to_home">ወደ መነሻ ሂድ</string>
     <string name="something_went_wrong">የሆነ ችግር ተፈጥሯል</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ሂንዲ</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI ለሁሉም ነፃ ነው። Pro ለማስኬድ ከፍተኛ ወጪ የሚጠይቁትን ሦስት ባህሪያት ይሸፍናል።</string>
+    <string name="pro_intro">ScribeAI ለሁሉም ነፃ ነው። Pro ለማስኬድ ከፍተኛ ወጪ የሚጠይቁትን ሦስት ባህሪያት እና ከፍተኛ ዕለታዊ ገደቦችን ይሸፍናል።</string>
     <string name="pro_needed_podcast">ፖድካስቶች የScribeAI Pro አካል ናቸው።</string>
     <string name="pro_needed_infographic">ኢንፎግራፊኮች የScribeAI Pro አካል ናቸው።</string>
     <string name="pro_needed_meeting">የስብሰባ ቦት የScribeAI Pro አካል ነው።</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">ማስታወሻዎችዎን ወደ ምስላዊ ማጠቃለያ ይቀይሩ</string>
     <string name="pro_feature_meeting">የስብሰባ ቦት</string>
     <string name="pro_feature_meeting_desc">የመስመር ላይ ስብሰባዎችዎን ይቀላቀላል፣ ማስታወሻም ይጽፋል</string>
+    <string name="pro_feature_limits">ከፍተኛ ዕለታዊ ገደቦች</string>
+    <string name="pro_feature_limits_desc">በየቀኑ ተጨማሪ አዲስ ምንጮች እና AI እርምጃዎች</string>
     <string name="pro_cancel_anytime">በራስ-ሰር ይታደሳል። በማንኛውም ጊዜ በGoogle Play ውስጥ ይሰርዙ።</string>
     <string name="pro_go_pro">ወደ Pro ያሻሽሉ</string>
     <string name="pro_terms">የአገልግሎት ውሎች</string>

@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Бичлэг</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Илгээгээгүй бичлэгүүд</string>
+    <string name="recording_unsent_info">Илгээгээгүй бичлэгүүд энэ утсанд 30 хоног хадгалагдана. Та тэдгээрийг энэ дэлгэцээс илгээж болно.</string>
+    <string name="recording_leave_title">Илгээхгүйгээр гарах уу?</string>
+    <string name="recording_leave_stops">Бичлэг зогсоно.</string>
+    <string name="recording_leave">Гарах</string>
+    <string name="recording_cut_off">Апп хаагдахад энэ бичлэг тасарсан. Үүнийг нээх боломжгүй.</string>
 </resources>

@@ -172,6 +172,8 @@
     <string name="processing_info">Shënimet zakonisht duhen disa minuta për t\'u gjeneruar. Mund ta lini këtë ekran dhe të ktheheni më vonë.</string>
     <string name="note_ready">Shënimi juaj është gati!</string>
     <string name="note_ready_description">E kemi transkriptuar regjistrimin tuaj dhe kemi krijuar materiale studimi.</string>
+    <string name="note_ready_video">E kemi kthyer videon në shënim.</string>
+    <string name="note_ready_document">E kemi kthyer dokumentin tuaj në shënim.</string>
     <string name="view_note">Shiko shënimin</string>
     <string name="go_to_home">Shko te kryefaqja</string>
     <string name="something_went_wrong">Diçka shkoi keq</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI është falas për të gjithë. Pro mbulon tri veçoritë që kushtojnë më shumë për t\'u ofruar.</string>
+    <string name="pro_intro">ScribeAI është falas për të gjithë. Pro mbulon tri veçoritë që kushtojnë më shumë për t\'u ofruar, plus kufij ditorë më të lartë.</string>
     <string name="pro_needed_podcast">Podkastet janë pjesë e ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografikat janë pjesë e ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Boti i takimeve është pjesë e ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Shndërroni shënimet tuaja në një përmbledhje vizuale</string>
     <string name="pro_feature_meeting">Boti i takimeve</string>
     <string name="pro_feature_meeting_desc">Bashkohet në takimet tuaja online dhe shkruan shënimet</string>
+    <string name="pro_feature_limits">Kufij ditorë më të lartë</string>
+    <string name="pro_feature_limits_desc">Më shumë burime të reja dhe veprime AI çdo ditë</string>
     <string name="pro_cancel_anytime">Rinovohet automatikisht. Anuloni në çdo kohë në Google Play.</string>
     <string name="pro_go_pro">Kalo në Pro</string>
     <string name="pro_terms">Kushtet e shërbimit</string>

@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Catatan Anda siap!</string>
     <string name="note_ready_description">Kami telah mentranskrip rekaman Anda dan membuat materi belajar.</string>
+    <string name="note_ready_video">Kami telah mengubah video menjadi catatan.</string>
+    <string name="note_ready_document">Kami telah mengubah dokumen Anda menjadi catatan.</string>
     <string name="view_note">Lihat Catatan</string>
     <string name="go_to_home">Ke Beranda</string>
 
@@ -319,7 +321,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI gratis untuk semua orang. Pro mencakup tiga fitur yang paling mahal dijalankan.</string>
+    <string name="pro_intro">ScribeAI gratis untuk semua orang. Pro mencakup tiga fitur yang paling mahal dijalankan, ditambah batas harian yang lebih tinggi.</string>
     <string name="pro_needed_podcast">Podcast adalah bagian dari ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografis adalah bagian dari ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot rapat adalah bagian dari ScribeAI Pro.</string>
@@ -329,6 +331,8 @@
     <string name="pro_feature_infographic_desc">Ubah catatan Anda menjadi ringkasan visual</string>
     <string name="pro_feature_meeting">Bot rapat</string>
     <string name="pro_feature_meeting_desc">Bergabung ke rapat online Anda dan menulis catatannya</string>
+    <string name="pro_feature_limits">Batas harian lebih tinggi</string>
+    <string name="pro_feature_limits_desc">Lebih banyak sumber baru dan aksi AI setiap hari</string>
     <string name="pro_cancel_anytime">Diperpanjang otomatis. Batalkan kapan saja di Google Play.</string>
     <string name="pro_go_pro">Beralih ke Pro</string>
     <string name="pro_terms">Ketentuan Layanan</string>

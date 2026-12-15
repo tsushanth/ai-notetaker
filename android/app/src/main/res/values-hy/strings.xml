@@ -172,6 +172,8 @@
     <string name="processing_info">Նշումների ստեղծումը սովորաբար տևում է մի քանի րոպե։ Կարող եք լքել այս էկրանը և վերադառնալ ավելի ուշ։</string>
     <string name="note_ready">Ձեր նշումը պատրաստ է։</string>
     <string name="note_ready_description">Մենք տեքստավորեցինք ձեր ձայնագրությունը և ստեղծեցինք ուսումնական նյութեր։</string>
+    <string name="note_ready_video">Մենք տեսանյութը վերածեցինք նշման։</string>
+    <string name="note_ready_document">Մենք ձեր փաստաթուղթը վերածեցինք նշման։</string>
     <string name="view_note">Դիտել նշումը</string>
     <string name="go_to_home">Անցնել գլխավոր էջ</string>
     <string name="something_went_wrong">Ինչ-որ բան այնպես չգնաց</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Հինդի</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI-ն բոլորի համար անվճար է։ Pro-ն ընդգրկում է այն երեք գործառույթները, որոնց սպասարկումն ամենաթանկն է։</string>
+    <string name="pro_intro">ScribeAI-ն բոլորի համար անվճար է։ Pro-ն ընդգրկում է այն երեք գործառույթները, որոնց սպասարկումն ամենաթանկն է, ինչպես նաև ավելի բարձր օրական սահմանաչափեր։</string>
     <string name="pro_needed_podcast">Փոդքասթերը ScribeAI Pro-ի մաս են կազմում։</string>
     <string name="pro_needed_infographic">Ինֆոգրաֆիկաները ScribeAI Pro-ի մաս են կազմում։</string>
     <string name="pro_needed_meeting">Հանդիպման բոտը ScribeAI Pro-ի մաս է կազմում։</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Դարձրեք ձեր նշումները տեսողական ամփոփում</string>
     <string name="pro_feature_meeting">Հանդիպման բոտ</string>
     <string name="pro_feature_meeting_desc">Միանում է ձեր առցանց հանդիպումներին և գրում նշումները</string>
+    <string name="pro_feature_limits">Ավելի բարձր օրական սահմանաչափեր</string>
+    <string name="pro_feature_limits_desc">Ավելի շատ նոր աղբյուրներ և AI գործողություններ ամեն օր</string>
     <string name="pro_cancel_anytime">Երկարաձգվում է ավտոմատ կերպով։ Չեղարկեք ցանկացած ժամանակ Google Play-ում։</string>
     <string name="pro_go_pro">Անցնել Pro</string>
     <string name="pro_terms">Օգտագործման պայմաններ</string>

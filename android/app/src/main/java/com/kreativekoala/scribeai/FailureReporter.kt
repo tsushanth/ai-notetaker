@@ -51,6 +51,8 @@ object FailureReporter {
 
     /** A handled failure: a user-facing flow broke but the app did not crash. */
     fun failure(flow: String, t: Throwable? = null, message: String? = null, context: Map<String, String> = emptyMap()) {
+        // A daily limit is the product working as designed, never a failed flow.
+        if (com.kreativekoala.scribeai.utils.ReportRules.isDailyLimit(t)) return
         send("failure", flow, message ?: t?.toString() ?: "failure", t?.stackTraceToString().orEmpty(), context)
     }
 

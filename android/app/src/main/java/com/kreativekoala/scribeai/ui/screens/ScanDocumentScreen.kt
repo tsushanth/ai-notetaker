@@ -98,11 +98,6 @@ fun ScanDocumentScreen(
             errorMessage = AppStrings.get(R.string.error_please_login)
             kotlinx.coroutines.delay(2000)
             onNavigateToLogin()
-        } else if (authManager.isTokenExpired(authToken!!)) {
-            authManager.clearAuth()
-            errorMessage = AppStrings.get(R.string.error_session_expired)
-            kotlinx.coroutines.delay(2000)
-            onNavigateToLogin()
         }
     }
 
@@ -174,16 +169,6 @@ fun ScanDocumentScreen(
                                     return@TextButton
                                 }
 
-                                if (authManager.isTokenExpired(authToken!!)) {
-                                    errorMessage = AppStrings.get(R.string.error_session_expired)
-                                    scope.launch {
-                                        authManager.clearAuth()
-                                        kotlinx.coroutines.delay(1000)
-                                        onNavigateToLogin()
-                                    }
-                                    return@TextButton
-                                }
-
                                 scope.launch {
                                     isProcessing = true
                                     errorMessage = null
@@ -224,12 +209,9 @@ fun ScanDocumentScreen(
                                                 if (error.contains("413") || error.contains("too large")) {
                                                     errorMessage = AppStrings.get(R.string.scan_error_doc_too_large)
                                                 } else if (error.contains("401") || error.contains("Unauthorized")) {
-                                                    errorMessage = AppStrings.get(R.string.error_session_expired)
-                                                    scope.launch {
-                                                        authManager.clearAuth()
-                                                        kotlinx.coroutines.delay(1000)
-                                                        onNavigateToLogin()
-                                                    }
+                                                    // Renew the token for the next try. If the login is gone, this leads to sign-in.
+                                                    errorMessage = AppStrings.get(R.string.error_try_again_later)
+                                                    scope.launch { authManager.getFreshToken(refused = authManager.getCurrentToken()) }
                                                 } else {
                                                     errorMessage = error
                                                 }

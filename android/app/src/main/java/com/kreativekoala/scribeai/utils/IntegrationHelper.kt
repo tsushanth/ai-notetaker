@@ -1,7 +1,9 @@
 package com.kreativekoala.scribeai.utils
 
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import android.content.Context
 import android.widget.Toast
+import com.google.gson.JsonParser
 import com.kreativekoala.scribeai.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,7 +19,28 @@ import com.kreativekoala.scribeai.R
  * Helper for integration exports (Google Drive, Notion, Slack)
  */
 object IntegrationHelper {
-    private val client = OkHttpClient()
+    private val client = OkHttpClient.Builder().addInterceptor(FreshTokenInterceptor()).build()
+
+    /** Whether the server can save to Google Drive now. Any failure means no, and is not reported: nothing is broken for the user. */
+    suspend fun isGoogleDriveAvailable(token: String): Boolean = withContext(Dispatchers.IO) {
+        try {
+            val request = Request.Builder()
+                .url("${BuildConfig.BASE_URL.trimEnd('/')}/api/integrations")
+                .addHeader("Authorization", "Bearer $token")
+                .build()
+            client.newCall(request).execute().use { it.isSuccessful && parseDriveAvailable(it.body?.string()) }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /** GET /api/integrations: {"success": true, "data": [...], "available": {"google_drive": true}}. Only a literal true counts. */
+    internal fun parseDriveAvailable(body: String?): Boolean = try {
+        val value = JsonParser.parseString(body.orEmpty()).asJsonObject.getAsJsonObject("available").getAsJsonPrimitive("google_drive")
+        value.isBoolean && value.asBoolean
+    } catch (_: Exception) {
+        false
+    }
 
     /**
      * Export a note to a third-party provider

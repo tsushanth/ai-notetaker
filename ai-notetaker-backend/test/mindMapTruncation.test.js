@@ -30,8 +30,10 @@ test('the token budget is large enough for a full map and grows on a cut-off rep
   const out = await aiService.generateMindMap('u1', 'n1', {});
   // Mind maps run on Haiku 5.5 (utils/cheapModel.js), which counts the same text as about 35% more tokens: 6000 and 10500 scaled.
   assert.equal(calls[0].model, 'claude-haiku-5-5');
-  assert.equal(calls[0].max_tokens, 8100);
-  assert.equal(calls[1].max_tokens, 14175);
+  // 6000 and 10500 scaled by 35%, plus room for Haiku's thinking, both held at the 20,000 ceiling for non-streaming requests.
+  assert.equal(calls[0].max_tokens, 20000);
+  assert.equal(calls[1].max_tokens, 20000);
+  assert.deepEqual(calls[0].thinking, { type: 'adaptive' });
   assert.match(calls[0].messages[0].content, /at most 30 nodes/);
   assert.equal(out.nodes.length, 5);
 });

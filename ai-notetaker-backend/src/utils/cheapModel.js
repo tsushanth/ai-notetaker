@@ -12,7 +12,9 @@
  *
  * Haiku 5.5 differs from Sonnet 4.6 in three ways that matter here:
  *   - temperature / top_p / top_k return a 400, so they are removed
- *   - thinking is on by default and counts toward max_tokens; it is turned off, except for quiz and flashcards (THINKING_ROOM)
+ *   - thinking is on by default and counts toward max_tokens. It stays on (adaptive) with THINKING_ROOM added, because every
+ *     blind test of these features ran that way: the test harness cannot switch Haiku 5.5's thinking off. A caller can pass
+ *     `thinking: false` for a request that must not think.
  *   - the same text is about 30% more tokens, so max_tokens is raised to keep the same room for the answer
  * If the Haiku call fails, is declined, or returns no text, the original request goes to the default model: the user gets
  * an answer either way, and the failure is logged and counted.
@@ -47,11 +49,11 @@ function haikuParams(params, { thinking = false } = {}) {
 
 /**
  * client.messages.create for a feature. Returns the completion with only its text blocks in `content`, so callers that read
- * content[0].text keep working whatever else the model returns. `thinking: true` leaves Haiku's thinking on (adaptive) and
- * adds room for it; a reply that spends the whole budget thinking has no text and falls back like any other empty reply.
+ * content[0].text keep working whatever else the model returns. Haiku's thinking is left on (adaptive) with room added for it
+ * unless the caller passes `thinking: false`; a reply that spends the whole budget thinking has no text and falls back like any other empty reply.
  * `fallbackParams` is the request the default model gets on a fallback when it should differ (its own prompt).
  */
-async function createFor(client, feature, params, { env = process.env, onFallback, thinking = false, fallbackParams = params } = {}) {
+async function createFor(client, feature, params, { env = process.env, onFallback, thinking = true, fallbackParams = params } = {}) {
   if (!haikuFeatures(env).has(feature)) return client.messages.create(params);
   let reason;
   try {

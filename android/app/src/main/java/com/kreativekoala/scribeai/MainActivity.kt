@@ -25,8 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.kreativekoala.scribeai.data.local.NoteCacheRepository
 import com.kreativekoala.scribeai.data.local.ScribeDatabase
@@ -103,11 +101,9 @@ class MainActivity : AppCompatActivity() {
             subscriptionManager.refreshAccessStatus()
         }
 
-        // Identify RC user when auth is available
+        // Pro belongs to the account: ask again for each one that signs in, and forget it on sign-out.
         lifecycleScope.launch {
-            authManager.userId.filterNotNull().first().let { userId ->
-                subscriptionManager.identify(userId)
-            }
+            authManager.userId.collect { subscriptionManager.identify(it) }
         }
 
         setContent {

@@ -19,6 +19,9 @@ import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
 
+/** The server's answer about Pro is for one account. False before the first sign-in of this run, when nothing is known yet. */
+internal fun isOtherAccount(before: String?, now: String?): Boolean = before != null && before != now
+
 class SubscriptionManager(private val context: Context) {
 
     companion object {
@@ -43,6 +46,7 @@ class SubscriptionManager(private val context: Context) {
     }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var authManager: AuthManager? = null
+    private var account: String? = null
     @Volatile private var lastPurchaseToken: String? = null
 
     private val isoFormatter = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply {
@@ -307,15 +311,17 @@ class SubscriptionManager(private val context: Context) {
         _subscriptionState.value is SubscriptionState.Subscribed ||
                 prefs.getBoolean(KEY_IS_SUBSCRIBED, false)
 
-    fun identify(userId: String) {
-        // No-op with direct billing — user ID tracked server-side
-        Log.d(TAG, "identify called for userId=$userId (no-op with direct billing)")
-        refreshAccessStatus()
-    }
-
-    fun resetIdentity() {
-        _subscriptionState.value = SubscriptionState.Free
-        prefs.edit().putBoolean(KEY_IS_SUBSCRIBED, false).apply()
+    /** The account that is signed in now, or null. Called on the main thread. */
+    fun identify(userId: String?) {
+        if (isOtherAccount(account, userId)) {
+            // Drop what the server said about the previous account. A Google Play subscription on this phone stays.
+            _serverAccessStatus.value = null
+            val playSubscription = prefs.getBoolean(KEY_IS_SUBSCRIBED, false)
+            if (!playSubscription) _subscriptionState.value = SubscriptionState.Free
+            prefs.edit().putBoolean(KEY_HAS_ACCESS, playSubscription).apply()
+        }
+        account = userId
+        if (userId != null) refreshAccessStatus()
     }
 
     fun cleanup() {
@@ -444,8 +450,11 @@ class SubscriptionManager(private val context: Context) {
     fun refreshAccessStatus() {
         scope.launch {
             try {
+                val askedFor = authManager?.getCurrentUserId()
                 val token = authManager?.getFreshToken() ?: return@launch
                 val response = RetrofitClient.apiService.getAccessStatus("Bearer $token")
+                // A late answer about someone who has signed out is not for the person who is here now.
+                if (isOtherAccount(askedFor, authManager?.getCurrentUserId())) return@launch
                 if (response.isSuccessful) {
                     val accessData = response.body()?.data
                     _serverAccessStatus.value = accessData

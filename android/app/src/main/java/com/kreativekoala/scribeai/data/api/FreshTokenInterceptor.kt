@@ -9,12 +9,17 @@ import okhttp3.Interceptor
 import okhttp3.Response
 import java.net.ConnectException
 
+/** Without a token: the connection is missing, or the server has just ended the login and the sign-in screen is opening. */
+internal fun noTokenMessage(signedIn: Boolean): Int = if (signedIn) R.string.error_network else R.string.error_session_expired
+
 /**
  * Screens send the token they have, which may have expired. This sends a renewed one instead. If it cannot be renewed now
  * the request fails like any other without a connection, so the screen shows its normal connection error.
  */
 class FreshTokenInterceptor(
-    private val noConnection: () -> String = { AppStrings.get(R.string.error_network) },
+    private val noConnection: () -> String = {
+        AppStrings.get(noTokenMessage(signedIn = AuthManager.getInstance(ScribeAIApplication.appContext).authToken.value != null))
+    },
     private val tokenToSend: suspend (sent: String) -> String? = {
         AuthManager.getInstance(ScribeAIApplication.appContext).tokenToSend(it)
     },

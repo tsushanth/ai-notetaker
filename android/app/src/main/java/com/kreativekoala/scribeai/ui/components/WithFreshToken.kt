@@ -3,6 +3,7 @@ package com.kreativekoala.scribeai.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -16,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.ui.theme.TextSecondary
@@ -37,12 +39,12 @@ fun WithFreshToken(authManager: AuthManager, content: @Composable (token: String
     }
     token?.let { content(it); return }
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
     ) {
         if (failed) {
-            Text(stringResource(R.string.error_network), color = TextSecondary)
+            Text(stringResource(R.string.error_network), color = TextSecondary, textAlign = TextAlign.Center)
             Button(onClick = { tries++ }) { Text(stringResource(R.string.retry)) }
         } else {
             CircularProgressIndicator()

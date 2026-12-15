@@ -3,22 +3,23 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { HAIKU_MODEL, haikuFeatures, modelFor, haikuParams, createFor } = require('../src/utils/cheapModel');
+const { HAIKU_MODEL, THINKING_ROOM, haikuFeatures, modelFor, haikuParams, createFor } = require('../src/utils/cheapModel');
 
 const client = (handler) => { const calls = []; return { calls, messages: { create: async (p) => { calls.push(p); return handler(p, calls.length); } } }; };
 const ok = (text = 'answer') => ({ content: [{ type: 'text', text }], stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 } });
 const base = { model: 'claude-sonnet-4-6', system: 's', messages: [{ role: 'user', content: 'hi' }], temperature: 0.7, max_tokens: 1000 };
 
-test('default features are formatting, summary, chat and mind map; quiz and flashcards stay on the default model', () => {
-  assert.deepEqual([...haikuFeatures({})].sort(), ['chat', 'formatting', 'mindmap', 'summary']);
-  assert.equal(modelFor('summary', 'claude-sonnet-4-6', {}), HAIKU_MODEL);
-  for (const f of ['quiz', 'flashcards', 'podcast', 'chat_suggestions']) assert.equal(modelFor(f, 'claude-sonnet-4-6', {}), 'claude-sonnet-4-6');
+test('default features are formatting, summary, chat, mind map, quiz and flashcards; the rest stay on the default model', () => {
+  assert.deepEqual([...haikuFeatures({})].sort(), ['chat', 'flashcards', 'formatting', 'mindmap', 'quiz', 'summary']);
+  for (const f of ['summary', 'quiz', 'flashcards']) assert.equal(modelFor(f, 'claude-sonnet-4-6', {}), HAIKU_MODEL);
+  for (const f of ['podcast', 'chat_suggestions', 'diagram']) assert.equal(modelFor(f, 'claude-sonnet-4-6', {}), 'claude-sonnet-4-6');
+  assert.equal(modelFor('quiz', 'claude-sonnet-4-6', { HAIKU_FEATURES: 'formatting,summary,chat,mindmap' }), 'claude-sonnet-4-6');
 });
 
 test('HAIKU_FEATURES overrides the list, and "none" switches it off', () => {
   assert.deepEqual([...haikuFeatures({ HAIKU_FEATURES: 'summary, Chat' })].sort(), ['chat', 'summary']);
   for (const v of ['none', 'off', 'false', '0']) assert.equal(haikuFeatures({ HAIKU_FEATURES: v }).size, 0);
-  assert.equal(haikuFeatures({ HAIKU_FEATURES: '  ' }).size, 4);
+  assert.equal(haikuFeatures({ HAIKU_FEATURES: '  ' }).size, 6);
 });
 
 test('a Haiku request has no sampling parameters, thinking off, and more room for the same answer', () => {
@@ -33,6 +34,28 @@ test('a Haiku request has no sampling parameters, thinking off, and more room fo
   assert.equal(base.temperature, 0.7, 'the caller\'s params are not changed');
 });
 
+test('thinking: true leaves thinking on (adaptive) and adds room for it under the same ceiling', () => {
+  const p = haikuParams(base, { thinking: true });
+  assert.deepEqual(p.thinking, { type: 'adaptive' });
+  assert.equal('temperature' in p, false);
+  assert.equal(p.max_tokens, 1350 + THINKING_ROOM);
+  assert.equal(haikuParams({ ...base, max_tokens: 2000 }, { thinking: true }).max_tokens, 14700); // a 5-question quiz
+  assert.equal(haikuParams({ ...base, max_tokens: 8000 }, { thinking: true }).max_tokens, 20000);
+  assert.deepEqual(haikuParams(base).thinking, { type: 'disabled' });
+});
+
+test('createFor passes the thinking choice to the Haiku request only; the fallback is the original request', async () => {
+  const c = client((p, n) => (n === 1 ? { content: [{ type: 'thinking', thinking: '' }], stop_reason: 'max_tokens' } : ok('from default')));
+  const r = await createFor(c, 'quiz', base, { env: {}, thinking: true });
+  assert.deepEqual(c.calls[0].thinking, { type: 'adaptive' });
+  assert.deepEqual(c.calls[1], base);
+  assert.equal(r.content[0].text, 'from default');
+  const other = { ...base, messages: [{ role: 'user', content: 'the default model\'s own prompt' }] };
+  const d = client((p, n) => (n === 1 ? { content: [], stop_reason: 'refusal' } : ok()));
+  await createFor(d, 'quiz', base, { env: {}, fallbackParams: other });
+  assert.deepEqual(d.calls[1], other);
+});
+
 test('a feature on the list is sent to Haiku once; others go to the default model unchanged', async () => {
   const c = client(() => ok());
   const r = await createFor(c, 'summary', base, { env: {} });
@@ -40,7 +63,7 @@ test('a feature on the list is sent to Haiku once; others go to the default mode
   assert.equal(c.calls[0].model, HAIKU_MODEL);
   assert.equal(r.content[0].text, 'answer');
   const d = client(() => ok());
-  await createFor(d, 'quiz', base, { env: {} });
+  await createFor(d, 'podcast', base, { env: {} });
   assert.deepEqual(d.calls, [base]);
 });
 
@@ -73,10 +96,12 @@ test('if the default model fails too, the error reaches the caller; a broken rep
   assert.equal((await createFor(d, 'chat', base, { env: {}, onFallback: () => { throw new Error('reporter broke'); } })).content[0].text, 'answer');
 });
 
-test('the four call sites route through createFor with the tested feature names; quiz and flashcards do not', () => {
+test('the six call sites route through createFor with the tested feature names; the podcast does not', () => {
   const ai = fs.readFileSync(path.join(__dirname, '../src/services/aiService.js'), 'utf8');
   const fmt = fs.readFileSync(path.join(__dirname, '../src/services/formattingService.js'), 'utf8');
-  for (const f of ['chat', 'summary', 'mindmap']) assert.equal(ai.split(`createFor(anthropic, '${f}',`).length - 1, 1, f);
+  for (const f of ['chat', 'summary', 'mindmap', 'quiz', 'flashcards']) assert.equal(ai.split(`createFor(anthropic, '${f}',`).length - 1, 1, f);
   assert.equal(fmt.split("createFor(anthropic, 'formatting',").length - 1, 1);
-  for (const f of ['quiz', 'flashcards', 'podcast']) assert.equal(ai.includes(`createFor(anthropic, '${f}'`), false, f);
+  assert.equal(ai.includes("createFor(anthropic, 'podcast'"), false);
+  // quiz and flashcards were tested with Haiku's thinking on; the other features were shipped with it off
+  assert.equal(ai.split('onFallback: onHaikuFallback, thinking: true').length - 1, 2);
 });

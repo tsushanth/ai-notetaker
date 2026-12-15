@@ -4,6 +4,7 @@ const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
 const { sourceLanguageRule } = require('../utils/outputLanguage');
+const { withoutNotice } = require('../utils/longNote');
 const axios = require('axios');
 
 const HETZNER_WORKER_URL = process.env.LEARNING_WORKER_URL || 'http://178.156.231.255:3457';
@@ -48,7 +49,7 @@ class LearningService {
     const note = await noteService.getNoteById(userId, noteId);
     if (!note) throw new AppError('Note not found', 404);
 
-    const content = note.formatted_content || note.content || '';
+    const content = note.formatted_content ? withoutNotice(note.formatted_content) : note.content || '';
     if (content.length < 50) {
       throw new AppError('Note content is too short for learning mode', 400);
     }

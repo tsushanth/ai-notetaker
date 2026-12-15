@@ -2,13 +2,14 @@ const { anthropic, MODELS, llmUsage } = require('../config/openai');
 const { labelMethods } = require('../utils/llmFeatures');
 const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
-const { sourceLanguageRule } = require('../utils/outputLanguage');
+const { sourceLanguageRule, resolveOutputLanguage } = require('../utils/outputLanguage');
+const { addCappedNotice } = require('../utils/longNote');
 const { createFor } = require('../utils/cheapModel');
 const signals = require('./signals');
 const { checkFormattedNote } = require('../utils/outputSanity');
 
 /**
- * Maximum characters to format at once
+ * Maximum characters to format at once. Of a longer source only this much is formatted, and the note says so at its top and end.
  */
 const MAX_FORMAT_CHARS = 100000;
 
@@ -176,6 +177,12 @@ class FormattingService {
         formattedLength: formattedContent.length,
         sourceType
       });
+
+      if (rawContent.length > MAX_FORMAT_CHARS) {
+        const { key, reason } = resolveOutputLanguage({ content: rawContent, hint: languageHint });
+        const percent = Math.max(1, Math.floor(100 * MAX_FORMAT_CHARS / rawContent.length));
+        return addCappedNotice(formattedContent, Math.min(99, percent), reason === 'content' ? key : 'english');
+      }
 
       return formattedContent;
 

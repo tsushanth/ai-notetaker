@@ -7,6 +7,7 @@ const axios = require('axios');
 const { checkPublicUrl, postJson } = require('../utils/safeOutbound');
 const { notConnectedError, reconnectError } = require('../utils/googleDriveConnect');
 const { driveDocument } = require('../utils/driveDocument');
+const { withoutNotice } = require('../utils/longNote');
 
 class IntegrationService {
   // ============================================
@@ -430,7 +431,7 @@ class IntegrationService {
     const note = await noteService.getNoteById(userId, noteId);
     if (!note) throw new AppError('Note not found', 404);
 
-    const content = note.formatted_content || note.content || '';
+    const content = note.formatted_content ? withoutNotice(note.formatted_content) : note.content || '';
     const preview = content.substring(0, 500) + (content.length > 500 ? '...' : '');
 
     const webhookUrl = integration.metadata?.webhook_url;

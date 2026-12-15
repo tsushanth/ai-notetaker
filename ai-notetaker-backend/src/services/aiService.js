@@ -10,12 +10,11 @@ const promptCache = require('../utils/promptCache');
 const resultCache = require('./resultCache');
 const { createFor, modelFor, HAIKU_MODEL } = require('../utils/cheapModel');
 const studyPrompts = require('../utils/studyPrompts');
-const { reportCounted } = require('../utils/failureReporter');
-// A feature that runs on Haiku 5.5 (utils/cheapModel.js) fell back to the default model: log the cause (never content) and count it.
-const onHaikuFallback = ({ feature, reason }) => {
-  logger.warn('Haiku 5.5 call fell back to the default model', { feature, reason });
-  reportCounted('haiku_fallback', `Haiku 5.5 fell back to the default model (${feature})`, { feature, reason });
-};
+const signals = require('./signals');
+const { checkTextAnswer } = require('../utils/outputSanity');
+// A feature that runs on Haiku 5.5 (utils/cheapModel.js) fell back to the default model: logged (never content), counted per
+// feature and reason, emailed on the first one and again when they keep coming (services/signals.js).
+const onHaikuFallback = (info) => signals.haikuFallback(info);
 const { StructuredOutputError, parseQuiz, parseFlashcards, parseMindMap, salvageMindMap, requestStructured, enoughOf } = require('../utils/aiOutput');
 
 /**
@@ -118,6 +117,11 @@ Answer questions based on these notes. Be concise, clear, and educational.${this
       }, { onFallback: onHaikuFallback });
 
       const answer = completion.content[0].text;
+      const chatProblem = checkTextAnswer({ text: answer, stopReason: completion.stop_reason });
+      if (chatProblem) {
+        signals.outputSanity('chat', chatProblem, { stop_reason: completion.stop_reason || 'none' });
+        if (chatProblem === 'empty') throw new Error('Chat reply was empty');
+      }
 
       // Log usage
       await this.logUsage(userId, 'chat', completion.usage);
@@ -252,6 +256,12 @@ Return ONLY a JSON array of 3 strings, no other text. Example: ["Question 1?", "
           temperature: 0.7,
           max_tokens: maxTokens
         }, { onFallback: onHaikuFallback });
+        const problem = checkTextAnswer({ text: completion?.content?.[0]?.text, stopReason: completion?.stop_reason });
+        if (problem) {
+          // Never cache or store an empty or declined summary: the request fails as it did before for an unreadable reply.
+          signals.outputSanity('summary', problem, { stop_reason: completion?.stop_reason || 'none' });
+          throw new Error(`Summary reply unusable: ${problem}`);
+        }
         await resultCache.store(cacheKey, 'summary', { summary: completion.content[0].text });
       }
 
@@ -330,6 +340,7 @@ ${truncateContent(note.content)}`;
         onFailure: (info) => logger.warn('Quiz reply could not be parsed', { ...info, requested: num_questions, userId, noteId })
       });
       const questions = parsedQuestions.slice(0, num_questions);
+      if (partial) signals.outputSanity('quiz', 'partial', { requested: num_questions, returned: questions.length });
 
       // Save AI content
       const aiContent = await this.saveAIContent(noteId, 'quiz', {
@@ -356,7 +367,7 @@ ${truncateContent(note.content)}`;
 
     } catch (error) {
       logger.error('Error generating quiz', { error: error.message, userId, noteId });
-      if (error instanceof StructuredOutputError) throw structuredFailure('a quiz');
+      if (error instanceof StructuredOutputError) { signals.outputSanity('quiz', 'unusable'); throw structuredFailure('a quiz'); }
       if (error instanceof AppError) throw error;
       throw new AppError('Failed to generate quiz', 500);
     }
@@ -410,6 +421,7 @@ ${truncateContent(note.content)}`;
         onFailure: (info) => logger.warn('Flashcard reply could not be parsed', { ...info, requested: cardCount, userId, noteId })
       });
       const flashcards = parsedCards.slice(0, cardCount);
+      if (partial) signals.outputSanity('flashcards', 'partial', { requested: cardCount, returned: flashcards.length });
 
       // Save AI content
       const aiContent = await this.saveAIContent(noteId, 'flashcards', {
@@ -434,7 +446,7 @@ ${truncateContent(note.content)}`;
 
     } catch (error) {
       logger.error('Error generating flashcards', { error: error.message, userId, noteId });
-      if (error instanceof StructuredOutputError) throw structuredFailure('flashcards');
+      if (error instanceof StructuredOutputError) { signals.outputSanity('flashcards', 'unusable'); throw structuredFailure('flashcards'); }
       if (error instanceof AppError) throw error;
       throw new AppError('Failed to generate flashcards', 500);
     }
@@ -536,7 +548,7 @@ ${truncateContent(note.content)}`;
 
     } catch (error) {
       logger.error('Error generating mind map', { error: error.message, userId, noteId, stack: error.stack });
-      if (error instanceof StructuredOutputError) throw structuredFailure('a mind map');
+      if (error instanceof StructuredOutputError) { signals.outputSanity('mindmap', 'unusable'); throw structuredFailure('a mind map'); }
       if (error instanceof AppError) throw error;
       throw new AppError('Failed to generate mind map', 500);
     }

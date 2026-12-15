@@ -3,6 +3,7 @@ const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const { collectNoteFiles, removeFiles } = require('./noteFileCleanup');
 const { storable } = require('../utils/storableText');
+const { isStockWelcomeNote } = require('./welcomeNote');
 
 class NoteService {
   /**
@@ -30,6 +31,10 @@ class NoteService {
       const { id: _ignored, ...rest } = insertPayload;
       insertPayload = rest;
     }
+    // The app's own welcome text is Markdown already (the app shows the same text itself): stored as formatted, without a model
+    // call and without using up the person's formatting allowance. It was 48% of all notes formatted in a month.
+    const welcome = isStockWelcomeNote(noteData);
+    if (welcome) insertPayload = { ...insertPayload, formatted_content: noteData.content, formatting_status: 'completed' };
 
     try {
       const { data, error } = await supabaseAdmin
@@ -43,7 +48,7 @@ class NoteService {
       logger.info('Note created', { userId, noteId: data.id });
 
       // Trigger async formatting unless skipped
-      if (!skipFormatting && noteData.content && noteData.content.length >= 200) {
+      if (!skipFormatting && !welcome && noteData.content && noteData.content.length >= 200) {
         // Over the daily formatting cap or the global LLM budget: skip (the note is saved unformatted, never lost).
         const { admitAutoFormatting } = require('../middleware/freeTierLimits');
         admitAutoFormatting(userId).then(allowed => {

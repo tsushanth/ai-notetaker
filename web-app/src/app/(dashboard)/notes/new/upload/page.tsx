@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
 import { notesApi, limitAwareMessage } from '@/lib/api';
 import ProcessingSteps from '@/components/ProcessingSteps';
+import UpgradePrompt from '@/components/UpgradePrompt';
+import { upgradeOffer, type UpgradeOffer } from '@/lib/upgradeOffer';
 import {
   ArrowLeft,
   FileText,
@@ -22,6 +24,7 @@ export default function UploadPdfPage() {
   const [file, setFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [offer, setOffer] = useState<UpgradeOffer | null>(null);
   const [title, setTitle] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -75,6 +78,8 @@ export default function UploadPdfPage() {
       const { noteId } = await notesApi.uploadPdf(token, file, title.trim() || undefined);
       router.push(`/notes/${noteId}`);
     } catch (err) {
+      // Today's free allowance is used up: the upgrade prompt, with the message kept on the page after it is closed.
+      setOffer(upgradeOffer(err));
       setError(limitAwareMessage(err, 'Failed to upload PDF'));
     } finally {
       setIsUploading(false);
@@ -106,6 +111,8 @@ export default function UploadPdfPage() {
       </div>
 
       {/* Error Message */}
+      <UpgradePrompt offer={offer} onClose={() => setOffer(null)} />
+
       {error && (
         <div className="flex items-center gap-3 p-4 mb-6 bg-[var(--accent-red)]/10 border border-[var(--accent-red)]/20 rounded-lg">
           <AlertCircle className="w-5 h-5 text-[var(--accent-red)]" />

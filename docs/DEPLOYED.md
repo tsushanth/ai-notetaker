@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v82 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VS7WCXQ25ZZG88XGRK2RZX` | `origin/main` at `1135f7e` (PR #195) | 2026-12-15 02:42 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v81 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VP3HH61H637X9285CKBC32` | `origin/main` at `09f115a` (PRs #192, #193) | 2026-12-15 01:47 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v80 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VKGVW8DBJ8HG7SAXC7QK6S` | `origin/main` at `eb9eec2` (PR #189) | 2026-12-15 01:02 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v79 | `registry.fly.io/ai-notetaker-backend:deployment-01M9VJDNYGGY65SMW2F4AM638R` | `origin/main` at `97adc4b` (PRs #185, #186) | 2026-12-15 00:43 UTC |
@@ -21,6 +22,13 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v82: report names that can page on Telegram (PR #195, main `1135f7e`)
+- Three Haiku fallbacks within an hour are reported as `haiku_fallback_sustained`, three formatting failures as `formatting_failed_sustained`; single events keep `haiku_fallback` and `formatting_failed`. Each `web_checkout` report's first line names the Stripe checkout or subscription id, so each customer is a separate item. The failure reporter (app-failure-reporter PR #139, Worker `a28f11a6`) pages on `web_checkout`, the two sustained flows and `feature_health`, and only mails the single events. Renaming these flows silently stops their page.
+- Feature outcomes store URL parameters as `:id`, and a 404 for a token or id that is not shaped like one is not recorded: an internet scanner asking for `/api/shared/.env` had been reported as a failing feature since 2026-12-07.
+- Android PR #191 (paywall at the free allowance, limits no longer shown or reported as failures) is merged on `main` but NOT in any release yet; `FREE_DAILY_ALLOWANCE` stays unset until a release with it is live.
+- Rollback image: `registry.fly.io/ai-notetaker-backend:deployment-01M9VP3HH61H637X9285CKBC32` (v81). Web unchanged (v37).
+- Tests: 974 of 974. Verified live: `/health` 200. On 2026-12-15 by 02:34 UTC: 15 live AI calls, all on `claude-haiku-5-5`, 0 failures, no fallback counters. NOT verified: a real page from any of the new rules (none has had a cause to fire).
 
 ## 2026-12-15 Backend v81: monitoring gaps closed; free allowance defaults to 5 sources and failed attempts do not count (PRs #192, #193, main `09f115a`)
 - First real Haiku 5.5 traffic was seen before this release: from 01:09 UTC every live AI call ran on `claude-haiku-5-5` and succeeded (10 calls by 01:26, 0 failures, 0 fallbacks), including a sign-up, YouTube note, summary, quiz, flashcards, chat and mind map done by hand on a Galaxy S22 with the 58.38 build.

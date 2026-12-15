@@ -41,7 +41,7 @@ const FEATURE_CAPS = {
   compete:     { types: ['compete'],     limitKey: 'competePerDay',      label: 'challenges',          record: true,  llm: true },
   suggestions: { types: ['suggestions'], limitKey: 'suggestionsPerDay', label: 'chat suggestion requests', record: true, llm: true },
   formatting:  { types: ['formatting'],  limitKey: 'formattingPerDay',   label: 'note formatting runs', record: true,  llm: true },
-  upload:      { types: ['upload'],      limitKey: 'uploadsPerDay',      label: 'uploads',             record: true,  llm: true },
+  upload:      { types: ['upload'],      limitKey: 'uploadsPerDay',      label: 'uploads', freeLabel: 'new sources', record: true,  llm: true },
   tts:         { types: ['tts'],         limitKey: 'ttsPerDay',          label: 'text-to-speech requests', record: true, llm: false }
 };
 
@@ -134,6 +134,35 @@ function getFreeTierConfig(env = process.env) {
   };
 }
 
+/**
+ * Free daily allowance (FREE_DAILY_ALLOWANCE, default OFF, read per request). When on, users who are NOT paying get a smaller
+ * daily number of new sources (the `upload` cap) and AI actions (the AI-generation cap), so the heaviest free users meet the
+ * upgrade prompt. Paying, trial and creator users are untouched: their limit is still the abuse default times paidMultiplier.
+ * Only an explicit on/true/1/yes turns it on (a typo or an empty value keeps today's behaviour). The allowance can only lower
+ * a free limit, never raise it above the abuse cap. Formatting, transcription and every other cap are not part of it.
+ */
+const ALLOWANCE_DEFAULTS = Object.freeze({ uploadsPerDay: 3, aiGenerationsPerDay: 10 });
+
+function freeDailyAllowance(env = process.env) {
+  const v = String(env.FREE_DAILY_ALLOWANCE ?? '').trim().toLowerCase();
+  return {
+    on: ['on', 'true', '1', 'yes'].includes(v),
+    uploadsPerDay: positiveInt(env.FREE_DAILY_ALLOWANCE_SOURCES, ALLOWANCE_DEFAULTS.uploadsPerDay),
+    aiGenerationsPerDay: positiveInt(env.FREE_DAILY_ALLOWANCE_AI_ACTIONS, ALLOWANCE_DEFAULTS.aiGenerationsPerDay)
+  };
+}
+
+/** true when the allowance is on and `limitKey` (a getFreeTierConfig() field) is one of the two limits it covers. */
+function allowanceCovers(limitKey, env = process.env) {
+  return Object.prototype.hasOwnProperty.call(ALLOWANCE_DEFAULTS, limitKey) && freeDailyAllowance(env).on;
+}
+
+/** The daily limit of a NON-paying user for `limitKey`: the allowance when it is on and covers that key, else the abuse cap. */
+function freeLimit(limitKey, cfg, env = process.env) {
+  const base = cfg[limitKey];
+  return allowanceCovers(limitKey, env) ? Math.min(base, freeDailyAllowance(env)[limitKey]) : base;
+}
+
 /** Limit for a user: base limit, times the multiplier for paid users. */
 function effectiveLimit(base, isPaid, cfg) {
   return isPaid ? base * cfg.paidMultiplier : base;
@@ -155,6 +184,10 @@ module.exports = {
   DAY_MS,
   legacyLimitsEnabled,
   getFreeTierConfig,
+  ALLOWANCE_DEFAULTS,
+  freeDailyAllowance,
+  allowanceCovers,
+  freeLimit,
   effectiveLimit,
   isOverLimit
 };

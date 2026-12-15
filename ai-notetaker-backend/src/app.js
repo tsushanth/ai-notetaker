@@ -50,6 +50,7 @@ const phoneRoutes = require('./routes/phone');
 const adminRoutes = require('./routes/admin');
 const twilioWebhookRoutes = require('./routes/twilioWebhooks');
 const { createJobRoutes, initializeCronJobs } = require('./jobs/creatorPayoutJobs');
+const { createUserEmailJobRoutes } = require('./jobs/userEmailJobs');
 
 const app = express();
 
@@ -275,6 +276,8 @@ app.use('/api/learn', requireFeature('learn', { except: /^\/webhook\// }), learn
 app.use('/api/create', requireFeature('create'), createContentRoutes);
 app.use('/api/compete', requireFeature('compete'), competeRoutes);
 app.use('/api/phone', requireFeature('phone_calls'), phoneRoutes);
+// Before the admin router: that one asks every /api/admin request for an admin sign-in, this endpoint takes the cron secret.
+app.use('/api/admin/user-email', createUserEmailJobRoutes());
 app.use('/api/admin', adminRoutes);
 // Twilio webhooks need to be reachable without the /api prefix to match
 // the Voice/Status callback URLs configured in twilioService.js.

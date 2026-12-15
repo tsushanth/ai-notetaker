@@ -18,11 +18,52 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** An id, token or code rather than a route word. */
 const looksLikeId = (s) => UUID.test(s) || /^\d+$/.test(s) || (s.length >= 12 && /\d/.test(s)) || s.length > 32;
 
-/** "POST /api/ai/summary", "GET /api/notes/:id". */
-function featureName(method, url) {
-  const path = String(url || '').split('?')[0].replace(/\/+$/, '') || '/';
-  return `${method} ${path.split('/').map((s) => (looksLikeId(s) ? ':id' : s)).join('/')}`.slice(0, 120);
+const segments = (p) => String(p || '').split('?')[0].replace(/\/+$/, '').split('/');
+
+/**
+ * The address segments that the matched route takes as parameters: [{ index, name, value }], or [] when no route matched
+ * or its pattern cannot be lined up with the address (a pattern that is not plain text, an optional part).
+ * `pattern` = the route's own path as written in its router ("/shared/:token"); it is lined up with the END of the address,
+ * so it does not matter where the router is mounted (Express forgets the mount path once an error handler takes over).
+ */
+function paramSegments(url, pattern) {
+  if (typeof pattern !== 'string' || !pattern.includes(':')) return [];
+  const path = segments(url); const pat = pattern.replace(/\/+$/, '').split('/').filter((s, i) => i > 0 || s !== '');
+  const at = path.length - pat.length;
+  if (at < 0) return [];
+  const out = [];
+  for (let i = 0; i < pat.length; i++) {
+    if (/^:[A-Za-z0-9_]+$/.test(pat[i])) out.push({ index: at + i, name: pat[i].slice(1), value: path[at + i] });
+    else if (/[:*?+()]/.test(pat[i]) || pat[i].toLowerCase() !== String(path[at + i]).toLowerCase()) return [];
+  }
+  return out;
 }
+
+/**
+ * "POST /api/ai/summary", "GET /api/notes/:id". With `pattern` (the matched route) every parameter becomes ":id" whatever was
+ * sent in its place, so a caller cannot make up a feature name: before this a scanner asking for /api/shared/.env (the real
+ * route /shared/:token with a made-up token) was stored as its own feature "GET /api/shared/.env", which never succeeds,
+ * and the hourly check reported it as a failing feature (NO_SUCCESS_7D) for a week.
+ */
+function featureName(method, url, pattern) {
+  const path = segments(url);
+  const params = new Set(paramSegments(url, pattern).map((p) => p.index));
+  return `${method} ${path.map((s, i) => (params.has(i) || looksLikeId(s) ? ':id' : s)).join('/') || '/'}`.slice(0, 120);
+}
+
+/** A parameter that is named as an id, token or code (":id", ":noteId", ":note_id", ":shareToken", ":token"). */
+const ID_PARAM = /(id|token|code)$/i;
+/**
+ * True when a matched route was asked for something that cannot exist: a parameter named as an id or token holds a value
+ * that is not shaped like one ("/api/shared/.env", "/api/shared/abc"). Answered 404, that is a scanner or a hand-typed
+ * address, not a person using the feature, and it is not recorded (the same as an address no route knows). A 404 for a
+ * well-formed id that is gone (a deleted note, a revoked share link) IS recorded: that is a person who did not get the thing.
+ */
+function asksForNothing(url, pattern) {
+  return paramSegments(url, pattern).some((p) => ID_PARAM.test(p.name) && !looksLikeId(p.value));
+}
+/** "/shared/:token" for a request whose route matched, else undefined. */
+const routePattern = (req) => (req.route && typeof req.route.path === 'string' ? req.route.path : undefined);
 
 /** ok | pending | denied | limit | client_error | server_error | abandoned */
 function outcomeOf({ status, abandoned, declared }) {
@@ -67,9 +108,10 @@ function createFeatureOutcomes({ insert, now = Date.now, log = (m) => console.wa
     res.once('close', () => {
       try {
         const abandoned = !res.writableFinished;
-        // An unknown address (scanners) is not a feature.
-        if (!abandoned && res.statusCode === 404 && !req.route) return;
-        const feature = featureName(req.method, path);
+        // An unknown address (scanners) is not a feature. Neither is a real route asked for an id that cannot exist.
+        const pattern = routePattern(req);
+        if (!abandoned && res.statusCode === 404 && (!req.route || asksForNothing(path, pattern))) return;
+        const feature = featureName(req.method, path, pattern);
         const status = res.headersSent ? res.statusCode : null;
         const duration = Math.max(0, now() - started);
         const outcome = outcomeOf({ status: res.statusCode, abandoned, declared: res.locals?.outcome });
@@ -99,4 +141,4 @@ function createFeatureOutcomes({ insert, now = Date.now, log = (m) => console.wa
 let shared = null;
 const featureOutcomes = () => (shared ||= createFeatureOutcomes());
 
-module.exports = { featureOutcomes, createFeatureOutcomes, featureName, outcomeOf, clientKind };
+module.exports = { featureOutcomes, createFeatureOutcomes, featureName, paramSegments, asksForNothing, outcomeOf, clientKind };

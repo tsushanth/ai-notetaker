@@ -1,4 +1,4 @@
-const { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId } = require('../utils/stripeWebhook');
+const { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag } = require('../utils/stripeWebhook');
 const express = require('express');
 const { adminSecretMatches: secretsMatch } = require('../middleware/adminSecret');
 const router = express.Router();
@@ -1148,7 +1148,8 @@ async function handleStripeSubscriptionUpdate(subscription, eventType) {
       logger.warn('Stripe subscription update: No user found', { customerId, subscriptionId: subscription.id });
       // A paid or trialing subscription nobody here owns: the customer has no access. Ended ones are not worth a report.
       if (['active', 'trialing', 'past_due'].includes(subscription.status)) {
-        reportCounted('web_checkout', 'Stripe subscription event has no user to attach to', { event_type: String(eventType), stripe_status: String(subscription.status) });
+        // The first line names the subscription (not a secret, no email or card detail): one open item per customer at the failure reporter.
+        reportCounted('web_checkout', `Stripe subscription event has no user to attach to${caseTag(subscription.id)}`, { event_type: String(eventType), stripe_status: String(subscription.status) });
       }
       return;
     }
@@ -1184,7 +1185,7 @@ async function handleStripeSubscriptionUpdate(subscription, eventType) {
   if (error) {
     logger.error('Failed to update subscription from Stripe webhook', { error: error.message });
     // The event was acknowledged, so Stripe will not send it again: without this report a paid customer silently had no access.
-    reportFailure('web_checkout', new Error('Stripe subscription could not be saved'), { event_type: String(eventType), db_code: String(error.code || 'unknown'), stripe_status: String(subscription.status) });
+    reportFailure('web_checkout', new Error(`Stripe subscription could not be saved${caseTag(subscription.id)}`), { event_type: String(eventType), db_code: String(error.code || 'unknown'), stripe_status: String(subscription.status) });
   } else {
     logger.info('Subscription updated from Stripe', {
       userId,

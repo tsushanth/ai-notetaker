@@ -66,6 +66,9 @@ test('a burst reports at the threshold with a breakdown, then not again inside t
   assert.equal(signals.burst('thing', 'a/x', opts(NOW + 60_000)), false);
   assert.equal(signals.burst('thing', 'b/y', opts(NOW + 120_000)), true);
   assert.deepEqual(sent[0], { flow: 'thing', message: 'keeps happening (most: a/x)', ctx: { count: '3', window_min: '60', breakdown: 'a/x=2 b/y=1' } });
+  // `flow` names the report only: the events are still counted together under the signal's name.
+  assert.equal(signals.burst('other', 'a', { ...opts(NOW), threshold: 1, flow: 'other_sustained' }), true);
+  assert.equal(sent.pop().flow, 'other_sustained');
   assert.equal(signals.burst('thing', 'a/x', opts(NOW + 30 * 60_000)), false); // cooldown
   assert.equal(signals.burst('thing', 'a/x', opts(NOW + 62 * 60_000)), false); // cooldown over, but only 2 events are still inside the hour
   assert.equal(signals.burst('thing', 'a/x', opts(NOW + 63 * 60_000)), true);
@@ -88,8 +91,12 @@ test('Haiku fallback: the first one is reported with its reason and what it mean
   assert.equal(first.flow, 'haiku_fallback');
   assert.equal(first.message, 'Haiku 5.5 fell back to the default model (formatting, http-400)');
   assert.match(first.ctx.meaning, /rejected the request parameters/);
+  // The single event keeps the flow haiku_fallback (mailed); the run has its own flow, which the failure reporter pages on.
+  assert.deepEqual(reports.filter((r) => r.counted).map((r) => r.flow), ['haiku_fallback', 'haiku_fallback', 'haiku_fallback']);
   const run = reports.filter((r) => !r.counted);
   assert.equal(run.length, 1);
+  assert.equal(run[0].flow, 'haiku_fallback_sustained');
+  assert.equal(signals.SUSTAINED_FLOWS.haikuFallback, 'haiku_fallback_sustained');
   assert.equal(run[0].message, 'Haiku 5.5 keeps falling back to the default model (most: formatting/http-400)');
   assert.equal(run[0].ctx.count, '3');
   assert.match(run[0].ctx.meaning, /HAIKU_FEATURES=none/);
@@ -102,6 +109,35 @@ test('a different reason for the same feature has its own message, so it is not 
   signals.haikuFallback({ feature: 'quiz', reason: 'http-400' }, { now: NOW + 1 });
   assert.deepEqual(reports.filter((r) => r.counted).map((r) => r.message), [
     'Haiku 5.5 fell back to the default model (quiz, http-529)', 'Haiku 5.5 fell back to the default model (quiz, http-400)']);
+});
+
+test('one or two Haiku fallbacks in an hour never use the sustained flow', () => {
+  signals._resetForTests(); reports.length = 0;
+  signals.haikuFallback({ feature: 'summary', reason: 'http-529' }, { now: NOW });
+  signals.haikuFallback({ feature: 'summary', reason: 'http-529' }, { now: NOW + 59 * 60_000 });
+  signals.haikuFallback({ feature: 'summary', reason: 'http-529' }, { now: NOW + 61 * 60_000 }); // the first has left the hour
+  assert.equal(reports.some((r) => r.flow === 'haiku_fallback_sustained'), false);
+  assert.ok(reports.every((r) => r.flow === 'haiku_fallback'));
+});
+
+test('formatting failed: one failure is the single flow; the third in an hour reports the run under its own flow, once an hour', async () => {
+  signals._resetForTests(); reports.length = 0;
+  const store = new MemoryStore();
+  assert.equal(signals.formattingFailed({ cause: 'http-400', sourceType: 'video' }, { now: NOW }), false);
+  assert.equal(signals.formattingFailed({ cause: 'http-400', sourceType: 'video' }, { now: NOW + 1000 }), false);
+  assert.deepEqual(reports.map((r) => [r.flow, r.message, !!r.counted]), [
+    ['formatting_failed', 'Note formatting failed, basic format used (http-400)', true],
+    ['formatting_failed', 'Note formatting failed, basic format used (http-400)', true]]);
+  assert.equal(reports[0].ctx.source_type, 'video');
+  assert.equal(signals.formattingFailed({ cause: 'TypeError', sourceType: 'pdf' }, { now: NOW + 2000 }), true);
+  const run = reports.filter((r) => !r.counted);
+  assert.deepEqual(run.map((r) => [r.flow, r.message, r.ctx.count, r.ctx.breakdown]), [
+    ['formatting_failed_sustained', 'Note formatting keeps failing, basic format used (most: http-400)', '3', 'http-400=2 TypeError=1']]);
+  assert.equal(signals.SUSTAINED_FLOWS.formattingFailed, 'formatting_failed_sustained');
+  assert.equal(signals.formattingFailed({ cause: 'http-400', sourceType: 'video' }, { now: NOW + 30 * 60_000 }), false); // inside the hour's cooldown
+  assert.equal(reports.filter((r) => !r.counted).length, 1);
+  await signals.flush({ store });
+  assert.deepEqual(await store.get('2026-12-15', 'sig:formatting_failed'), [{ key: 'sig:formatting_failed:http-400', n: 3 }, { key: 'sig:formatting_failed:typeerror', n: 1 }]);
 });
 
 // ------------------------------------------------------------------ output sanity
@@ -164,6 +200,15 @@ test('formatting: a broken result is not stored; the basic format is returned, c
   assert.equal(await svc.formatNoteContent(raw, 'video', 'Cells'), svc.basicFormat(raw));
   assert.ok(reports.some((r) => r.flow === 'haiku_fallback' && r.message.includes('(formatting, http-400)')));
   assert.ok(reports.some((r) => r.flow === 'formatting_failed' && r.message === 'Note formatting failed, basic format used (http-400)'));
+  assert.equal(reports.some((r) => /_sustained$/.test(r.flow)), false); // one failure is not a run
+
+  // Two more inside the hour: the run is reported once, under the sustained flow, and never carries note text.
+  replies.push(err, err, err, err);
+  await svc.formatNoteContent(raw, 'video', 'Cells');
+  await svc.formatNoteContent(raw, 'video', 'Cells');
+  assert.deepEqual(reports.filter((r) => r.flow === 'formatting_failed_sustained').map((r) => r.message), ['Note formatting keeps failing, basic format used (most: http-400)']);
+  assert.deepEqual(reports.filter((r) => r.flow === 'haiku_fallback_sustained').map((r) => r.message), ['Haiku 5.5 keeps falling back to the default model (most: formatting/http-400)']);
+  assert.equal(JSON.stringify(reports).includes('osmosis'), false);
 });
 
 // ------------------------------------------------------------------ feature health
@@ -253,7 +298,11 @@ const stripeWith = (sessions) => ({ checkout: { sessions: { list: async (q) => {
 const subsDb = (rowsBySub) => ({ from: () => ({ select: () => ({ eq: (_c, id) => ({ limit: async () => ({ data: rowsBySub[id] ? [rowsBySub[id]] : [], error: null }) }) }) }) });
 const session = (id, sub, minutesAgo = 20) => ({ id, mode: 'subscription', subscription: sub, created: Math.floor((NOW - minutesAgo * 60_000) / 1000) });
 
-test('a completed checkout without a subscription row is reported once, after a grace period, without identifiers', async () => {
+// What the failure reporter Worker does to a first line before it names the open item (app-failure-reporter worker/src/openItems.ts,
+// reportKey): hex runs of 8 or more and digits become "#". Two cases must still read differently afterwards.
+const workerLine = (m) => m.split('\n')[0].replace(/[0-9a-f]{8,}|\d+/gi, '#');
+
+test('a completed checkout without a subscription row is reported once, after a grace period, naming the checkout and nothing personal', async () => {
   watch._resetForTests(); reports.length = 0; beats.length = 0;
   const stripe = stripeWith([session('cs_1', 'sub_paid'), session('cs_2', 'sub_lost'), { id: 'cs_3', mode: 'payment' }]);
   const db = subsDb({ sub_paid: { status: 'active', platform: 'web' } });
@@ -264,10 +313,40 @@ test('a completed checkout without a subscription row is reported once, after a 
   assert.deepEqual(await watch.checkWebCheckouts({ stripe, db, now: NOW + 20 * 60_000 }), { completed: 2, missing: 1, reported: 0 }); // not twice
   assert.equal(reports.length, 1);
   assert.equal(reports[0].flow, 'web_checkout');
-  assert.equal(reports[0].message, 'Stripe checkout completed but no active web subscription was recorded');
+  assert.equal(reports[0].message, 'Stripe checkout completed but no active web subscription was recorded [case cs_2]');
   assert.equal(reports[0].ctx.row, 'none');
-  assert.equal(/cs_|sub_/.test(JSON.stringify(reports[0])), false);
+  assert.equal(/cs_|sub_|cus_|@/.test(JSON.stringify(reports[0].ctx)), false); // the context still carries counts and ages only
   assert.deepEqual(beats, ['web-checkout-watch', 'web-checkout-watch', 'web-checkout-watch']);
+});
+
+test('two customers without access are two different cases at the failure reporter; the same customer is one', async () => {
+  watch._resetForTests(); reports.length = 0;
+  const a = 'cs_live_a1KdUeQmZx7RtYwLp0NcVbHs3GjFo9TiEaWu5SyDk2MlXr8PzBnCq4JvOh6Ig';
+  const b = 'cs_live_b1MnBvCxZl9KjHgFd8SaPoIuY7TrEwQ2LkJh6GfDs5AzXc4VbN3mQw0ErTy';
+  const stripe = stripeWith([{ ...session(a, 'sub_one'), customer_email: 'person@example.com', customer_details: { email: 'person@example.com', name: 'A Person' } }, session(b, 'sub_two')]);
+  await watch.checkWebCheckouts({ stripe, db: subsDb({}), now: NOW });
+  await watch.checkWebCheckouts({ stripe, db: subsDb({}), now: NOW + 10 * 60_000 });
+  assert.deepEqual(reports.map((r) => r.message), [
+    `Stripe checkout completed but no active web subscription was recorded [case ${a}]`,
+    `Stripe checkout completed but no active web subscription was recorded [case ${b}]`]);
+  assert.notEqual(workerLine(reports[0].message), workerLine(reports[1].message));
+  assert.equal(/example\.com|A Person/.test(JSON.stringify(reports)), false); // never an email address or a name
+  // A restart reports the same checkout again: the same first line, so the same item.
+  watch._resetForTests();
+  await watch.checkWebCheckouts({ stripe, db: subsDb({}), now: NOW + 20 * 60_000 });
+  await watch.checkWebCheckouts({ stripe, db: subsDb({}), now: NOW + 30 * 60_000 });
+  assert.equal(reports[2].message, reports[0].message);
+});
+
+test('the case tag lets through a Stripe checkout or subscription id and nothing else', () => {
+  const { caseTag } = require('../src/utils/stripeWebhook');
+  assert.equal(caseTag('cs_test_a1B2c3'), ' [case cs_test_a1B2c3]');
+  assert.equal(caseTag('sub_1QabcDEF234'), ' [case sub_1QabcDEF234]');
+  for (const bad of ['person@example.com', 'cus_123', 'cs_live_x y', 'sub_1\nsecond line', '4242 4242 4242 4242', '', null, undefined, { id: 'sub_1' }, `cs_${'a'.repeat(200)}`]) assert.equal(caseTag(bad), ' [case unknown]', String(bad));
+  // The webhook's two reports name the subscription the same way (routes/subscriptions.js).
+  const routes = require('node:fs').readFileSync(path.join(__dirname, '../src/routes/subscriptions.js'), 'utf8');
+  assert.match(routes, /reportCounted\('web_checkout', `Stripe subscription event has no user to attach to\$\{caseTag\(subscription\.id\)\}`/);
+  assert.match(routes, /reportFailure\('web_checkout', new Error\(`Stripe subscription could not be saved\$\{caseTag\(subscription\.id\)\}`\)/);
 });
 
 test('a row that arrives in time, or a customer who cancelled since, is not reported; a row stuck on pending is', async () => {

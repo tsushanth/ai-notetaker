@@ -4,6 +4,9 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v92 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XR0829PEM91K4FZQF770DS` | `origin/main` at `93e94ad` (PR #225) | 2026-12-15 20:59 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v91 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XP09T9V994FAV7XNS3XE6E` | `origin/main` at `303729f` (PR #223) | 2026-12-15 20:24 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v90 | same image as v89 (secret change only) | `origin/main` at `da3c7e4` | 2026-12-15 19:44 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v89 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XAQF3R5ZF70C5AHR8H38Q1` | `origin/main` at `da3c7e4` (PR #217) | 2026-12-15 17:08 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v88 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W6W6M1YPJN1P1WM6GJ1WWP` | `origin/main` at `bc3c21b` (PR #211) | 2026-12-15 06:41 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v87 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W4N3X6X4QEGYYA8HWGQ9HR` | `origin/main` at `a126e85` (PR #215) | 2026-12-15 06:01 UTC |
@@ -31,6 +34,17 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v92: the welcome note is not sent to the model (PR #225, main `93e94ad`)
+- The app's own welcome text was 48% of all notes formatted in a month (241 of 503). It is Markdown already and is now stored as formatted at once, recognised by the exact hash of the three texts the app has shipped. An edited or unknown text goes through the model as before. A new welcome text in the app needs its hash in `src/services/welcomeNote.js` (a test reminds of it).
+- Rollback image: v91 `registry.fly.io/ai-notetaker-backend:deployment-01M9XP09T9V994FAV7XNS3XE6E`.
+- Tests: 1073 passed, 1 skipped, 0 failed. Verified live with the test account: a new welcome note is `completed` in the same answer, with the same text. NOT verified: how it looks on a phone (the app shows the same text itself).
+
+## 2026-12-15 Backend v91 and v90: PDFs with NUL characters give a note; the web's yearly price is $49.99
+- v91 (PR #223, main `303729f`): the text of some PDFs holds NUL characters, which Postgres refuses ("unsupported Unicode escape sequence"), so no note was made: 8 failures of 4 people between 2026-12-04 and 2026-12-08. They are removed before a note is stored or updated (`src/utils/storableText.js`). Tests: 1066 passed, 1 skipped, 0 failed. Verified live: `/health` 200. NOT verified: one of the failing PDFs since the deploy.
+- v90 (secret only): `STRIPE_PRICE_YEARLY` is now `price_1Umnh6KFBTQTkmztU5EI85xs` ($49.99 a year, 7-day trial), approved by the owner on 2026-12-15. Before: `price_1Sjv8UKFBTQTkmztT2AC3ae9` ($29.99), still active in Stripe, never subscribed to. Verified live through `GET /api/subscriptions/stripe/prices`. Google Play has had the same price for new subscribers since 2026-12-14. NOT verified: a completed web checkout.
+- Data: 16 notes over 100,000 characters from the last 30 days were formatted again to their end on the live server on 2026-12-15, approved by the owner (66 Sonnet 5.5 requests today, $12.13 with one test note; no failed part). Old versions: the owner's Mac, deleted on 2026-12-28.
+- Rollback image: v89 `registry.fly.io/ai-notetaker-backend:deployment-01M9XAQF3R5ZF70C5AHR8H38Q1`.
 
 ## 2026-12-15 Backend v89: long notes are formatted to the end, on Sonnet 5.5 (PR #217, main `da3c7e4`)
 - Sources over 100,000 characters are split (about 27,000 estimated tokens a part, 9 parts at most), formatted three at a time on `claude-sonnet-5-5` and joined into one note. Shorter notes send the same request as before. A failed call falls back to the default model; a part that still fails keeps its original text under a notice. The "only the first part" notice now appears only above the 9-part cap (over a million characters of English).

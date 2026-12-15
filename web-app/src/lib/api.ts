@@ -269,6 +269,28 @@ export const userApi = {
   },
 };
 
+// Connected apps. Connecting happens here; the mobile apps then save notes to the connected Google Drive.
+export const integrationsApi = {
+  /** `available` is absent on an older backend, which counts as "cannot be connected". */
+  list: async (token: string) => {
+    const response = await apiRequest<{ data?: Array<{ provider: string }>; available?: { google_drive?: boolean } }>('/api/integrations', { token });
+    return {
+      googleDriveConnected: (response.data || []).some((i) => i.provider === 'google_drive'),
+      googleDriveAvailable: response.available?.google_drive === true,
+    };
+  },
+
+  /** The Google page where the person allows access. Google sends them back to /settings?integration=google_drive&status=... */
+  googleDriveAuthUrl: async (token: string) => {
+    const response = await apiRequest<{ data: { authUrl: string } }>('/api/integrations/google-drive/auth-url', { token });
+    return response.data.authUrl;
+  },
+
+  disconnectGoogleDrive: async (token: string) => {
+    await apiRequest<{ success: boolean }>('/api/integrations/google_drive', { method: 'DELETE', token });
+  },
+};
+
 // Server-driven feature flags (public endpoint, no sign-in). The caller parses the answer with parseFeatureFlags (lib/features.ts).
 export const featuresApi = {
   get: () => apiRequest<unknown>('/api/config/features'),

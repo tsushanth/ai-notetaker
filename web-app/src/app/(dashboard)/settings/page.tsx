@@ -9,6 +9,7 @@ import { useAuthStore } from '@/store/authStore';
 import { subscriptionApi, creatorsApi } from '@/lib/api';
 import { featureRows } from '@/lib/freeTier';
 import AccountDataSection from '@/components/AccountDataSection';
+import GoogleDriveSection from '@/components/GoogleDriveSection';
 
 interface SubscriptionAccess {
   hasAccess: boolean;
@@ -591,6 +592,8 @@ function SettingsContent() {
           </p>
         )}
       </div>
+
+      <GoogleDriveSection />
 
       <AccountDataSection access={subscription} accessLoaded={!isLoadingSubscription} />
     </div>

@@ -3,6 +3,7 @@ const { AppError } = require('../middleware/errorHandler');
 const { TranscriptError } = require('../utils/transcriptError');
 const { createSupadataClient } = require('./supadataClient');
 const { createTranscriptGeneration } = require('./transcriptGeneration');
+const { reportCreditRefusal } = require('./transcriptCreditWatch');
 const noteService = require('./noteService');
 const { detectLanguage, decodeEntities, normalizeHint } = require('../utils/languageDetect');
 
@@ -158,6 +159,7 @@ class YouTubeTranscriptService {
       logger.info('YouTube captions are English but the title is not: asking for the title language', { videoId, spoken, vendorLang: first.lang, availableLangs: first.availableLangs });
       let second = null;
       try { second = await fetchTrack(spoken); } catch (error) {
+        void reportCreditRefusal(error, 'captions', this.client());
         logger.warn('Caption track in the video language could not be fetched, keeping the first', { videoId, spoken, code: error.code });
       }
       const got = second && detectLanguage(second.content, { hint: second.lang });
@@ -165,6 +167,7 @@ class YouTubeTranscriptService {
       return { ...first, mismatch: spoken };
     } catch (error) {
       if (error.code === 'transcript-unavailable') return null;
+      void reportCreditRefusal(error, 'captions', this.client());
       logger.error('Supadata captions request failed', { videoId, code: error.code, error: error.message });
       if (['not-found', 'forbidden'].includes(error.code)) throw new TranscriptError('VIDEO_UNAVAILABLE');
       if (error.code === 'invalid-request') throw new TranscriptError('NO_TRANSCRIPT');

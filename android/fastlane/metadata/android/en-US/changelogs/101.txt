@@ -1,0 +1,1 @@
+View Note now opens your new note right away. Note times show in your own time zone. More reliable PDF uploads, clearer quiz and flashcard counters, and an easier to read Go Pro screen.

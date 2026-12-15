@@ -1,0 +1,1 @@
+View Note now opens your new note right away. Note times show in your own time zone. A clearer Go Pro screen, and fixes for your first notes.

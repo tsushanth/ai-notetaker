@@ -34,6 +34,7 @@ import com.kreativekoala.scribeai.data.api.RetrofitClient
 import com.kreativekoala.scribeai.data.models.DeletionReason
 import com.kreativekoala.scribeai.data.models.Note
 import com.kreativekoala.scribeai.data.models.UserStats
+import com.kreativekoala.scribeai.data.models.notesCountLine
 import com.kreativekoala.scribeai.data.repository.AccountRepository
 import com.kreativekoala.scribeai.ui.components.DeleteAccountRetentionDialog
 import com.kreativekoala.scribeai.ui.components.SignOutRetentionDialog
@@ -45,7 +46,6 @@ import com.kreativekoala.scribeai.ui.theme.*
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.viewmodel.NoteUiState
 import com.kreativekoala.scribeai.viewmodel.NoteViewModel
-import java.text.SimpleDateFormat
 import java.util.*
 import com.kreativekoala.scribeai.ui.components.YouTubeFrontDoor
 import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
@@ -53,6 +53,7 @@ import com.kreativekoala.scribeai.ui.lifecycle.LifecycleNoticeHost
 import com.kreativekoala.scribeai.ui.lifecycle.LifecycleSwitchDialog
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.FeatureFlags
+import com.kreativekoala.scribeai.utils.ServerTime
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import kotlinx.coroutines.launch
 
@@ -437,10 +438,10 @@ fun HomeScreen(
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 // Notes count header
-                                if (state.totalNotes > 0) {
+                                notesCountLine(state.notes.size, state.totalNotes, state.hasMoreNotes)?.let { (listed, total) ->
                                     item {
                                         Text(
-                                            stringResource(R.string.notes_count_format, state.notes.size, state.totalNotes),
+                                            stringResource(R.string.notes_count_format, listed, total),
                                             fontSize = 13.sp,
                                             color = TextSecondary,
                                             modifier = Modifier.padding(bottom = 4.dp)
@@ -1139,16 +1140,9 @@ fun CreateOption(
     }
 }
 
-fun formatDate(dateString: String): String {
-    return try {
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
-        val outputFormat = SimpleDateFormat("MMM d", Locale.getDefault())
-        val date = inputFormat.parse(dateString)
-        outputFormat.format(date ?: Date())
-    } catch (e: Exception) {
-        dateString
-    }
-}
+/** Day label of a note ("Dec 14"), in the phone's time zone. */
+internal fun formatDate(dateString: String, zone: TimeZone = TimeZone.getDefault()): String =
+    ServerTime.format(dateString, "MMM d", zone)
 
 /**
  * Load user stats for retention dialogs

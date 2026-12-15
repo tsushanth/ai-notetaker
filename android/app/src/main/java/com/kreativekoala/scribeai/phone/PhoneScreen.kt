@@ -32,10 +32,8 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.kreativekoala.scribeai.utils.AuthManager
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 import com.kreativekoala.scribeai.utils.AppStrings
+import com.kreativekoala.scribeai.utils.ServerTime
 
 private class PhoneViewModelFactory(
     private val authManager: AuthManager
@@ -790,23 +788,11 @@ private fun VerificationBottomSheet(
 }
 
 private fun formatCallDate(dateString: String): String {
-    return try {
-        val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
-        val date = parser.parse(dateString) ?: return dateString
-        val now = Calendar.getInstance()
-        val callDate = Calendar.getInstance().apply { time = date }
-        val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
-        val dateFormat = SimpleDateFormat("MMM d", Locale.getDefault())
-        when {
-            now.get(Calendar.DAY_OF_YEAR) == callDate.get(Calendar.DAY_OF_YEAR) &&
-                now.get(Calendar.YEAR) == callDate.get(Calendar.YEAR) ->
-                AppStrings.get(R.string.phone_date_today, timeFormat.format(date))
-            now.get(Calendar.DAY_OF_YEAR) - 1 == callDate.get(Calendar.DAY_OF_YEAR) &&
-                now.get(Calendar.YEAR) == callDate.get(Calendar.YEAR) ->
-                AppStrings.get(R.string.phone_date_yesterday, timeFormat.format(date))
-            else -> AppStrings.get(R.string.phone_date_time, dateFormat.format(date), timeFormat.format(date))
-        }
-    } catch (_: Exception) {
-        dateString
+    val time = ServerTime.format(dateString, "h:mm a")
+    return when (ServerTime.daysAgo(dateString)) {
+        null -> dateString
+        0L -> AppStrings.get(R.string.phone_date_today, time)
+        1L -> AppStrings.get(R.string.phone_date_yesterday, time)
+        else -> AppStrings.get(R.string.phone_date_time, ServerTime.format(dateString, "MMM d"), time)
     }
 }

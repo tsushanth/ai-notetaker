@@ -78,7 +78,7 @@ fun PDFUploadScreen(
     authManager: AuthManager,
     onNavigateBack: () -> Unit,
     onNavigateToLogin: () -> Unit = {},
-    onSuccess: (noteId: String) -> Unit = {},
+    onViewNote: (noteId: String) -> Unit = {},
     viewModel: NoteViewModel,
     subscriptionManager: SubscriptionManager
 ) {
@@ -233,7 +233,7 @@ fun PDFUploadScreen(
                 subscriptionManager.incrementLifetimeNotebooks()
                 SuccessContent(
                     modifier = Modifier.padding(padding),
-                    onViewNote = { onSuccess(state.noteId) },
+                    onViewNote = { onViewNote(state.noteId) },
                     onUploadAnother = {
                         selectedFileUri = null
                         fileName = ""

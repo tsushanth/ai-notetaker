@@ -42,7 +42,8 @@ fun YouTubeInputScreen(
     authManager: AuthManager,
     onNavigateBack: () -> Unit,
     onNavigateToLogin: () -> Unit = {},
-    onSuccess: () -> Unit = {},
+    onViewNote: (noteId: String?) -> Unit = {},
+    onGoHome: () -> Unit = {},
     subscriptionManager: SubscriptionManager
 ) {
     var youtubeUrl by remember { mutableStateOf("") }
@@ -144,7 +145,7 @@ fun YouTubeInputScreen(
             viewModel.processVideoUrl(
                 token = currentToken,
                 url = url,
-                onSuccess = {
+                onSuccess = { noteId ->
                     coroutineScope.launch {
                         // Complete step 1
                         processingSteps = updateStepInList(processingSteps, 0, StepStatus.COMPLETED)
@@ -165,7 +166,7 @@ fun YouTubeInputScreen(
 
                         // Show success
                         delay(YouTubeSuccessAnimation.FINAL_PAUSE_MS)
-                        processingState = ProcessingState.Success()
+                        processingState = ProcessingState.Success(noteId)
                         AnalyticsService.trackNoteCreated("youtube")
                         AnalyticsService.trackYoutubeSummaryCreated(entry)
                     }
@@ -264,12 +265,8 @@ fun YouTubeInputScreen(
 
                 is ProcessingState.Success -> {
                     ProcessingSuccessView(
-                        onViewNote = {
-                            onSuccess()
-                        },
-                        onGoHome = {
-                            onSuccess()
-                        }
+                        onViewNote = { onViewNote(state.noteId) },
+                        onGoHome = onGoHome
                     )
                 }
 

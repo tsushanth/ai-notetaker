@@ -91,7 +91,7 @@ fun RecordingScreen(
     subscriptionManager: SubscriptionManager,
     onNavigateBack: () -> Unit,
     onNavigateToNote: (String) -> Unit = {},
-    onSuccess: (noteId: String) -> Unit = {}
+    onGoHome: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -386,14 +386,8 @@ fun RecordingScreen(
                 is RecordingScreenState.Success -> {
                     SuccessContent(
                         noteId = state.noteId,
-                        onViewNote = {
-                            onSuccess(state.noteId)
-                            onNavigateToNote(state.noteId)
-                        },
-                        onGoHome = {
-                            onSuccess(state.noteId)
-                            onNavigateBack()
-                        }
+                        onViewNote = { onNavigateToNote(state.noteId) },
+                        onGoHome = onGoHome
                     )
                 }
 

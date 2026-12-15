@@ -20,7 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -30,7 +31,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.VideoCall
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Podcasts
 import androidx.compose.material.icons.filled.Speed
@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kreativekoala.paywallkit.models.PaywallProduct
@@ -73,6 +74,15 @@ enum class ProFeature { PODCAST, INFOGRAPHIC, MEETING_BOT }
 
 private const val PLANS_TIMEOUT_MS = 8_000L
 
+/** What the plan area of the Go Pro screen shows. The benefits are shown in every case. */
+internal enum class PlansStatus { LOADING, READY, UNAVAILABLE }
+
+internal fun plansStatus(planCount: Int, timedOut: Boolean): PlansStatus = when {
+    planCount > 0 -> PlansStatus.READY
+    timedOut -> PlansStatus.UNAVAILABLE
+    else -> PlansStatus.LOADING
+}
+
 /**
  * The single "Go Pro" screen. It is only shown when someone opens a Pro feature (podcast, infographic,
  * meeting bot) without Pro; it is always dismissible. [feature] tells the user which feature they
@@ -95,46 +105,17 @@ fun PaywallScreen(
         if (subscriptionState is SubscriptionManager.SubscriptionState.Subscribed) onSubscribe()
     }
 
-    // Google Play can fail to return plans (no Play account, offline): say so instead of spinning forever.
-    var plansTimedOut by remember { mutableStateOf(false) }
-    LaunchedEffect(products.isEmpty()) {
+    // Google Play can fail to return plans (no Play account, offline): say so and offer to ask again.
+    var attempt by remember { mutableIntStateOf(0) }
+    var timedOut by remember { mutableStateOf(false) }
+    LaunchedEffect(products.isEmpty(), attempt) {
+        timedOut = false
         if (products.isEmpty()) {
+            // Reconnects to Google Play and asks for the plans again, as at app start.
+            if (attempt > 0) subscriptionManager.initialize()
             kotlinx.coroutines.delay(PLANS_TIMEOUT_MS)
-            plansTimedOut = true
-        } else {
-            plansTimedOut = false
+            timedOut = true
         }
-    }
-
-    if (products.isEmpty()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(TurboLightBase)
-                .windowInsetsPadding(WindowInsets.statusBars),
-            contentAlignment = Alignment.Center
-        ) {
-            if (plansTimedOut) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(32.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.pro_plans_unavailable),
-                        color = TurboLightTextPrimary,
-                        fontSize = 16.sp,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    TextButton(onClick = onDismiss) {
-                        Text(stringResource(R.string.close), color = TurboLightAccent)
-                    }
-                }
-            } else {
-                CircularProgressIndicator(color = Purple80)
-            }
-        }
-        return
     }
 
     val paywallProducts = products.map { details ->
@@ -166,7 +147,9 @@ fun PaywallScreen(
 
     TurboPaywallContent(
         products = paywallProducts,
+        plans = plansStatus(planCount = paywallProducts.size, timedOut = timedOut),
         feature = feature,
+        onRetry = { attempt++ },
         onDismiss = onDismiss,
         onPurchase = { productId ->
             if (activity != null) {
@@ -189,13 +172,19 @@ fun PaywallScreen(
     )
 }
 
+/**
+ * Benefits and plans scroll; the purchase button stays below them, always on screen. At the default font size on a 360 x 780 dp
+ * phone everything down to the plans fits without scrolling. Line heights are set because the theme's default is 24 sp.
+ */
 @Composable
-private fun TurboPaywallContent(
+internal fun TurboPaywallContent(
     products: List<PaywallProduct>,
+    plans: PlansStatus,
     feature: ProFeature?,
     onDismiss: () -> Unit,
     onPurchase: (String) -> Unit,
-    onRestore: () -> Unit
+    onRestore: () -> Unit,
+    onRetry: () -> Unit
 ) {
     val yearlyProduct = products.firstOrNull { it.period == PaywallProduct.Period.YEARLY }
     var selectedProductId by remember(products) {
@@ -206,52 +195,52 @@ private fun TurboPaywallContent(
         colors = listOf(TurboLightBlueWash, TurboLightBase, TurboLightPinkWash)
     )
 
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(TurboLightBase)
             .background(backgroundBrush)
+            // Status bar, navigation bar and cutout: text under them cannot be read, and taps there never reach the app.
+            .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .weight(1f)
                 .verticalScroll(rememberScrollState())
-                // Without this, the close button/headline sit under the real system status
-                // bar window on some devices: the tap never reaches Compose at all because
-                // that window intercepts it first, even though the content is drawn visibly.
-                .windowInsetsPadding(WindowInsets.statusBars)
                 .padding(horizontal = 20.dp)
         ) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(Color.White)
-                    .clickable { onDismiss() },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Close,
-                    contentDescription = stringResource(R.string.close),
-                    tint = TurboLightTextPrimary,
-                    modifier = Modifier.size(18.dp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(Color.White)
+                        .clickable { onDismiss() },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = stringResource(R.string.close),
+                        tint = TurboLightTextPrimary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.pro_title),
+                    color = TurboLightTextPrimary,
+                    fontSize = 24.sp,
+                    lineHeight = 30.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f)
                 )
+                // As wide as the close button, so the title is centred on the screen.
+                Spacer(modifier = Modifier.width(36.dp))
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Text(
-                text = stringResource(R.string.pro_title),
-                color = TurboLightTextPrimary,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             if (feature != null) {
                 Text(
@@ -263,106 +252,90 @@ private fun TurboPaywallContent(
                         }
                     ),
                     color = TurboLightTextPrimary,
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
+                    lineHeight = 20.sp,
                     fontWeight = FontWeight.SemiBold,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(4.dp))
             }
 
             Text(
                 text = stringResource(R.string.pro_intro),
                 color = TurboLightTextSecondary,
-                fontSize = 15.sp,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                TurboFeatureCard(
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Color.White)
+                    .border(BorderStroke(1.dp, TurboLightCardBorder), RoundedCornerShape(20.dp))
+                    .padding(12.dp)
+            ) {
+                TurboFeatureRow(
                     icon = Icons.Filled.Podcasts,
                     title = stringResource(R.string.pro_feature_podcast),
                     subtitle = stringResource(R.string.pro_feature_podcast_desc)
                 )
-                TurboFeatureCard(
+                TurboFeatureRow(
                     icon = Icons.Filled.Image,
                     title = stringResource(R.string.pro_feature_infographic),
                     subtitle = stringResource(R.string.pro_feature_infographic_desc)
                 )
-                TurboFeatureCard(
+                TurboFeatureRow(
                     icon = Icons.Filled.VideoCall,
                     title = stringResource(R.string.pro_feature_meeting),
                     subtitle = stringResource(R.string.pro_feature_meeting_desc)
                 )
                 // What a free user who reached the daily allowance is promised ("Upgrade to Pro for more").
-                TurboFeatureCard(
+                TurboFeatureRow(
                     icon = Icons.Filled.Speed,
                     title = stringResource(R.string.pro_feature_limits),
                     subtitle = stringResource(R.string.pro_feature_limits_desc)
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                products.forEach { product ->
-                    TurboPlanCard(
-                        product = product,
-                        monthlyEquivalent = if (product.period == PaywallProduct.Period.YEARLY) {
-                            computeYearlyPerMonth(product)
-                        } else null,
-                        selected = product.id == selectedProductId,
-                        onClick = { selectedProductId = product.id }
-                    )
+            when (plans) {
+                PlansStatus.LOADING -> CircularProgressIndicator(
+                    color = Purple80,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(16.dp)
+                )
+                PlansStatus.UNAVAILABLE -> Text(
+                    text = stringResource(R.string.pro_plans_unavailable),
+                    color = TurboLightTextPrimary,
+                    fontSize = 15.sp,
+                    lineHeight = 20.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 12.dp)
+                )
+                PlansStatus.READY -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    products.forEach { product ->
+                        TurboPlanCard(
+                            product = product,
+                            monthlyEquivalent = if (product.period == PaywallProduct.Period.YEARLY) {
+                                computeYearlyPerMonth(product)
+                            } else null,
+                            selected = product.id == selectedProductId,
+                            onClick = { selectedProductId = product.id }
+                        )
+                    }
                 }
             }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.CheckCircle,
-                    contentDescription = null,
-                    tint = TurboLightAccent,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.pro_cancel_anytime),
-                    color = TurboLightTextSecondary,
-                    fontSize = 14.sp
-                )
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Button(
-                onClick = { if (selectedProductId.isNotEmpty()) onPurchase(selectedProductId) },
-                enabled = selectedProductId.isNotEmpty(),
-                shape = RoundedCornerShape(28.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = TurboLightAccent,
-                    contentColor = Color.White
-                ),
-                border = BorderStroke(3.dp, TurboLightAccentLip),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.pro_go_pro),
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
 
             val termsContext = LocalContext.current
             Row(
@@ -380,31 +353,60 @@ private fun TurboPaywallContent(
                     Text(stringResource(R.string.pro_terms), color = TurboLightTextSecondary, fontSize = 13.sp)
                 }
             }
+        }
 
-            Spacer(modifier = Modifier.height(16.dp))
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 8.dp)
+        ) {
+            // The renewal terms stay next to the button that starts the subscription.
+            if (plans == PlansStatus.READY) {
+                Text(
+                    text = stringResource(R.string.pro_cancel_anytime),
+                    color = TurboLightTextSecondary,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+            val retry = plans == PlansStatus.UNAVAILABLE
+            Button(
+                onClick = { if (retry) onRetry() else if (selectedProductId.isNotEmpty()) onPurchase(selectedProductId) },
+                enabled = retry || selectedProductId.isNotEmpty(),
+                shape = RoundedCornerShape(28.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = TurboLightAccent,
+                    contentColor = Color.White
+                ),
+                border = BorderStroke(3.dp, TurboLightAccentLip),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp)
+            ) {
+                Text(
+                    text = stringResource(if (retry) R.string.try_again else R.string.pro_go_pro),
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun TurboFeatureCard(
+private fun TurboFeatureRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     subtitle: String
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(Color.White)
-            .border(BorderStroke(1.dp, TurboLightCardBorder), RoundedCornerShape(20.dp))
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .size(32.dp)
+                .clip(RoundedCornerShape(10.dp))
                 .background(TurboLightIconTile),
             contentAlignment = Alignment.Center
         ) {
@@ -412,24 +414,24 @@ private fun TurboFeatureCard(
                 imageVector = icon,
                 contentDescription = null,
                 tint = TurboLightAccent,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(18.dp)
             )
         }
-        Spacer(modifier = Modifier.width(14.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Column {
             Text(
                 text = title,
                 color = TurboLightTextPrimary,
-                fontSize = 16.sp,
+                fontSize = 14.sp,
+                lineHeight = 18.sp,
                 fontWeight = FontWeight.Bold
             )
-            if (subtitle.isNotEmpty()) {
-                Text(
-                    text = subtitle,
-                    color = TurboLightTextSecondary,
-                    fontSize = 13.sp
-                )
-            }
+            Text(
+                text = subtitle,
+                color = TurboLightTextSecondary,
+                fontSize = 12.sp,
+                lineHeight = 16.sp
+            )
         }
     }
 }
@@ -456,27 +458,30 @@ private fun TurboPlanCard(
                 RoundedCornerShape(28.dp)
             )
             .clickable { onClick() }
-            .padding(18.dp),
+            .padding(horizontal = 18.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = periodLabel,
                 color = TurboLightTextPrimary,
                 fontSize = 16.sp,
+                lineHeight = 20.sp,
                 fontWeight = FontWeight.Bold
             )
             Text(
                 text = product.localizedPrice + (monthlyEquivalent?.let { " (" + stringResource(R.string.per_month_format, it) + ")" } ?: ""),
                 color = TurboLightTextSecondary,
-                fontSize = 13.sp
+                fontSize = 13.sp,
+                lineHeight = 18.sp
             )
             product.trialDays?.let { days ->
                 Text(
                     text = stringResource(R.string.pro_trial_format, days),
                     color = TurboLightAccent,
                     fontSize = 12.sp,
+                    lineHeight = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
             }

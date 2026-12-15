@@ -548,10 +548,6 @@ Welcome aboard, and happy learning! Scribe AI is here to make your study session
         )
     }
 
-    private fun getCurrentTimestamp(): String {
-        return java.text.SimpleDateFormat(
-            "yyyy-MM-dd'T'HH:mm:ss",
-            java.util.Locale.getDefault()
-        ).format(java.util.Date())
-    }
+    /** UTC, like the times the server sends. */
+    private fun getCurrentTimestamp(): String = java.time.Instant.now().toString()
 }

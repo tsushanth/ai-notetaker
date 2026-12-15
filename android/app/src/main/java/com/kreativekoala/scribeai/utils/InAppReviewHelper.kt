@@ -53,67 +53,45 @@ object InAppReviewHelper {
         Log.d(TAG, "Critical error recorded")
     }
 
-    /**
-     * Check if we should show the soft prompt and show it if eligible
-     */
-    fun checkAndShowPromptIfEligible() {
-        if (shouldShowPrompt()) {
-            _showSoftPrompt.value = true
-            FirebaseAnalyticsHelper.logReviewPromptShown()
-            Log.d(TAG, "Showing soft review prompt")
-        }
+    // Not saved: after a restart the user opens a note again before being asked.
+    private var openedOwnNote = false
+    private var notesOnHome: Int? = null
+
+    /** One of the user's own notes is on screen. */
+    fun ownNoteOpened() { openedOwnNote = true }
+
+    /** The user came back because they deleted it: not a moment to ask. */
+    fun ownNoteDeleted() { openedOwnNote = false }
+
+    /** Home is in front and quiet. [ownNotes] = notes the user has made, without the welcome note. */
+    fun homeShown(ownNotes: Int) {
+        notesOnHome = ownNotes
+        checkAndShowPromptIfEligible()
+        openedOwnNote = false
     }
 
-    private fun shouldShowPrompt(): Boolean {
-        val prefs = prefs ?: return false
+    fun homeLeft() { notesOnHome = null }
 
-        // 1. User already rated - never prompt again
-        if (prefs.getBoolean(KEY_USER_RATED, false)) {
-            Log.d(TAG, "Skip: User already rated")
-            return false
-        }
-
-        // 2. User declined before - respect their choice (retry after 30 days)
-        if (prefs.getBoolean(KEY_USER_DECLINED, false)) {
-            val lastPromptTime = prefs.getLong(KEY_LAST_PROMPT_TIME, 0)
-            val daysSince = (System.currentTimeMillis() - lastPromptTime) / (1000 * 60 * 60 * 24)
-            if (daysSince < 30) {
-                Log.d(TAG, "Skip: User declined $daysSince days ago (need 30)")
-                return false
-            } else {
-                // Reset declined status for retry
-                prefs.edit().putBoolean(KEY_USER_DECLINED, false).apply()
-                Log.d(TAG, "Retry eligible: 30+ days since decline")
-            }
-        }
-
-        // 3. At least 1 successful action (show after first success!)
-        val successActions = prefs.getInt(KEY_SUCCESS_ACTIONS, 0)
-        if (successActions < 1) {
-            Log.d(TAG, "Skip: No successful actions yet")
-            return false
-        }
-
-        // 4. No critical errors in last 2 hours
-        val lastErrorTime = prefs.getLong(KEY_LAST_ERROR_TIME, 0)
-        val hoursSinceError = (System.currentTimeMillis() - lastErrorTime) / (1000 * 60 * 60)
-        if (lastErrorTime > 0 && hoursSinceError < 2) {
-            Log.d(TAG, "Skip: Critical error ${hoursSinceError}h ago")
-            return false
-        }
-
-        // 5. At least 7 days since last prompt (if previously prompted)
-        val lastPromptTime = prefs.getLong(KEY_LAST_PROMPT_TIME, 0)
-        if (lastPromptTime > 0) {
-            val daysSince = (System.currentTimeMillis() - lastPromptTime) / (1000 * 60 * 60 * 24)
-            if (daysSince < 7) {
-                Log.d(TAG, "Skip: Last prompt was $daysSince days ago (need 7)")
-                return false
-            }
-        }
-
-        Log.d(TAG, "All conditions met for review prompt!")
-        return true
+    /**
+     * Show the soft prompt if [ReviewPromptPolicy] allows it now. Anywhere but on Home right after the user's own note,
+     * for example just after a purchase, this does nothing.
+     */
+    fun checkAndShowPromptIfEligible() {
+        val prefs = prefs ?: return
+        val facts = ReviewFacts(
+            notesOnHome = notesOnHome,
+            openedOwnNote = openedOwnNote,
+            alreadyRated = prefs.getBoolean(KEY_USER_RATED, false),
+            declined = prefs.getBoolean(KEY_USER_DECLINED, false),
+            lastPromptAt = prefs.getLong(KEY_LAST_PROMPT_TIME, 0),
+            lastErrorAt = prefs.getLong(KEY_LAST_ERROR_TIME, 0)
+        )
+        if (!ReviewPromptPolicy.mayShow(facts, System.currentTimeMillis())) return
+        // A "Not yet" from 30 or more days ago is over.
+        if (facts.declined) prefs.edit().putBoolean(KEY_USER_DECLINED, false).apply()
+        _showSoftPrompt.value = true
+        FirebaseAnalyticsHelper.logReviewPromptShown()
+        Log.d(TAG, "Showing soft review prompt")
     }
 
     /**

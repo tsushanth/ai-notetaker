@@ -6,6 +6,12 @@ const storageService = require('./storageService');
 const { supabaseAdmin } = require('../config/supabase');
 const { storedLink } = require('./fileLinks');
 
+/**
+ * The PDF reader (pdf.js 1.10 inside pdf-parse) must get its own plain bytes. Given a Node Buffer it failed about every second
+ * time with "bad XRef entry" as soon as different PDFs were read one after the other, on files that are fine.
+ */
+const readPdf = (buffer) => pdfParse(new Uint8Array(buffer));
+
 class PDFService {
   /**
    * Process a PDF file and create a note (original method - uses storageService upload)
@@ -55,7 +61,7 @@ class PDFService {
       let pageCount = null;
       if (file.mimetype === 'application/pdf') {
         try {
-          const pdfData = await pdfParse(file.buffer);
+          const pdfData = await readPdf(file.buffer);
           pageCount = pdfData.numpages;
         } catch (e) {
           logger.warn('Could not get PDF page count', { error: e.message });
@@ -124,7 +130,7 @@ class PDFService {
       let pageCount = null;
       if (file.mimetype === 'application/pdf') {
         try {
-          const pdfData = await pdfParse(file.buffer);
+          const pdfData = await readPdf(file.buffer);
           pageCount = pdfData.numpages;
         } catch (e) {
           logger.warn('Could not get PDF page count', { error: e.message });
@@ -190,7 +196,7 @@ class PDFService {
     try {
       // PDF
       if (mimeType === 'application/pdf') {
-        const pdfData = await pdfParse(buffer);
+        const pdfData = await readPdf(buffer);
         return pdfData.text;
       }
 
@@ -233,7 +239,7 @@ class PDFService {
       // Unknown type - try PDF parse as fallback
       logger.warn('Unknown mime type, attempting PDF parse', { mimeType });
       try {
-        const pdfData = await pdfParse(buffer);
+        const pdfData = await readPdf(buffer);
         return pdfData.text;
       } catch (e) {
         throw new AppError(`Unsupported file type: ${mimeType}`, 400);

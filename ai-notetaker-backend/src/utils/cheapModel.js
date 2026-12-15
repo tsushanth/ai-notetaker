@@ -55,17 +55,46 @@ function haikuParams(params, { thinking = false } = {}) {
  */
 async function createFor(client, feature, params, { env = process.env, onFallback, thinking = true, fallbackParams = params } = {}) {
   if (!haikuFeatures(env).has(feature)) return client.messages.create(params);
+  return firstThenFallback(() => client.messages.create(haikuParams(params, { thinking })), () => client.messages.create(fallbackParams), (reason) => onFallback?.({ feature, reason }));
+}
+
+/**
+ * One part of a note too long for one request (services/formattingService.js, formatInParts). These run on a stronger model than
+ * other formatting: in blind checks on six real notes Haiku 5.5 added and changed facts in long lectures, above all in Arabic and Tamil.
+ * Only about 16 notes a month are this long. HAIKU_FEATURES does not apply to it.
+ *
+ * What the model needs: no temperature / top_p / top_k and no thinking "disabled" (each is a 400); thinking is adaptive and counts
+ * toward max_tokens. The effort is sent although it is the model's default today, because that is what was tested.
+ * 21,333 tokens is the most this SDK sends without a stream (it throws above that, whatever the timeout). Three of 43 parts of
+ * real notes needed more (up to 25,800): formatInParts then formats such a part again in two halves.
+ */
+const LONG_NOTE_MODEL = 'claude-sonnet-5-5';
+const LONG_NOTE_EFFORT = 'high';
+const LONG_NOTE_MAX_TOKENS = 21333;
+
+function longNoteParams(params) {
+  // eslint-disable-next-line no-unused-vars
+  const { temperature, top_p, top_k, ...rest } = params;
+  return { ...rest, model: LONG_NOTE_MODEL, thinking: { type: 'adaptive' }, output_config: { effort: LONG_NOTE_EFFORT }, max_tokens: LONG_NOTE_MAX_TOKENS };
+}
+
+/** Same contract as createFor: the original request goes to the default model when the call fails, is declined or has no text. */
+function createForLongNote(client, feature, params, { onFallback } = {}) {
+  return firstThenFallback(() => client.messages.create(longNoteParams(params)), () => client.messages.create(params), (reason) => onFallback?.({ feature, reason, model: LONG_NOTE_MODEL }));
+}
+
+async function firstThenFallback(first, fallback, onFallback) {
   let reason;
   try {
-    const completion = await client.messages.create(haikuParams(params, { thinking }));
+    const completion = await first();
     const text = (completion?.content || []).filter((b) => b && b.type === 'text' && typeof b.text === 'string' && b.text.length > 0);
     if (completion?.stop_reason !== 'refusal' && text.length) return { ...completion, content: text };
     reason = completion?.stop_reason === 'refusal' ? 'refusal' : 'no-text';
   } catch (error) {
     reason = error?.status ? `http-${error.status}` : (error?.name || 'error');
   }
-  if (onFallback) { try { onFallback({ feature, reason }); } catch { /* reporting must never break the request */ } }
-  return client.messages.create(fallbackParams);
+  try { onFallback(reason); } catch { /* reporting must never break the request */ }
+  return fallback();
 }
 
-module.exports = { HAIKU_MODEL, DEFAULT_FEATURES, THINKING_ROOM, haikuFeatures, modelFor, haikuParams, createFor };
+module.exports = { HAIKU_MODEL, DEFAULT_FEATURES, THINKING_ROOM, haikuFeatures, modelFor, haikuParams, createFor, LONG_NOTE_MODEL, LONG_NOTE_MAX_TOKENS, longNoteParams, createForLongNote };

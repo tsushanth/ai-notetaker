@@ -3,16 +3,22 @@ const { labelMethods } = require('../utils/llmFeatures');
 const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { sourceLanguageRule, resolveOutputLanguage } = require('../utils/outputLanguage');
-const { addCappedNotice } = require('../utils/longNote');
-const { createFor } = require('../utils/cheapModel');
+const { estimateTokens, splitInto, splitSource, partRule, joinParts } = require('../utils/longNote');
+const { createFor, createForLongNote } = require('../utils/cheapModel');
 const signals = require('./signals');
 const { checkFormattedNote } = require('../utils/outputSanity');
 
 /**
- * Maximum characters to format at once. Of a longer source only this much is formatted, and the note says so at its top and end.
+ * Maximum characters to format in one request. A longer source is split into parts (utils/longNote.js) and joined again.
  */
 const MAX_FORMAT_CHARS = 100000;
 
+// Parts of one note formatted at the same time.
+const PART_CONCURRENCY = 3;
+// No request of a split note starts later than this after the first one, so a provider that is slow or failing adds at most
+// this much to the time one request could already take. Parts not started by then are kept as the original text. Parts of real
+// notes took 47 to 155 seconds, and up to 5 minutes when done again in halves; nine parts are three rounds of that.
+const PART_START_LIMIT_MS = 10 * 60_000;
 
 /**
  * The formatter's instructions. Blind tests on real notes (2026-12-14) found the earlier wording ("Keep ALL original
@@ -85,13 +91,6 @@ const OUTPUT_RULE = '\n\nOUTPUT: Return ONLY the formatted markdown content, sta
 const FULL_UNTIL_TOKENS = 11000;
 const TARGET_TOKENS = 12000;
 
-/** Rough token count without a tokenizer: about 3 ASCII characters per token, 0.75 tokens per other character (measured on Hindi, Arabic and Portuguese notes). */
-function estimateTokens(text) {
-  let ascii = 0;
-  for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) < 128) ascii++;
-  return Math.round(ascii / 3 + (text.length - ascii) * 0.75);
-}
-
 /** The LENGTH paragraph of the system prompt: keep everything for most notes, a stated size for sources too long to keep in full. */
 function lengthRule(content) {
   const estimated = estimateTokens(content);
@@ -107,6 +106,8 @@ function lengthRule(content) {
     : `This source is long and your reply has a hard size limit that is smaller than the source, so you cannot keep every sentence. Write about ${percent}% of the source's length; much less than that means content was lost.`;
   return `\n\nLENGTH: ${size} Spend that space evenly over the whole source, from its beginning to its very end: do not detail the first part and rush or drop the last. Save space by tightening the wording and removing repetition and side talk, not by dropping topics. Numbers, names, definitions, formulas and the steps and answers of worked problems stay exact. Finish with a complete final section; never stop mid-way.`;
 }
+
+const failureCause = (error) => (error?.status ? `http-${error.status}` : String(error?.name || 'Error').slice(0, 40));
 
 /**
  * Formatting Service - Transforms raw notes into well-structured markdown
@@ -131,39 +132,18 @@ class FormattingService {
       return this.basicFormat(rawContent);
     }
 
+    if (rawContent.length > MAX_FORMAT_CHARS) return this.formatInParts(rawContent, sourceType, title, languageHint);
+
     try {
-      // Truncate if too long
-      const contentToFormat = rawContent.length > MAX_FORMAT_CHARS
-        ? rawContent.substring(0, MAX_FORMAT_CHARS) + '\n\n[Content truncated for formatting...]'
-        : rawContent;
-
-      const prompt = this.buildFormattingPrompt(contentToFormat, sourceType, title);
-
-      const systemPrompt = this.buildSystemPrompt(rawContent, languageHint, contentToFormat);
-
-      // Runs on Haiku 5.5 (utils/cheapModel.js); falls back to the default model if that call fails.
-      const completion = await createFor(anthropic, 'formatting', {
-        model: MODELS.GPT4_MINI,
-        system: systemPrompt,
-        messages: [
-          {
-            role: 'user',
-            content: prompt
-          }
-        ],
-        temperature: 0.3,
-        max_tokens: 16000
-      }, {
-        onFallback: (info) => signals.haikuFallback(info)
-      });
+      const completion = await this.requestFormat(this.buildSystemPrompt(rawContent, languageHint), this.buildFormattingPrompt(rawContent, sourceType, title));
 
       const formattedContent = completion.content[0].text;
 
       // A broken result (empty, a refusal, a fraction of the source) is not stored as the note: counted, reported, and the
       // basic format is used, as it is when the call itself fails.
-      const problem = checkFormattedNote({ source: contentToFormat, formatted: formattedContent, stopReason: completion.stop_reason });
+      const problem = checkFormattedNote({ source: rawContent, formatted: formattedContent, stopReason: completion.stop_reason });
       if (problem) {
-        signals.outputSanity('formatting', problem, { source_chars: contentToFormat.length, formatted_chars: String(formattedContent || '').length, source_type: sourceType, stop_reason: completion.stop_reason || 'none' });
+        signals.outputSanity('formatting', problem, { source_chars: rawContent.length, formatted_chars: String(formattedContent || '').length, source_type: sourceType, stop_reason: completion.stop_reason || 'none' });
         return this.basicFormat(rawContent);
       }
 
@@ -178,19 +158,13 @@ class FormattingService {
         sourceType
       });
 
-      if (rawContent.length > MAX_FORMAT_CHARS) {
-        const { key, reason } = resolveOutputLanguage({ content: rawContent, hint: languageHint });
-        const percent = Math.max(1, Math.floor(100 * MAX_FORMAT_CHARS / rawContent.length));
-        return addCappedNotice(formattedContent, Math.min(99, percent), reason === 'content' ? key : 'english');
-      }
-
       return formattedContent;
 
     } catch (error) {
       logger.error('Error formatting note', { error: error.message });
       // Both the Haiku call and the default model failed (or the reply could not be read): the user gets the basic format.
       // Before this was counted nothing told anyone that notes were no longer being formatted.
-      const cause = error?.status ? `http-${error.status}` : String(error?.name || 'Error').slice(0, 40);
+      const cause = failureCause(error);
       // One failure is mailed (flow formatting_failed); three within an hour are reported as formatting_failed_sustained, which pages.
       signals.formattingFailed({ cause, sourceType });
       // Fall back to basic formatting on error
@@ -198,12 +172,90 @@ class FormattingService {
     }
   }
 
+  /** One formatting request, on Haiku 5.5, or with `create` on another choice from utils/cheapModel.js; falls back to the default model if that call fails. */
+  requestFormat(system, prompt, { create = createFor, onFallback = (info) => signals.haikuFallback(info) } = {}) {
+    return create(anthropic, 'formatting', {
+      model: MODELS.GPT4_MINI,
+      system,
+      messages: [
+        {
+          role: 'user',
+          content: prompt
+        }
+      ],
+      temperature: 0.3,
+      max_tokens: 16000
+    }, { onFallback });
+  }
+
+  /**
+   * A source too long for one request: formatted in parts, joined into one note.
+   *
+   * A part that cannot be formatted (both models failed, a broken reply, no time left) appears in its place as the original text
+   * under a short notice, the way a whole note that fails gets its original text: nothing is dropped and the formatted parts are
+   * kept. The note stays 'completed', because the apps show formatted text only for that status. If no part could be formatted the
+   * result is the basic format of the whole source, as for a short note.
+   * Failures are reported once per note and cause, not once per part: three within an hour page the owner as "keeps failing",
+   * and one long note must not look like three.
+   */
+  async formatInParts(rawContent, sourceType, title, languageHint) {
+    const started = Date.now();
+    const { parts, coveredPercent } = splitSource(rawContent);
+    const reported = new Set();
+    const once = (key, report) => { if (!reported.has(key)) { reported.add(key); report(); } };
+    let requests = 0;
+
+    /** Formats one stretch of the source; returns its pieces in order. A reply that is broken or cut off is done again in two halves, once. */
+    const formatPart = async (text, index, { lead = index === 0, halved = false } = {}) => {
+      try {
+        if (Date.now() - started > PART_START_LIMIT_MS) throw Object.assign(new Error('no time left to format this part'), { name: 'deadline' });
+        requests++;
+        const completion = await this.requestFormat(
+          this.buildSystemPrompt(rawContent, languageHint, text, partRule(lead ? 0 : Math.max(index, 1), parts.length)),
+          this.buildFormattingPrompt(text, sourceType, title),
+          { create: createForLongNote, onFallback: (info) => once(`fallback ${info.reason}`, () => signals.haikuFallback(info)) }
+        );
+        const formatted = completion.content[0].text;
+        const problem = checkFormattedNote({ source: text, formatted, stopReason: completion.stop_reason });
+        if (!problem && completion.stop_reason !== 'max_tokens') return [{ formatted }];
+        // In the middle of a note a cut-off reply is a silent gap, so it counts as a failure here.
+        logger.warn('Formatted part was not usable', { problem: problem || 'cut_off', part: index + 1, parts: parts.length, partLength: text.length, halved, sourceType });
+        if (halved) {
+          once(`sanity ${problem}`, () => signals.outputSanity('formatting', problem || 'partial', { source_chars: text.length, formatted_chars: String(formatted || '').length, source_type: sourceType, stop_reason: completion.stop_reason || 'none', part: `${index + 1}/${parts.length}` }));
+          return [{ raw: text }];
+        }
+        const pieces = [];
+        for (const half of splitInto(text, 2)) pieces.push(...await formatPart(half, index, { lead: lead && pieces.length === 0, halved: true }));
+        return pieces;
+      } catch (error) {
+        const cause = failureCause(error);
+        logger.error('Error formatting part of a note', { error: error.message, part: index + 1, parts: parts.length });
+        once(`failed ${cause}`, () => signals.formattingFailed({ cause, sourceType }));
+        return [{ raw: text }];
+      }
+    };
+
+    const results = new Array(parts.length);
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(PART_CONCURRENCY, parts.length) }, async () => {
+      while (next < parts.length) { const i = next++; results[i] = await formatPart(parts[i], i); }
+    }));
+
+    const pieces = results.flat();
+    const unformatted = pieces.filter((p) => p.raw !== undefined).length;
+    logger.info('Long note formatted in parts', { originalLength: rawContent.length, parts: parts.length, requests, unformatted, coveredPercent, ms: Date.now() - started, sourceType });
+    if (unformatted === pieces.length) return this.basicFormat(rawContent);
+    const { key, reason } = resolveOutputLanguage({ content: rawContent, hint: languageHint });
+    return joinParts(pieces, { coveredPercent, language: reason === 'content' ? key : 'english' });
+  }
+
   /**
    * The system prompt for one note: the instructions, the length rule for this note's size, and the language rule.
+   * For a part of a long note `contentToFormat` is the part and `extra` its part rule; the language is always judged on the whole source.
    */
-  buildSystemPrompt(rawContent, languageHint, contentToFormat = rawContent) {
+  buildSystemPrompt(rawContent, languageHint, contentToFormat = rawContent, extra = '') {
     const language = sourceLanguageRule(rawContent, { hint: languageHint, preserve: true }) || '\n\nKeep the notes in the language they are written in; write the section headings in that language too. Never translate.';
-    return `${SYSTEM_PROMPT}${lengthRule(contentToFormat)}${OUTPUT_RULE}${language}`;
+    return `${SYSTEM_PROMPT}${lengthRule(contentToFormat)}${OUTPUT_RULE}${extra}${language}`;
   }
 
   /**

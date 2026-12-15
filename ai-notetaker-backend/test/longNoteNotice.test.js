@@ -1,9 +1,8 @@
-// A source over 100,000 characters is only formatted up to there. The note must say so, at its top and end, and nothing else may
-// change: the model request, shorter notes, and the basic format used when formatting fails. Every string here is made up.
+// A source above the cap of the split (utils/longNote.js) is only formatted up to there. The note must say so, at its top and end;
+// notes that are formatted completely and the basic format used when formatting fails have no notice. Every string here is made up.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { createHash } = require('node:crypto');
 const { addCappedNotice, withoutNotice, NOTICES } = require('../src/utils/longNote');
 
 // The service loads the Anthropic client and the database at require time; give it stand-ins (no key, no network).
@@ -22,20 +21,25 @@ const HI = (i) => `यह अध्याय ${i} का उदाहरण ह�
 const BODY = `## 🚀 Overview\n• enzymes\n\n---\n\n## Section\n${'• a point about enzymes\n'.repeat(120)}• last`;
 const ok = async () => ({ content: [{ type: 'text', text: BODY }], stop_reason: 'end_turn' });
 
-test('a long note says at its top and end, in its own language, how much is formatted', async () => {
-  const en = await loadService(ok).formatNoteContent(many(EN, 160000), 'video', 'Enzymes', 'en');
-  const note = '> ⚠️ This text is very long, so only the first part (about 62%) is formatted here. The complete original text is still in this note: choose “Raw” to read it.';
-  assert.equal(en, `${note}\n\n${BODY}\n\n---\n\n${note}`);
-  const hi = await loadService(ok).formatNoteContent(many(HI, 400000), 'video', '', 'hi');
-  const hindi = `> ⚠️ ${NOTICES.hindi.capped.replace('{p}', '25')}`;
-  assert.ok(hi.startsWith(`${hindi}\n\n## `) && hi.endsWith(`\n\n---\n\n${hindi}`));
-  // one character over the limit never reads "100%"
-  assert.match(await loadService(ok).formatNoteContent(many(EN, 100001), 'video', '', 'en'), /about 99%/);
+test('a note above the cap says at its top and end, in its own language, how much is formatted', async () => {
+  const en = await loadService(ok).formatNoteContent(many(EN, 1600000), 'video', 'Enzymes', 'en');
+  const note = en.split('\n')[0];
+  assert.match(note, /^> ⚠️ This text is very long, so only the first part \(about 6\d%\) is formatted here\. The complete original text is still in this note: choose “Raw” to read it\.$/);
+  assert.ok(en.endsWith(`\n\n---\n\n${note}`));
+  assert.equal(withoutNotice(en).includes('very long'), false);
+  const hi = await loadService(ok).formatNoteContent(many(HI, 800000), 'video', '', 'hi');
+  const hindi = hi.split('\n')[0];
+  assert.equal(hindi.replace(/\d+/, '{p}'), `> ⚠️ ${NOTICES.hindi.capped}`);
+  assert.ok(hi.endsWith(`\n\n---\n\n${hindi}`));
 });
 
 test('a language without its own wording gets the English notice', async () => {
-  const pl = await loadService(ok).formatNoteContent(many((i) => `Zdanie numer ${i} wyjaśnia, że enzym przyspiesza reakcję w komórce, ponieważ obniża energię. `, 120000), 'video', '', 'pl');
+  const pl = await loadService(ok).formatNoteContent(many((i) => `Zdanie numer ${i} wyjaśnia, że enzym przyspiesza reakcję w komórce, ponieważ obniża energię. `, 1300000), 'video', '', 'pl');
   assert.match(pl, /^> ⚠️ This text is very long/);
+});
+
+test('a long note that is formatted completely has no notice', async () => {
+  assert.equal(/⚠️/.test(await loadService(ok).formatNoteContent(many(EN, 160000), 'video', '', 'en')), false);
 });
 
 test('notes up to 100,000 characters are stored as the model wrote them', async () => {
@@ -48,15 +52,6 @@ test('the basic format (the model failed or its reply is broken) is the whole so
     const svc = loadService(create);
     assert.equal(await svc.formatNoteContent(text, 'video', '', 'en'), svc.basicFormat(text));
   }
-});
-
-// Hash of the requests that main (17a8089), without the notice, sends for these two sources.
-test('the model request is the one sent before the notice existed', async () => {
-  const calls = [];
-  const svc = loadService(async (p) => { calls.push(p); return ok(); });
-  await svc.formatNoteContent(many(EN, 160000), 'video', 'Enzymes', 'en');
-  await svc.formatNoteContent(many(HI, 60000), 'pdf', '', 'hi');
-  assert.equal(createHash('sha256').update(JSON.stringify(calls)).digest('hex'), 'f3af536f719551aa10b0aee352bbe4b0ee779c1ab657d48c7f4a5cbe4b2a039b');
 });
 
 test('withoutNotice gives back the note in every language, and leaves other notes and quotes alone', () => {

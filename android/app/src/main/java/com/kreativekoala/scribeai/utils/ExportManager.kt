@@ -9,6 +9,8 @@ import com.kreativekoala.scribeai.data.api.RetrofitClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.text.BreakIterator
+import java.util.Locale
 
 enum class ExportFormat(val extension: String, val mimeType: String) {
     PDF("pdf", "application/pdf"),
@@ -18,6 +20,30 @@ enum class ExportFormat(val extension: String, val mimeType: String) {
 sealed class ExportResult {
     data class Success(val fileUri: Uri, val mimeType: String) : ExportResult()
     data class Error(val message: String) : ExportResult()
+}
+
+// What file systems refuse, broken characters, and invisible direction marks, which can disguise a name.
+private val NOT_IN_FILE_NAMES = Regex("[\\\\/:*?\"<>|\\p{Cc}\\p{Cs}\\p{Zl}\\p{Zp}\\u061C\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]+")
+private const val MAX_TITLE_BYTES = 150 // file systems allow 255 for the whole name; a Hindi letter takes 3
+
+/** "<title> - Scribe AI.pdf", in the title's own script. Same rule as the server's noteExport/fileName.js. */
+internal fun exportFileName(title: String, extension: String): String {
+    val clean = title.replace(NOT_IN_FILE_NAMES, " ").replace(Regex("[\\s\\p{Z}]+"), " ").trimStart(' ', '.')
+    return "${cutToBytes(clean, MAX_TITLE_BYTES).trimEnd(' ', '.').ifEmpty { "Note" }} - Scribe AI.$extension"
+}
+
+/** Cuts between characters as a reader sees them, so a letter keeps its vowel sign. */
+private fun cutToBytes(text: String, maxBytes: Int): String {
+    val characters = BreakIterator.getCharacterInstance(Locale.ROOT).apply { setText(text) }
+    var end = 0
+    var bytes = 0
+    while (true) {
+        val next = characters.next()
+        if (next == BreakIterator.DONE) return text
+        bytes += text.substring(end, next).toByteArray().size
+        if (bytes > maxBytes) return text.substring(0, end)
+        end = next
+    }
 }
 
 object ExportManager {
@@ -49,12 +75,7 @@ object ExportManager {
                     val exportDir = File(context.cacheDir, "exports")
                     if (!exportDir.exists()) exportDir.mkdirs()
 
-                    // Clean filename
-                    val safeTitle = noteTitle
-                        .replace(Regex("[^a-zA-Z0-9 _-]"), "")
-                        .take(50)
-                        .trim()
-                    val fileName = "$safeTitle - Scribe AI.${format.extension}"
+                    val fileName = exportFileName(noteTitle, format.extension)
                     val file = File(exportDir, fileName)
 
                     // Write to file

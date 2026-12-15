@@ -2,6 +2,7 @@ const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const { collectNoteFiles, removeFiles } = require('./noteFileCleanup');
+const { storable } = require('../utils/storableText');
 
 class NoteService {
   /**
@@ -13,6 +14,7 @@ class NoteService {
    */
   async createNote(userId, noteData, options = {}) {
     const { skipFormatting = false } = options;
+    noteData = storable(noteData);
 
     // Tutorial-note sentinel UUID — historically the iOS/Android clients post
     // the same hardcoded id for every user's tutorial note. notes.id is a
@@ -189,7 +191,7 @@ class NoteService {
     try {
       const { data, error } = await supabaseAdmin
         .from('notes')
-        .update(updates)
+        .update(storable(updates))
         .eq('id', noteId)
         .eq('user_id', userId)
         .select()

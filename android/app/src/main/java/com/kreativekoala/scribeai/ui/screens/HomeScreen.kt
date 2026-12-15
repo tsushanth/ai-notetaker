@@ -314,7 +314,7 @@ fun HomeScreen(
                         )
                         HorizontalDivider()
                         DropdownMenuItem(
-                            text = { Text("v1.0.0", color = Color.Gray) },
+                            text = { Text("v${com.kreativekoala.scribeai.BuildConfig.VERSION_NAME}", color = Color.Gray) },
                             onClick = {},
                             leadingIcon = {
                                 Icon(Icons.Default.Info, contentDescription = null, tint = Color.Gray)

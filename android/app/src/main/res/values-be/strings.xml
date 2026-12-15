@@ -172,6 +172,8 @@
     <string name="processing_info">Стварэнне нататак звычайна займае некалькі хвілін. Вы можаце пакінуць гэты экран і вярнуцца пазней.</string>
     <string name="note_ready">Ваша нататка гатова!</string>
     <string name="note_ready_description">Мы стварылі транскрыпцыю вашага запісу і матэрыялы для навучання.</string>
+    <string name="note_ready_video">Мы ператварылі відэа ў нататку.</string>
+    <string name="note_ready_document">Мы ператварылі ваш дакумент у нататку.</string>
     <string name="view_note">Праглядзець нататку</string>
     <string name="go_to_home">На галоўную</string>
     <string name="something_went_wrong">Нешта пайшло не так</string>

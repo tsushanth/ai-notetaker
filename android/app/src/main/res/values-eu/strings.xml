@@ -172,6 +172,8 @@
     <string name="processing_info">Oharrak sortzeko minutu batzuk behar izaten dira normalean. Pantaila hau utzi eta gero itzul zaitezke.</string>
     <string name="note_ready">Zure oharra prest dago!</string>
     <string name="note_ready_description">Zure grabazioa transkribatu eta ikasteko materialak sortu ditugu.</string>
+    <string name="note_ready_video">Bideoa ohar bihurtu dugu.</string>
+    <string name="note_ready_document">Zure dokumentua ohar bihurtu dugu.</string>
     <string name="view_note">Ikusi oharra</string>
     <string name="go_to_home">Joan hasierara</string>
     <string name="something_went_wrong">Zerbait gaizki atera da</string>

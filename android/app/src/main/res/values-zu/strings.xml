@@ -172,6 +172,8 @@
     <string name="processing_info">Amanothi avamise ukuthatha imizuzu embalwa ukudalwa. Ungasishiya lesi sikrini ubuye ngemuva.</string>
     <string name="note_ready">Inothi lakho selilungile!</string>
     <string name="note_ready_description">Sibhale phansi irekhodi lakho futhi sidale izinto zokufunda.</string>
+    <string name="note_ready_video">Siguqule ividiyo yaba inothi.</string>
+    <string name="note_ready_document">Siguqule idokhumenti yakho yaba inothi.</string>
     <string name="view_note">Buka Inothi</string>
     <string name="go_to_home">Iya Ekhaya</string>
     <string name="something_went_wrong">Kukhona okungahambanga kahle</string>

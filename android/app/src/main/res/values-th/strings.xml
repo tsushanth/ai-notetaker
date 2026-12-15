@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">บันทึกของคุณพร้อมแล้ว!</string>
     <string name="note_ready_description">เราได้ถอดความการบันทึกของคุณและสร้างสื่อการเรียนแล้ว</string>
+    <string name="note_ready_video">เราได้เปลี่ยนวิดีโอเป็นบันทึกแล้ว</string>
+    <string name="note_ready_document">เราได้เปลี่ยนเอกสารของคุณเป็นบันทึกแล้ว</string>
     <string name="view_note">ดูบันทึก</string>
     <string name="go_to_home">ไปที่หน้าหลัก</string>
 

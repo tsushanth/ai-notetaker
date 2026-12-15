@@ -172,6 +172,8 @@
     <string name="processing_info">Генерисање белешки обично траје неколико минута. Можете напустити овај екран и вратити се касније.</string>
     <string name="note_ready">Ваша белешка је спремна!</string>
     <string name="note_ready_description">Преписали смо ваш снимак и направили материјале за учење.</string>
+    <string name="note_ready_video">Претворили смо видео у белешку.</string>
+    <string name="note_ready_document">Претворили смо ваш документ у белешку.</string>
     <string name="view_note">Прикажи белешку</string>
     <string name="go_to_home">Иди на почетну</string>
     <string name="something_went_wrong">Нешто је пошло наопако</string>

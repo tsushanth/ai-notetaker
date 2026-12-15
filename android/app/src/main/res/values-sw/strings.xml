@@ -172,6 +172,8 @@
     <string name="processing_info">Madokezo kwa kawaida huchukua dakika chache kuundwa. Unaweza kuondoka kwenye skrini hii na kurudi baadaye.</string>
     <string name="note_ready">Dokezo lako liko tayari!</string>
     <string name="note_ready_description">Tumeandika rekodi yako kwa maneno na kuunda nyenzo za kujifunzia.</string>
+    <string name="note_ready_video">Tumebadilisha video kuwa dokezo.</string>
+    <string name="note_ready_document">Tumebadilisha hati yako kuwa dokezo.</string>
     <string name="view_note">Tazama Dokezo</string>
     <string name="go_to_home">Nenda Mwanzo</string>
     <string name="something_went_wrong">Hitilafu fulani imetokea</string>

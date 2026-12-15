@@ -172,6 +172,8 @@
     <string name="processing_info">Það tekur venjulega nokkrar mínútur að búa til glósur. Þú getur yfirgefið þennan skjá og komið aftur síðar.</string>
     <string name="note_ready">Glósan þín er tilbúin!</string>
     <string name="note_ready_description">Við skrifuðum upp upptökuna þína og bjuggum til námsefni.</string>
+    <string name="note_ready_video">Við breyttum myndbandinu í glósu.</string>
+    <string name="note_ready_document">Við breyttum skjalinu þínu í glósu.</string>
     <string name="view_note">Skoða glósu</string>
     <string name="go_to_home">Fara á heimaskjá</string>
     <string name="something_went_wrong">Eitthvað fór úrskeiðis</string>

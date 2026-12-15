@@ -172,6 +172,8 @@
     <string name="processing_info">Ustvarjanje zapiskov običajno traja nekaj minut. Zaslon lahko zapustite in se vrnete pozneje.</string>
     <string name="note_ready">Vaš zapisek je pripravljen!</string>
     <string name="note_ready_description">Prepisali smo vaš posnetek in ustvarili gradivo za učenje.</string>
+    <string name="note_ready_video">Videoposnetek smo pretvorili v zapisek.</string>
+    <string name="note_ready_document">Vaš dokument smo pretvorili v zapisek.</string>
     <string name="view_note">Ogled zapiska</string>
     <string name="go_to_home">Na začetni zaslon</string>
     <string name="something_went_wrong">Nekaj je šlo narobe</string>

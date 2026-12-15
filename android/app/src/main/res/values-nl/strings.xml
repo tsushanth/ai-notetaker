@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Je notitie is klaar!</string>
     <string name="note_ready_description">We hebben je opname getranscribeerd en studiemateriaal gemaakt.</string>
+    <string name="note_ready_video">We hebben de video omgezet in een notitie.</string>
+    <string name="note_ready_document">We hebben je document omgezet in een notitie.</string>
     <string name="view_note">Notitie bekijken</string>
     <string name="go_to_home">Naar Home</string>
 

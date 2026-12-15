@@ -172,6 +172,8 @@
     <string name="processing_info">Piezīmju izveide parasti aizņem dažas minūtes. Varat atstāt šo ekrānu un atgriezties vēlāk.</string>
     <string name="note_ready">Jūsu piezīme ir gatava!</string>
     <string name="note_ready_description">Mēs pārrakstījām jūsu ierakstu un izveidojām mācību materiālus.</string>
+    <string name="note_ready_video">Mēs pārvērtām video piezīmē.</string>
+    <string name="note_ready_document">Mēs pārvērtām jūsu dokumentu piezīmē.</string>
     <string name="view_note">Skatīt piezīmi</string>
     <string name="go_to_home">Uz sākumu</string>
     <string name="something_went_wrong">Radās kļūda</string>

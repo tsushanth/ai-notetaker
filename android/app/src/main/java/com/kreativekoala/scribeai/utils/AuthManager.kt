@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -144,9 +145,13 @@ class AuthManager(private val context: Context) {
     }
 
     /**
-     * Refresh the access token using the refresh token (suspend version)
+     * Refresh the access token using the refresh token (suspend version).
+     * Screens call this from the main thread, where Android refuses network work. Once sent it is not cancelled: the old
+     * refresh token is used up, so the new one must be saved even if the screen has closed.
      */
-    suspend fun refreshToken(): String? {
+    suspend fun refreshToken(): String? = withContext(Dispatchers.IO + NonCancellable) { requestNewToken() }
+
+    private suspend fun requestNewToken(): String? {
         return refreshMutex.withLock {
             // Double-check after acquiring lock - another thread might have refreshed
             val currentToken = _authToken.value

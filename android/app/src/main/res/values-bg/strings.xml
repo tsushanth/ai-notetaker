@@ -172,6 +172,8 @@
     <string name="processing_info">Създаването на бележките обикновено отнема няколко минути. Можете да напуснете този екран и да се върнете по-късно.</string>
     <string name="note_ready">Бележката ви е готова!</string>
     <string name="note_ready_description">Транскрибирахме записа ви и създадохме учебни материали.</string>
+    <string name="note_ready_video">Превърнахме видеото в бележка.</string>
+    <string name="note_ready_document">Превърнахме документа ви в бележка.</string>
     <string name="view_note">Преглед на бележката</string>
     <string name="go_to_home">Към началото</string>
     <string name="something_went_wrong">Нещо се обърка</string>

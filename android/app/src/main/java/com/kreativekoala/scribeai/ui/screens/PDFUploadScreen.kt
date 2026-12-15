@@ -50,6 +50,7 @@ import com.kreativekoala.scribeai.FailureReporterInterceptor
 import com.kreativekoala.scribeai.utils.DocumentTypes
 import com.kreativekoala.scribeai.utils.ErrorReportingService
 import com.kreativekoala.scribeai.utils.FreeTierErrors
+import com.kreativekoala.scribeai.utils.executeAndRead
 
 // File size limits
 private const val MAX_FILE_SIZE_MB = 50
@@ -699,7 +700,7 @@ private fun SuccessContent(
         Spacer(Modifier.height(8.dp))
 
         Text(
-            stringResource(R.string.note_ready_description),
+            stringResource(R.string.note_ready_document),
             fontSize = 16.sp,
             color = TextSecondary
         )
@@ -821,21 +822,18 @@ private suspend fun startUploadFlow(
             .addHeader("Authorization", "Bearer $token")
             .build()
 
-        val requestUploadResponse = withContext(Dispatchers.IO) {
-            client.newCall(requestUploadRequest).execute()
-        }
+        val (requestUploadResponse, requestUploadAnswer) = client.executeAndRead(requestUploadRequest)
 
         if (!requestUploadResponse.isSuccessful) {
-            val errorBody = requestUploadResponse.body?.string()
             val errorMsg = try {
-                JSONObject(errorBody ?: "{}").optString("error", AppStrings.get(R.string.pdf_error_upload_url))
+                JSONObject(requestUploadAnswer ?: "{}").optString("error", AppStrings.get(R.string.pdf_error_upload_url))
             } catch (e: Exception) {
                 AppStrings.get(R.string.pdf_error_upload_url_code, requestUploadResponse.code)
             }
             throw Exception(errorMsg)
         }
 
-        val uploadData = JSONObject(requestUploadResponse.body?.string() ?: "{}")
+        val uploadData = JSONObject(requestUploadAnswer ?: "{}")
             .getJSONObject("data")
         val signedUrl = uploadData.getString("uploadUrl")
         val jobId = uploadData.getString("jobId")
@@ -855,9 +853,7 @@ private suspend fun startUploadFlow(
             .put(fileBytes.toRequestBody(mimeType.toMediaType()))
             .build()
 
-        val uploadResponse = withContext(Dispatchers.IO) {
-            client.newCall(uploadRequest).execute()
-        }
+        val (uploadResponse, _) = client.executeAndRead(uploadRequest) { false }
 
         if (!uploadResponse.isSuccessful) {
             throw Exception(AppStrings.get(R.string.pdf_error_upload_code, uploadResponse.code))
@@ -877,13 +873,11 @@ private suspend fun startUploadFlow(
             .addHeader("Authorization", "Bearer $token")
             .build()
 
-        val processResponse = withContext(Dispatchers.IO) {
-            client.newCall(processRequest).execute()
-        }
+        val (processResponse, limitAnswer) = client.executeAndRead(processRequest) { it.code == 429 }
 
         if (processResponse.code == 429) {
             // Daily upload limit: say so; it is not a failure.
-            onStateChange(UploadScreenState.Error(FreeTierErrors.dailyLimitMessage(processResponse.body?.string()), dailyLimit = true))
+            onStateChange(UploadScreenState.Error(FreeTierErrors.dailyLimitMessage(limitAnswer), dailyLimit = true))
             return
         }
         if (!processResponse.isSuccessful) {
@@ -920,16 +914,14 @@ private suspend fun pollForStatus(
                 .addHeader("Authorization", "Bearer $token")
                 .build()
 
-            val response = withContext(Dispatchers.IO) {
-                client.newCall(statusRequest).execute()
-            }
+            val (response, answer) = client.executeAndRead(statusRequest) { it.isSuccessful }
 
             if (!response.isSuccessful) {
                 attempts++
                 continue
             }
 
-            val data = JSONObject(response.body?.string() ?: "{}").getJSONObject("data")
+            val data = JSONObject(answer ?: "{}").getJSONObject("data")
             val status = data.getString("status")
             val step = data.getInt("step")
             val stepsArray = data.getJSONArray("steps")

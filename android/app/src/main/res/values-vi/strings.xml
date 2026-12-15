@@ -202,6 +202,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Ghi chú của bạn đã sẵn sàng!</string>
     <string name="note_ready_description">Chúng tôi đã chuyển đổi bản ghi âm và tạo tài liệu học tập.</string>
+    <string name="note_ready_video">Chúng tôi đã chuyển video thành ghi chú.</string>
+    <string name="note_ready_document">Chúng tôi đã chuyển tài liệu của bạn thành ghi chú.</string>
     <string name="view_note">Xem ghi chú</string>
     <string name="go_to_home">Về trang chủ</string>
 

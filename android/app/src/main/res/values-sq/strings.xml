@@ -172,6 +172,8 @@
     <string name="processing_info">Shënimet zakonisht duhen disa minuta për t\'u gjeneruar. Mund ta lini këtë ekran dhe të ktheheni më vonë.</string>
     <string name="note_ready">Shënimi juaj është gati!</string>
     <string name="note_ready_description">E kemi transkriptuar regjistrimin tuaj dhe kemi krijuar materiale studimi.</string>
+    <string name="note_ready_video">E kemi kthyer videon në shënim.</string>
+    <string name="note_ready_document">E kemi kthyer dokumentin tuaj në shënim.</string>
     <string name="view_note">Shiko shënimin</string>
     <string name="go_to_home">Shko te kryefaqja</string>
     <string name="something_went_wrong">Diçka shkoi keq</string>

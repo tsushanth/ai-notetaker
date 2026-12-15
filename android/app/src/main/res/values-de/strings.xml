@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Deine Notiz ist fertig!</string>
     <string name="note_ready_description">Wir haben deine Aufnahme transkribiert und Lernmaterialien erstellt.</string>
+    <string name="note_ready_video">Wir haben das Video in eine Notiz umgewandelt.</string>
+    <string name="note_ready_document">Wir haben dein Dokument in eine Notiz umgewandelt.</string>
     <string name="view_note">Notiz anzeigen</string>
     <string name="go_to_home">Zur Startseite</string>
 

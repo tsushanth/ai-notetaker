@@ -172,6 +172,8 @@
     <string name="processing_info">ປົກກະຕິການສ້າງບັນທຶກໃຊ້ເວລາສອງສາມນາທີ. ທ່ານສາມາດອອກຈາກໜ້ານີ້ ແລ້ວກັບມາໃໝ່ພາຍຫຼັງໄດ້.</string>
     <string name="note_ready">ບັນທຶກຂອງທ່ານພ້ອມແລ້ວ!</string>
     <string name="note_ready_description">ພວກເຮົາໄດ້ຖອດຂໍ້ຄວາມຈາກການບັນທຶກຂອງທ່ານ ແລະ ສ້າງເອກະສານການຮຽນແລ້ວ.</string>
+    <string name="note_ready_video">ພວກເຮົາໄດ້ປ່ຽນວິດີໂອເປັນບັນທຶກແລ້ວ.</string>
+    <string name="note_ready_document">ພວກເຮົາໄດ້ປ່ຽນເອກະສານຂອງທ່ານເປັນບັນທຶກແລ້ວ.</string>
     <string name="view_note">ເບິ່ງບັນທຶກ</string>
     <string name="go_to_home">ໄປໜ້າຫຼັກ</string>
     <string name="something_went_wrong">ມີບາງຢ່າງຜິດພາດ</string>

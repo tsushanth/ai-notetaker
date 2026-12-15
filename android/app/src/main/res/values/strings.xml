@@ -204,6 +204,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Your note is ready!</string>
     <string name="note_ready_description">We\'ve transcribed your recording and created study materials.</string>
+    <string name="note_ready_video">We\'ve turned the video into a note.</string>
+    <string name="note_ready_document">We\'ve turned your document into a note.</string>
     <string name="view_note">View Note</string>
     <string name="go_to_home">Go to Home</string>
 

@@ -563,11 +563,15 @@ private fun BottomTabBar(
     if (showMoreSheet) {
         ModalBottomSheet(
             onDismissRequest = { showMoreSheet = false },
+            // Half open, the list is cut off at the middle of the screen and its last item is under the navigation bar.
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = CardBackground
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .verticalScroll(rememberScrollState())
                     .padding(bottom = 32.dp)
             ) {
                 Text(
@@ -3697,14 +3701,9 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(bottom = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.End,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                stringResource(R.string.question_count_format, questions.size, questions.size),
-                                fontSize = 14.sp,
-                                color = TextSecondary
-                            )
                             TextButton(
                                 onClick = {
                                     if (authToken != null) {
@@ -4304,19 +4303,14 @@ fun FlashcardsTab(
                     }
                 } else {
                     Column(modifier = Modifier.fillMaxSize()) {
-                        // Flashcard count header
+                        // Header with generate more button
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(bottom = 16.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.End,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                stringResource(R.string.flashcard_count_format, flashcards.size, flashcards.size),
-                                fontSize = 14.sp,
-                                color = TextSecondary
-                            )
                             TextButton(
                                 onClick = {
                                     if (authToken != null) {
@@ -4338,7 +4332,7 @@ fun FlashcardsTab(
                         // Scrollable flashcards
                         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                             flashcards.forEachIndexed { index, card ->
-                                FlashcardItem(index + 1, card.front, card.back)
+                                FlashcardItem(index + 1, flashcards.size, card.front, card.back)
                                 Spacer(Modifier.height(12.dp))
                             }
                         }
@@ -4539,9 +4533,16 @@ private fun VoiceOptionCard(
 }
 
 @Composable
-fun FlashcardItem(number: Int, front: String, back: String) {
+fun FlashcardItem(number: Int, total: Int, front: String, back: String) {
     var flipped by remember { mutableStateOf(false) }
 
+    // All cards are in one scrolling list, so each card says which one it is.
+    Text(
+        stringResource(R.string.flashcard_count_format, number, total),
+        fontSize = 14.sp,
+        color = TextSecondary,
+        modifier = Modifier.padding(bottom = 8.dp)
+    )
     Card(
         modifier = Modifier
             .fillMaxWidth()

@@ -172,6 +172,8 @@
     <string name="processing_info">ჩანაწერების შექმნას ჩვეულებრივ რამდენიმე წუთი სჭირდება. შეგიძლიათ დატოვოთ ეს ეკრანი და მოგვიანებით დაბრუნდეთ.</string>
     <string name="note_ready">თქვენი ჩანაწერი მზადაა!</string>
     <string name="note_ready_description">ჩვენ თქვენი ჩანაწერი ტექსტად გარდავქმენით და სასწავლო მასალები შევქმენით.</string>
+    <string name="note_ready_video">ვიდეო ჩანაწერად გადავაქციეთ.</string>
+    <string name="note_ready_document">თქვენი დოკუმენტი ჩანაწერად გადავაქციეთ.</string>
     <string name="view_note">ჩანაწერის ნახვა</string>
     <string name="go_to_home">მთავარ ეკრანზე გადასვლა</string>
     <string name="something_went_wrong">რაღაც არასწორად წავიდა</string>

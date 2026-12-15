@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Ваша заметка готова!</string>
     <string name="note_ready_description">Мы транскрибировали вашу запись и создали учебные материалы.</string>
+    <string name="note_ready_video">Мы превратили видео в заметку.</string>
+    <string name="note_ready_document">Мы превратили ваш документ в заметку.</string>
     <string name="view_note">Просмотр заметки</string>
     <string name="go_to_home">На главную</string>
 

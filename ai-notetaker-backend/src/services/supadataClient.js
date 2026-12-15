@@ -10,12 +10,13 @@ const GENERATE_TIMEOUT_MS = 240_000; // generating a 14 minute video took 90 s j
 
 class SupadataError extends Error {
   /** `billed`: credits the answer says were charged; 0 for a refused request; null when unknown (timeout). */
-  constructor(code, detail, { status = null, billed = null } = {}) {
+  constructor(code, detail, { status = null, billed = null, creditsUsedUp = false } = {}) {
     super(`Supadata ${code}${detail ? `: ${detail}` : ''}`);
     this.name = 'SupadataError';
     this.code = code;
     this.status = status;
     this.billed = billed;
+    this.creditsUsedUp = creditsUsedUp;
   }
 }
 
@@ -43,7 +44,11 @@ function createSupadataClient({ apiKey = process.env.SUPADATA_API_KEY, fetchImpl
     if (!response.ok) {
       // A refused request (4xx) is not charged; after a server error it is not known.
       const refused = response.status < 500 ? 0 : null;
-      throw new SupadataError(typeof data?.error === 'string' ? data.error : 'http-error', `HTTP ${response.status}`, { status: response.status, billed: billed ?? refused });
+      // 'limit-exceeded' is both "too many requests" and "monthly credits used up"; only the second carries upgradeUrl and
+      // these details (https://docs.supadata.ai/errors/limit-exceeded). Only a hint: transcriptCreditWatch confirms it with
+      // the balance. Never log upgradeUrl: it names our organization.
+      const creditsUsedUp = data?.error === 'limit-exceeded' && (!!data.upgradeUrl || /plan usage limit/i.test(String(data.details || '')));
+      throw new SupadataError(typeof data?.error === 'string' ? data.error : 'http-error', `HTTP ${response.status}`, { status: response.status, billed: billed ?? refused, creditsUsedUp });
     }
     if (!data) throw new SupadataError('bad-response', `HTTP ${response.status}`, { status: response.status, billed });
     return { status: response.status, data, billed };

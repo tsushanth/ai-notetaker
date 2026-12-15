@@ -15,6 +15,7 @@ const { logger } = require('../utils/logger');
 const { reportFailure, reportCounted } = require('../utils/failureReporter');
 const { TranscriptError } = require('../utils/transcriptError');
 const { createSupadataClient } = require('./supadataClient');
+const { reportCreditRefusal } = require('./transcriptCreditWatch');
 
 const DAY_MS = 24 * 3600 * 1000;
 const NO_JOB_PENDING_MS = 10 * 60_000; // a reservation without a vendor job id older than this is dead
@@ -91,6 +92,7 @@ function createTranscriptGeneration({ supadata, ledger, env = process.env, now =
     try {
       got = await obtain();
     } catch (error) {
+      void reportCreditRefusal(error, 'generate', vendor());
       // Where the answer says what was charged, record that (plus 1 for the length lookup) instead of the estimate. A
       // request the vendor refused cost nothing, and does not use up the user's allowance either.
       const billed = typeof error.billed === 'number' ? error.billed : null;
@@ -140,6 +142,7 @@ function createTranscriptGeneration({ supadata, ledger, env = process.env, now =
     try {
       meta = await vendor().metadata(videoId);
     } catch (error) {
+      void reportCreditRefusal(error, 'metadata', vendor());
       if (['not-found', 'forbidden'].includes(error.code)) throw new TranscriptError('VIDEO_UNAVAILABLE');
       throw unavailable('metadata', { videoId, code: error.code });
     }

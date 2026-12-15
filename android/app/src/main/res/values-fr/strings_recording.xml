@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Enregistrement</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Enregistrements non envoyés</string>
+    <string name="recording_unsent_info">Les enregistrements non envoyés restent sur ce téléphone pendant 30 jours. Vous pouvez les envoyer depuis cet écran.</string>
+    <string name="recording_leave_title">Quitter sans envoyer ?</string>
+    <string name="recording_leave_stops">L\'enregistrement va s\'arrêter.</string>
+    <string name="recording_leave">Quitter</string>
+    <string name="recording_cut_off">Cet enregistrement a été coupé à la fermeture de l\'application. Il est impossible de l\'ouvrir.</string>
 </resources>

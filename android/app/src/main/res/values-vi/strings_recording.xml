@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Ghi âm</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Bản ghi chưa gửi</string>
+    <string name="recording_unsent_info">Các bản ghi chưa gửi được giữ trên điện thoại này trong 30 ngày. Bạn có thể gửi chúng từ màn hình này.</string>
+    <string name="recording_leave_title">Rời đi mà không gửi?</string>
+    <string name="recording_leave_stops">Việc ghi âm sẽ dừng lại.</string>
+    <string name="recording_leave">Rời đi</string>
+    <string name="recording_cut_off">Bản ghi này bị ngắt khi ứng dụng đóng. Không thể mở bản ghi.</string>
 </resources>

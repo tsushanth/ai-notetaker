@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">பதிவு</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">அனுப்பப்படாத பதிவுகள்</string>
+    <string name="recording_unsent_info">அனுப்பப்படாத பதிவுகள் இந்த மொபைலில் 30 நாட்கள் இருக்கும். அவற்றை இந்தத் திரையிலிருந்து அனுப்பலாம்.</string>
+    <string name="recording_leave_title">அனுப்பாமல் வெளியேறவா?</string>
+    <string name="recording_leave_stops">பதிவு நின்றுவிடும்.</string>
+    <string name="recording_leave">வெளியேறு</string>
+    <string name="recording_cut_off">ஆப்ஸ் மூடப்பட்டபோது இந்தப் பதிவு பாதியில் நின்றது. இதைத் திறக்க முடியாது.</string>
 </resources>

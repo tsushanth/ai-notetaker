@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Nahrávanie</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Neodoslané nahrávky</string>
+    <string name="recording_unsent_info">Neodoslané nahrávky zostanú v tomto telefóne 30 dní. Môžete ich odoslať z tejto obrazovky.</string>
+    <string name="recording_leave_title">Odísť bez odoslania?</string>
+    <string name="recording_leave_stops">Nahrávanie sa zastaví.</string>
+    <string name="recording_leave">Odísť</string>
+    <string name="recording_cut_off">Táto nahrávka sa prerušila pri zatvorení aplikácie. Nedá sa otvoriť.</string>
 </resources>

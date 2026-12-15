@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Recording</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Mga hindi naipadalang recording</string>
+    <string name="recording_unsent_info">Nananatili sa teleponong ito ang mga hindi naipadalang recording sa loob ng 30 araw. Maipapadala mo ang mga ito mula sa screen na ito.</string>
+    <string name="recording_leave_title">Umalis nang hindi nagpapadala?</string>
+    <string name="recording_leave_stops">Hihinto ang pag-record.</string>
+    <string name="recording_leave">Umalis</string>
+    <string name="recording_cut_off">Naputol ang recording na ito nang magsara ang app. Hindi ito mabubuksan.</string>
 </resources>

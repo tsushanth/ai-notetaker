@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Ձայնագրություն</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Չուղարկված ձայնագրություններ</string>
+    <string name="recording_unsent_info">Չուղարկված ձայնագրությունները 30 օր մնում են այս հեռախոսում։ Կարող եք ուղարկել դրանք այս էկրանից։</string>
+    <string name="recording_leave_title">Դուրս գա՞լ առանց ուղարկելու</string>
+    <string name="recording_leave_stops">Ձայնագրումը կդադարի։</string>
+    <string name="recording_leave">Դուրս գալ</string>
+    <string name="recording_cut_off">Այս ձայնագրությունն ընդհատվել է, երբ հավելվածը փակվել է։ Այն հնարավոր չէ բացել։</string>
 </resources>

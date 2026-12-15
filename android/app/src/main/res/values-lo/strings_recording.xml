@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">ກຳລັງບັນທຶກສຽງ</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">ການບັນທຶກທີ່ຍັງບໍ່ໄດ້ສົ່ງ</string>
+    <string name="recording_unsent_info">ການບັນທຶກທີ່ຍັງບໍ່ໄດ້ສົ່ງຈະຢູ່ໃນໂທລະສັບນີ້ 30 ມື້. ທ່ານສາມາດສົ່ງໄດ້ຈາກໜ້າຈໍນີ້.</string>
+    <string name="recording_leave_title">ອອກໂດຍບໍ່ສົ່ງບໍ?</string>
+    <string name="recording_leave_stops">ການບັນທຶກຈະຢຸດ.</string>
+    <string name="recording_leave">ອອກ</string>
+    <string name="recording_cut_off">ການບັນທຶກນີ້ຖືກຕັດເມື່ອແອັບປິດ. ບໍ່ສາມາດເປີດໄດ້.</string>
 </resources>

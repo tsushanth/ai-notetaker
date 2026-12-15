@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">הקלטה</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">הקלטות שלא נשלחו</string>
+    <string name="recording_unsent_info">הקלטות שלא נשלחו נשמרות בטלפון הזה למשך 30 יום. אפשר לשלוח אותן מהמסך הזה.</string>
+    <string name="recording_leave_title">לצאת בלי לשלוח?</string>
+    <string name="recording_leave_stops">ההקלטה תיפסק.</string>
+    <string name="recording_leave">יציאה</string>
+    <string name="recording_cut_off">ההקלטה הזו נקטעה כשהאפליקציה נסגרה. אי אפשר לפתוח אותה.</string>
 </resources>

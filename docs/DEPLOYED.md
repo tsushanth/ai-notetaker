@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v95 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XWF584J174JY9FYVD0HR42` | `origin/main` at `e4b4d60` (PR #231) | 2026-12-15 22:17 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v94 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XRRYFYV91035QEJRWR0T88` | `origin/main` after PR #229 | 2026-12-15 21:13 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v93 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XRPJAKCMGQCS6FTPVKSGDW` | `origin/main` at `c14d081` (PR #228) | 2026-12-15 21:11 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v92 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XR0829PEM91K4FZQF770DS` | `origin/main` at `93e94ad` (PR #225) | 2026-12-15 20:59 UTC |
@@ -36,6 +37,11 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v95: PDFs are read reliably (PR #231, main `e4b4d60`)
+- Reading different PDFs one after the other failed about every second time with "bad XRef entry" on files that are fine (pdf.js 1.10 given a Node Buffer). The reader now gets its own plain bytes. Found in a phone check; older than the expiring links.
+- Rollback image: v94 `registry.fly.io/ai-notetaker-backend:deployment-01M9XRRYFYV91035QEJRWR0T88` (not older than v93).
+- Tests: 1100 passed, 1 skipped, 0 failed; the new test fails 19 of 30 reads without the fix. Verified live with a throwaway account (deleted after): 8 PDFs in a row and one scan; every source link is signed and opens. Phone check of the expiring links on 58.38 (Galaxy S22): Source of recordings and PDFs, read aloud with seeking, old and new recordings.
 
 ## 2026-12-15 Backend v93 and v94: links to stored files expire (PRs #228, #229); private files steps 1 and 2 of `docs/private-files-plan.md`
 - Every answer now carries links that expire after 24 hours, signed only for files under the signed-in account. New rows hold `storage://<bucket>/<path>`; old rows are translated on the way out. Owner approval 2026-12-15.

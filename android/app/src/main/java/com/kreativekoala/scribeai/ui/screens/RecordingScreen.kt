@@ -85,6 +85,10 @@ sealed class RecordingScreenState {
     data class Error(val message: String, val dailyLimit: Boolean = false) : RecordingScreenState()
 }
 
+/** Try Again goes back to the finished recording, so a failed upload does not cost the person what they recorded. */
+internal fun stateForRetry(stopped: Boolean, bytes: Long): RecordingScreenState =
+    if (stopped && bytes > 0) RecordingScreenState.ReviewingRecording else RecordingScreenState.Idle
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecordingScreen(
@@ -401,7 +405,7 @@ fun RecordingScreen(
                         )
                     } else ErrorContent(
                         message = state.message,
-                        onRetry = { screenState = RecordingScreenState.Idle },
+                        onRetry = { screenState = stateForRetry(stopped = mediaRecorder == null, bytes = audioFile?.length() ?: 0) },
                         onGoBack = onNavigateBack
                     )
                 }

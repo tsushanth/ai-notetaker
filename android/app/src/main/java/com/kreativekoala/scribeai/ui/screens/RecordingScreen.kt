@@ -56,6 +56,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 import com.kreativekoala.scribeai.FailureReporterInterceptor
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import com.kreativekoala.scribeai.utils.ErrorReportingService
 
 // Processing steps for recording
@@ -83,6 +84,10 @@ sealed class RecordingScreenState {
     /** [dailyLimit]: a daily limit stopped the transcription; shown as a plain message, not as a failure. */
     data class Error(val message: String, val dailyLimit: Boolean = false) : RecordingScreenState()
 }
+
+/** Try Again goes back to the finished recording, so a failed upload does not cost the person what they recorded. */
+internal fun stateForRetry(stopped: Boolean, bytes: Long): RecordingScreenState =
+    if (stopped && bytes > 0) RecordingScreenState.ReviewingRecording else RecordingScreenState.Idle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -400,7 +405,7 @@ fun RecordingScreen(
                         )
                     } else ErrorContent(
                         message = state.message,
-                        onRetry = { screenState = RecordingScreenState.Idle },
+                        onRetry = { screenState = stateForRetry(stopped = mediaRecorder == null, bytes = audioFile?.length() ?: 0) },
                         onGoBack = onNavigateBack
                     )
                 }
@@ -988,6 +993,7 @@ private suspend fun uploadAudio(file: File, token: String, title: String): Strin
         try {
             val client = OkHttpClient.Builder()
                 .addInterceptor(FailureReporterInterceptor())
+                .addInterceptor(FreshTokenInterceptor())
                 .connectTimeout(60, TimeUnit.SECONDS)
                 .writeTimeout(120, TimeUnit.SECONDS)
                 .readTimeout(60, TimeUnit.SECONDS)
@@ -1041,6 +1047,7 @@ private suspend fun startTranscription(recordingId: String, token: String): Tran
         try {
             val client = OkHttpClient.Builder()
                 .addInterceptor(FailureReporterInterceptor())
+                .addInterceptor(FreshTokenInterceptor())
                 .connectTimeout(60, TimeUnit.SECONDS)
                 .readTimeout(300, TimeUnit.SECONDS) // 5 min for transcription
                 .build()

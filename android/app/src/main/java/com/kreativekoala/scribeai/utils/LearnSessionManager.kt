@@ -1,5 +1,6 @@
 package com.kreativekoala.scribeai.utils
 
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import com.kreativekoala.scribeai.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -40,7 +41,7 @@ object LearnSessionManager {
 
     private val states = mutableMapOf<String, MutableStateFlow<State>>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val client = OkHttpClient()
+    private val client = OkHttpClient.Builder().addInterceptor(FreshTokenInterceptor()).build()
 
     /** Observe the current state for a given note. */
     fun stateFor(noteId: String): StateFlow<State> =

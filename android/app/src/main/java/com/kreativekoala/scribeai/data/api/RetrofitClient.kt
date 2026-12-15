@@ -139,6 +139,7 @@ object RetrofitClient {
         } else {
             HttpLoggingInterceptor.Level.NONE
         }
+        redactHeader("Authorization")
     }
 
     private val retryInterceptor = RetryInterceptor(
@@ -180,6 +181,7 @@ object RetrofitClient {
      */
     private val defaultOkHttpClient = OkHttpClient.Builder()
         .addInterceptor(FailureReporterInterceptor()) // first: sees the answer left after retries
+        .addInterceptor(FreshTokenInterceptor())
         .addInterceptor(LongRequestInterceptor())
         .addInterceptor(subscriptionBypassInterceptor)
         .addInterceptor(retryInterceptor)
@@ -194,6 +196,7 @@ object RetrofitClient {
      */
     val extendedTimeoutClient: OkHttpClient = OkHttpClient.Builder()
         .addInterceptor(FailureReporterInterceptor()) // first: sees the answer left after retries
+        .addInterceptor(FreshTokenInterceptor())
         .addInterceptor(LongRequestInterceptor())
         .addInterceptor(subscriptionBypassInterceptor)
         .addInterceptor(retryInterceptor)

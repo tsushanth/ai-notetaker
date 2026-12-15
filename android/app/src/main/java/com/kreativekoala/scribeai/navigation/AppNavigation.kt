@@ -112,10 +112,9 @@ fun AppNavigation(
 
         // Sync onboarding preferences to backend after successful authentication
         if (authState is AuthState.Authenticated) {
-            val token = (authState as AuthState.Authenticated).token
             if (onboardingManager.needsSync()) {
                 Log.d("AppNavigation", "Syncing onboarding preferences to backend")
-                onboardingManager.syncPreferencesToBackend(token)
+                authManager.getFreshToken()?.let { onboardingManager.syncPreferencesToBackend(it) }
             }
         }
     }
@@ -149,7 +148,10 @@ fun AppNavigation(
         LocalNoteRepository(ScribeDatabase.getInstance(context).noteCacheDao())
     }
 
+    // One per account: nothing of the previous account can show up, not even from a request that finishes late.
+    val userId by authManager.userId.collectAsState()
     val noteViewModel: NoteViewModel = viewModel(
+        key = "notes-$userId",
         factory = NoteViewModelFactory(
             localRepository = localNoteRepository,
             subscriptionManager = subscriptionManager
@@ -264,8 +266,8 @@ fun AppNavigation(
             val noteId = backStackEntry.arguments?.getString("noteId") ?: return@composable
             val authToken by authManager.authToken.collectAsState(initial = null)
 
-            // Load the note when screen opens
-            LaunchedEffect(noteId, authToken) {
+            // Load the note when screen opens, not again when the token is renewed: that would close what the person is doing.
+            LaunchedEffect(noteId, authToken != null) {
                 if (authToken != null) {
                     noteViewModel.loadNoteById(authToken!!, noteId)
                 }

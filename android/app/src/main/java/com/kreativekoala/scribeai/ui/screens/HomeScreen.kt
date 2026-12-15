@@ -21,6 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -116,21 +119,20 @@ fun HomeScreen(
         if (authToken != null) AnalyticsService.flushPendingEvents()
     }
 
-    // Load notes when screen appears - use getFreshToken for network calls
+    // Load notes when the screen appears, and again on coming back to the app if that did not work. With an expired token the
+    // saved notes are shown first, because renewing it can take a while or fail (FreshTokenInterceptor does that).
+    val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(Unit) {
-        Log.d("HomeScreen", "🔵 LaunchedEffect(Unit) triggered - loading notes")
-        val token = authManager.getFreshToken()
-        Log.d("HomeScreen", "🔵 Token retrieved: ${token?.take(20)}...")
-        if (token != null) {
-            viewModel.loadNotes(token, forceRefresh = true)
-        } else {
-            Log.e("HomeScreen", "❌ No token available for loading notes")
+        var firstTime = true
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            val token = authManager.authToken.value
+            if (token != null && (firstTime || viewModel.lastLoadFailed)) {
+                viewModel.loadNotes(token, forceRefresh = !authManager.isTokenExpired(token))
+                // Asked once at start-up, which failed too.
+                if (!firstTime) subscriptionManager.refreshAccessStatus()
+            }
+            firstTime = false
         }
-    }
-
-   // DEBUG: Track when authToken changes (but don't load notes here!)
-    LaunchedEffect(authToken) {
-        Log.d("HomeScreen", "🟡 authToken changed: ${authToken?.take(20)}...")
     }
 
     LaunchedEffect(Unit) {
@@ -664,7 +666,7 @@ fun HomeScreen(
                     // Delete on the server first; only sign out once the server confirms the account is gone.
                     val token = authManager.getFreshToken()
                     val result: Result<Unit> = if (token == null) {
-                        Result.failure(Exception("Session expired. Please log in again."))
+                        Result.failure(Exception(context.getString(R.string.error_network)))
                     } else {
                         AccountRepository().deleteAccount(token, reason)
                     }

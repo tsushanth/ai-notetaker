@@ -9,9 +9,11 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import java.net.ConnectException
 
 class NetworkInterceptorsTest {
 
@@ -70,6 +72,46 @@ class NetworkInterceptorsTest {
         )
         for ((file, count) in expected) {
             assertEquals(file, count, Regex("addInterceptor\\(FailureReporterInterceptor\\(\\)\\)").findAll(source(file)).count())
+        }
+    }
+
+    private fun send(authorization: String?, tokenToSend: suspend (String) -> String?): Response {
+        val server = Interceptor { chain ->
+            seen = chain.request()
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("m").body("{}".toResponseBody()).build()
+        }
+        val client = OkHttpClient.Builder().addInterceptor(FreshTokenInterceptor({ "no connection" }, tokenToSend)).addInterceptor(server).build()
+        val request = Request.Builder().url("https://example.test/").apply { if (authorization != null) header("Authorization", authorization) }
+        return client.newCall(request.build()).execute()
+    }
+
+    @Test
+    fun anExpiredTokenIsReplacedBeforeTheRequestLeaves() {
+        send("Bearer old") { if (it == "old") "new" else it }
+        assertEquals(listOf("Bearer new"), seen!!.headers("Authorization"))
+        send("Bearer good") { it }
+        assertEquals("Bearer good", seen!!.header("Authorization"))
+        send(null) { error("nothing to renew") }
+        assertNull(seen!!.header("Authorization"))
+    }
+
+    @Test
+    fun withoutAUsableTokenTheRequestFailsLikeALostConnection() {
+        val error = assertThrows(ConnectException::class.java) { send("Bearer old") { null } }
+        assertEquals("no connection", error.message)
+        assertNull(seen)
+    }
+
+    /** Screens keep a token that may have expired, so every client that sends one must be able to renew it. */
+    @Test
+    fun everyClientThatSendsTheTokenOfAScreenCanRenewIt() {
+        val expected = mapOf(
+            "data/api/RetrofitClient.kt" to 2, "viewmodel/NoteViewModel.kt" to 1, "ui/screens/RecordingScreen.kt" to 2,
+            "ui/screens/PDFUploadScreen.kt" to 1, "utils/IntegrationHelper.kt" to 1, "utils/LearnSessionManager.kt" to 1, "utils/ShareLink.kt" to 1,
+        )
+        for ((file, count) in expected) {
+            val source = File("src/main/java/com/kreativekoala/scribeai/$file").readText()
+            assertEquals(file, count, source.split("addInterceptor(FreshTokenInterceptor())").size - 1)
         }
     }
 }

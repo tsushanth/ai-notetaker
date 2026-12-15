@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v89 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XAQF3R5ZF70C5AHR8H38Q1` | `origin/main` at `da3c7e4` (PR #217) | 2026-12-15 17:08 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v88 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W6W6M1YPJN1P1WM6GJ1WWP` | `origin/main` at `bc3c21b` (PR #211) | 2026-12-15 06:41 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v87 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W4N3X6X4QEGYYA8HWGQ9HR` | `origin/main` at `a126e85` (PR #215) | 2026-12-15 06:01 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v86 | `registry.fly.io/ai-notetaker-backend:deployment-01M9W2DJVM5ZYC4HFK612XT9YX` | `origin/main` at `a1791c9` (PR #208) | 2026-12-15 05:28 UTC |
@@ -30,6 +31,12 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-15 Backend v89: long notes are formatted to the end, on Sonnet 5.5 (PR #217, main `da3c7e4`)
+- Sources over 100,000 characters are split (about 27,000 estimated tokens a part, 9 parts at most), formatted three at a time on `claude-sonnet-5-5` and joined into one note. Shorter notes send the same request as before. A failed call falls back to the default model; a part that still fails keeps its original text under a notice. The "only the first part" notice now appears only above the 9-part cap (over a million characters of English).
+- Blind check on real notes: the ending covered in 7 of 7 (before: 0 of 8), 1 serious wrong fact in 7 notes (before: 14 in 8). The preset ship rule allowed no wrong result in a worked problem and one remained (AND gate for OR gate beside the right expression); the owner was told and approved on 2026-12-15 ("yes, switch on the stronger model for long notes"). Expected cost about $12 a month at 16 long notes.
+- Rollback image: v88 `registry.fly.io/ai-notetaker-backend:deployment-01M9W6W6M1YPJN1P1WM6GJ1WWP` (long notes are cut again, with the notice). `HAIKU_FEATURES` does not affect long notes.
+- Tests: 1064 passed, 1 skipped, 0 failed. Verified live: one 127,855-character text (public-domain lectures) added through the public API with the test account: completed in 73 s or less, one overview, covered to its last sentence. NOT verified: a source of 9 or more parts; long notes made before this release keep their cut version.
 
 ## 2026-12-15 Backend v88: cut-off long notes say so (PR #211, main `bc3c21b`)
 - A source over 100,000 characters (16 of 481 notes in 30 days) is still formatted only up to there, but the note now says at its top and end, in its language (11 languages, else English), which share is formatted and that the full original is under "Raw". The model request is unchanged. The notice is kept out of challenges, create pages, learning mode and the Slack preview.

@@ -28,6 +28,14 @@ class RecordingLeaveTest {
         assertFalse(asks(RecordingScreenState.Error("x"), reopened = true))
     }
 
+    /** Seen on a phone: a Back handler from the start screen was kept, and left a running recording without asking. */
+    @Test fun `Back looks at the state at the moment it is pressed`() {
+        val screen = File("src/main/java/com/kreativekoala/scribeai/ui/screens/RecordingScreen.kt").readText()
+        assertFalse("Compose keeps the first of two equal references", Regex("= ::back\\b").containsMatchIn(screen))
+        assertTrue(screen.contains("BackHandler { back() }"))
+        assertTrue(screen.contains("fun asks() = asksBeforeLeaving(recording.screenState, recording.audioFile != null, recording.reopened)"))
+    }
+
     /** Needs a recorder and an activity to run, so only the source can be checked here. */
     @Test fun `the recorder lives in the view model, which closes the file when the screen is left`() {
         val dir = File("src/main/java/com/kreativekoala/scribeai/ui/screens")

@@ -142,17 +142,19 @@ fun RecordingScreen(
         }
     }
 
-    val asks = asksBeforeLeaving(screenState, recording.audioFile != null, recording.reopened)
+    fun asks() = asksBeforeLeaving(recording.screenState, recording.audioFile != null, recording.reopened)
+    // Reads the state when Back is pressed, and is passed as { back() }: Compose takes two ::back for equal and keeps the
+    // first, which still saw the start screen and left a running recording without asking.
     fun back() {
         when {
-            asks -> confirmLeaving = true
-            screenState is RecordingScreenState.ReviewingRecording -> recording.showStart() // back to the list it came from
+            asks() -> confirmLeaving = true
+            recording.screenState is RecordingScreenState.ReviewingRecording -> recording.showStart() // back to the list it came from
             else -> onNavigateBack()
         }
     }
-    BackHandler(onBack = ::back)
+    BackHandler { back() }
 
-    if (confirmLeaving && asks) { // sending may finish while the question is open
+    if (confirmLeaving && asks()) { // sending may finish while the question is open
         val running = screenState is RecordingScreenState.Recording || screenState is RecordingScreenState.Paused
         val kept = stringResource(R.string.recording_unsent_info)
         ConfirmDialog(
@@ -185,7 +187,7 @@ fun RecordingScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = ::back) {
+                    IconButton(onClick = { back() }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
@@ -261,12 +263,12 @@ fun RecordingScreen(
                         com.kreativekoala.scribeai.ui.components.DailyLimitNotice(
                             message = state.message,
                             actionLabel = stringResource(R.string.go_back),
-                            onAction = ::back
+                            onAction = { back() }
                         )
                     } else ErrorContent(
                         message = state.message,
                         onRetry = recording::retry,
-                        onGoBack = ::back
+                        onGoBack = { back() }
                     )
                 }
             }
@@ -595,6 +597,7 @@ private fun ReviewContent(
             singleLine = true
         )
 
+        Spacer(Modifier.height(16.dp))
         Spacer(Modifier.weight(1f))
 
         // Process button

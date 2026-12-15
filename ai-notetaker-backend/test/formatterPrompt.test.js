@@ -77,14 +77,15 @@ test('estimateTokens: about 3 ASCII characters or 1.33 other characters per toke
   assert.equal(estimateTokens(''), 0);
 });
 
-test('formatNoteContent sends the built prompt, and a reply cut off at the limit is still returned', async () => {
+test('formatNoteContent sends the built prompt, and a reply cut off at the limit is not stored', async () => {
   const calls = [];
   // A reply cut off at the limit is long; one of a few characters for this source would be rejected as broken (utils/outputSanity.js).
   const cutOff = `## Notes\n\n${'• point about enzymes\n'.repeat(30)}`;
   const svc = loadService(async (params) => { calls.push(params); return { content: [{ type: 'text', text: cutOff }], stop_reason: 'max_tokens' }; });
   const out = await svc.formatNoteContent(EN.repeat(10), 'video', 'Enzymes', 'en');
-  assert.equal(out, cutOff);
-  assert.equal(calls.length, 1);
+  // Done again in two parts; here every reply is cut off, so the note is the whole original text, not notes without their ending.
+  assert.equal(out, svc.basicFormat(EN.repeat(10)));
+  assert.equal(calls.filter((c) => !/PART OF A LONGER SOURCE/.test(c.system)).length, 1);
   assert.equal(calls[0].system, svc.buildSystemPrompt(EN.repeat(10), 'en'));
   assert.equal(calls[0].max_tokens >= 16000, true);
   assert.match(calls[0].messages[0].content, /^These are notes from a YouTube video transcript\./);

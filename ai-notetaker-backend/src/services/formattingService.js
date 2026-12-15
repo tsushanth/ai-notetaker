@@ -3,14 +3,16 @@ const { labelMethods } = require('../utils/llmFeatures');
 const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { sourceLanguageRule, resolveOutputLanguage } = require('../utils/outputLanguage');
-const { estimateTokens, splitInto, splitSource, partRule, joinParts } = require('../utils/longNote');
-const { createFor, createForLongNote } = require('../utils/cheapModel');
+const { isClearlyEnglish } = require('../utils/languageDetect');
+const { MAX_PART_TOKENS, estimateTokens, splitInto, splitSource, partRule, joinParts } = require('../utils/longNote');
+const { createFor, createOnSonnet, sonnetForNonEnglish } = require('../utils/cheapModel');
 const signals = require('./signals');
 const { isStockWelcomeNote } = require('./welcomeNote');
 const { checkFormattedNote } = require('../utils/outputSanity');
 
 /**
- * Maximum characters to format in one request. A longer source is split into parts (utils/longNote.js) and joined again.
+ * Maximum characters to format in one request. A longer source is split into parts (utils/longNote.js) and joined again,
+ * and so is a shorter one that is not English and has too many tokens, or whose reply was cut off.
  */
 const MAX_FORMAT_CHARS = 100000;
 
@@ -139,10 +141,24 @@ class FormattingService {
 
     if (rawContent.length > MAX_FORMAT_CHARS) return this.formatInParts(rawContent, sourceType, title, languageHint);
 
+    // Anything not clearly English is written by the stronger model (why: utils/cheapModel.js). When the language is unclear a wrong
+    // guess costs a few cents one way and wrong facts in the note the other, so only clear English stays on the cheap one.
+    const onSonnet = sonnetForNonEnglish() && !isClearlyEnglish(rawContent);
+    // 100,000 characters of Hindi are about 75,000 tokens. Above MAX_PART_TOKENS the shortest note lengthRule() asks for no longer
+    // fits in one reply (see utils/longNote.js), so it is split at once instead of after a reply that was cut off.
+    if (onSonnet && estimateTokens(rawContent) > MAX_PART_TOKENS) return this.formatInParts(rawContent, sourceType, title, languageHint);
+
     try {
-      const completion = await this.requestFormat(this.buildSystemPrompt(rawContent, languageHint), this.buildFormattingPrompt(rawContent, sourceType, title));
+      const completion = await this.requestFormat(this.buildSystemPrompt(rawContent, languageHint), this.buildFormattingPrompt(rawContent, sourceType, title), onSonnet ? { create: createOnSonnet } : {});
 
       const formattedContent = completion.content[0].text;
+
+      if (completion.stop_reason === 'max_tokens') {
+        // The notes stop mid-way and nobody would see that the ending is missing: done again in parts, as for a long note.
+        // lengthRule() is meant to prevent this; a warning here means its estimate was too low.
+        logger.warn('Formatted note was cut off at the output limit; formatting it again in parts', { originalLength: rawContent.length, formattedLength: formattedContent.length, sourceType, model: completion.model });
+        return await this.formatInParts(rawContent, sourceType, title, languageHint);
+      }
 
       // A broken result (empty, a refusal, a fraction of the source) is not stored as the note: counted, reported, and the
       // basic format is used, as it is when the call itself fails.
@@ -150,11 +166,6 @@ class FormattingService {
       if (problem) {
         signals.outputSanity('formatting', problem, { source_chars: rawContent.length, formatted_chars: String(formattedContent || '').length, source_type: sourceType, stop_reason: completion.stop_reason || 'none' });
         return this.basicFormat(rawContent);
-      }
-
-      if (completion.stop_reason === 'max_tokens') {
-        // The notes stop mid-way. lengthRule() is meant to prevent this; a warning here means its estimate was too low.
-        logger.warn('Formatted note was cut off at the output limit', { originalLength: rawContent.length, formattedLength: formattedContent.length, sourceType });
       }
 
       logger.info('Note formatted successfully', {
@@ -167,7 +178,7 @@ class FormattingService {
 
     } catch (error) {
       logger.error('Error formatting note', { error: error.message });
-      // Both the Haiku call and the default model failed (or the reply could not be read): the user gets the basic format.
+      // Both the first model's call and the default model failed (or the reply could not be read): the user gets the basic format.
       // Before this was counted nothing told anyone that notes were no longer being formatted.
       const cause = failureCause(error);
       // One failure is mailed (flow formatting_failed); three within an hour are reported as formatting_failed_sustained, which pages.
@@ -177,7 +188,7 @@ class FormattingService {
     }
   }
 
-  /** One formatting request, on Haiku 5.5, or with `create` on another choice from utils/cheapModel.js; falls back to the default model if that call fails. */
+  /** One formatting request, on Haiku 5.5 (clear English), or with `create` on another choice from utils/cheapModel.js; falls back to the default model if that call fails. */
   requestFormat(system, prompt, { create = createFor, onFallback = (info) => signals.haikuFallback(info) } = {}) {
     return create(anthropic, 'formatting', {
       model: MODELS.GPT4_MINI,
@@ -194,7 +205,7 @@ class FormattingService {
   }
 
   /**
-   * A source too long for one request: formatted in parts, joined into one note.
+   * A source too long for one request, or whose reply was cut off: formatted in parts, joined into one note.
    *
    * A part that cannot be formatted (both models failed, a broken reply, no time left) appears in its place as the original text
    * under a short notice, the way a whole note that fails gets its original text: nothing is dropped and the formatted parts are
@@ -218,7 +229,7 @@ class FormattingService {
         const completion = await this.requestFormat(
           this.buildSystemPrompt(rawContent, languageHint, text, partRule(lead ? 0 : Math.max(index, 1), parts.length)),
           this.buildFormattingPrompt(text, sourceType, title),
-          { create: createForLongNote, onFallback: (info) => once(`fallback ${info.reason}`, () => signals.haikuFallback(info)) }
+          { create: createOnSonnet, onFallback: (info) => once(`fallback ${info.reason}`, () => signals.haikuFallback(info)) }
         );
         const formatted = completion.content[0].text;
         const problem = checkFormattedNote({ source: text, formatted, stopReason: completion.stop_reason });

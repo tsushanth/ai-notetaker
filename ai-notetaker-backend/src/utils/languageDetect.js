@@ -56,7 +56,7 @@ function decodeEntities(text) {
 
 function clean(text) {
   return decodeEntities(text)
-    .replace(/https?:\/\/\S+|www\.\S+|\S+@\S+\.\S+/g, ' ')
+    .replace(/https?:\/\/\S+|www\.\S+|[^\s@]{1,64}@[^\s@]{1,253}\.\S+/g, ' ')
     .replace(/\[[^\]\n]{0,40}\]|\([^)\n]{0,20}\)/g, ' ')   // [Music], [Applause], (laughs)
     // Symbols and punctuation are noise to the statistics (a title with "||" in it was read as Hindi); keep letters, marks, ' and -.
     .replace(/[^\p{L}\p{M}\s'’\-]+/gu, ' ')
@@ -368,6 +368,23 @@ function detectLanguage(text, { hint } = {}) {
   return { code, key, confidence: Math.round(confidence * 100) / 100, script, letters: none.letters, mixed };
 }
 
+// Everyday Hindi/Urdu words in Latin letters that are not English words. The statistics call a lecture English when half of it is
+// ("acceleration direction same hoti hai"); fuller Hinglish gets no answer from them at all.
+const ROMAN_HINDI = set('hai hain nahi nahin kya kyunki matlab yeh hota hoti hote karte karna karenge theek thik toh bhi aur mein iska uska samajh lekin agar');
+const ROMAN_HINDI_SHARE = 0.015; // of all words: a quoted line in an English lecture stays below it, code-mixed speech is at 5% or more
+
+/**
+ * Is this text clearly English, all of it? False when the language is unknown, when the text holds real passages in another language
+ * (`mixed`), and for Hindi-English mixed speech in Latin letters. A label on the source is not asked: it is wrong too often.
+ */
+function isClearlyEnglish(text) {
+  const { code, mixed } = detectLanguage(text);
+  if (code !== 'en' || mixed) return false;
+  const words = tokens(clean(text));
+  const hindi = countIn(words, ROMAN_HINDI);
+  return hindi < 3 || hindi / words.length < ROMAN_HINDI_SHARE;
+}
+
 /** 'pl-PL', 'PL', 'pt_BR', 'zh-Hant' to a base code; 'none', 'auto', '', unknown garbage to null. */
 function normalizeHint(value) {
   if (typeof value !== 'string') return null;
@@ -378,4 +395,4 @@ function normalizeHint(value) {
   return base === 'nb' || base === 'nn' ? 'no' : base === 'iw' ? 'he' : base === 'in' ? 'id' : base === 'fil' ? 'tl' : base;
 }
 
-module.exports = { detectLanguage, decodeEntities, normalizeHint, clean };
+module.exports = { detectLanguage, isClearlyEnglish, decodeEntities, normalizeHint, clean };

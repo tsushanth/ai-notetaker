@@ -115,8 +115,11 @@ test('notices: in the note\'s language, as a quote box both apps draw, never wit
   assert.match(joinParts([{ formatted: '## A\n• a' }, { raw: 'x' }], { language: 'icelandic' }), /> ⚠️ This section could not be formatted/);
 });
 
-// The whole request of a note at the limit, as the code before the split sent it (hash taken from main at 825bc44).
-test('a note of exactly 100,000 characters is sent as before, in one request', async () => {
+// The whole request of a note at the limit, as the code before the split sent it (hash taken from main at 825bc44). Notes not in English
+// go to Sonnet 5.5 since (formattingLanguageModel.test.js); with that switched off the Hindi request is the old one too.
+test('a note of exactly 100,000 characters is sent as before, in one request', async (t) => {
+  process.env.SONNET_FORMAT_LANGUAGES = 'none';
+  t.after(() => { delete process.env.SONNET_FORMAT_LANGUAGES; });
   const calls = [];
   const svc = loadService(async (p) => { calls.push(p); return good({ system: 'You are given part 1 of 1' }); });
   const text = many(EN, 100000).slice(0, 100000);

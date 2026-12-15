@@ -27,10 +27,12 @@ const MAX_TOKENS_CEILING = 20000; // non-streaming requests: stay under the SDK'
 // were not tested with it off, so they keep it on. Thinking counts toward max_tokens: this is the room added for it.
 const THINKING_ROOM = 12000;
 
+const OFF = ['none', 'off', 'false', '0', 'no']; // values that switch a setting off
+
 function haikuFeatures(env = process.env) {
   const v = String(env.HAIKU_FEATURES ?? '').trim().toLowerCase();
   if (!v) return new Set(DEFAULT_FEATURES);
-  if (['none', 'off', 'false', '0', 'no'].includes(v)) return new Set();
+  if (OFF.includes(v)) return new Set();
   return new Set(v.split(',').map((s) => s.trim()).filter(Boolean));
 }
 
@@ -59,28 +61,40 @@ async function createFor(client, feature, params, { env = process.env, onFallbac
 }
 
 /**
- * One part of a note too long for one request (services/formattingService.js, formatInParts). These run on a stronger model than
- * other formatting: in blind checks on six real notes Haiku 5.5 added and changed facts in long lectures, above all in Arabic and Tamil.
- * Only about 16 notes a month are this long. HAIKU_FEATURES does not apply to it.
+ * Note formatting on Sonnet 5.5 (services/formattingService.js) instead of Haiku, for two kinds of request; HAIKU_FEATURES does not
+ * apply to either:
+ *   - the parts of a note too long for one request: in blind checks on six real notes Haiku 5.5 added and changed facts in long
+ *     lectures, above all in Arabic and Tamil. About 16 notes a month.
+ *   - notes that are not clearly in English (see sonnetForNonEnglish): on 38 real notes (2026-12-15) Haiku 5.5 had a serious wrong
+ *     fact in 0 of 9 English ones, 5 of 11 in other Latin-script languages and 11 of 18 in other scripts; with the same prompt
+ *     Sonnet 5.5 cut the serious errors from 32 to 5. About 200 notes a month.
  *
  * What the model needs: no temperature / top_p / top_k and no thinking "disabled" (each is a 400); thinking is adaptive and counts
- * toward max_tokens. The effort is sent although it is the model's default today, because that is what was tested.
+ * toward max_tokens. Effort "high" is the API's default for this model and is sent so that a changed default cannot change the notes.
  * 21,333 tokens is the most this SDK sends without a stream (it throws above that, whatever the timeout). Three of 43 parts of
- * real notes needed more (up to 25,800): formatInParts then formats such a part again in two halves.
+ * real notes needed more (up to 25,800): the formatter then does such a text again in two halves.
  */
-const LONG_NOTE_MODEL = 'claude-sonnet-5-5';
-const LONG_NOTE_EFFORT = 'high';
-const LONG_NOTE_MAX_TOKENS = 21333;
+const SONNET_MODEL = 'claude-sonnet-5-5';
+const SONNET_EFFORT = 'high';
+const SONNET_MAX_TOKENS = 21333;
 
-function longNoteParams(params) {
+/**
+ * SONNET_FORMAT_LANGUAGES = "non-english" (default): notes not clearly in English are formatted on Sonnet 5.5. "none": they go to the
+ * same model as English ones, as before. Read on every call, like HAIKU_FEATURES.
+ */
+function sonnetForNonEnglish(env = process.env) {
+  return !OFF.includes(String(env.SONNET_FORMAT_LANGUAGES ?? '').trim().toLowerCase());
+}
+
+function sonnetParams(params) {
   // eslint-disable-next-line no-unused-vars
   const { temperature, top_p, top_k, ...rest } = params;
-  return { ...rest, model: LONG_NOTE_MODEL, thinking: { type: 'adaptive' }, output_config: { effort: LONG_NOTE_EFFORT }, max_tokens: LONG_NOTE_MAX_TOKENS };
+  return { ...rest, model: SONNET_MODEL, thinking: { type: 'adaptive' }, output_config: { effort: SONNET_EFFORT }, max_tokens: SONNET_MAX_TOKENS };
 }
 
 /** Same contract as createFor: the original request goes to the default model when the call fails, is declined or has no text. */
-function createForLongNote(client, feature, params, { onFallback } = {}) {
-  return firstThenFallback(() => client.messages.create(longNoteParams(params)), () => client.messages.create(params), (reason) => onFallback?.({ feature, reason, model: LONG_NOTE_MODEL }));
+function createOnSonnet(client, feature, params, { onFallback } = {}) {
+  return firstThenFallback(() => client.messages.create(sonnetParams(params)), () => client.messages.create(params), (reason) => onFallback?.({ feature, reason, model: SONNET_MODEL }));
 }
 
 async function firstThenFallback(first, fallback, onFallback) {
@@ -97,4 +111,4 @@ async function firstThenFallback(first, fallback, onFallback) {
   return fallback();
 }
 
-module.exports = { HAIKU_MODEL, DEFAULT_FEATURES, THINKING_ROOM, haikuFeatures, modelFor, haikuParams, createFor, LONG_NOTE_MODEL, LONG_NOTE_MAX_TOKENS, longNoteParams, createForLongNote };
+module.exports = { HAIKU_MODEL, DEFAULT_FEATURES, THINKING_ROOM, haikuFeatures, modelFor, haikuParams, createFor, SONNET_MODEL, SONNET_MAX_TOKENS, sonnetForNonEnglish, sonnetParams, createOnSonnet };

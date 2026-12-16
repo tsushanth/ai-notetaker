@@ -4,6 +4,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v98 | `registry.fly.io/ai-notetaker-backend:deployment-01M9Y2PM0NC4WM1RDD2TVACYRS` | `origin/main` at `4928691` (PR #235) | 2026-12-16 00:05 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v97 | `registry.fly.io/ai-notetaker-backend:deployment-01M9Y08Y2FTTSHBY8WDAVCCJEV` | `origin/main` at `84d14e8` (PR #178) | 2026-12-15 23:35 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v96 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XXJ1DMSKPP3VVG5Z2KNHJ4` | `origin/main` at `b5c342a` (PR #226) | 2026-12-15 22:35 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v95 | `registry.fly.io/ai-notetaker-backend:deployment-01M9XWF584J174JY9FYVD0HR42` | `origin/main` at `e4b4d60` (PR #231) | 2026-12-15 22:17 UTC |
@@ -39,6 +40,11 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v32 | `registry.fly.io/scribe-ai-web:deployment-01M96T08GA51X9EQMV2MKBEQR5` | `origin/main` at `14953dc` (PR #134) | 2026-12-06 23:12 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
+
+## 2026-12-16 Backend v98: the Stripe webhook acts only on ScribeAI's own subscriptions (PR #235, main `4928691`)
+- All apps share one Stripe account, so this webhook receives every app's events, and one person can be the same customer in several apps. Before, another app's payment could match a ScribeAI row by customer or `metadata.userId`, and another app's cancellation could cancel a ScribeAI row. Now only subscriptions on the "Scribe AI Premium" product (`prod_ThJm1nwmVn3Jym`) or a configured ScribeAI price are handled; others are counted (`stripe_event_other_app`) and skipped without an alert. More products: `STRIPE_SCRIBEAI_PRODUCTS`. Owner 2026-12-15: "just fix the scribeai webhook now, don't wait".
+- Rollback image: v97 `registry.fly.io/ai-notetaker-backend:deployment-01M9Y08Y2FTTSHBY8WDAVCCJEV`.
+- Tests: 1157 passed, 1 skipped, 0 failed. Verified live: `/health/ready` 200, an unsigned webhook call 400; a metadata change on the owner's own ScribeAI subscription produced `customer.subscription.updated`, which was handled and saved (trial still set to end on 2026-12-22, not renewing). NOT verified live: another app's event being skipped (none arrived during the check).
 
 ## 2026-12-15 Backend v97: usage_logs prices the model that answered; stricter creator link built but OFF (PR #178, main `84d14e8`)
 - `usage_logs` now records the model that actually answered (Haiku 5.5, the fallback, or a result-cache hit at zero cost) instead of pricing every row as the default model.

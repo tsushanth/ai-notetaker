@@ -65,4 +65,27 @@ function caseTag(id) {
   return ` [case ${/^(cs|sub)_[A-Za-z0-9_]{1,120}$/.test(s) ? s : 'unknown'}]`;
 }
 
-module.exports = { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag };
+// One Stripe account serves every app (VibeBuild, Meeting Mind, ReadAloud, TidyMail, ...), and every app's webhook receives
+// every app's events. The same person can be one Stripe customer for several apps, so matching by customer or by
+// metadata.userId alone can give ScribeAI Premium for another app's payment, or change a ScribeAI row from another app's
+// cancellation. Only subscriptions to ScribeAI's own product (or one of its configured prices) are ScribeAI's.
+const SCRIBEAI_PRODUCT = 'prod_ThJm1nwmVn3Jym'; // "Scribe AI Premium": $9.99 monthly, $29.99 and $49.99 yearly (2026-12-15)
+
+function scribeProducts(env = process.env) {
+  return new Set([SCRIBEAI_PRODUCT, ...String(env.STRIPE_SCRIBEAI_PRODUCTS || '').split(',').map((x) => x.trim()).filter(Boolean)]);
+}
+
+/** True only when an item of the subscription is a ScribeAI price: its product is ScribeAI's, or the price is one we sell. */
+function isScribeSubscription(subscription, { prices = [], env = process.env } = {}) {
+  const items = (subscription && subscription.items && subscription.items.data) || [];
+  const products = scribeProducts(env);
+  const ownPrices = new Set(prices.filter(Boolean));
+  return items.some((item) => {
+    const price = item && item.price;
+    if (!price) return false;
+    const product = typeof price.product === 'string' ? price.product : price.product && price.product.id;
+    return products.has(product) || ownPrices.has(price.id);
+  });
+}
+
+module.exports = { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag, isScribeSubscription, SCRIBEAI_PRODUCT };

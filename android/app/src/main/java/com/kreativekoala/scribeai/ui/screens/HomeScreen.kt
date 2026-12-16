@@ -60,6 +60,11 @@ import com.kreativekoala.scribeai.utils.RecordingStore
 import com.kreativekoala.scribeai.utils.ServerTime
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import kotlinx.coroutines.launch
+import com.kreativekoala.crosspromokit.R as CrossPromoR
+import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
+import com.kreativekoala.crosspromokit.models.AppId
+import com.kreativekoala.crosspromokit.view.CrossPromoSection
+import com.kreativekoala.scribeai.utils.FirebaseAnalyticsHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,6 +91,7 @@ fun HomeScreen(
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
     var showUsageData by remember { mutableStateOf(false) }
+    var showMoreApps by remember { mutableStateOf(false) }
     val lifecycleAvailable by LifecycleReporter.featureOnFlow.collectAsState()
 
     // Retention dialog state
@@ -236,6 +242,19 @@ fun HomeScreen(
                             },
                             leadingIcon = {
                                 Icon(Icons.Default.Palette, contentDescription = null, tint = Purple80)
+                            }
+                        )
+                        HorizontalDivider()
+
+                        // Our other apps (CrossPromoKit): opens a sheet with the "More from us" list.
+                        DropdownMenuItem(
+                            text = { Text(stringResource(CrossPromoR.string.crosspromo_more_from_us)) },
+                            onClick = {
+                                showMenu = false
+                                showMoreApps = true
+                            },
+                            leadingIcon = {
+                                Icon(Icons.Default.Apps, contentDescription = null, tint = Purple80)
                             }
                         )
                         HorizontalDivider()
@@ -770,6 +789,29 @@ fun HomeScreen(
 
     // Anonymous usage data: the switch behind the menu entry (the one-time notice is the card at the top of Home).
     if (showUsageData) LifecycleSwitchDialog(onClose = { showUsageData = false })
+
+    if (showMoreApps) MoreFromUsSheet(onDismiss = { showMoreApps = false })
+}
+
+/** "More from us" (CrossPromoKit) in a bottom sheet, opened from the menu. A tap is logged as cross_promo_tap (placement "menu"). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MoreFromUsSheet(onDismiss: () -> Unit) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
+        CrossPromoSection(
+            currentApp = AppId.SCRIBEAI,
+            modifier = Modifier
+                .navigationBarsPadding()
+                .padding(bottom = 16.dp),
+            onPromoTapped = { app ->
+                FirebaseAnalyticsHelper.logCrossPromoTap(CrossPromoEvent.params(AppId.SCRIBEAI, app, placement = "menu"))
+            },
+            utmCampaign = "menu_morefromus",
+        )
+    }
 }
 
 private fun sourceAccent(sourceType: String?): Color = when (sourceType) {

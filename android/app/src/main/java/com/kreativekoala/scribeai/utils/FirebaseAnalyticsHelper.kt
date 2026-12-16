@@ -6,6 +6,7 @@ import android.util.Log
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
+import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
 
 /**
  * Firebase Analytics wrapper for tracking DAU/MAU, uninstalls, and key events.
@@ -213,6 +214,16 @@ object FirebaseAnalyticsHelper {
             putInt("notes_count", notesCount)
         }
         logEvent("delete_account_completed", params)
+    }
+
+    // MARK: - Cross-promotion
+
+    /**
+     * A tap on a "More from us" row (CrossPromoKit). [params] come from CrossPromoEvent.params: the tapped app's package
+     * name, a placement code and this app's id. Nothing personal.
+     */
+    fun logCrossPromoTap(params: Map<String, String>) {
+        logEvent(CrossPromoEvent.NAME, Bundle().apply { params.forEach { (k, v) -> putString(k, v) } })
     }
 
     // MARK: - Core Logging

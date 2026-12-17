@@ -41,6 +41,9 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v71 | `registry.fly.io/ai-notetaker-backend:deployment-01M9CH2BP93HP9B4CKD3FS1GC4` | `origin/main` at `5ec007b` (PRs #161, #162) | 2026-12-09 04:31 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v70 | `registry.fly.io/ai-notetaker-backend:deployment-01M96PYQT9FPBZ8CSWFDJT2JS6` | `origin/main` at `f13f0f5` (PR #132) | 2026-12-06 22:18 UTC |
 
+## Android 58.41 (102) 2026-12-16: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
+- Source: origin/main `89fdb92`, tag `play/58.41-102`. AAB sha256 `844eb106b5dcaa3bd10e2d6804aec5d5b1db0844e8cf6fdacfbca7fbe2c80caf`. [ra-completed play/58.41-102]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
 ## 2026-12-17 06:00 (UTC) Android 58.41 (102): Google Play production, completed at 100% (tag `play/58.41-102`)
 - Owner, 2026-12-17: "just go 100 we will fix forward any issues we see". 102 went straight to production as a `completed` release, in place of 58.38 (99, completed). There was no 20% step and no 48 h ladder; the release engine's queue entry for 102 now reads as done.
 - Play: dry run, then the real write (edit validated and committed), then read back: production `[('completed', (102,), None)]`, internal unchanged `[('completed', (97,), None), ('inProgress', (102,), 0.99)]`. Release name `58.41`. The release note was copied from the internal release (only en-US exists): "View Note now opens your new note right away. Note times show in your own time zone. More reliable PDF uploads, clearer quiz and flashcard counters, and an easier to read Go Pro screen."

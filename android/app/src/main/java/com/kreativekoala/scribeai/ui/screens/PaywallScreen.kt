@@ -59,6 +59,7 @@ import com.kreativekoala.paywallkit.models.PaywallProduct
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.ui.theme.Purple80
 import com.kreativekoala.scribeai.utils.SubscriptionManager
+import com.kreativekoala.scribeai.utils.WinbackOffer
 
 // Turbo AI light-theme palette, observed on-device. Local to this screen only — the rest
 // of the app is dark, so these are NOT added to ui/theme/Color.kt.
@@ -128,7 +129,7 @@ fun PaywallScreen(
 
     val paywallProducts = products.map { details ->
         val productId = details.productId
-        val offer = details.subscriptionOfferDetails?.firstOrNull()
+        val offer = subscriptionManager.standardOffer(details)
         val phase = offer?.pricingPhases?.pricingPhaseList?.lastOrNull()
         val trialPhase = offer?.pricingPhases?.pricingPhaseList?.firstOrNull()
             ?.takeIf { it.priceAmountMicros == 0L }
@@ -153,8 +154,27 @@ fun PaywallScreen(
         )
     }
 
+    // Win-back offer: only when the server says this account is eligible now, and only if Google Play returned the offer here.
+    var winback by remember { mutableStateOf<WinbackOffer.Terms?>(null) }
+    LaunchedEffect(products) {
+        if (winback == null && products.isNotEmpty() && subscriptionState !is SubscriptionManager.SubscriptionState.Subscribed) {
+            val terms = subscriptionManager.winbackTerms()
+            if (terms != null && subscriptionManager.isWinbackEligible()) {
+                winback = terms
+                subscriptionManager.reportWinback("offer_shown", mapOf("feature" to (feature?.name ?: "none")))
+            }
+        }
+    }
+
     TurboPaywallContent(
         products = paywallProducts,
+        winback = winback,
+        onWinback = {
+            if (activity != null) {
+                subscriptionManager.reportWinback("offer_clicked")
+                subscriptionManager.launchWinbackFlow(activity)
+            }
+        },
         plans = plansStatus(planCount = paywallProducts.size, timedOut = timedOut),
         feature = feature,
         onRetry = { attempt++ },
@@ -199,6 +219,8 @@ private fun DarkStatusBarIcons(activity: Activity) {
 @Composable
 internal fun TurboPaywallContent(
     products: List<PaywallProduct>,
+    winback: WinbackOffer.Terms? = null,
+    onWinback: () -> Unit = {},
     plans: PlansStatus,
     feature: ProFeature?,
     onDismiss: () -> Unit,
@@ -291,6 +313,11 @@ internal fun TurboPaywallContent(
             )
 
             Spacer(modifier = Modifier.height(12.dp))
+
+            if (winback != null) {
+                WinbackCard(terms = winback, onStart = onWinback)
+                Spacer(modifier = Modifier.height(12.dp))
+            }
 
             Column(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -414,6 +441,48 @@ internal fun TurboPaywallContent(
                     fontWeight = FontWeight.Bold
                 )
             }
+        }
+    }
+}
+
+/**
+ * The win-back card: free days, the price charged after them, and that Google Play charges unless cancelled, next to the
+ * button that opens Google Play's purchase screen for that offer. No question is asked before it.
+ */
+@Composable
+internal fun WinbackCard(terms: WinbackOffer.Terms, onStart: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(TurboLightIconTile)
+            .border(BorderStroke(2.dp, TurboLightAccent), RoundedCornerShape(20.dp))
+            .padding(14.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.winback_title, terms.freeDays),
+            color = TurboLightTextPrimary,
+            fontSize = 16.sp,
+            lineHeight = 20.sp,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = stringResource(R.string.winback_terms, terms.freeDays, terms.price),
+            color = TurboLightTextSecondary,
+            fontSize = 12.sp,
+            lineHeight = 16.sp
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Button(
+            onClick = onStart,
+            shape = RoundedCornerShape(24.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = TurboLightAccent, contentColor = Color.White),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 44.dp)
+        ) {
+            Text(text = stringResource(R.string.winback_start, terms.freeDays), fontSize = 15.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

@@ -225,6 +225,18 @@ interface ApiService {
         @Header("Authorization") token: String
     ): Response<SubscriptionStatusResponse>
 
+    // Win-back offer: is this account offered Google Play's "winback14" offer (scored by the server on each call)?
+    @GET("api/offers/winback")
+    suspend fun getWinbackEligibility(
+        @Header("Authorization") token: String
+    ): Response<WinbackEligibilityResponse>
+
+    @POST("api/offers/winback/events")
+    suspend fun recordWinbackEvent(
+        @Header("Authorization") token: String,
+        @Body request: WinbackEventRequest
+    ): Response<Unit>
+
     @GET("api/subscriptions/access")
     suspend fun getAccessStatus(
         @Header("Authorization") token: String

@@ -416,6 +416,21 @@ data class FeatureAccess(
     val unlimitedAccess: Boolean = false
 )
 
+/** GET /api/offers/winback: show Google Play's offer tagged [offerTag] only when [eligible]. */
+data class WinbackEligibilityResponse(
+    val success: Boolean = false,
+    val eligible: Boolean = false,
+    val offerTag: String? = null,
+    val arm: String? = null,
+    val reason: String? = null
+)
+
+/** POST /api/offers/winback/events. */
+data class WinbackEventRequest(
+    val event: String,
+    val props: Map<String, String>? = null
+)
+
 data class SubscriptionEventRequest(
     val eventType: String,
     val platform: String = "android",

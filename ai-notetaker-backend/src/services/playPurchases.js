@@ -71,6 +71,7 @@ async function remember(db, { token, userId = null, verification: v, source, not
   if (existing) {
     const { error } = await db.from('play_purchases').update({ ...fields, user_id: owner }).eq('token_hash', hash);
     if (error) throw new Error(`play_purchases update failed: ${error.message}`);
+    await noteOffer(db, owner, v, now);
     return { owner, conflict: false };
   }
   const { error } = await db.from('play_purchases').insert({ token_hash: hash, purchase_token: token, user_id: owner, created_at: at, ...fields });
@@ -82,7 +83,14 @@ async function remember(db, { token, userId = null, verification: v, source, not
     return { owner: null, conflict: false };
   }
   if (error) throw new Error(`play_purchases insert failed: ${error.message}`);
+  await noteOffer(db, owner, v, now);
   return { owner, conflict: false };
+}
+
+/** A purchase Google says was made with the win-back offer marks that offer as used for its account (services/winbackOffer.js). */
+async function noteOffer(db, owner, v, now) {
+  if (!owner || !v?.offerId) return;
+  await require('./winbackOffer').recordOfferStarted(owner, v.productId, v.offerId, { db, now: new Date(now) });
 }
 
 /** The columns of a `subscriptions` row that follow from Google's answer (the same reading as subscriptionTrust.decide). */

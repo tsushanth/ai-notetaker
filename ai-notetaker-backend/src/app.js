@@ -45,6 +45,7 @@ const competeRoutes = require('./routes/compete');
 const competePageRoutes = require('./routes/competePage');
 const competeCreatePageRoutes = require('./routes/competeCreatePage');
 const configRoutes = require('./routes/config');
+const offersRoutes = require('./routes/offers');
 const { requireFeature } = require('./config/featureFlags');
 const phoneRoutes = require('./routes/phone');
 const adminRoutes = require('./routes/admin');
@@ -274,6 +275,7 @@ app.use('/api/notes', sharingRoutes);
 app.use('/api', sharingRoutes);
 app.use('/api/integrations', integrationsRoutes);
 app.use('/api/config', configRoutes);
+app.use('/api/offers', offersRoutes);
 // Worker callbacks of the learning pipeline stay reachable: they are not the user-facing feature.
 app.use('/api/learn', requireFeature('learn', { except: /^\/webhook\// }), learningRoutes);
 app.use('/api/create', requireFeature('create'), createContentRoutes);

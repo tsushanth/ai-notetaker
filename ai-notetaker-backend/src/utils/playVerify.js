@@ -48,6 +48,8 @@ function readPurchase(json, productId, now = Date.now()) {
     linkedPurchaseToken: json.linkedPurchaseToken || null,
     latestOrderId: json.latestOrderId || item.latestSuccessfulOrderId || null,
     accountId: json.externalAccountIdentifiers?.obfuscatedExternalAccountId || null,
+    // The offer the purchase was made with (null for the base plan), e.g. 'winback14'.
+    offerId: item.offerDetails?.offerId || null,
   };
 }
 

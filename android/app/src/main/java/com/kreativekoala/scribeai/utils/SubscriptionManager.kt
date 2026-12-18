@@ -11,6 +11,7 @@ import com.kreativekoala.scribeai.data.api.RetrofitClient
 import com.kreativekoala.scribeai.data.models.AccessStatusData
 import com.kreativekoala.scribeai.data.models.SubscriptionEventRequest
 import com.kreativekoala.scribeai.data.models.SubscriptionSyncRequest
+import com.kreativekoala.scribeai.data.models.WinbackEventRequest
 import com.kreativekoala.scribeai.service.FacebookSDKHelper
 import com.kreativekoala.scribeai.service.TikTokHelper
 import kotlinx.coroutines.*
@@ -102,8 +103,13 @@ class SubscriptionManager(private val context: Context) {
                 }
             }
         } else if (billingResult.responseCode != BillingClient.BillingResponseCode.USER_CANCELED) {
+            if (winbackPending) { winbackPending = false; reportWinback("purchase_failed", mapOf("code" to billingResult.responseCode.toString())) }
             Log.e(TAG, "Purchase failed: ${billingResult.debugMessage}")
             reportBillingFailure("Purchase failed", billingResult.responseCode) // i18n-ok
+        } else if (winbackPending) {
+            // Closed Google Play's sheet without buying.
+            winbackPending = false
+            reportWinback("offer_dismissed", mapOf("where" to "play_sheet"))
         }
     }
 
@@ -195,6 +201,10 @@ class SubscriptionManager(private val context: Context) {
         lastPurchaseToken = purchase.purchaseToken
         updateSubscriptionState(productId, purchase.purchaseTime, sync = false)
 
+        if (winbackPending) {
+            winbackPending = false
+            reportWinback("offer_accepted", mapOf("product" to productId))
+        }
         val price = getFormattedPrice(productId)
         val currency = getPriceCurrencyCode(productId)
         AnalyticsService.trackSubscriptionBilled(productId, price, currency)
@@ -283,7 +293,7 @@ class SubscriptionManager(private val context: Context) {
             return
         }
 
-        val offerToken = productDetails.subscriptionOfferDetails?.firstOrNull()?.offerToken ?: ""
+        val offerToken = standardOffer(productDetails)?.offerToken ?: ""
         val productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder()
             .setProductDetails(productDetails)
             .setOfferToken(offerToken)
@@ -356,23 +366,90 @@ class SubscriptionManager(private val context: Context) {
         scope.cancel()
     }
 
+    // ── Offers ────────────────────────────────────────────────────────────────
+
+    /** The offer the normal Go Pro screen uses: Google Play's first offer that is not the win-back offer. */
+    fun standardOffer(details: ProductDetails): ProductDetails.SubscriptionOfferDetails? =
+        details.subscriptionOfferDetails.orEmpty().firstOrNull { WinbackOffer.TAG !in it.offerTags }
+
+    private fun candidates(details: ProductDetails): List<WinbackOffer.Candidate> =
+        details.subscriptionOfferDetails.orEmpty().map { o ->
+            WinbackOffer.Candidate(
+                offerId = o.offerId,
+                offerToken = o.offerToken,
+                tags = o.offerTags,
+                phases = o.pricingPhases.pricingPhaseList.map { WinbackOffer.Phase(it.priceAmountMicros, it.billingPeriod, it.formattedPrice) }
+            )
+        }
+
+    /** The win-back offer's free days and later price, or null when Google Play did not return it here. */
+    fun winbackTerms(): WinbackOffer.Terms? =
+        _products.value.find { it.productId == WinbackOffer.PRODUCT_ID }?.let { WinbackOffer.pick(candidates(it)) }
+
+    /** Whether the server offers this account the win-back offer now. False when signed out, offline or on any error. */
+    suspend fun isWinbackEligible(): Boolean = try {
+        val token = authManager?.getFreshToken()
+        if (token == null) false
+        else RetrofitClient.apiService.getWinbackEligibility("Bearer $token").body()?.let { it.success && it.eligible && it.offerTag == WinbackOffer.TAG } == true
+    } catch (e: Exception) {
+        Log.w(TAG, "Win-back eligibility check failed", e)
+        false
+    }
+
+    /** Tells the server a step of the win-back offer (offer_shown, offer_clicked, offer_accepted, offer_dismissed, purchase_failed). */
+    fun reportWinback(event: String, props: Map<String, String>? = null) {
+        scope.launch {
+            try {
+                val token = authManager?.getFreshToken() ?: return@launch
+                RetrofitClient.apiService.recordWinbackEvent("Bearer $token", WinbackEventRequest(event, props))
+            } catch (e: Exception) { Log.w(TAG, "Win-back event not sent", e) }
+        }
+    }
+
+    @Volatile private var winbackPending = false
+
+    /**
+     * Opens Google Play's purchase screen for the win-back offer. The offer was chosen for this account by our server, so it
+     * is marked personalized (EU consumer law: Google Play then tells the buyer the price was personalized). False when it
+     * could not be opened.
+     */
+    fun launchWinbackFlow(activity: Activity): Boolean {
+        val details = _products.value.find { it.productId == WinbackOffer.PRODUCT_ID } ?: return false
+        val terms = WinbackOffer.pick(candidates(details)) ?: return false
+        val builder = BillingFlowParams.newBuilder()
+            .setProductDetailsParamsList(
+                listOf(BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details).setOfferToken(terms.offerToken).build())
+            )
+            .setIsOfferPersonalized(true)
+        obfuscatedAccountIdFor(authManager?.getCurrentUserId() ?: account)?.let { builder.setObfuscatedAccountId(it) }
+        winbackPending = true
+        val result = billingClient.launchBillingFlow(activity, builder.build())
+        if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+            winbackPending = false
+            reportBillingFailure("Billing screen did not open", result.responseCode) // i18n-ok
+            reportWinback("purchase_failed", mapOf("code" to result.responseCode.toString()))
+            return false
+        }
+        return true
+    }
+
     // ── Price helpers ─────────────────────────────────────────────────────────
 
     fun getFormattedPrice(productId: String): String =
         _products.value.find { it.productId == productId }
-            ?.subscriptionOfferDetails?.firstOrNull()
+            ?.let(::standardOffer)
             ?.pricingPhases?.pricingPhaseList?.lastOrNull()
             ?.formattedPrice ?: ""
 
     fun getPriceAmountMicros(productId: String): Long =
         _products.value.find { it.productId == productId }
-            ?.subscriptionOfferDetails?.firstOrNull()
+            ?.let(::standardOffer)
             ?.pricingPhases?.pricingPhaseList?.lastOrNull()
             ?.priceAmountMicros ?: 0L
 
     fun getPriceCurrencyCode(productId: String): String =
         _products.value.find { it.productId == productId }
-            ?.subscriptionOfferDetails?.firstOrNull()
+            ?.let(::standardOffer)
             ?.pricingPhases?.pricingPhaseList?.lastOrNull()
             ?.priceCurrencyCode ?: "USD"
 

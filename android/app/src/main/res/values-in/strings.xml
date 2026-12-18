@@ -247,10 +247,6 @@
     <string name="delete_my_account">Hapus Akun Saya</string>
 
     <!-- Review Prompt Dialog -->
-    <string name="enjoying_scribe_ai">Menikmati Scribe AI?</string>
-    <string name="review_subtitle">Apakah Scribe AI membantu Anda belajar lebih cepat dan lebih baik?</string>
-    <string name="yes_love_it">Ya, saya suka!</string>
-    <string name="not_yet">Belum</string>
 
     <!-- YouTube Input Screen -->
     <string name="youtube_url">URL YouTube</string>

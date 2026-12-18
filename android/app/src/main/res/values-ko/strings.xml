@@ -247,10 +247,6 @@
     <string name="delete_my_account">내 계정 삭제</string>
 
     <!-- Review Prompt Dialog -->
-    <string name="enjoying_scribe_ai">Scribe AI가 마음에 드시나요?</string>
-    <string name="review_subtitle">Scribe AI가 더 빠른 학습과 이해에 도움이 되고 있나요?</string>
-    <string name="yes_love_it">네, 정말 좋아요!</string>
-    <string name="not_yet">아직이요</string>
 
     <!-- YouTube Input Screen -->
     <string name="youtube_url">YouTube URL</string>

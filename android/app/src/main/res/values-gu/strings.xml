@@ -208,10 +208,6 @@
     <string name="before_you_go">જતા પહેલાં…</string>
     <string name="feedback_reason">તમે શા માટે જઈ રહ્યા છો તે જણાવીને અમને સુધારવામાં મદદ કરો (વૈકલ્પિક)</string>
     <string name="delete_my_account">મારું એકાઉન્ટ ડિલીટ કરો</string>
-    <string name="enjoying_scribe_ai">Scribe AI તમને ગમે છે?</string>
-    <string name="review_subtitle">શું Scribe AI તમને ઝડપથી ભણવામાં અને વધુ સારી રીતે શીખવામાં મદદ કરે છે?</string>
-    <string name="yes_love_it">હા, મને ખૂબ ગમે છે!</string>
-    <string name="not_yet">હજી નહીં</string>
     <string name="youtube_url">YouTube યુઆરએલ</string>
     <string name="paste_youtube_url">YouTube વિડિયો URL પેસ્ટ કરો</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

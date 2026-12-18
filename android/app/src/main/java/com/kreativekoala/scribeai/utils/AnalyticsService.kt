@@ -397,7 +397,7 @@ object AnalyticsService {
             val count = (prefs?.getInt(Keys.SUCCESS_ACTIONS_COUNT, 0) ?: 0) + 1
             prefs?.edit()?.putInt(Keys.SUCCESS_ACTIONS_COUNT, count)?.apply()
 
-            // Only counted here. The rating question is asked later, on Home (see ReviewPromptPolicy), never over a new result.
+            // Only counted here. The review card is opened later, on Home (see ReviewPromptPolicy), never over a new result.
             InAppReviewHelper.recordSuccessfulAction()
         }
     }

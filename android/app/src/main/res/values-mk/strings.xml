@@ -208,10 +208,6 @@
     <string name="before_you_go">Пред да заминете…</string>
     <string name="feedback_reason">Помогнете ни да се подобриме и кажете ни зошто заминувате (по желба)</string>
     <string name="delete_my_account">Избриши ја мојата сметка</string>
-    <string name="enjoying_scribe_ai">Ви се допаѓа Scribe AI?</string>
-    <string name="review_subtitle">Дали Scribe AI ви помага да учите побрзо и подобро?</string>
-    <string name="yes_love_it">Да, го обожавам!</string>
-    <string name="not_yet">Сè уште не</string>
     <string name="youtube_url">YouTube URL-адреса</string>
     <string name="paste_youtube_url">Залепете URL на YouTube видео</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

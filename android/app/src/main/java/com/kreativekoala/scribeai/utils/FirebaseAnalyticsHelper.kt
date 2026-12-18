@@ -158,15 +158,6 @@ object FirebaseAnalyticsHelper {
         logEvent("review_prompt_shown")
     }
 
-    /**
-     * Log review prompt response
-     */
-    fun logReviewPromptResponse(response: String) {
-        val params = Bundle().apply {
-            putString("response", response) // "positive", "negative", "dismissed"
-        }
-        logEvent("review_prompt_response", params)
-    }
 
     // MARK: - Retention Events
 

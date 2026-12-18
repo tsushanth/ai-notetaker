@@ -210,10 +210,6 @@
     <string name="before_you_go">Innan du går\u2026</string>
     <string name="feedback_reason">Hjälp oss bli bättre genom att berätta varför du lämnar oss (valfritt)</string>
     <string name="delete_my_account">Radera mitt konto</string>
-    <string name="enjoying_scribe_ai">Gillar du Scribe AI?</string>
-    <string name="review_subtitle">Hjälper Scribe AI dig att plugga snabbare och lära dig bättre?</string>
-    <string name="yes_love_it">Ja, jag älskar den!</string>
-    <string name="not_yet">Inte än</string>
     <string name="youtube_url">YouTube-webbadress</string>
     <string name="paste_youtube_url">Klistra in webbadressen till en YouTube-video</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

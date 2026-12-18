@@ -208,10 +208,6 @@
     <string name="before_you_go">قبل از رفتن…</string>
     <string name="feedback_reason">با گفتن دلیل رفتنتان به ما در بهتر شدن کمک کنید (اختیاری)</string>
     <string name="delete_my_account">حذف حساب من</string>
-    <string name="enjoying_scribe_ai">از Scribe AI راضی هستید؟</string>
-    <string name="review_subtitle">آیا Scribe AI به شما کمک می‌کند سریع‌تر مطالعه کنید و بهتر یاد بگیرید؟</string>
-    <string name="yes_love_it">بله، عالیه!</string>
-    <string name="not_yet">هنوز نه</string>
     <string name="youtube_url">نشانی YouTube</string>
     <string name="paste_youtube_url">نشانی ویدیوی YouTube را جای‌گذاری کنید</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

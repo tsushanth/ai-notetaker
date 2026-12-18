@@ -27,8 +27,6 @@ class ReviewPromptPolicyTest {
         assertFalse(mayShow(ready.copy(alreadyRated = true)))
         assertFalse(mayShow(ready.copy(lastPromptAt = now - 7 * day + 1)))
         assertTrue(mayShow(ready.copy(lastPromptAt = now - 7 * day)))
-        assertFalse(mayShow(ready.copy(declined = true, lastPromptAt = now - 30 * day + 1)))
-        assertTrue(mayShow(ready.copy(declined = true, lastPromptAt = now - 30 * day)))
         assertFalse(mayShow(ready.copy(lastErrorAt = now - 2 * hour + 1)))
         assertTrue(mayShow(ready.copy(lastErrorAt = now - 2 * hour)))
     }

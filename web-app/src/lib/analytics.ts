@@ -53,9 +53,10 @@ export function isAppPath(pathname: string | null | undefined): boolean {
 }
 
 /** PostHog is on only when the build has a key. The privacy page uses the same condition for its PostHog sentence. */
+// Only a PostHog PROJECT key (public, write-only, "phc_...") may ship in the browser bundle; a personal "phx_" key or any other value keeps it off.
 export function posthogKey(env: Record<string, string | undefined> = process.env): string | undefined {
-  const k = env.NEXT_PUBLIC_POSTHOG_KEY;
-  return k && k.trim() ? k.trim() : undefined;
+  const k = env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
+  return k && /^phc_[A-Za-z0-9]{20,80}$/.test(k) ? k : undefined;
 }
 
 // --- the opt-out flag -------------------------------------------------------------------------------------------------

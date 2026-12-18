@@ -92,6 +92,18 @@ test('opt-out parameter sets and clears the flag and is removed from the address
   assert.equal(withoutOptOutParam('/login', '?scribeai_ignore=1&next=%2Fnotes', '#a'), '/login?next=%2Fnotes#a');
 });
 
+test('only a public project key (phc_) turns PostHog on', () => {
+  for (const bad of ['k', 'phx_personalKey0123456789abcdef', 'phc_short']) assert.equal(posthogKey({ NEXT_PUBLIC_POSTHOG_KEY: bad }), undefined);
+  assert.equal(posthogKey({ NEXT_PUBLIC_POSTHOG_KEY: ' phc_testProjectKey0123456789abcdef ' }), 'phc_testProjectKey0123456789abcdef');
+});
+
+test('the page title is dropped and emails are replaced anywhere in an event, exception stacks included', () => {
+  const cp = scrubEvent({ properties: { title: 'Lecture notes', $exception_list: [{ value: 'No user maria@example.com', stacktrace: { frames: [{ filename: 'https://scribeai.online/x?email=a@b.co' }] } }] } }) as any;
+  assert.equal('title' in cp.properties, false);
+  assert.equal(cp.properties.$exception_list[0].value, 'No user <email>');
+  assert.equal(cp.properties.$exception_list[0].stacktrace.frames[0].filename, 'https://scribeai.online/x?email=<private>');
+});
+
 test('PostHog does not init without the key', () => {
   _resetForTests();
   const { ph, calls } = fakePostHog();

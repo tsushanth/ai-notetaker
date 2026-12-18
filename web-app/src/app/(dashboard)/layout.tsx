@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import AuthGuard from '@/components/AuthGuard';
+import AppAnalytics from '@/components/analytics/AppAnalytics';
 
 export default function DashboardLayout({
   children,
@@ -12,6 +13,7 @@ export default function DashboardLayout({
     // renders that in place of {children} while auth resolves).
     <div className="dashboard-theme">
       <AuthGuard>
+        <AppAnalytics />
         <div className="min-h-screen bg-[var(--background)]">
           <Header />
           <main>{children}</main>

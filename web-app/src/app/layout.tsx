@@ -5,6 +5,8 @@ import './globals.css';
 import WebFailureReporter from '@/components/WebFailureReporter'
 import SessionExpiryWatcher from '@/components/SessionExpiryWatcher'
 import OutreachCapture from '@/components/OutreachCapture'
+import GaugemintTag from '@/components/analytics/GaugemintTag'
+import FirstSourceCapture from '@/components/analytics/FirstSourceCapture'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -62,6 +64,8 @@ export default function RootLayout({
         <WebFailureReporter />
         <SessionExpiryWatcher />
         <OutreachCapture />
+        <FirstSourceCapture />
+        <GaugemintTag />
         {children}
       </body>
     </html>

@@ -23,8 +23,13 @@ object InAppReviewHelper {
 
     // Preference keys
     private const val KEY_SUCCESS_ACTIONS = "successful_actions_count"
-    /** Set once Google's review flow has been launched (before 58.44: once the user answered "Yes, I love it!"). */
+    /**
+     * Set by 58.44 when Google's review flow was launched (before 58.44: once the user answered "Yes, I love it!").
+     * Read only: an install that has it and no [KEY_REVIEW_REQUESTS] counts as one request made.
+     */
     private const val KEY_USER_RATED = "user_has_rated"
+    /** How many times Google's review flow has been requested on this install (see [ReviewPromptPolicy.MAX_REQUESTS]). */
+    private const val KEY_REVIEW_REQUESTS = "review_requests_made"
     /** Written before 58.44 when the user answered "Not yet". An answer must not decide who sees the card: removed on start. */
     private const val KEY_USER_DECLINED = "user_declined_review"
     private const val KEY_LAST_PROMPT_TIME = "last_review_prompt_time"
@@ -90,7 +95,7 @@ object InAppReviewHelper {
         val facts = ReviewFacts(
             notesOnHome = notesOnHome,
             openedOwnNote = openedOwnNote,
-            alreadyRated = prefs.getBoolean(KEY_USER_RATED, false),
+            requestsMade = requestsMade(prefs),
             lastPromptAt = prefs.getLong(KEY_LAST_PROMPT_TIME, 0),
             lastErrorAt = prefs.getLong(KEY_LAST_ERROR_TIME, 0)
         )
@@ -101,18 +106,24 @@ object InAppReviewHelper {
 
     /**
      * Opens Google's review card if one is due. Called by the activity on screen; no dialog of ours comes first.
-     * Google decides whether the card actually shows (it has its own quota), so this is counted as the one ask.
+     * Google decides whether the card actually shows (it has its own quota) and does not tell us, so this counts as
+     * one request; [ReviewPromptPolicy] allows another after 30 days, up to its cap.
      */
     fun launchPendingReview(activity: Activity) {
         if (!_reviewPending.value) return
         _reviewPending.value = false
-        prefs?.edit()
-            ?.putLong(KEY_LAST_PROMPT_TIME, System.currentTimeMillis())
-            ?.putBoolean(KEY_USER_RATED, true)
-            ?.apply()
+        prefs?.let {
+            it.edit()
+                .putLong(KEY_LAST_PROMPT_TIME, System.currentTimeMillis())
+                .putInt(KEY_REVIEW_REQUESTS, requestsMade(it) + 1)
+                .apply()
+        }
         FirebaseAnalyticsHelper.logReviewPromptShown()
         launchReviewFlow(activity)
     }
+
+    private fun requestsMade(prefs: SharedPreferences): Int =
+        prefs.getInt(KEY_REVIEW_REQUESTS, if (prefs.getBoolean(KEY_USER_RATED, false)) 1 else 0)
 
     /**
      * Launch the Google Play In-App Review flow
@@ -148,7 +159,7 @@ object InAppReviewHelper {
         Log.d(TAG, """
             InAppReviewHelper Debug:
             - Success actions: ${prefs.getInt(KEY_SUCCESS_ACTIONS, 0)}
-            - Review flow launched: ${prefs.getBoolean(KEY_USER_RATED, false)}
+            - Review flow requests: ${requestsMade(prefs)}
             - Last prompt: ${prefs.getLong(KEY_LAST_PROMPT_TIME, 0)}
         """.trimIndent())
     }

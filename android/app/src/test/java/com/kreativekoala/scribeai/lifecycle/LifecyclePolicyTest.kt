@@ -23,13 +23,16 @@ class LifecyclePolicyTest {
         error("$name missing")
     }
 
-    @Test fun `the default build has no endpoint, no key and the flag off`() {
+    @Test fun `release builds are on, debug builds off, and no key is ever a default`() {
+        // Owner 2026-12-18: ON in release builds. The endpoint is public; the per-app ingest key is never in the repo.
         val gradle = appFile("build.gradle.kts").readText()
+        assertTrue(gradle.contains("""buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "true")"""))
         assertTrue(gradle.contains("""buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")"""))
-        assertTrue(gradle.contains("""\"${'$'}{(project.findProperty("lifecycleBaseUrl") as String?) ?: ""}\""""))
-        assertTrue(gradle.contains("""\"${'$'}{(project.findProperty("lifecycleAppKey") as String?) ?: ""}\""""))
-        // nothing in the repo may carry a real endpoint or key as a default
-        assertFalse(Regex("""https://[a-z0-9]{12,}\.supabase\.co""").containsMatchIn(gradle))
+        assertTrue(gradle.contains("""project.findProperty("lifecycleAppKey") ?: project.findProperty("scribeaiLifecycleKey")"""))
+        assertTrue(gradle.contains("""?: "https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle""""))
+        // the key is only ever the property value (Keychain -> ~/.gradle/gradle.properties), never a literal default
+        assertTrue(gradle.contains("buildConfigField(\"String\", \"LIFECYCLE_APP_KEY\", \"\\\"${'$'}lifecycleAppKey\\\"\")"))
+        assertTrue(gradle.contains("as String?).orEmpty()"))
         val sources = appFile("src/main/java").walkTopDown().filter { it.isFile && it.extension == "kt" }.filter { it.readText().contains("supabase.co/functions") }.map { it.name }.toList()
         assertTrue("endpoint hard-coded in $sources", sources.isEmpty())
     }

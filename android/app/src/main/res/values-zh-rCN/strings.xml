@@ -247,10 +247,6 @@
     <string name="delete_my_account">删除我的账户</string>
 
     <!-- Review Prompt Dialog -->
-    <string name="enjoying_scribe_ai">喜欢Scribe AI吗？</string>
-    <string name="review_subtitle">Scribe AI是否帮助你更快学习、更好理解？</string>
-    <string name="yes_love_it">是的，非常喜欢！</string>
-    <string name="not_yet">还没有</string>
 
     <!-- YouTube Input Screen -->
     <string name="youtube_url">YouTube链接</string>

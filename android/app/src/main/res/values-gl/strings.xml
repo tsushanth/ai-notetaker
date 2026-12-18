@@ -208,10 +208,6 @@
     <string name="before_you_go">Antes de marchar…</string>
     <string name="feedback_reason">Axúdanos a mellorar contándonos por que te vas (opcional)</string>
     <string name="delete_my_account">Eliminar a miña conta</string>
-    <string name="enjoying_scribe_ai">Gústache Scribe AI?</string>
-    <string name="review_subtitle">Scribe AI axúdache a estudar máis rápido e a aprender mellor?</string>
-    <string name="yes_love_it">Si, encántame!</string>
-    <string name="not_yet">Aínda non</string>
     <string name="youtube_url">URL de YouTube</string>
     <string name="paste_youtube_url">Pega a URL dun vídeo de YouTube</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

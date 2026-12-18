@@ -208,10 +208,6 @@
     <string name="before_you_go">Kabla hujaondoka…</string>
     <string name="feedback_reason">Tusaidie kuboresha kwa kutuambia kwa nini unaondoka (hiari)</string>
     <string name="delete_my_account">Futa Akaunti Yangu</string>
-    <string name="enjoying_scribe_ai">Unafurahia Scribe AI?</string>
-    <string name="review_subtitle">Je, Scribe AI inakusaidia kusoma haraka na kujifunza vizuri zaidi?</string>
-    <string name="yes_love_it">Ndiyo, naipenda!</string>
-    <string name="not_yet">Bado</string>
     <string name="youtube_url">URL ya YouTube</string>
     <string name="paste_youtube_url">Bandika URL ya video ya YouTube</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

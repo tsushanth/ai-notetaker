@@ -208,10 +208,6 @@
     <string name="before_you_go">Áður en þú ferð…</string>
     <string name="feedback_reason">Hjálpaðu okkur að bæta appið með því að segja okkur hvers vegna þú ert að fara (valfrjálst)</string>
     <string name="delete_my_account">Eyða reikningnum mínum</string>
-    <string name="enjoying_scribe_ai">Líkar þér vel við Scribe AI?</string>
-    <string name="review_subtitle">Hjálpar Scribe AI þér að læra hraðar og betur?</string>
-    <string name="yes_love_it">Já, ég elska það!</string>
-    <string name="not_yet">Ekki enn</string>
     <string name="youtube_url">YouTube slóð</string>
     <string name="paste_youtube_url">Límdu inn slóð á YouTube myndband</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

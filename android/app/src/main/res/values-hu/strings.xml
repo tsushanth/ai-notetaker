@@ -210,10 +210,6 @@
     <string name="before_you_go">Mielőtt elmész…</string>
     <string name="feedback_reason">Segíts a fejlődésünkben: mondd el, miért távozol (nem kötelező)</string>
     <string name="delete_my_account">Fiókom törlése</string>
-    <string name="enjoying_scribe_ai">Tetszik a Scribe AI?</string>
-    <string name="review_subtitle">A Scribe AI segít gyorsabban tanulni és jobban megérteni az anyagot?</string>
-    <string name="yes_love_it">Igen, imádom!</string>
-    <string name="not_yet">Még nem</string>
     <string name="youtube_url">YouTube URL</string>
     <string name="paste_youtube_url">Illessz be egy YouTube-videó URL-jét</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=…</string>

@@ -210,10 +210,6 @@
     <string name="before_you_go">Πριν φύγεις…</string>
     <string name="feedback_reason">Βοήθησέ μας να βελτιωθούμε λέγοντάς μας γιατί φεύγεις (προαιρετικό)</string>
     <string name="delete_my_account">Διαγραφή του λογαριασμού μου</string>
-    <string name="enjoying_scribe_ai">Σου αρέσει το Scribe AI;</string>
-    <string name="review_subtitle">Σε βοηθά το Scribe AI να μελετάς πιο γρήγορα και να μαθαίνεις καλύτερα;</string>
-    <string name="yes_love_it">Ναι, το λατρεύω!</string>
-    <string name="not_yet">Όχι ακόμη</string>
     <string name="youtube_url">URL YouTube</string>
     <string name="paste_youtube_url">Επικόλλησε το URL ενός βίντεο YouTube</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=…</string>

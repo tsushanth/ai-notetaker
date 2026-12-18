@@ -46,7 +46,7 @@ import com.kreativekoala.scribeai.viewmodel.NoteUiState
 import kotlinx.coroutines.delay
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import com.kreativekoala.scribeai.viewmodel.NoteDetailState
-import com.kreativekoala.scribeai.ui.components.ReviewPromptDialog
+import com.kreativekoala.scribeai.ui.components.InAppReviewLauncher
 import com.kreativekoala.scribeai.data.local.NoteCacheRepository as LocalNoteRepository
 
 sealed class Screen(val route: String) {
@@ -158,7 +158,7 @@ fun AppNavigation(
         )
     )
 
-    // The rating question is only considered a moment after the user is on Home; leaving Home within it cancels this.
+    // The review card is only considered a moment after the user is on Home; leaving Home within it cancels this.
     LaunchedEffect(currentRoute) {
         if (currentRoute != Screen.Home.route) {
             InAppReviewHelper.homeLeft()
@@ -428,8 +428,8 @@ fun AppNavigation(
         }
         }
 
-        // Review prompt dialog (shown on top of navigation)
-        if (currentRoute == Screen.Home.route) ReviewPromptDialog()
+        // Google Play's review card, opened directly when due (no question of ours first: Play policy)
+        if (currentRoute == Screen.Home.route) InAppReviewLauncher()
 
         // Free daily allowance reached: the server's message with a Go Pro button, over whatever screen is open.
         com.kreativekoala.scribeai.ui.components.DailyAllowanceUpgradeHost(subscriptionManager)

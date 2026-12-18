@@ -208,10 +208,6 @@
     <string name="before_you_go">Voordat jy gaan…</string>
     <string name="feedback_reason">Help ons verbeter deur ons te vertel hoekom jy weggaan (opsioneel)</string>
     <string name="delete_my_account">Vee My Rekening Uit</string>
-    <string name="enjoying_scribe_ai">Geniet jy Scribe AI?</string>
-    <string name="review_subtitle">Help Scribe AI jou om vinniger te studeer en beter te leer?</string>
-    <string name="yes_love_it">Ja, ek is mal daaroor!</string>
-    <string name="not_yet">Nog nie</string>
     <string name="youtube_url">YouTube-URL</string>
     <string name="paste_youtube_url">Plak \'n YouTube-video-URL</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

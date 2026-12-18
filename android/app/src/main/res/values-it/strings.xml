@@ -247,10 +247,6 @@
     <string name="delete_my_account">Elimina il Mio Account</string>
 
     <!-- Review Prompt Dialog -->
-    <string name="enjoying_scribe_ai">Ti piace Scribe AI?</string>
-    <string name="review_subtitle">Scribe AI ti sta aiutando a studiare piu velocemente e imparare meglio?</string>
-    <string name="yes_love_it">Si, lo adoro!</string>
-    <string name="not_yet">Non ancora</string>
 
     <!-- YouTube Input Screen -->
     <string name="youtube_url">URL YouTube</string>

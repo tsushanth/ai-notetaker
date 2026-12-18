@@ -208,10 +208,6 @@
     <string name="before_you_go">Ngaphambi kokuba uhambe…</string>
     <string name="feedback_reason">Siza ukuthi sithuthukise ngokusitshela ukuthi kungani usuka (akuphoqelekile)</string>
     <string name="delete_my_account">Susa I-akhawunti Yami</string>
-    <string name="enjoying_scribe_ai">Uyayijabulela Scribe AI?</string>
-    <string name="review_subtitle">Ingabe Scribe AI ikusiza ukufunda ngokushesha nokufunda kangcono?</string>
-    <string name="yes_love_it">Yebo, ngiyayithanda!</string>
-    <string name="not_yet">Ayikabi khona</string>
     <string name="youtube_url">I-URL ye-YouTube</string>
     <string name="paste_youtube_url">Namathisela i-URL yevidiyo ye-YouTube</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

@@ -208,10 +208,6 @@
     <string name="before_you_go">Enne kui lahkud…</string>
     <string name="feedback_reason">Aita meil paremaks saada, öeldes, miks lahkud (valikuline)</string>
     <string name="delete_my_account">Kustuta minu konto</string>
-    <string name="enjoying_scribe_ai">Kas Scribe AI meeldib sulle?</string>
-    <string name="review_subtitle">Kas Scribe AI aitab sul kiiremini õppida ja paremini aru saada?</string>
-    <string name="yes_love_it">Jah, mulle väga meeldib!</string>
-    <string name="not_yet">Veel mitte</string>
     <string name="youtube_url">YouTube\'i URL</string>
     <string name="paste_youtube_url">Kleebi YouTube\'i video URL</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

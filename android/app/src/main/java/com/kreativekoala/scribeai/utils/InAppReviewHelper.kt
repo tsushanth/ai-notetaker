@@ -10,9 +10,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Smart, user-friendly in-app review prompts using Google Play In-App Review API.
- * Shows a soft prompt first ("Enjoying Scribe AI?"), then triggers the native review flow
- * only when user responds positively.
+ * Google Play In-App Review. When [ReviewPromptPolicy] allows it, the app opens Google's review card directly.
+ *
+ * Play's guidelines forbid asking anything before or while the card shows (whether they enjoy the app, "Would you rate
+ * us 5 stars?") and choosing who sees it by their answer. So there is no question of ours in front of it, and
+ * nothing the user says anywhere in the app decides whether they get it: only usage, timing and recent errors do.
+ * https://developer.android.com/guide/playcore/in-app-review
  */
 object InAppReviewHelper {
     private const val TAG = "InAppReviewHelper"
@@ -20,19 +23,22 @@ object InAppReviewHelper {
 
     // Preference keys
     private const val KEY_SUCCESS_ACTIONS = "successful_actions_count"
+    /** Set once Google's review flow has been launched (before 58.44: once the user answered "Yes, I love it!"). */
     private const val KEY_USER_RATED = "user_has_rated"
+    /** Written before 58.44 when the user answered "Not yet". An answer must not decide who sees the card: removed on start. */
     private const val KEY_USER_DECLINED = "user_declined_review"
     private const val KEY_LAST_PROMPT_TIME = "last_review_prompt_time"
     private const val KEY_LAST_ERROR_TIME = "last_critical_error_time"
 
-    // State for showing soft prompt
-    private val _showSoftPrompt = MutableStateFlow(false)
-    val showSoftPrompt: StateFlow<Boolean> = _showSoftPrompt.asStateFlow()
+    /** True when Google's review card should be opened by the activity on screen ([launchPendingReview]). */
+    private val _reviewPending = MutableStateFlow(false)
+    val reviewPending: StateFlow<Boolean> = _reviewPending.asStateFlow()
 
     private var prefs: SharedPreferences? = null
 
     fun initialize(context: Context) {
         prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .also { if (it.contains(KEY_USER_DECLINED)) it.edit().remove(KEY_USER_DECLINED).apply() }
         Log.d(TAG, "InAppReviewHelper initialized")
     }
 
@@ -70,11 +76,14 @@ object InAppReviewHelper {
         openedOwnNote = false
     }
 
-    fun homeLeft() { notesOnHome = null }
+    fun homeLeft() {
+        notesOnHome = null
+        _reviewPending.value = false
+    }
 
     /**
-     * Show the soft prompt if [ReviewPromptPolicy] allows it now. Anywhere but on Home right after the user's own note,
-     * for example just after a purchase, this does nothing.
+     * Ask for Google's review card if [ReviewPromptPolicy] allows it now. Anywhere but on Home right after the user's
+     * own note, for example just after a purchase, this does nothing.
      */
     fun checkAndShowPromptIfEligible() {
         val prefs = prefs ?: return
@@ -82,57 +91,27 @@ object InAppReviewHelper {
             notesOnHome = notesOnHome,
             openedOwnNote = openedOwnNote,
             alreadyRated = prefs.getBoolean(KEY_USER_RATED, false),
-            declined = prefs.getBoolean(KEY_USER_DECLINED, false),
             lastPromptAt = prefs.getLong(KEY_LAST_PROMPT_TIME, 0),
             lastErrorAt = prefs.getLong(KEY_LAST_ERROR_TIME, 0)
         )
         if (!ReviewPromptPolicy.mayShow(facts, System.currentTimeMillis())) return
-        // A "Not yet" from 30 or more days ago is over.
-        if (facts.declined) prefs.edit().putBoolean(KEY_USER_DECLINED, false).apply()
-        _showSoftPrompt.value = true
-        FirebaseAnalyticsHelper.logReviewPromptShown()
-        Log.d(TAG, "Showing soft review prompt")
+        _reviewPending.value = true
+        Log.d(TAG, "Review flow due")
     }
 
     /**
-     * User tapped "Yes, I love it!" - launch Google Play review flow
+     * Opens Google's review card if one is due. Called by the activity on screen; no dialog of ours comes first.
+     * Google decides whether the card actually shows (it has its own quota), so this is counted as the one ask.
      */
-    fun userRespondedPositive(activity: Activity) {
-        _showSoftPrompt.value = false
-        prefs?.edit()?.putLong(KEY_LAST_PROMPT_TIME, System.currentTimeMillis())?.apply()
-
-        // Track response
-        FirebaseAnalyticsHelper.logReviewPromptResponse("positive")
-
-        // Launch the native Google Play review flow
-        launchReviewFlow(activity)
-
-        // Assume they'll rate (we can't know for sure)
-        prefs?.edit()?.putBoolean(KEY_USER_RATED, true)?.apply()
-        Log.d(TAG, "User responded positive, launching review flow")
-    }
-
-    /**
-     * User tapped "Not yet"
-     */
-    fun userRespondedNegative() {
-        _showSoftPrompt.value = false
+    fun launchPendingReview(activity: Activity) {
+        if (!_reviewPending.value) return
+        _reviewPending.value = false
         prefs?.edit()
-            ?.putBoolean(KEY_USER_DECLINED, true)
             ?.putLong(KEY_LAST_PROMPT_TIME, System.currentTimeMillis())
+            ?.putBoolean(KEY_USER_RATED, true)
             ?.apply()
-        FirebaseAnalyticsHelper.logReviewPromptResponse("negative")
-        Log.d(TAG, "User declined review prompt")
-    }
-
-    /**
-     * User dismissed without responding
-     */
-    fun userDismissed() {
-        _showSoftPrompt.value = false
-        prefs?.edit()?.putLong(KEY_LAST_PROMPT_TIME, System.currentTimeMillis())?.apply()
-        FirebaseAnalyticsHelper.logReviewPromptResponse("dismissed")
-        Log.d(TAG, "User dismissed review prompt")
+        FirebaseAnalyticsHelper.logReviewPromptShown()
+        launchReviewFlow(activity)
     }
 
     /**
@@ -160,7 +139,7 @@ object InAppReviewHelper {
      */
     fun resetForTesting() {
         prefs?.edit()?.clear()?.apply()
-        _showSoftPrompt.value = false
+        _reviewPending.value = false
         Log.d(TAG, "InAppReviewHelper reset for testing")
     }
 
@@ -169,8 +148,7 @@ object InAppReviewHelper {
         Log.d(TAG, """
             InAppReviewHelper Debug:
             - Success actions: ${prefs.getInt(KEY_SUCCESS_ACTIONS, 0)}
-            - User rated: ${prefs.getBoolean(KEY_USER_RATED, false)}
-            - User declined: ${prefs.getBoolean(KEY_USER_DECLINED, false)}
+            - Review flow launched: ${prefs.getBoolean(KEY_USER_RATED, false)}
             - Last prompt: ${prefs.getLong(KEY_LAST_PROMPT_TIME, 0)}
         """.trimIndent())
     }

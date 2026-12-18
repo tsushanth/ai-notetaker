@@ -208,10 +208,6 @@
     <string name="before_you_go">Prieš išeinant…</string>
     <string name="feedback_reason">Padėkite mums tobulėti – papasakokite, kodėl išeinate (neprivaloma)</string>
     <string name="delete_my_account">Ištrinti mano paskyrą</string>
-    <string name="enjoying_scribe_ai">Patinka Scribe AI?</string>
-    <string name="review_subtitle">Ar Scribe AI padeda jums greičiau mokytis ir geriau išmokti?</string>
-    <string name="yes_love_it">Taip, man patinka!</string>
-    <string name="not_yet">Dar ne</string>
     <string name="youtube_url">YouTube URL</string>
     <string name="paste_youtube_url">Įklijuokite YouTube vaizdo įrašo URL</string>
     <string name="youtube_url_placeholder">https://youtube.com/watch?v=\u2026</string>

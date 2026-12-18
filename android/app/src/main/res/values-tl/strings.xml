@@ -247,10 +247,6 @@
     <string name="delete_my_account">I-delete ang Aking Account</string>
 
     <!-- Review Prompt Dialog -->
-    <string name="enjoying_scribe_ai">Nag-e-enjoy ka ba sa Scribe AI?</string>
-    <string name="review_subtitle">Nakakatulong ba ang Scribe AI na mag-aral nang mas mabilis at matuto nang mas mabuti?</string>
-    <string name="yes_love_it">Oo, gusto ko ito!</string>
-    <string name="not_yet">Hindi pa</string>
 
     <!-- YouTube Input Screen -->
     <string name="youtube_url">YouTube URL</string>

@@ -17,11 +17,6 @@ class WinbackOfferTest {
         assertEquals(want, WinbackOffer.pick(listOf(base, trial, winback)))
     }
 
-    @Test fun `the normal Go Pro screen never gets the win-back offer`() {
-        assertEquals(listOf(trial, base), WinbackOffer.standard(listOf(winback, trial, base)))
-        assertEquals("tok-trial", WinbackOffer.standard(listOf(winback, trial, base)).first().offerToken)
-    }
-
     @Test fun `no offer when Google Play did not return it or its phases are not free then monthly`() {
         assertNull(WinbackOffer.pick(listOf(trial, base)))
         assertNull(WinbackOffer.pick(listOf(winback.copy(phases = listOf(phase(1, "P14D"), phase(9_990_000, "P1M"))))))

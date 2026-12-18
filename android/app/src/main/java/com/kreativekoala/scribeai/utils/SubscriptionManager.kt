@@ -293,7 +293,13 @@ class SubscriptionManager(private val context: Context) {
             return
         }
 
-        val offerToken = standardOffer(productDetails)?.offerToken ?: ""
+        val offerToken = standardOffer(productDetails)?.offerToken
+        if (offerToken == null) {
+            Log.e(TAG, "No base plan or trial offer returned for $productId")
+            ErrorReportingService.reportError(ErrorReportingService.UserFlow.PURCHASE, "No standard offer: $productId") // i18n-ok
+            onError("Product not found")
+            return
+        }
         val productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder()
             .setProductDetails(productDetails)
             .setOfferToken(offerToken)
@@ -368,9 +374,12 @@ class SubscriptionManager(private val context: Context) {
 
     // ── Offers ────────────────────────────────────────────────────────────────
 
-    /** The offer the normal Go Pro screen uses: Google Play's first offer that is not the win-back offer. */
+    /**
+     * The offer the normal Go Pro screen sells: the plan's intended trial, else its base plan ([StandardOffer]). Never a
+     * promo, win-back or retention offer, whatever order Google Play returns them in.
+     */
     fun standardOffer(details: ProductDetails): ProductDetails.SubscriptionOfferDetails? =
-        details.subscriptionOfferDetails.orEmpty().firstOrNull { WinbackOffer.TAG !in it.offerTags }
+        StandardOffer.pick(details.productId, details.subscriptionOfferDetails.orEmpty(), { it.basePlanId }, { it.offerId })
 
     private fun candidates(details: ProductDetails): List<WinbackOffer.Candidate> =
         details.subscriptionOfferDetails.orEmpty().map { o ->

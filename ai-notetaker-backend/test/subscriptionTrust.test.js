@@ -62,7 +62,9 @@ test('a verified purchase is stored with proof and without an end date while it 
   const s = h.db.subscriptions[0];
   assert.equal(s.current_period_end, null);
   assert.equal(s.metadata.verified, true);
-  assert.ok(!JSON.stringify(h.db).includes('real-token'), 'the raw token is not stored');
+  assert.ok(!JSON.stringify(h.db.subscriptions).includes('real-token'), 'the raw token is not on the subscription row');
+  // It is kept only in play_purchases (service role only), because Google answers re-checks for the raw token alone.
+  assert.deepEqual((h.db.play_purchases || []).map((p) => p.purchase_token), ['real-token']);
 });
 
 test('an expired purchase is recorded as expired, whatever the client says', async () => {
@@ -151,15 +153,13 @@ test('decide: only unexpired access to the same product on the same platform cou
   assert.equal(act(row()), 'accept');
 });
 
-test('a verified purchase that moves to another account ends it on the first', async () => {
+test('a verified purchase presented by a second account is refused; the first keeps it (nothing is moved)', async () => {
   verdict = { result: 'entitled', state: 'SUBSCRIPTION_STATE_ACTIVE', expiresAt: null, canceled: false };
   await sync(body({ purchaseToken: 'shared' }));
-  const other = h.db.subscriptions[0];
-  other.user_id = 'previous-owner';
-  other['metadata->>purchase_token_sha256'] = other.metadata.purchase_token_sha256; // the fake database has no JSON paths
-  await sync(body({ purchaseToken: 'shared' }));
-  assert.equal(other.status, 'expired');
+  const r = await h.call(server, 'POST', '/api/subscriptions/sync', { user: 'second-account', body: body({ purchaseToken: 'shared' }) });
+  assert.equal(r.status, 409);
   assert.equal(h.db.subscriptions.find((s) => s.user_id === U).status, 'active');
+  assert.equal(h.db.subscriptions.some((s) => s.user_id === 'second-account'), false);
 });
 
 test('reading Google\'s answer', () => {

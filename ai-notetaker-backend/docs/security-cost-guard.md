@@ -11,7 +11,7 @@ What this change adds, how each part is switched on, what it does to users in ea
 | Kill switch for every action that spends money | same | off | `COST_KILL_SWITCH=1` (applies in every mode) |
 | Ledger of our own model spend (tokens, cache tokens, dollars per feature per day), read by the daily breaker | `costGuard.js` (`recordSpend`), `src/utils/llmUsage.js` (`onRecord`) | written, breaker still on the old source | `LLM_LEDGER_MODE=off\|report\|enforce` |
 | Account ceiling for the breaker | `evaluateLlmBudget` | unset (no change) | `ACCOUNT_DAILY_BUDGET_USD`, `ACCOUNT_OTHER_PRODUCTS_USD` |
-| Pro verification: preview of who enforcement would refuse, a transition mode, admin counts | `subscriptionTrust.js`, `routes/subscriptions.js`, `routes/admin.js` | unchanged (`log` in `fly.toml`) | `SUBSCRIPTION_VERIFY_MODE=log\|auto\|enforce` |
+| Pro verification: preview of who enforcement would refuse, a transition mode, admin counts | `subscriptionTrust.js`, `routes/subscriptions.js`, `routes/admin.js`, `services/playPurchases.js` | Android enforced (`auto` + `android` in `fly.toml`), iOS log | `SUBSCRIPTION_VERIFY_MODE=log\|auto\|enforce` |
 | Prompt caching | `src/utils/promptCache.js`, `aiService.js` | off | `PROMPT_CACHE=off\|chat\|all` |
 | Results kept by content hash (summary) | `src/services/resultCache.js` | report (stores, never serves) | `RESULT_CACHE=off\|report\|on` |
 | Bounds on what a request can make us send to the model | `promptCache.js`, `aiService.js` | on (only affects pathological requests) | `CHAT_HISTORY_MAX_MESSAGES` (40), `CHAT_HISTORY_MAX_CHARS` (8000), `AI_MAX_CONTENT_CHARS` (unchanged 350000) |
@@ -50,18 +50,34 @@ select platform, status, count(*) filter (where (metadata->>'verified') is disti
        count(*) filter (where (metadata->>'would_refuse') = 'true') as would_refuse from subscriptions group by 1, 2 order by 1, 2;
 ```
 
-## Pro verification (the safe transition)
+## Pro verification (Android enforced since 2026-12-18)
 
-On main, `SUBSCRIPTION_VERIFY_MODE` is `log` in `fly.toml` (so a client's claim is accepted) and the Play key (`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`) is not among the app's
-secrets, so the server cannot ask Google yet. Enforcing before the key exists would hold every real purchase as `pending`.
+Android Pro comes only from Google Play's answer (`src/services/playPurchases.js`, `src/utils/playVerify.js`):
 
-1. Deploy this change with `log` unchanged. Each new unproven claim now carries `metadata.would_refuse` on its row; `GET /api/admin/subscription-trust` shows, per platform and status,
-   `heldOnTrust` (rows that give Pro today without a store check) and `wouldRefuse`.
-2. Add the Play service-account secret (owner), and confirm from the admin counts that current Android versions send the purchase token (`wouldRefuse` stays near 0 for real buyers).
-3. Set `SUBSCRIPTION_VERIFY_MODE=auto` (replace the `fly.toml` line): enforcement for Android starts only once the key is present; before that Android stays in log mode and each claim is counted
-   (`Subscription enforcement waiting for the Play key`). 4. When the counts are clean, `enforce` (or remove the setting: enforce is the default).
-Rows that already grant access are never taken away by enforcement (a repeat is accepted unchanged); they converge to verified or expired the next time their app syncs with a token.
-Rollback: `SUBSCRIPTION_VERIFY_MODE=log`.
+- `POST /api/subscriptions/sync` takes the Play `purchaseToken` (every app version since 58.33 / versionCode 94 sends it), asks
+  `purchases.subscriptionsv2.get`, stores the token in `play_purchases` linked to the account, acknowledges it if Google still
+  lists it as unacknowledged, and writes Google's answer to `subscriptions` (never the app's `status` or dates).
+- One purchase, one account: a token already linked to another account, or a purchase whose `obfuscatedExternalAccountId`
+  (set by the app from 58.43 / 104) names another account, is refused with 409 `PURCHASE_LINKED_TO_OTHER_ACCOUNT`. Nothing is moved.
+- `POST /api/subscriptions/webhook/play`: Play Real-time developer notifications through Pub/Sub push (topic
+  `projects/summaryai-483115/topics/scribeai-play-rtdn`, subscription `scribeai-play-rtdn-push`, OIDC sender
+  `scribeai-rtdn-push@summaryai-483115.iam.gserviceaccount.com`). Each notification is re-verified with Google; refunds
+  (voided purchases) and revocations, holds, pauses and expiry end Pro; renewals, recoveries and grace periods keep it.
+  Every message is logged in `play_rtdn_events`. 503 makes Pub/Sub redeliver (Google unreachable).
+- Re-check every 6 h in process (and `POST /api/subscriptions/play/recheck` with the cron secret): every linked purchase not
+  verified for 20 h is asked again. A renewing subscription has no end date on our side, so a late notification never
+  lapses a payer; the re-check bounds a missed refund to about a day.
+- Compatibility: an app that sends no token cannot create new Pro (held as `pending`, reported), but an account that already
+  has Pro keeps it unchanged and cannot extend it (`subscriptionTrust.decide`). The six Android rows that gave Pro on
+  2026-12-18 were settled by `scripts/play-backfill.js` (see DEPLOYED.md): rows with a Play order id follow Google's answer;
+  rows without one keep Pro until the end of the period bought, unless Google confirms a renewal first.
+- Creator / partner Pro and promo codes are a separate path (`creators`, `promo_redemptions` in `getSubscriptionStatus`) and are
+  not affected.
+
+Settings (`fly.toml`): `SUBSCRIPTION_VERIFY_MODE=auto` with `SUBSCRIPTION_VERIFY_ENFORCE_PLATFORMS=android` (iOS stays in log mode);
+secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` (service account `listenai@summaryai-483115`, which Play Console lets read ScribeAI's
+orders and subscriptions). Rollback: `SUBSCRIPTION_VERIFY_MODE=log` and deploy (claims accepted again; notifications still apply
+Google's answer).
 
 ## Rollout order
 

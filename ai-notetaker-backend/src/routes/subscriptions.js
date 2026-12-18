@@ -8,6 +8,8 @@ const { createClient } = require('@supabase/supabase-js');
 const { logger } = require('../utils/logger');
 const { reportFailure, reportCounted } = require('../utils/failureReporter');
 const playVerify = require('../utils/playVerify');
+const playPurchases = require('../services/playPurchases');
+const { verifyPushRequest } = require('../utils/pubsubPushAuth');
 const { decide, effectiveConfig, wouldRefuse, trustConfig, tokenHash, alreadyHas, PLATFORMS } = require('../utils/subscriptionTrust');
 const { verifyAppleJws, AppleSignatureError } = require('../utils/appleJws');
 const { cronAuth } = require('../middleware/cronAuth');
@@ -119,9 +121,34 @@ router.post('/sync', authenticate, asyncHandler(async (req, res) => {
 
     const existing = existingSubscription && !fetchError ? existingSubscription : null;
     const grants = GRANTING.includes(status);
-    const verification = platform === 'android' && purchaseToken && grants
-      ? await playVerify.verifySubscription({ purchaseToken, productId })
-      : null;
+    const refuseLinked = (reason) => {
+      // One purchase, one account: nothing is moved, and the other account keeps what it has.
+      logger.warn('Play purchase belongs to another account', { userId, reason });
+      countTrust('refused', platform, reason);
+      return res.status(409).json({
+        success: false,
+        code: 'PURCHASE_LINKED_TO_OTHER_ACCOUNT',
+        error: 'This Google Play subscription is linked to another ScribeAI account. Sign in with that account to use Pro.'
+      });
+    };
+    const android = platform === 'android' && purchaseToken;
+    if (android) {
+      const owner = await playPurchases.ownerOf(supabase, tokenHash(purchaseToken));
+      if (owner && owner !== userId) return refuseLinked('token_linked_other_account');
+    }
+    // Google is asked whatever the app says (a "cancelled" from the app does not outrank Google either).
+    const verification = android ? await playVerify.verifySubscription({ purchaseToken, productId }) : null;
+    if (verification && playPurchases.isAccountId(verification.accountId) && verification.accountId !== userId) {
+      return refuseLinked('bought_by_other_account');
+    }
+    if (verification && ['entitled', 'not_entitled'].includes(verification.result)) {
+      const { conflict } = await playPurchases.remember(supabase, { token: purchaseToken, userId, verification, source: 'sync' });
+      if (conflict) return refuseLinked('token_linked_other_account');
+      await playPurchases.ensureAcknowledged(supabase, purchaseToken, verification, { acknowledge: playVerify.acknowledge });
+    } else if (verification?.result === 'unavailable' && playVerify.isConfigured()) {
+      // Google could not be asked now: keep the token so the re-check and notifications can settle it.
+      await playPurchases.remember(supabase, { token: purchaseToken, userId, verification, source: 'sync' }).catch((e) => logger.warn('Could not keep a Play token', { error: e.message }));
+    }
     const config = effectiveConfig(trustConfig(), { playConfigured: playVerify.isConfigured() });
     if (config.downgraded && grants && platform === 'android') countTrust('enforcement waiting for the Play key', platform, config.downgraded);
     const trust = decide({ platform, status, productId, existing, verification, config });
@@ -161,6 +188,7 @@ router.post('/sync', authenticate, asyncHandler(async (req, res) => {
       ...trust.patch
     };
     if (trust.verified) {
+      if (verification.productId) subscriptionData.product_id = verification.productId; // Google's product, not the app's guess
       subscriptionData.metadata = {
         ...existing?.metadata,
         verified: true,
@@ -169,6 +197,9 @@ router.post('/sync', authenticate, asyncHandler(async (req, res) => {
         play_state: verification.state,
         play_expires_at: verification.expiresAt
       };
+      delete subscriptionData.metadata.would_refuse;
+      delete subscriptionData.metadata.would_refuse_at;
+      delete subscriptionData.metadata.would_refuse_reason;
     } else if (preview) {
       subscriptionData.metadata = { ...existing?.metadata, would_refuse: true, would_refuse_at: new Date().toISOString(), would_refuse_reason: String(trust.reason).slice(0, 40) };
     }
@@ -202,16 +233,6 @@ router.post('/sync', authenticate, asyncHandler(async (req, res) => {
       if (error) throw error;
       subscription = data;
       logger.info('Subscription created', { userId, subscriptionId: subscription.id });
-    }
-
-    // One purchase, one account: a store-verified token moving to this account ends it on any other.
-    if (trust.verified && verification.result === 'entitled') {
-      const { error: moveError } = await supabase
-        .from('subscriptions')
-        .update({ status: 'expired', updated_at: new Date().toISOString() })
-        .eq('metadata->>purchase_token_sha256', tokenHash(purchaseToken))
-        .neq('user_id', userId);
-      if (moveError) logger.warn('Could not release a moved purchase', { error: moveError.message });
     }
 
     // Log subscription event: only when something changed (the apps sync on every start)
@@ -1233,6 +1254,42 @@ async function handleStripeSubscriptionDeleted(subscription) {
     logger.info('Subscription marked as cancelled', { subscriptionId: subscription.id });
   }
 }
+
+// ============================================
+// Google Play Real-time developer notifications (Pub/Sub push). See services/playPurchases.js.
+// 2xx acknowledges the message; 503 makes Pub/Sub deliver it again (Google could not be asked, or our write failed).
+// ============================================
+router.post('/webhook/play', asyncHandler(async (req, res) => {
+  const auth = await verifyPushRequest(req.headers.authorization);
+  if (!auth.ok) {
+    logger.warn('Play notification rejected', { code: auth.code });
+    if (auth.code !== 'MISSING_TOKEN') reportFailure('webhook_play', new Error(`Play notification rejected: ${auth.code}`), { code: auth.code });
+    return res.status(auth.status).json({ received: false, code: auth.code });
+  }
+  const message = req.body?.message;
+  let data = null;
+  try {
+    data = JSON.parse(Buffer.from(String(message?.data || ''), 'base64').toString('utf8'));
+  } catch {
+    logger.warn('Play notification with unreadable data', { messageId: message?.messageId });
+    return res.status(204).end(); // redelivery would not make it readable
+  }
+  try {
+    const out = await playPurchases.handleNotification(supabase, { messageId: message?.messageId, data });
+    return res.status(200).json({ received: true, ...out });
+  } catch (e) {
+    const retry = e instanceof playPurchases.RetryLater;
+    logger.error('Play notification not processed', { error: e.message, retry });
+    reportCounted('webhook_play', 'Play notification not processed (Pub/Sub will retry)', { retry: String(retry) });
+    return res.status(503).json({ received: false });
+  }
+}));
+
+// Backstop for missed notifications: re-verify linked Play purchases now (also runs every 6 h in process).
+router.post('/play/recheck', cronAuth, asyncHandler(async (req, res) => {
+  if (!playVerify.isConfigured()) return res.status(503).json({ success: false, error: 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON is not configured' });
+  res.json({ success: true, data: await playPurchases.recheck(supabase) });
+}));
 
 // ============================================
 // Apple App Store Server Notifications v2

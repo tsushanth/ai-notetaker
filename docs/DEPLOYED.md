@@ -2,6 +2,18 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+
+## 2026-12-18 Win-back offer `winback14`: backend v101 and Android 58.45 (106), production 100% (PR #265)
+- Owner decisions D1-D8 (2026-12-18). Play developer-determined offer `winback14` (tag `winback14`) on `scribe_ai_monthly/monthly-base` and `scribe_ai_yearly/yearly-base`: 14 days free then the normal price, card required. Created and activated with the Play API (regions version 2026/01, 174 regions); read back ACTIVE, targeting empty, phase P14D free. The app offers the monthly one only.
+- Backend: `GET /api/offers/winback` (sign-in) scores on request. Rule: 3+ active UTC days in 28 (app events or notes) AND (10+ notes in 28 days OR a `paywall_viewed`), at most 1 `processing_error` in 28 days. Excludes: a `subscriptions` or `play_purchases` row, ADMIN_EMAILS (default t.sushanth@gmail.com), accounts under 7 days, offer used, first shown 30+ days ago; 10 new accounts a day. Holdout: `sha256(userId + ":winback14")` first 8 hex mod 100 < 25, stored with a `holdout` event, never eligible. `POST /api/offers/winback/events` (offer_shown/clicked/accepted/dismissed/purchase_failed); Play's `lineItems[].offerDetails.offerId` records `offer_started` once. Tables `offer_grants`, `offer_events` (`scripts/winback-offer-2026-12-18.sql`, applied, RLS on, no policies). Kill switch: Fly secret `WINBACK_OFFER=off` (not set).
+- Checked on v101: 401 without sign-in; a throwaway example.com account answered `account_too_new`, then with `force_eligible` `eligible: true, arm offer`; an `offer_shown` event stored (shown_count 1). Account deleted afterwards (grant and events cascade-deleted).
+- Eligible today (SQL mirror of the rule): 7 tagged, 4 in the offer arm, 3 in the holdout. Some are iOS users, who never call the endpoint.
+- Android: the Go Pro screen shows the card only when eligible and Play returned the offer; picked by tag, launched with `setIsOfferPersonalized(true)`; text: free days, monthly price after, Google Play charges unless cancelled. Normal purchases and prices skip `winback14` (58.44 and older take Play's first offer, so they may pick it until users update; such purchases are recorded as `offer_started` with `scored: false`).
+- Build: clean worktree of `bae3d60`, PaywallKit-Android `7cc9b87`, CrossPromoKit-Android `2c0c9e2`; unit tests 315/0. Upload certificate ED:D1:37:…:52:F7. Play edit `03621594466368648174` committed with `changesInReviewBehavior=ERROR_IF_IN_REVIEW` (accepted, so nothing was in review); production and internal read back `completed ['106'] 58.45`. en-US notes only. Data safety form not touched.
+- claudevin: deploy-notes listed #245 (Google sign-in fix, Android) for a hands-on check; not checked on a device yet. `agentctl deployed` run.
+- Not verified on a phone: the free Pixel is signed in with the owner's account, which has a subscription row and can never be eligible.
+- Rollback: backend v100 image; Android fix forward.
+
 ## 2026-12-18 Play store listing experiment (default listing, en-US short description): sent for review
 
 | Field | Value |
@@ -46,6 +58,8 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Package | Subscription | Base plan | Offer id | Discount | Regions | State (read back) |
 |---|---|---|---|---|---|---|
+| Android (`android/`, Google Play) | – | 58.45 (106), production 100% | AAB sha256 `b11fbffb…a23dfc3`, tag `play/58.45-106` | `origin/main` at `bae3d60` (PR #265 win-back card; also carries #260 and #245) | 2026-12-18 22:32 UTC |
+| Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v101 | `registry.fly.io/ai-notetaker-backend:deployment-01MA5MB5CH1466M880Q2SZQ416` | `origin/main` at `bae3d60` (PR #265: GET /api/offers/winback, offer events, Play offerId) | 2026-12-18 22:29 UTC |
 | `com.kreativekoala.scribeai` | `scribe_ai_monthly` | `monthly-base` | `retention-monthly-30x2` | 30% off for 2 months | 174 + other regions | ACTIVE |
 | `com.kreativekoala.scribeai` | `scribe_ai_yearly` | `yearly-base` | `retention-yearly-25x1` | 25% off for 1 year | 174 + other regions | ACTIVE |
 
@@ -57,7 +71,6 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Android (`android/`, Google Play) | – | merged, not yet released (ships with the next Android release after 58.44) | – | `origin/main` at `51d86af` (PR #260: In-App Review may be requested again every 30 days, hard cap 4 requests per install; same moment and 2-hour error rule, no question before the card) | 2026-12-18 (merged) |
 | Android (`android/`, Google Play) | – | 58.44 (105), production 100% | AAB sha256 `5d951994…590a01`, tag `play/58.44-105` | `origin/main` at `160600f` (PR #258: In-App Review without a sentiment question) | 2026-12-18 20:45 UTC |
 | Backend (`ai-notetaker-backend/`) | `ai-notetaker-backend` | v100 | `registry.fly.io/ai-notetaker-backend:deployment-01MA57QXA6X95ZCR1XYTKHS6S1` | `origin/main` at `b7eaa1f` (PR #252: Android Pro only from Google Play's answer; new secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`) | 2026-12-18 18:48 UTC |
 | Web (`web-app/`, scribeai.online) | `scribe-ai-web` | v41 | `registry.fly.io/scribe-ai-web:deployment-01MA57VV4F90YADK8RM44DMDMS` | `origin/main` at `fbeebd8` (PR #253: PostHog public key in `fly.toml` [build.args] with `# gitleaks:allow`; plain `flyctl deploy --remote-only` from a clean detached worktree, `web-app/` tree `10e3b61c` = origin/main). PostHog now ON for signed-in pages: verified 18:52 UTC with a throwaway example.com account (registered via API, session injected, headless Chrome, `?scribeai_ignore=1`): `$identify`, 3 `$pageview`, 2 `$set`, `app=scribeai`, `internal=true`, no title; account deleted via `DELETE /api/user/delete-account` (profile then 401). claudevin deploy-notes: only #246 (Android-only) waiting, does not ride this deploy, `agentctl deployed` not run. Rollback: v40 image above | 2026-12-18 18:50 UTC |

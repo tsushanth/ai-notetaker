@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Creator Program - Scribe AI',
-  description: 'Join the Scribe AI Creator Program. Earn 25% revenue sharing by promoting Scribe AI to your audience.',
+  description: 'Join the Scribe AI Creator Program. Get a personal promo code and free Premium access for sharing Scribe AI with your audience.',
 };
 
 export default function CreatorsPage() {
@@ -14,7 +14,7 @@ export default function CreatorsPage() {
         <div className="max-w-[900px] mx-auto px-6">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Partner With Scribe AI</h1>
           <p className="text-lg text-[var(--text-muted)] max-w-[500px] mx-auto">
-            Earn 25% of every subscription you refer while helping your audience learn smarter.
+            Get free Premium and your own promo code while helping your audience learn smarter.
           </p>
         </div>
       </section>
@@ -26,9 +26,9 @@ export default function CreatorsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-6 text-center">
               <div className="text-4xl mb-3">💰</div>
-              <h3 className="font-semibold mb-2">25% Revenue Share</h3>
+              <h3 className="font-semibold mb-2">Revenue Share (not open yet)</h3>
               <p className="text-sm text-[var(--text-muted)]">
-                Earn 25% of every subscription you refer, paid monthly.
+                Paid revenue sharing is not open yet. We&apos;ll email registered creators the terms before it starts.
               </p>
             </div>
             <div className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-6 text-center">
@@ -47,9 +47,9 @@ export default function CreatorsPage() {
             </div>
             <div className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-6 text-center">
               <div className="text-4xl mb-3">🤝</div>
-              <h3 className="font-semibold mb-2">Monthly Payouts</h3>
+              <h3 className="font-semibold mb-2">Referral Tracking</h3>
               <p className="text-sm text-[var(--text-muted)]">
-                Automatic payments via Stripe on the 1st of each month.
+                See signups and subscriptions that came from your code in your creator dashboard.
               </p>
             </div>
           </div>
@@ -72,14 +72,14 @@ export default function CreatorsPage() {
               <div className="w-12 h-12 rounded-full bg-[var(--accent-purple)] text-white flex items-center justify-center text-xl font-bold mx-auto mb-4">2</div>
               <h3 className="font-semibold mb-2">Share</h3>
               <p className="text-sm text-[var(--text-muted)]">
-                Promote Scribe AI to your audience. When they subscribe using your code, you earn.
+                Promote Scribe AI to your audience. Signups that use your code are tracked to you.
               </p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 rounded-full bg-[var(--accent-purple)] text-white flex items-center justify-center text-xl font-bold mx-auto mb-4">3</div>
-              <h3 className="font-semibold mb-2">Earn</h3>
+              <h3 className="font-semibold mb-2">Keep Premium</h3>
               <p className="text-sm text-[var(--text-muted)]">
-                Receive 25% of net revenue monthly via Stripe once you reach $50 in earnings.
+                Use Premium free for 30 days, and keep it while your code brings in subscribers.
               </p>
             </div>
           </div>
@@ -92,23 +92,23 @@ export default function CreatorsPage() {
           <h2 className="text-2xl font-bold text-center mb-10">Program Details</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-6">
-              <h3 className="font-semibold mb-4">Earnings</h3>
+              <h3 className="font-semibold mb-4">What You Get</h3>
               <ul className="space-y-3 text-sm text-[var(--text-muted)]">
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 mt-0.5">✓</span>
-                  <span>25% of net revenue (after app store fees)</span>
+                  <span>30 days of free Premium from the day you register</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 mt-0.5">✓</span>
-                  <span>$50 minimum payout threshold</span>
+                  <span>Your own SCRIBEAI-XXX promo code</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 mt-0.5">✓</span>
-                  <span>Monthly payouts on the 1st via Stripe</span>
+                  <span>A dashboard that shows the signups from your code</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 mt-0.5">✓</span>
-                  <span>45-day holding period for quality assurance</span>
+                  <span>Paid revenue sharing is not open yet; we&apos;ll email you the terms before it starts</span>
                 </li>
               </ul>
             </div>
@@ -121,7 +121,7 @@ export default function CreatorsPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 mt-0.5">✓</span>
-                  <span>Complete Stripe onboarding to receive payouts</span>
+                  <span>Sign in with the same email you registered with</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 mt-0.5">✓</span>
@@ -164,21 +164,15 @@ export default function CreatorsPage() {
           <h2 className="text-2xl font-bold text-center mb-10">Frequently Asked Questions</h2>
           <div className="space-y-4 max-w-[700px] mx-auto">
             <details className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-4">
-              <summary className="font-semibold cursor-pointer">How do I get paid?</summary>
+              <summary className="font-semibold cursor-pointer">Do creators get paid?</summary>
               <p className="text-sm text-[var(--text-muted)] mt-3">
-                Payouts are processed monthly on the 1st via Stripe Connect. You&apos;ll need to complete Stripe onboarding and have at least $50 in approved earnings.
-              </p>
-            </details>
-            <details className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-4">
-              <summary className="font-semibold cursor-pointer">Why is there a 45-day holding period?</summary>
-              <p className="text-sm text-[var(--text-muted)] mt-3">
-                Earnings are held for 45 days to account for refund windows and ensure subscription quality. This protects both creators and the program from fraudulent activity.
+                Not yet. Paid revenue sharing is not open. Today the program gives you free Premium and a tracked promo code. We&apos;ll email registered creators the terms before any revenue sharing starts.
               </p>
             </details>
             <details className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-4">
               <summary className="font-semibold cursor-pointer">How do I keep my free premium access?</summary>
               <p className="text-sm text-[var(--text-muted)] mt-3">
-                Stay active by having at least 1 paid referral, 2 content submissions, or 10 signups (trial or paid) within any 90-day period. We&apos;ll send you a warning before any changes.
+                You get 30 days of free Premium from the day you register. After that, you keep it once at least one person has subscribed with your code.
               </p>
             </details>
             <details className="bg-[var(--card-background)] border border-[var(--border)] rounded-xl p-4">
@@ -197,7 +191,7 @@ export default function CreatorsPage() {
           <h2 className="text-2xl font-bold text-center mb-10">Join Now</h2>
           <div className="max-w-[500px] mx-auto bg-[var(--card-background)] border border-[var(--border)] rounded-2xl p-8 text-center">
             <p className="text-[var(--text-muted)] mb-6">
-              Register to get your unique promo code instantly and start earning.
+              Register to get your unique promo code instantly.
             </p>
             <Link
               href="/creators/register"

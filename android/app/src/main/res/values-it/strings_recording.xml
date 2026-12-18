@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Registrazione</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Registrazioni non inviate</string>
+    <string name="recording_unsent_info">Le registrazioni non inviate restano su questo telefono per 30 giorni. Puoi inviarle da questa schermata.</string>
+    <string name="recording_leave_title">Uscire senza inviare?</string>
+    <string name="recording_leave_stops">La registrazione si fermerà.</string>
+    <string name="recording_leave">Esci</string>
+    <string name="recording_cut_off">Questa registrazione si è interrotta alla chiusura dell\'app. Non può essere aperta.</string>
 </resources>

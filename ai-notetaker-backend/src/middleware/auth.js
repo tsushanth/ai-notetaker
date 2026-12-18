@@ -114,7 +114,9 @@ const authenticate = async (req, res, next) => {
             id: decoded.sub,
             email: decoded.email,
             user_metadata: decoded.user_metadata || {},
-            role: decoded.role || 'authenticated'
+            role: decoded.role || 'authenticated',
+            // Set only by our own sign-in routes (utils/emailProof.js); never read user_metadata for this.
+            email_proof: decoded.email_proof
           };
           authMethod = 'custom_jwt';
           logger.debug('Authenticated via custom JWT', { userId: user.id, email: user.email });
@@ -227,7 +229,8 @@ const optionalAuth = async (req, res, next) => {
               id: decoded.sub,
               email: decoded.email,
               user_metadata: decoded.user_metadata || {},
-              role: decoded.role || 'authenticated'
+              role: decoded.role || 'authenticated',
+              email_proof: decoded.email_proof
             };
             authMethod = 'custom_jwt';
           }

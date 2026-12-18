@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Įrašymas</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Neišsiųsti įrašai</string>
+    <string name="recording_unsent_info">Neišsiųsti įrašai šiame telefone laikomi 30 dienų. Galite juos išsiųsti iš šio ekrano.</string>
+    <string name="recording_leave_title">Išeiti neišsiuntus?</string>
+    <string name="recording_leave_stops">Įrašymas bus sustabdytas.</string>
+    <string name="recording_leave">Išeiti</string>
+    <string name="recording_cut_off">Šis įrašas nutrūko, kai programa užsidarė. Jo atidaryti negalima.</string>
 </resources>

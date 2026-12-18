@@ -47,9 +47,11 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import com.kreativekoala.scribeai.utils.AppStrings
 import com.kreativekoala.scribeai.FailureReporterInterceptor
+import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 import com.kreativekoala.scribeai.utils.DocumentTypes
 import com.kreativekoala.scribeai.utils.ErrorReportingService
 import com.kreativekoala.scribeai.utils.FreeTierErrors
+import com.kreativekoala.scribeai.utils.executeAndRead
 
 // File size limits
 private const val MAX_FILE_SIZE_MB = 50
@@ -63,7 +65,8 @@ sealed class UploadScreenState {
     object Uploading : UploadScreenState()
     data class Processing(val currentStep: Int, val steps: List<PDFProcessingStep>) : UploadScreenState()
     data class Success(val noteId: String) : UploadScreenState()
-    data class Error(val message: String) : UploadScreenState()
+    /** [dailyLimit]: a daily limit stopped the upload; shown as a plain message, not as a failure. */
+    data class Error(val message: String, val dailyLimit: Boolean = false) : UploadScreenState()
 }
 
 data class PDFProcessingStep(
@@ -77,7 +80,7 @@ fun PDFUploadScreen(
     authManager: AuthManager,
     onNavigateBack: () -> Unit,
     onNavigateToLogin: () -> Unit = {},
-    onSuccess: (noteId: String) -> Unit = {},
+    onViewNote: (noteId: String) -> Unit = {},
     viewModel: NoteViewModel,
     subscriptionManager: SubscriptionManager
 ) {
@@ -102,11 +105,6 @@ fun PDFUploadScreen(
                 delay(1500)
                 onNavigateToLogin()
             }
-        } else if (authManager.isTokenExpired(authToken!!)) {
-            authManager.clearAuth()
-            errorMessage = AppStrings.get(R.string.error_session_expired)
-            delay(1500)
-            onNavigateToLogin()
         }
     }
 
@@ -232,7 +230,7 @@ fun PDFUploadScreen(
                 subscriptionManager.incrementLifetimeNotebooks()
                 SuccessContent(
                     modifier = Modifier.padding(padding),
-                    onViewNote = { onSuccess(state.noteId) },
+                    onViewNote = { onViewNote(state.noteId) },
                     onUploadAnother = {
                         selectedFileUri = null
                         fileName = ""
@@ -243,7 +241,14 @@ fun PDFUploadScreen(
             }
 
             is UploadScreenState.Error -> {
-                ErrorContent(
+                if (state.dailyLimit) {
+                    com.kreativekoala.scribeai.ui.components.DailyLimitNotice(
+                        message = state.message,
+                        actionLabel = stringResource(R.string.go_back),
+                        onAction = onNavigateBack,
+                        modifier = Modifier.padding(padding)
+                    )
+                } else ErrorContent(
                     modifier = Modifier.padding(padding),
                     message = state.message,
                     onRetry = {
@@ -691,9 +696,10 @@ private fun SuccessContent(
         Spacer(Modifier.height(8.dp))
 
         Text(
-            stringResource(R.string.note_ready_description),
+            stringResource(R.string.note_ready_document),
             fontSize = 16.sp,
-            color = TextSecondary
+            color = TextSecondary,
+            textAlign = TextAlign.Center
         )
 
         Spacer(Modifier.height(48.dp))
@@ -791,6 +797,7 @@ private suspend fun startUploadFlow(
 ) {
     val client = OkHttpClient.Builder()
         .addInterceptor(FailureReporterInterceptor())
+        .addInterceptor(FreshTokenInterceptor())
         .connectTimeout(120, TimeUnit.SECONDS)
         .readTimeout(120, TimeUnit.SECONDS)
         .writeTimeout(120, TimeUnit.SECONDS)
@@ -813,21 +820,18 @@ private suspend fun startUploadFlow(
             .addHeader("Authorization", "Bearer $token")
             .build()
 
-        val requestUploadResponse = withContext(Dispatchers.IO) {
-            client.newCall(requestUploadRequest).execute()
-        }
+        val (requestUploadResponse, requestUploadAnswer) = client.executeAndRead(requestUploadRequest)
 
         if (!requestUploadResponse.isSuccessful) {
-            val errorBody = requestUploadResponse.body?.string()
             val errorMsg = try {
-                JSONObject(errorBody ?: "{}").optString("error", AppStrings.get(R.string.pdf_error_upload_url))
+                JSONObject(requestUploadAnswer ?: "{}").optString("error", AppStrings.get(R.string.pdf_error_upload_url))
             } catch (e: Exception) {
                 AppStrings.get(R.string.pdf_error_upload_url_code, requestUploadResponse.code)
             }
             throw Exception(errorMsg)
         }
 
-        val uploadData = JSONObject(requestUploadResponse.body?.string() ?: "{}")
+        val uploadData = JSONObject(requestUploadAnswer ?: "{}")
             .getJSONObject("data")
         val signedUrl = uploadData.getString("uploadUrl")
         val jobId = uploadData.getString("jobId")
@@ -847,9 +851,7 @@ private suspend fun startUploadFlow(
             .put(fileBytes.toRequestBody(mimeType.toMediaType()))
             .build()
 
-        val uploadResponse = withContext(Dispatchers.IO) {
-            client.newCall(uploadRequest).execute()
-        }
+        val (uploadResponse, _) = client.executeAndRead(uploadRequest) { false }
 
         if (!uploadResponse.isSuccessful) {
             throw Exception(AppStrings.get(R.string.pdf_error_upload_code, uploadResponse.code))
@@ -869,13 +871,11 @@ private suspend fun startUploadFlow(
             .addHeader("Authorization", "Bearer $token")
             .build()
 
-        val processResponse = withContext(Dispatchers.IO) {
-            client.newCall(processRequest).execute()
-        }
+        val (processResponse, limitAnswer) = client.executeAndRead(processRequest) { it.code == 429 }
 
         if (processResponse.code == 429) {
             // Daily upload limit: say so; it is not a failure.
-            onStateChange(UploadScreenState.Error(FreeTierErrors.dailyLimitMessage(processResponse.body?.string())))
+            onStateChange(UploadScreenState.Error(FreeTierErrors.dailyLimitMessage(limitAnswer), dailyLimit = true))
             return
         }
         if (!processResponse.isSuccessful) {
@@ -912,16 +912,14 @@ private suspend fun pollForStatus(
                 .addHeader("Authorization", "Bearer $token")
                 .build()
 
-            val response = withContext(Dispatchers.IO) {
-                client.newCall(statusRequest).execute()
-            }
+            val (response, answer) = client.executeAndRead(statusRequest) { it.isSuccessful }
 
             if (!response.isSuccessful) {
                 attempts++
                 continue
             }
 
-            val data = JSONObject(response.body?.string() ?: "{}").getJSONObject("data")
+            val data = JSONObject(answer ?: "{}").getJSONObject("data")
             val status = data.getString("status")
             val step = data.getInt("step")
             val stepsArray = data.getJSONArray("steps")
@@ -1009,7 +1007,7 @@ private fun guessMimeType(fileName: String): String {
     }
 }
 
-private fun formatFileSize(bytes: Long): String {
+internal fun formatFileSize(bytes: Long): String {
     return when {
         bytes < 1024 -> "$bytes B"
         bytes < 1024 * 1024 -> String.format("%.1f KB", bytes / 1024.0)

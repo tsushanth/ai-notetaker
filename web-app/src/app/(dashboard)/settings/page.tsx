@@ -9,11 +9,14 @@ import { useAuthStore } from '@/store/authStore';
 import { subscriptionApi, creatorsApi } from '@/lib/api';
 import { featureRows } from '@/lib/freeTier';
 import AccountDataSection from '@/components/AccountDataSection';
+import GoogleDriveSection from '@/components/GoogleDriveSection';
 
 interface SubscriptionAccess {
   hasAccess: boolean;
   isSubscribed: boolean;
   isInTrial: boolean;
+  isCreator?: boolean;
+  creatorGracePeriodEnds?: string | null;
   reason: string;
   trialDaysRemaining: number;
   trialExpiresAt: string | null;
@@ -34,32 +37,13 @@ interface SubscriptionAccess {
 
 interface Plan {
   id: string;
+  plan?: 'monthly' | 'yearly';
   name: string;
   description: string;
   amount: number;
   currency: string;
   interval: string;
 }
-
-// Fallback plans when Stripe prices can't be fetched
-const FALLBACK_PLANS: Plan[] = [
-  {
-    id: 'price_1Sjv7yKFBTQTkmzt9HufgzeR',
-    name: 'Monthly',
-    description: 'Billed monthly',
-    amount: 999,
-    currency: 'usd',
-    interval: 'month',
-  },
-  {
-    id: 'price_1Sjv8UKFBTQTkmztT2AC3ae9',
-    name: 'Yearly',
-    description: 'Billed yearly',
-    amount: 2999,
-    currency: 'usd',
-    interval: 'year',
-  },
-];
 
 // Wrapper component to handle useSearchParams
 function SettingsContent() {
@@ -122,12 +106,9 @@ function SettingsContent() {
           setSubscription(accessResponse.data);
         }
 
+        // When the prices cannot be read, no amount is shown here: the Upgrade link below leads to the plans page.
         if (pricesResponse.success && pricesResponse.data.length > 0) {
           setPlans(pricesResponse.data);
-        } else {
-          // Use fallback plans if Stripe prices couldn't be fetched
-          console.log('[Settings] Using fallback plans');
-          setPlans(FALLBACK_PLANS);
         }
 
         // If user has an existing promo code applied, show it
@@ -141,8 +122,6 @@ function SettingsContent() {
         }
       } catch (error) {
         console.error('[Settings] Failed to fetch subscription:', error);
-        // Use fallback plans on error
-        setPlans(FALLBACK_PLANS);
       } finally {
         setIsLoadingSubscription(false);
       }
@@ -151,12 +130,14 @@ function SettingsContent() {
     fetchSubscription();
   }, [token]);
 
-  const handleSubscribe = async (priceId: string) => {
+  const handleSubscribe = async (plan: Plan) => {
     if (!token) return;
 
     setIsLoadingCheckout(true);
     try {
-      const response = await subscriptionApi.createCheckout(token, 'monthly', priceId);
+      // The plan name decides the price on the server; it used to be sent as 'monthly' for both buttons.
+      const planKey = plan.plan || (plan.interval === 'year' ? 'yearly' : 'monthly');
+      const response = await subscriptionApi.createCheckout(token, planKey, plan.id, 'settings');
       if (response.success && response.data.url) {
         window.location.href = response.data.url;
       }
@@ -342,7 +323,7 @@ function SettingsContent() {
                 <span className="text-sm text-[var(--text-muted)]">Status</span>
                 <span
                   className={`px-2 py-1 rounded text-xs font-medium ${
-                    subscription.isSubscribed
+                    subscription.isSubscribed || subscription.isCreator
                       ? 'bg-green-500/20 text-green-400'
                       : subscription.isInTrial
                       ? 'bg-blue-500/20 text-blue-400'
@@ -351,6 +332,8 @@ function SettingsContent() {
                 >
                   {subscription.isSubscribed
                     ? 'Premium'
+                    : subscription.isCreator
+                    ? 'Creator Premium (free)'
                     : subscription.isInTrial
                     ? `Trial (${subscription.trialDaysRemaining} days left)`
                     : subscription.trialExpired
@@ -358,6 +341,15 @@ function SettingsContent() {
                     : 'Free'}
                 </span>
               </div>
+
+              {!subscription.isSubscribed && subscription.isCreator && subscription.creatorGracePeriodEnds && (
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-[var(--text-muted)]">Free creator access until</span>
+                  <span className="text-sm">
+                    {new Date(subscription.creatorGracePeriodEnds).toLocaleDateString()}
+                  </span>
+                </div>
+              )}
 
               {subscription.isSubscribed && subscription.expiresAt && (
                 <div className="flex items-center justify-between">
@@ -484,7 +476,7 @@ function SettingsContent() {
                     {plans.map((plan) => (
                       <button
                         key={plan.id}
-                        onClick={() => handleSubscribe(plan.id)}
+                        onClick={() => handleSubscribe(plan)}
                         disabled={isLoadingCheckout}
                         className="w-full flex items-center justify-between p-4 rounded-lg border border-[var(--accent-purple)] bg-[var(--accent-purple)]/10 hover:bg-[var(--accent-purple)]/20 transition"
                       >
@@ -508,11 +500,15 @@ function SettingsContent() {
                 ) : (
                   <div className="text-center py-4">
                     <p className="text-sm text-[var(--text-muted)] mb-3">
-                      Pro plans are not available here right now. Pro adds podcasts, infographics and the meeting bot; everything else is free.
+                      Pro adds podcasts, infographics and the meeting bot; everything else is free.
                     </p>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      A subscription from the Android app will sync automatically
-                    </p>
+                    <Link
+                      href="/upgrade?src=settings"
+                      className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-[var(--accent-purple)] bg-[var(--accent-purple)]/10 hover:bg-[var(--accent-purple)]/20 transition font-medium"
+                    >
+                      <Crown size={18} className="text-[var(--accent-purple)]" />
+                      See the plans
+                    </Link>
                   </div>
                 )}
               </div>
@@ -596,6 +592,8 @@ function SettingsContent() {
           </p>
         )}
       </div>
+
+      <GoogleDriveSection />
 
       <AccountDataSection access={subscription} accessLoaded={!isLoadingSubscription} />
     </div>

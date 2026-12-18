@@ -7,6 +7,7 @@ const { anthropic, MODELS, llmUsage } = require('../config/openai');
 const { labelMethods } = require('../utils/llmFeatures');
 const noteService = require('./noteService');
 const { supabaseAdmin } = require('../config/supabase');
+const { storedLink } = require('./fileLinks');
 
 
 class ScanService {
@@ -64,13 +65,8 @@ class ScanService {
         throw new AppError('Failed to upload PDF to storage', 500);
       }
 
-      // Get public URL for the uploaded file
-      const { data: urlData } = supabaseAdmin.storage
-        .from('documents')
-        .getPublicUrl(storagePath);
-
-      const pdfUrl = urlData.publicUrl;
-      logger.info('PDF uploaded successfully', { pdfUrl });
+      const pdfUrl = storedLink('documents', storagePath);
+      logger.info('PDF uploaded successfully', { storagePath });
 
       // Optional: Enhance extracted text with AI (if you want to improve OCR results)
       let finalText = extractedText;
@@ -95,7 +91,6 @@ class ScanService {
         userId,
         documentTitle,
         contentLength: finalText.length,
-        pdfUrl,
         storagePath
       });
 
@@ -119,7 +114,6 @@ class ScanService {
       logger.info('Scanned document processed successfully', { 
         userId, 
         noteId: note.id,
-        pdfUrl,
         textLength: finalText.length
       });
 

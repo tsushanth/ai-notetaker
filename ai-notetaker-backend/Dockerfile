@@ -15,6 +15,11 @@ RUN pip3 install --no-cache-dir --break-system-packages -U yt-dlp
 # Verify installations
 RUN yt-dlp --version && ffmpeg -version
 
+# PDF export: the Typst program and its fonts, every file pinned by checksum (about 100 MB; own layer, changes rarely)
+COPY scripts/fetch-export-renderer.sh /opt/export-setup/scripts/
+COPY src/services/noteExport/fonts.sha256 /opt/export-setup/src/services/noteExport/
+RUN sh /opt/export-setup/scripts/fetch-export-renderer.sh /opt/export-renderer
+
 # Create app directory
 WORKDIR /usr/src/app
 
@@ -26,6 +31,9 @@ RUN npm ci --only=production
 
 # Copy application source code
 COPY . .
+
+# A build whose PDF export does not work, or misses a font, stops here
+RUN node scripts/check-export-renderer.js
 
 # Expose port (Cloud Run will set PORT environment variable)
 EXPOSE 8080

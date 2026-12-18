@@ -2,7 +2,7 @@
  * Writes a transcript for a YouTube video that has no captions (Supadata, mode=generate), within hard limits:
  *   - videos up to 20 minutes (length unknown = refused)
  *   - 3 per user per rolling 24 hours
- *   - 3,000 credits per calendar month (UTC), counted in public.transcript_generations
+ *   - YOUTUBE_GENERATE_MONTHLY_CREDITS credits per calendar month (UTC; default 3,000, production value in fly.toml), counted in public.transcript_generations
  *   - only while the plan keeps at least YOUTUBE_GENERATE_MIN_BALANCE credits spare, so it never runs into extra charges
  *   - OFF unless YOUTUBE_GENERATE_ENABLED=true (the kill switch)
  * The per-user and monthly limits are reserved in one database call (reserve_transcript_generation) BEFORE any
@@ -15,6 +15,7 @@ const { logger } = require('../utils/logger');
 const { reportFailure, reportCounted } = require('../utils/failureReporter');
 const { TranscriptError } = require('../utils/transcriptError');
 const { createSupadataClient } = require('./supadataClient');
+const { reportCreditRefusal } = require('./transcriptCreditWatch');
 
 const DAY_MS = 24 * 3600 * 1000;
 const NO_JOB_PENDING_MS = 10 * 60_000; // a reservation without a vendor job id older than this is dead
@@ -91,6 +92,7 @@ function createTranscriptGeneration({ supadata, ledger, env = process.env, now =
     try {
       got = await obtain();
     } catch (error) {
+      void reportCreditRefusal(error, 'generate', vendor());
       // Where the answer says what was charged, record that (plus 1 for the length lookup) instead of the estimate. A
       // request the vendor refused cost nothing, and does not use up the user's allowance either.
       const billed = typeof error.billed === 'number' ? error.billed : null;
@@ -140,6 +142,7 @@ function createTranscriptGeneration({ supadata, ledger, env = process.env, now =
     try {
       meta = await vendor().metadata(videoId);
     } catch (error) {
+      void reportCreditRefusal(error, 'metadata', vendor());
       if (['not-found', 'forbidden'].includes(error.code)) throw new TranscriptError('VIDEO_UNAVAILABLE');
       throw unavailable('metadata', { videoId, code: error.code });
     }
@@ -184,6 +187,8 @@ function createTranscriptGeneration({ supadata, ledger, env = process.env, now =
 
   return {
     isRunning: (userId, videoId) => jobs.has(key(userId, videoId)),
+    /** The running job's promise ({ note, reused } or a rejection), or null. */
+    job: (userId, videoId) => jobs.get(key(userId, videoId)) || null,
     /** The note already made from a generated transcript of this video in the last day, or null. Never throws. */
     async savedNote(userId, videoId) {
       try {

@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Rekaman</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Rekaman belum terkirim</string>
+    <string name="recording_unsent_info">Rekaman yang belum terkirim disimpan di ponsel ini selama 30 hari. Anda dapat mengirimnya dari layar ini.</string>
+    <string name="recording_leave_title">Keluar tanpa mengirim?</string>
+    <string name="recording_leave_stops">Perekaman akan berhenti.</string>
+    <string name="recording_leave">Keluar</string>
+    <string name="recording_cut_off">Rekaman ini terputus saat aplikasi tertutup. Rekaman tidak dapat dibuka.</string>
 </resources>

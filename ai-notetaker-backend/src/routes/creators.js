@@ -9,6 +9,8 @@ const { authenticate, optionalAuth } = require('../middleware/auth');
 const { logger } = require('../utils/logger');
 const { supabaseAdmin } = require('../config/supabase');
 const creatorService = require('../services/creatorService');
+const { linkCreatorByEmail } = require('../middleware/subscription');
+const { creatorLinkProof } = require('../utils/emailProof');
 const payoutService = require('../services/payoutService');
 const earningMaturityService = require('../services/earningMaturityService');
 const creatorUsageService = require('../services/creatorUsageService');
@@ -159,13 +161,13 @@ router.post('/login', authenticate, asyncHandler(async (req, res) => {
     });
   }
 
-  // Check if there's a creator account with this email
-  creator = await creatorService.getCreatorByEmail(userEmail);
-
-  if (creator) {
-    // Link user account to creator
-    await creatorService.linkUserToCreator(creator.id, userId);
-    creator = await creatorService.getCreatorById(creator.id);
+  // A creator record registered with this email and not linked to any account yet. It is linked only when this sign-in
+  // proves the address (utils/emailProof.js): sign-up with email and password never checks it, so without that anyone
+  // could sign up with a creator's address and take the record (earnings, payout onboarding, free Premium).
+  // A record that is already linked is never moved to another account here.
+  const proof = creatorLinkProof(req);
+  if (await linkCreatorByEmail(userId, userEmail, { proof })) {
+    creator = await creatorService.getCreatorByUserId(userId);
 
     // Register fingerprints for fraud detection
     await creatorService.registerCreatorFingerprints(creator.id, {
@@ -177,6 +179,15 @@ router.post('/login', authenticate, asyncHandler(async (req, res) => {
       success: true,
       data: { creator },
       message: 'Your Scribe AI account has been linked to your creator account',
+    });
+  }
+
+  const waiting = !proof && userEmail ? await creatorService.getCreatorByEmail(userEmail) : null;
+  if (waiting && !waiting.user_id) {
+    return res.status(403).json({
+      success: false,
+      code: 'EMAIL_NOT_VERIFIED',
+      error: 'Confirm your email address to open the creator dashboard: sign in with Google or Apple using this address, or choose "Forgot password" on the sign-in page, set a password from the emailed link, and sign in again.',
     });
   }
 

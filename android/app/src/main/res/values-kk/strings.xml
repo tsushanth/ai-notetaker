@@ -172,6 +172,8 @@
     <string name="processing_info">Жазбаны жасау әдетте бірнеше минут алады. Бұл экраннан шығып, кейін қайта оралуыңызға болады.</string>
     <string name="note_ready">Жазбаңыз дайын!</string>
     <string name="note_ready_description">Жазбаңызды мәтінге айналдырып, оқу материалдарын жасадық.</string>
+    <string name="note_ready_video">Бейнені жазбаға айналдырдық.</string>
+    <string name="note_ready_document">Құжатыңызды жазбаға айналдырдық.</string>
     <string name="view_note">Жазбаны ашу</string>
     <string name="go_to_home">Басты бетке өту</string>
     <string name="something_went_wrong">Бірдеңе дұрыс болмады</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хинди</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI барлығына тегін. Pro ең көп шығынды қажет ететін үш функцияны қамтиды.</string>
+    <string name="pro_intro">ScribeAI барлығына тегін. Pro ең көп шығынды қажет ететін үш функцияны және жоғарырақ күндік шектеулерді қамтиды.</string>
     <string name="pro_needed_podcast">Подкасттар ScribeAI Pro құрамына кіреді.</string>
     <string name="pro_needed_infographic">Инфографика ScribeAI Pro құрамына кіреді.</string>
     <string name="pro_needed_meeting">Кездесу боты ScribeAI Pro құрамына кіреді.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Жазбаларыңызды көрнекі қорытындыға айналдырыңыз</string>
     <string name="pro_feature_meeting">Кездесу боты</string>
     <string name="pro_feature_meeting_desc">Онлайн кездесулеріңізге қосылып, жазбаларды жазады</string>
+    <string name="pro_feature_limits">Жоғарырақ күндік шектеулер</string>
+    <string name="pro_feature_limits_desc">Күн сайын көбірек жаңа дереккөздер мен AI әрекеттері</string>
     <string name="pro_cancel_anytime">Автоматты түрде жаңарады. Google Play-де кез келген уақытта бас тартуға болады.</string>
     <string name="pro_go_pro">Pro-ға көшу</string>
     <string name="pro_terms">Қызмет көрсету шарттары</string>
@@ -287,4 +291,40 @@
     <string name="front_door_no_link_on_clipboard">Алдымен YouTube сілтемесін көшіріңіз (Бөлісу, содан кейін Сілтемені көшіру).</string>
     <string name="youtube_share_not_a_link">Бұл YouTube бейне сілтемесі емес. YouTube қолданбасынан бейнені бөлісіңіз.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Анонимді пайдалану деректері</string>
+    <string name="lifecycle_notice_title">Ақаулықтарды түзетуге көмектесіңіз</string>
+    <string name="lifecycle_notice_body">ScribeAI шамамен тәулігіне бір рет біздің өз серверімізге анонимді пайдалану ақпаратын жібереді: кездейсоқ қолданба идентификаторы, қолданба нұсқасы, телефон моделі, Android нұсқасы, телефон параметрлеріндегі ел мен тіл, қолданбаны орнатқан күн, қолданбаны неше рет ашқаныңыз және соңғы экран немесе қате коды. Біз мұны ақаулықтарды табу және түзету үшін, сондай-ақ қандай функциялардың пайдаланылатынын көру үшін қолданамыз. Оған ешқашан жазбаларыңыз, жазып алынған дыбыстарыңыз, файлдарыңыз немесе сілтемелеріңіз кірмейді. Егер біз ақаулық туралы сұрақ қойсақ, сіздің жауабыңыз және өзіңіз жазған қосымша ескертпе сол кездейсоқ идентификатормен бірге жіберіледі. Мұны кез келген уақытта мәзірдегі «Анонимді пайдалану деректері» бөлімінен өшіруге болады.</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI қолданбасына шамамен тәулігіне бір рет біздің өз серверімізге анонимді пайдалану ақпаратын жіберуге рұқсат беріңіз: кездейсоқ қолданба идентификаторы, қолданба нұсқасы, телефон моделі, Android нұсқасы, телефон параметрлеріндегі ел мен тіл, қолданбаны орнатқан күн, қолданбаны неше рет ашқаныңыз және соңғы экран немесе қате коды. Біз мұны ақаулықтарды табу және түзету үшін, сондай-ақ қандай функциялардың пайдаланылатынын көру үшін қолданамыз. Оған ешқашан жазбаларыңыз, жазып алынған дыбыстарыңыз, файлдарыңыз немесе сілтемелеріңіз кірмейді. Егер біз ақаулық туралы сұрақ қойсақ, сіздің жауабыңыз және өзіңіз жазған қосымша ескертпе сол кездейсоқ идентификатормен бірге жіберіледі. Мұны кез келген уақытта мәзірдегі «Анонимді пайдалану деректері» бөлімінен өшіруге болады.</string>
+    <string name="lifecycle_consent_allow">Рұқсат ету</string>
+    <string name="lifecycle_consent_turn_off">Өшіру</string>
+    <string name="feedback_prompt_send">Жіберу</string>
+    <string name="feedback_prompt_not_now">Қазір емес</string>
+    <string name="feedback_prompt_never">Қайта сұрамау</string>
+    <string name="feedback_prompt_note_hint">Тағы бірдеңе бар ма? (міндетті емес, жеке деректерсіз)</string>
+    <string name="fb_q_youtube">Бұл бейне жазбаға айналмады. Не болды?</string>
+    <string name="fb_q_upload">Жүктеп салу орындалмады. Не болды?</string>
+    <string name="fb_q_generation">Бұл жұмыс істемеді. Не болды?</string>
+    <string name="fb_q_return">Қош келдіңіз. Неге бұрын келмедіңіз?</string>
+    <string name="fb_opt_no_result">Ешқандай нәтиже келмеді</string>
+    <string name="fb_opt_error_message">Қате туралы хабар көрдім</string>
+    <string name="fb_opt_too_slow">Тым баяу болды</string>
+    <string name="fb_opt_unsupported">Файлым немесе бейнем қолдау таппады</string>
+    <string name="fb_opt_other">Басқа себеп</string>
+    <string name="fb_opt_was_broken">Жақсы жұмыс істемеді</string>
+    <string name="fb_opt_forgot">Ұмытып кеттім</string>
+    <string name="fb_opt_other_app">Басқа қолданбаны пайдаландым</string>
+    <string name="fb_opt_busy">Жай ғана бос болмадым</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Пайдалану деректерімді жою</string>
+    <string name="lifecycle_delete_subtitle">Осы орнатуға арналған біз сақтайтын анонимді пайдалану жазбасын жояды және пайдалану деректерін бөлісуді өшіреді.</string>
+    <string name="lifecycle_delete_id">Орнату ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Пайдалану деректері жойылсын ба?</string>
+    <string name="lifecycle_delete_confirm_body">Бұл серверімізден %1$s орнату ID үшін сақталған пайдалану жазбасын және барлық жауаптарды жояды және осы телефонда пайдалану деректерін бөлісуді өшіреді. Мұны қайтару мүмкін емес.</string>
+    <string name="lifecycle_delete_confirm_ok">Жою</string>
+    <string name="lifecycle_delete_cancel">Бас тарту</string>
+    <string name="lifecycle_delete_done">Пайдалану деректеріңіз жойылды. Бөлісу өшірулі.</string>
+    <string name="lifecycle_delete_failed">Қазір жою мүмкін болмады. Ештеңе өзгермеді. Кейінірек қайталап көріңіз.</string>
+    <string name="youtube_info_button_desc">YouTube жиынтықтары туралы</string>
 </resources>

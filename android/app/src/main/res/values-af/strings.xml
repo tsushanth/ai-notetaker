@@ -172,6 +172,8 @@
     <string name="processing_info">Notas neem gewoonlik \'n paar minute om te genereer. Jy kan hierdie skerm verlaat en later terugkom.</string>
     <string name="note_ready">Jou nota is gereed!</string>
     <string name="note_ready_description">Ons het jou opname getranskribeer en studiemateriaal geskep.</string>
+    <string name="note_ready_video">Ons het die video in \'n nota omgeskakel.</string>
+    <string name="note_ready_document">Ons het jou dokument in \'n nota omgeskakel.</string>
     <string name="view_note">Bekyk nota</string>
     <string name="go_to_home">Gaan na Tuis</string>
     <string name="something_went_wrong">Iets het skeefgeloop</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI is gratis vir almal. Pro dek die drie kenmerke wat die duurste is om te bedryf.</string>
+    <string name="pro_intro">ScribeAI is gratis vir almal. Pro dek die drie kenmerke wat die duurste is om te bedryf, plus hoër daaglikse limiete.</string>
     <string name="pro_needed_podcast">Podsendings is deel van ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografika is deel van ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Die vergaderingbot is deel van ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Verander jou notas in \'n visuele opsomming</string>
     <string name="pro_feature_meeting">Vergaderingbot</string>
     <string name="pro_feature_meeting_desc">Sluit by jou aanlynvergaderings aan en skryf die notas</string>
+    <string name="pro_feature_limits">Hoër daaglikse limiete</string>
+    <string name="pro_feature_limits_desc">Meer nuwe bronne en KI-aksies elke dag</string>
     <string name="pro_cancel_anytime">Hernu outomaties. Kanselleer enige tyd in Google Play.</string>
     <string name="pro_go_pro">Kry Pro</string>
     <string name="pro_terms">Diensvoorwaardes</string>
@@ -287,4 +291,40 @@
     <string name="front_door_no_link_on_clipboard">Kopieer eers \'n YouTube-skakel (Deel, dan Kopieer skakel).</string>
     <string name="youtube_share_not_a_link">Dit is nie \'n YouTube-videoskakel nie. Deel \'n video vanuit die YouTube-toep.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonieme gebruiksdata</string>
+    <string name="lifecycle_notice_title">Help ons probleme regstel</string>
+    <string name="lifecycle_notice_body">ScribeAI stuur ongeveer een keer per dag anonieme gebruiksinligting na ons eie bediener: \'n ewekansige toeplID, toepweergawe, foonmodel, Android-weergawe, land en taal volgens jou foon se instellings, die dag waarop jy die toep geïnstalleer het, hoeveel keer jy die toep oopgemaak het, en die laaste skerm of foutkode. Ons gebruik dit om probleme te vind en reg te stel en om te sien watter kenmerke gebruik word. Dit sluit nooit jou notas, opnames, lêers of skakels in nie. As ons jou \'n vraag oor \'n probleem vra, word jou antwoord en die opsionele nota wat jy tik saam met dieselfde ewekansige ID gestuur. Jy kan dit enige tyd afskakel in die kieslys onder Anonieme gebruiksdata.</string>
+    <string name="lifecycle_notice_body_optin">Laat ScribeAI toe om ongeveer een keer per dag anonieme gebruiksinligting na ons eie bediener te stuur: \'n ewekansige toeplID, toepweergawe, foonmodel, Android-weergawe, land en taal volgens jou foon se instellings, die dag waarop jy die toep geïnstalleer het, hoeveel keer jy die toep oopgemaak het, en die laaste skerm of foutkode. Ons gebruik dit om probleme te vind en reg te stel en om te sien watter kenmerke gebruik word. Dit sluit nooit jou notas, opnames, lêers of skakels in nie. As ons jou \'n vraag oor \'n probleem vra, word jou antwoord en die opsionele nota wat jy tik saam met dieselfde ewekansige ID gestuur. Jy kan dit enige tyd afskakel in die kieslys onder Anonieme gebruiksdata.</string>
+    <string name="lifecycle_consent_allow">Laat toe</string>
+    <string name="lifecycle_consent_turn_off">Skakel af</string>
+    <string name="feedback_prompt_send">Stuur</string>
+    <string name="feedback_prompt_not_now">Nie nou nie</string>
+    <string name="feedback_prompt_never">Moenie weer vra nie</string>
+    <string name="feedback_prompt_note_hint">Enigiets anders? (opsioneel, geen persoonlike besonderhede)</string>
+    <string name="fb_q_youtube">Daardie video het nie \'n nota geword nie. Wat het gebeur?</string>
+    <string name="fb_q_upload">Jou oplaai het nie gewerk nie. Wat het gebeur?</string>
+    <string name="fb_q_generation">Dit het nie gewerk nie. Wat het gebeur?</string>
+    <string name="fb_q_return">Welkom terug. Wat het jou weggehou?</string>
+    <string name="fb_opt_no_result">Niks het teruggekom nie</string>
+    <string name="fb_opt_error_message">Ek het \'n foutboodskap gesien</string>
+    <string name="fb_opt_too_slow">Dit was te stadig</string>
+    <string name="fb_opt_unsupported">My lêer of video is nie ondersteun nie</string>
+    <string name="fb_opt_other">Iets anders</string>
+    <string name="fb_opt_was_broken">Dit het nie goed gewerk nie</string>
+    <string name="fb_opt_forgot">Ek het daarvan vergeet</string>
+    <string name="fb_opt_other_app">Ek het \'n ander program gebruik</string>
+    <string name="fb_opt_busy">Ek was net besig</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Vee my gebruiksdata uit</string>
+    <string name="lifecycle_delete_subtitle">Verwyder die anonieme gebruiksrekord wat ons vir hierdie installasie hou en skakel die deel van gebruik af.</string>
+    <string name="lifecycle_delete_id">Installasie-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Gebruiksdata uitvee?</string>
+    <string name="lifecycle_delete_confirm_body">Dit vee die gebruiksrekord en enige antwoorde wat ons vir installasie-ID %1$s op ons bediener hou uit en skakel die deel van gebruik op hierdie foon af. Dit kan nie ongedaan gemaak word nie.</string>
+    <string name="lifecycle_delete_confirm_ok">Vee uit</string>
+    <string name="lifecycle_delete_cancel">Kanselleer</string>
+    <string name="lifecycle_delete_done">Jou gebruiksdata is uitgevee. Die deel van gebruik is af.</string>
+    <string name="lifecycle_delete_failed">Kon nie nou uitvee nie. Niks is verander nie. Probeer asseblief later weer.</string>
+    <string name="youtube_info_button_desc">Oor YouTube-opsommings</string>
 </resources>

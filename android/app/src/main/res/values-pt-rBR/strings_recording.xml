@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Gravação</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Gravações não enviadas</string>
+    <string name="recording_unsent_info">As gravações não enviadas ficam neste celular por 30 dias. Você pode enviá-las por esta tela.</string>
+    <string name="recording_leave_title">Sair sem enviar?</string>
+    <string name="recording_leave_stops">A gravação vai parar.</string>
+    <string name="recording_leave">Sair</string>
+    <string name="recording_cut_off">Esta gravação foi interrompida quando o app fechou. Não é possível abri-la.</string>
 </resources>

@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">កំពុងថត</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">ការថតដែលមិនទាន់ផ្ញើ</string>
+    <string name="recording_unsent_info">ការថតដែលមិនទាន់ផ្ញើនៅលើទូរសព្ទនេះរយៈពេល 30 ថ្ងៃ។ អ្នកអាចផ្ញើពីអេក្រង់នេះ។</string>
+    <string name="recording_leave_title">ចាកចេញដោយមិនផ្ញើ?</string>
+    <string name="recording_leave_stops">ការថតនឹងឈប់។</string>
+    <string name="recording_leave">ចាកចេញ</string>
+    <string name="recording_cut_off">ការថតនេះត្រូវបានកាត់ផ្តាច់ពេលកម្មវិធីបិទ។ មិនអាចបើកវាបានទេ។</string>
 </resources>

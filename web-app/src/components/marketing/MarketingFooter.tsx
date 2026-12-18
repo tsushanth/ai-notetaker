@@ -28,6 +28,12 @@ export default function MarketingFooter() {
                 >
                   Web App
                 </Link>
+                <Link
+                  href="/upgrade?src=footer"
+                  className="text-sm text-[var(--text-secondary)] hover:text-white transition"
+                >
+                  Pricing
+                </Link>
               </div>
             </div>
             <div>

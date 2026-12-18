@@ -11,15 +11,9 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -29,7 +23,8 @@ import java.util.concurrent.TimeUnit
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "auth_prefs")
 
-class AuthManager(private val context: Context) {
+/** One per process, so there is one refresh at a time and every screen sees the same sign-in. A rotated or second activity shares it. */
+class AuthManager private constructor(private val context: Context) {
 
     companion object {
         private val AUTH_TOKEN_KEY = stringPreferencesKey(Constants.PREF_AUTH_TOKEN)
@@ -37,18 +32,17 @@ class AuthManager(private val context: Context) {
         private val USER_ID_KEY = stringPreferencesKey(Constants.PREF_USER_ID)
         private const val TAG = "AuthManager"
 
-        // Refresh token if it expires within 5 minutes
-        private const val REFRESH_THRESHOLD_MS = 5 * 60 * 1000L
-
         // Supabase config - should match AuthViewModel
         private const val SUPABASE_URL = "https://shufmkocfnjnlwshqrue.supabase.co"
         private const val SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNodWZta29jZm5qbmx3c2hxcnVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIyNzkzMTksImV4cCI6MjA3Nzg1NTMxOX0.WPmgPldx4bt82JCr7K-20-z-53q8926qtDV5rLMSAnw"
+
+        @Volatile private var instance: AuthManager? = null
+
+        fun getInstance(context: Context): AuthManager =
+            instance ?: synchronized(this) { instance ?: AuthManager(context.applicationContext).also { instance = it } }
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
-    // Mutex to prevent multiple simultaneous refresh attempts
-    private val refreshMutex = Mutex()
 
     // HTTP client for token refresh
     private val client = OkHttpClient.Builder()
@@ -56,280 +50,114 @@ class AuthManager(private val context: Context) {
         .readTimeout(30, TimeUnit.SECONDS)
         .build()
 
-    // Cached tokens
-    private val _authToken = MutableStateFlow<String?>(null)
-    val authToken: StateFlow<String?> = _authToken.asStateFlow()
+    private val session = LoginSession(
+        timeLeftMs = { getTimeUntilExpiration(it) ?: 0 },
+        askServer = ::requestNewToken,
+        save = ::saveToDisk
+    )
 
-    private val _refreshToken = MutableStateFlow<String?>(null)
+    /** Null means signed out. While signed in this is the last token received, which may have expired: see [getFreshToken]. */
+    val authToken: StateFlow<String?> = session.accessToken
+    val userId: StateFlow<String?> = session.userId
 
-    private val _userId = MutableStateFlow<String?>(null)
-    val userId: StateFlow<String?> = _userId.asStateFlow()
+    /** False until the stored sign-in has been read, a moment after the app starts. */
+    val loaded: StateFlow<Boolean> = session.loaded
 
     init {
-        // Load cached tokens on init
-        scope.launch {
-            loadCachedAuth()
-        }
+        scope.launch { session.restore(loadFromDisk()) }
     }
 
-    /**
-     * Load cached auth from DataStore
-     */
-    private suspend fun loadCachedAuth() {
+    private suspend fun loadFromDisk(): Login? = try {
+        val preferences = context.dataStore.data.first()
+        preferences[AUTH_TOKEN_KEY]?.let { token ->
+            Login(token, preferences[REFRESH_TOKEN_KEY], preferences[USER_ID_KEY] ?: UserIdHelper.extractUserIdFromToken(token))
+        }
+    } catch (e: Exception) {
+        Log.e(TAG, "Error loading cached auth", e)
+        null
+    }
+
+    /** Writes what is in memory when the write runs, so a late write cannot bring back a login that has ended. */
+    private suspend fun saveToDisk() {
         try {
-            val preferences = context.dataStore.data.first()
-            val token = preferences[AUTH_TOKEN_KEY]
-            val refresh = preferences[REFRESH_TOKEN_KEY]
-            val userId = preferences[USER_ID_KEY]
-
-            _refreshToken.value = refresh
-            _userId.value = userId
-
-            if (token != null && !isTokenExpired(token)) {
-                _authToken.value = token
-                Log.d(TAG, "Loaded valid cached token")
-            } else if (token != null && refresh != null) {
-                Log.w(TAG, "Cached token expired, will refresh on next request")
-                // Don't refresh immediately - wait until token is actually needed
-                _authToken.value = token  // Keep expired token, refresh when needed
-            } else if (token != null) {
-                Log.w(TAG, "Token expired and no refresh token available")
-                // Clear everything - user needs to log in again
-                clearAuth()
+            context.dataStore.edit { preferences ->
+                fun put(key: Preferences.Key<String>, value: String?) {
+                    if (value == null) preferences.remove(key) else preferences[key] = value
+                }
+                val login = session.current
+                put(AUTH_TOKEN_KEY, login?.accessToken)
+                put(REFRESH_TOKEN_KEY, login?.refreshToken)
+                put(USER_ID_KEY, login?.userId)
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Error loading cached auth", e)
+            Log.e(TAG, "Error saving auth", e)
         }
     }
 
     /**
-     * Check if user is currently authenticated
-     */
-    fun isAuthenticated(): Boolean {
-        val token = _authToken.value
-        val refresh = _refreshToken.value
-
-        // User is authenticated if they have a valid token OR a refresh token
-        val isAuth = (token != null && !isTokenExpired(token)) || refresh != null
-        Log.d(TAG, "isAuthenticated: $isAuth (hasToken: ${token != null}, hasRefresh: ${refresh != null})")
-        return isAuth
-    }
-
-    /**
-     * Get current auth token - returns cached token without blocking
-     * This method does NOT auto-refresh to avoid blocking the main thread.
+     * Get current auth token - returns cached token without blocking, even if expired.
      * For operations that need a fresh token, use getFreshToken() in a coroutine.
-     * Safe to call from any thread.
      */
-    fun getCurrentToken(): String? {
-        val token = _authToken.value
+    fun getCurrentToken(): String? = authToken.value
 
-        // If no token at all, return null
-        if (token == null) {
-            Log.d(TAG, "No token available")
-            return null
+    /** Status and body of Supabase's answer. The body holds tokens: never log it. */
+    private fun requestNewToken(refreshToken: String): Pair<Int, String?> {
+        val json = JSONObject().apply {
+            put("refresh_token", refreshToken)
         }
 
-        // Return the cached token - even if expired
-        // The caller should use getFreshToken() if they need a valid token
-        return token
-    }
+        val request = Request.Builder()
+            .url("$SUPABASE_URL/auth/v1/token?grant_type=refresh_token")
+            .post(json.toString().toRequestBody("application/json".toMediaType()))
+            .addHeader("apikey", SUPABASE_KEY)
+            .addHeader("Content-Type", "application/json")
+            .build()
 
-    /**
-     * Check if the current token needs refresh
-     */
-    fun needsTokenRefresh(): Boolean {
-        val token = _authToken.value ?: return false
-        return isTokenExpired(token) || willExpireSoon(token)
-    }
-
-    /**
-     * Refresh the access token using the refresh token (suspend version)
-     */
-    suspend fun refreshToken(): String? {
-        return refreshMutex.withLock {
-            // Double-check after acquiring lock - another thread might have refreshed
-            val currentToken = _authToken.value
-            if (currentToken != null && !isTokenExpired(currentToken) && !willExpireSoon(currentToken)) {
-                Log.d(TAG, "Token was refreshed by another thread")
-                return@withLock currentToken
-            }
-
-            val refresh = _refreshToken.value
-            if (refresh == null) {
-                Log.e(TAG, "No refresh token available")
-                return@withLock null
-            }
-
-            try {
-                Log.d(TAG, "Refreshing token from Supabase...")
-
-                val json = JSONObject().apply {
-                    put("refresh_token", refresh)
-                }
-
-                val request = Request.Builder()
-                    .url("$SUPABASE_URL/auth/v1/token?grant_type=refresh_token")
-                    .post(json.toString().toRequestBody("application/json".toMediaType()))
-                    .addHeader("apikey", SUPABASE_KEY)
-                    .addHeader("Content-Type", "application/json")
-                    .build()
-
-                val response = client.newCall(request).execute()
-                val responseBody = response.body?.string()
-
-                if (!response.isSuccessful) {
-                    Log.e(TAG, "Token refresh failed: ${response.code} - $responseBody")
-
-                    // If refresh token is invalid, clear auth - user needs to log in again
-                    if (response.code == 400 || response.code == 401) {
-                        Log.e(TAG, "Refresh token invalid, clearing auth")
-                        withContext(Dispatchers.IO) {
-                            clearAuth()
-                        }
-                    }
-                    return@withLock null
-                }
-
-                val jsonResponse = JSONObject(responseBody ?: "")
-                val newAccessToken = jsonResponse.optString("access_token")
-                val newRefreshToken = jsonResponse.optString("refresh_token")
-
-                if (newAccessToken.isEmpty()) {
-                    Log.e(TAG, "No access token in refresh response")
-                    return@withLock null
-                }
-
-                Log.d(TAG, "✅ Token refreshed successfully")
-
-                // Update in-memory cache
-                _authToken.value = newAccessToken
-                if (newRefreshToken.isNotEmpty()) {
-                    _refreshToken.value = newRefreshToken
-                }
-
-                // Persist to DataStore
-                context.dataStore.edit { preferences ->
-                    preferences[AUTH_TOKEN_KEY] = newAccessToken
-                    if (newRefreshToken.isNotEmpty()) {
-                        preferences[REFRESH_TOKEN_KEY] = newRefreshToken
-                    }
-                }
-
-                return@withLock newAccessToken
-
-            } catch (e: Exception) {
-                Log.e(TAG, "Error refreshing token", e)
-                return@withLock null
-            }
+        return client.newCall(request).execute().use { response ->
+            val body = response.body?.string()
+            if (!response.isSuccessful) Log.w(TAG, "Token refresh refused: ${response.code} ${ReportRules.authErrorCode(body)}")
+            response.code to body
         }
     }
 
     /**
-     * Get a fresh token - suspending function that ensures token is valid
-     * Use this for important operations
+     * A token the server should accept, renewed first if needed. Null if there is none right now: the person is signed
+     * out if [authToken] is null too, otherwise there was no usable answer (no network, server error) and a later call
+     * can work. [refused] is a token the server has just refused, so it is renewed whatever its expiry time says.
      */
-    suspend fun getFreshToken(): String? {
-        val currentToken = _authToken.value
+    suspend fun getFreshToken(refused: String? = null): String? = session.freshToken(refused)
 
-        // If token is valid and not expiring soon, return it
-        if (currentToken != null && !isTokenExpired(currentToken) && !willExpireSoon(currentToken)) {
-            return currentToken
-        }
-
-        // Refresh the token
-        return refreshToken()
-    }
+    /** The token to send for a request made with [sent]: itself, or a renewed one if it has expired. Never another person's. */
+    suspend fun tokenToSend(sent: String): String? =
+        if (!isTokenExpired(sent) || UserIdHelper.extractUserIdFromToken(sent) != userId.value) sent else getFreshToken()
 
     /**
      * Get current user ID synchronously
      */
     fun getCurrentUserId(): String? {
-        return _userId.value
+        return userId.value
     }
 
     /**
      * Save auth after login - NOW INCLUDES REFRESH TOKEN
      */
     suspend fun saveAuth(accessToken: String, refreshToken: String, userId: String) {
-        Log.d(TAG, "Saving auth tokens and user ID")
-
-        // Update in-memory cache
-        _authToken.value = accessToken
-        _refreshToken.value = refreshToken
-        _userId.value = userId
-
-        // Persist to DataStore
-        context.dataStore.edit { preferences ->
-            preferences[AUTH_TOKEN_KEY] = accessToken
-            preferences[REFRESH_TOKEN_KEY] = refreshToken
-            preferences[USER_ID_KEY] = userId
-        }
+        session.set(Login(accessToken, refreshToken, userId))
     }
 
     /**
-     * Legacy method for compatibility - prefer saveAuth with refresh token
-     */
-    suspend fun saveAuthToken(token: String) {
-        Log.d(TAG, "Saving auth token (legacy method)")
-        _authToken.value = token
-        context.dataStore.edit { preferences ->
-            preferences[AUTH_TOKEN_KEY] = token
-        }
-    }
-
-    /**
-     * Save refresh token separately
-     */
-    suspend fun saveRefreshToken(token: String) {
-        Log.d(TAG, "Saving refresh token")
-        _refreshToken.value = token
-        context.dataStore.edit { preferences ->
-            preferences[REFRESH_TOKEN_KEY] = token
-        }
-    }
-
-    /**
-     * Save user ID
-     */
-    suspend fun saveUserId(userId: String) {
-        Log.d(TAG, "Saving user ID: $userId")
-        _userId.value = userId
-        context.dataStore.edit { preferences ->
-            preferences[USER_ID_KEY] = userId
-        }
-    }
-
-    /**
-     * Clear auth on logout
+     * Sign out on this phone. Only for a real sign-out or a deleted account, never because an access token expired.
      */
     suspend fun clearAuth() {
         Log.d(TAG, "Clearing auth")
-        _authToken.value = null
-        _refreshToken.value = null
-        _userId.value = null
-
-        context.dataStore.edit { preferences ->
-            preferences.remove(AUTH_TOKEN_KEY)
-            preferences.remove(REFRESH_TOKEN_KEY)
-            preferences.remove(USER_ID_KEY)
-        }
-    }
-
-    /**
-     * Sign out - clears local auth
-     */
-    fun signOut() {
-        scope.launch {
-            clearAuth()
-        }
+        session.set(null)
     }
 
     /**
      * Get auth header for API calls
      */
     fun getAuthHeader(token: String? = null): String {
-        return token ?: _authToken.value ?: ""
+        return token ?: authToken.value ?: ""
     }
 
     /**
@@ -410,14 +238,5 @@ class AuthManager(private val context: Context) {
         val currentTime = System.currentTimeMillis()
         val timeRemaining = expirationTime - currentTime
         return if (timeRemaining > 0) timeRemaining else 0
-    }
-
-    /**
-     * Check if token will expire within the specified time (in milliseconds)
-     * Default: 5 minutes
-     */
-    fun willExpireSoon(token: String, withinMillis: Long = REFRESH_THRESHOLD_MS): Boolean {
-        val timeRemaining = getTimeUntilExpiration(token) ?: return true
-        return timeRemaining < withinMillis
     }
 }

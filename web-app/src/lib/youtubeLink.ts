@@ -50,3 +50,24 @@ export function parseYoutubeDeepLink(raw: string | null | undefined): string | n
   const t = cleanTime(u.searchParams.get('t'));
   return `https://www.youtube.com/watch?v=${id}${t ? `&t=${t}` : ''}`;
 }
+
+/**
+ * The video link inside pasted text, in the canonical form, or null. A paste can be a bare link, a link with spaces around it, or
+ * the YouTube share text ("Title https://youtu.be/ID"); the first piece of the text that is a link to one video wins.
+ * Only ASCII belongs to a link, so a full stop or space from another script after it is dropped.
+ */
+export function findYoutubeVideoLink(raw: string | null | undefined): string | null {
+  if (typeof raw !== 'string') return null;
+  const whole = parseYoutubeDeepLink(raw);
+  if (whole) return whole;
+  for (const piece of raw.split(/[\s ​-‍⁠﻿]+/)) {
+    const token = piece
+      .replace(/^[<(\[{"']+/, '')
+      .replace(/[^\x21-\x7e][\s\S]*$/, '')
+      .replace(/[.,;:!?)\]}>"']+$/, '');
+    if (!token) continue;
+    const link = parseYoutubeDeepLink(token);
+    if (link) return link;
+  }
+  return null;
+}

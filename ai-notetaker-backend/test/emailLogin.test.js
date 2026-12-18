@@ -13,8 +13,12 @@ function makeClient() {
       if (email === 'known@x.test' && password === 'right-pw') {
         return { data: { user: { id: 'u1', email, user_metadata: { name: 'Known' } }, session: { access_token: 'supabase-short-token' } }, error: null };
       }
+      if (email === 'proven@x.test' && password === 'right-pw') {
+        return { data: { user: { id: 'u2', email, user_metadata: {}, app_metadata: { email_proven_at: '2026-12-14T00:00:00Z' } }, session: { access_token: 'supabase-short-token' } }, error: null };
+      }
       return { data: { user: null, session: null }, error: { message: 'Invalid login credentials', status: 400, code: 'invalid_credentials' } };
     },
+    getUser: async () => ({ data: { user: null }, error: { message: 'not a Supabase token' } }),
     admin: {},
   };
   c.rpc = async () => ({ data: [], error: null });
@@ -111,4 +115,27 @@ test('the address comes from Fly-Client-IP, so a forged X-Forwarded-For does not
 
 test('successful sign-ins never use up the budget', async () => {
   for (let i = 0; i < 12; i++) assert.equal((await login('known@x.test', 'right-pw', '10.4.0.1')).status, 200);
+});
+
+// A password proves the address only after it was set through the emailed reset link (utils/emailProof.js).
+test('the token says the address is proven only for an account whose password was set from the emailed link', async () => {
+  const { authenticate } = require('../src/middleware/auth');
+  const { emailProof } = require('../src/utils/emailProof');
+  const proofFor = async (token) => {
+    const req = { headers: { authorization: `Bearer ${token}` }, path: '/x', method: 'GET' };
+    await new Promise((resolve, reject) => authenticate(req, { status: () => ({ json: reject }) }, resolve));
+    return emailProof(req);
+  };
+
+  const plain = await login('known@x.test', 'right-pw', '10.0.9.1');
+  assert.equal(jwt.verify(plain.body.token, 'test-secret').email_proof, undefined);
+  assert.equal(await proofFor(plain.body.token), null);
+
+  const proven = await login('proven@x.test', 'right-pw', '10.0.9.2');
+  assert.equal(jwt.verify(proven.body.token, 'test-secret').email_proof, 'recovery');
+  assert.equal(await proofFor(proven.body.token), 'recovery');
+
+  // a provider written into user_metadata (which users can edit) proves nothing
+  const forged = jwt.sign({ sub: 'u3', email: 'a@x.test', user_metadata: { provider: 'google' } }, 'test-secret');
+  assert.equal(await proofFor(forged), null);
 });

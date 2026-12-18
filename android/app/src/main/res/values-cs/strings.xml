@@ -174,6 +174,8 @@
     <string name="processing_info">Vytvoření poznámek obvykle trvá několik minut. Tuto obrazovku můžeš opustit a vrátit se později.</string>
     <string name="note_ready">Tvoje poznámka je hotová!</string>
     <string name="note_ready_description">Přepsali jsme tvou nahrávku a vytvořili studijní materiály.</string>
+    <string name="note_ready_video">Převedli jsme video na poznámku.</string>
+    <string name="note_ready_document">Převedli jsme tvůj dokument na poznámku.</string>
     <string name="view_note">Zobrazit poznámku</string>
     <string name="go_to_home">Přejít domů</string>
     <string name="something_went_wrong">Něco se pokazilo</string>
@@ -262,7 +264,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">\u0939\u093f\u0928\u094d\u0926\u0940</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI je pro všechny zdarma. Pro pokrývá tři funkce, jejichž provoz stojí nejvíc.</string>
+    <string name="pro_intro">ScribeAI je pro všechny zdarma. Pro pokrývá tři funkce, jejichž provoz stojí nejvíc, a navíc nabízí vyšší denní limity.</string>
     <string name="pro_needed_podcast">Podcasty jsou součástí ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografiky jsou součástí ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot pro schůzky je součástí ScribeAI Pro.</string>
@@ -272,6 +274,8 @@
     <string name="pro_feature_infographic_desc">Změň své poznámky na vizuální shrnutí</string>
     <string name="pro_feature_meeting">Bot pro schůzky</string>
     <string name="pro_feature_meeting_desc">Připojí se k tvým online schůzkám a napíše poznámky</string>
+    <string name="pro_feature_limits">Vyšší denní limity</string>
+    <string name="pro_feature_limits_desc">Každý den více nových zdrojů a akcí AI</string>
     <string name="pro_cancel_anytime">Obnovuje se automaticky. Zrušit můžeš kdykoli v Google Play.</string>
     <string name="pro_go_pro">Přejít na Pro</string>
     <string name="pro_terms">Smluvní podmínky</string>
@@ -289,4 +293,40 @@
     <string name="front_door_other_ways">Nebo začněte takto</string>
     <string name="front_door_no_link_on_clipboard">Nejdřív zkopírujte odkaz z YouTube (Sdílet, pak Kopírovat odkaz).</string>
     <string name="youtube_share_not_a_link">Toto není odkaz na video z YouTube. Sdílejte video z aplikace YouTube.</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonymní údaje o používání</string>
+    <string name="lifecycle_notice_title">Pomozte nám opravovat problémy</string>
+    <string name="lifecycle_notice_body">ScribeAI odesílá na náš vlastní server přibližně jednou denně anonymní informace o používání: náhodné ID aplikace, verzi aplikace, model telefonu, verzi systému Android, zemi a jazyk z nastavení vašeho telefonu, den instalace aplikace, počet otevření aplikace a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravám problémů a ke zjištění, které funkce se používají. Nikdy neobsahují vaše poznámky, nahrávky, soubory ani odkazy. Pokud se vás na nějaký problém zeptáme, vaše odpověď a volitelná poznámka, kterou napíšete, se odešlou se stejným náhodným ID. Odesílání můžete kdykoli vypnout v menu v části Anonymní údaje o používání.</string>
+    <string name="lifecycle_notice_body_optin">Povolte aplikaci ScribeAI odesílat na náš vlastní server přibližně jednou denně anonymní informace o používání: náhodné ID aplikace, verzi aplikace, model telefonu, verzi systému Android, zemi a jazyk z nastavení vašeho telefonu, den instalace aplikace, počet otevření aplikace a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravám problémů a ke zjištění, které funkce se používají. Nikdy neobsahují vaše poznámky, nahrávky, soubory ani odkazy. Pokud se vás na nějaký problém zeptáme, vaše odpověď a volitelná poznámka, kterou napíšete, se odešlou se stejným náhodným ID. Odesílání můžete kdykoli vypnout v menu v části Anonymní údaje o používání.</string>
+    <string name="lifecycle_consent_allow">Povolit</string>
+    <string name="lifecycle_consent_turn_off">Vypnout</string>
+    <string name="feedback_prompt_send">Odeslat</string>
+    <string name="feedback_prompt_not_now">Teď ne</string>
+    <string name="feedback_prompt_never">Už se neptat</string>
+    <string name="feedback_prompt_note_hint">Něco dalšího? (volitelné, bez osobních údajů)</string>
+    <string name="fb_q_youtube">Z toho videa se nestala poznámka. Co se stalo?</string>
+    <string name="fb_q_upload">Nahrání se nezdařilo. Co se stalo?</string>
+    <string name="fb_q_generation">Nepodařilo se to. Co se stalo?</string>
+    <string name="fb_q_return">Vítejte zpět. Co vás od aplikace odradilo?</string>
+    <string name="fb_opt_no_result">Nic se nevrátilo</string>
+    <string name="fb_opt_error_message">Zobrazila se chybová zpráva</string>
+    <string name="fb_opt_too_slow">Bylo to příliš pomalé</string>
+    <string name="fb_opt_unsupported">Můj soubor nebo video nebylo podporováno</string>
+    <string name="fb_opt_other">Něco jiného</string>
+    <string name="fb_opt_was_broken">Nefungovalo to dobře</string>
+    <string name="fb_opt_forgot">Zapomněl(a) jsem na ni</string>
+    <string name="fb_opt_other_app">Používal(a) jsem jinou aplikaci</string>
+    <string name="fb_opt_busy">Byl(a) jsem prostě zaneprázdněný(á)</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Smazat moje data o používání</string>
+    <string name="lifecycle_delete_subtitle">Odstraní anonymní záznam o používání, který o této instalaci uchováváme, a vypne sdílení dat o používání.</string>
+    <string name="lifecycle_delete_id">ID instalace: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Smazat data o používání?</string>
+    <string name="lifecycle_delete_confirm_body">Tím se z našeho serveru smaže záznam o používání a všechny odpovědi uchované pro ID instalace %1$s a vypne se sdílení dat o používání v tomto telefonu. Nelze to vrátit zpět.</string>
+    <string name="lifecycle_delete_confirm_ok">Smazat</string>
+    <string name="lifecycle_delete_cancel">Zrušit</string>
+    <string name="lifecycle_delete_done">Vaše data o používání byla smazána. Sdílení je vypnuto.</string>
+    <string name="lifecycle_delete_failed">Nyní nelze smazat. Nic se nezměnilo. Zkuste to prosím později.</string>
+    <string name="youtube_info_button_desc">O souhrnech YouTube</string>
 </resources>

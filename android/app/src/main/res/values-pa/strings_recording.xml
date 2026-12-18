@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">ਰਿਕਾਰਡਿੰਗ</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">ਨਾ ਭੇਜੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ</string>
+    <string name="recording_unsent_info">ਨਾ ਭੇਜੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਇਸ ਫ਼ੋਨ \'ਤੇ 30 ਦਿਨ ਰਹਿੰਦੀਆਂ ਹਨ। ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ ਇਸ ਸਕ੍ਰੀਨ ਤੋਂ ਭੇਜ ਸਕਦੇ ਹੋ।</string>
+    <string name="recording_leave_title">ਭੇਜੇ ਬਿਨਾਂ ਬਾਹਰ ਜਾਣਾ ਹੈ?</string>
+    <string name="recording_leave_stops">ਰਿਕਾਰਡਿੰਗ ਰੁਕ ਜਾਵੇਗੀ।</string>
+    <string name="recording_leave">ਬਾਹਰ ਜਾਓ</string>
+    <string name="recording_cut_off">ਐਪ ਬੰਦ ਹੋਣ \'ਤੇ ਇਹ ਰਿਕਾਰਡਿੰਗ ਵਿਚਕਾਰੋਂ ਕੱਟੀ ਗਈ। ਇਸਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।</string>
 </resources>

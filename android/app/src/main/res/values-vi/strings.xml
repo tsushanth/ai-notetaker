@@ -202,6 +202,8 @@
     <!-- Recording Success -->
     <string name="note_ready">Ghi chú của bạn đã sẵn sàng!</string>
     <string name="note_ready_description">Chúng tôi đã chuyển đổi bản ghi âm và tạo tài liệu học tập.</string>
+    <string name="note_ready_video">Chúng tôi đã chuyển video thành ghi chú.</string>
+    <string name="note_ready_document">Chúng tôi đã chuyển tài liệu của bạn thành ghi chú.</string>
     <string name="view_note">Xem ghi chú</string>
     <string name="go_to_home">Về trang chủ</string>
 
@@ -318,7 +320,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI miễn phí cho mọi người. Pro bao gồm ba tính năng tốn chi phí vận hành nhất.</string>
+    <string name="pro_intro">ScribeAI miễn phí cho mọi người. Pro bao gồm ba tính năng tốn chi phí vận hành nhất, cùng giới hạn hằng ngày cao hơn.</string>
     <string name="pro_needed_podcast">Podcast là một phần của ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infographic là một phần của ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Bot cuộc họp là một phần của ScribeAI Pro.</string>
@@ -328,6 +330,8 @@
     <string name="pro_feature_infographic_desc">Biến ghi chú của bạn thành bản tóm tắt trực quan</string>
     <string name="pro_feature_meeting">Bot cuộc họp</string>
     <string name="pro_feature_meeting_desc">Tham gia các cuộc họp trực tuyến của bạn và viết ghi chú</string>
+    <string name="pro_feature_limits">Giới hạn hằng ngày cao hơn</string>
+    <string name="pro_feature_limits_desc">Thêm nhiều nguồn mới và tác vụ AI mỗi ngày</string>
     <string name="pro_cancel_anytime">Tự động gia hạn. Hủy bất cứ lúc nào trong Google Play.</string>
     <string name="pro_go_pro">Nâng cấp Pro</string>
     <string name="pro_terms">Điều khoản dịch vụ</string>
@@ -349,4 +353,40 @@
     <string name="front_door_other_ways">Hoặc bắt đầu với</string>
     <string name="front_door_no_link_on_clipboard">Hãy sao chép liên kết YouTube trước (Chia sẻ, rồi Sao chép đường liên kết).</string>
     <string name="youtube_share_not_a_link">Đây không phải liên kết video YouTube. Hãy chia sẻ video từ ứng dụng YouTube.</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Dữ liệu sử dụng ẩn danh</string>
+    <string name="lifecycle_notice_title">Hãy giúp chúng tôi khắc phục sự cố</string>
+    <string name="lifecycle_notice_body">ScribeAI gửi thông tin sử dụng ẩn danh đến máy chủ riêng của chúng tôi khoảng một lần mỗi ngày, bao gồm: mã ứng dụng ngẫu nhiên, phiên bản ứng dụng, kiểu điện thoại, phiên bản Android, quốc gia và ngôn ngữ trong phần cài đặt điện thoại của bạn, ngày bạn cài đặt ứng dụng, số lần bạn mở ứng dụng, và màn hình cuối cùng hoặc mã lỗi. Chúng tôi sử dụng thông tin này để tìm và khắc phục sự cố cũng như để biết những tính năng nào được sử dụng. Thông tin này không bao giờ bao gồm ghi chú, bản ghi âm, tệp hoặc liên kết của bạn. Nếu chúng tôi hỏi bạn một câu hỏi về sự cố, câu trả lời của bạn và ghi chú tùy chọn mà bạn nhập sẽ được gửi kèm cùng mã ngẫu nhiên đó. Bạn có thể tắt tính năng này bất cứ lúc nào trong menu tại mục Dữ liệu sử dụng ẩn danh.</string>
+    <string name="lifecycle_notice_body_optin">Cho phép ScribeAI gửi thông tin sử dụng ẩn danh đến máy chủ riêng của chúng tôi khoảng một lần mỗi ngày, bao gồm: mã ứng dụng ngẫu nhiên, phiên bản ứng dụng, kiểu điện thoại, phiên bản Android, quốc gia và ngôn ngữ trong phần cài đặt điện thoại của bạn, ngày bạn cài đặt ứng dụng, số lần bạn mở ứng dụng, và màn hình cuối cùng hoặc mã lỗi. Chúng tôi sử dụng thông tin này để tìm và khắc phục sự cố cũng như để biết những tính năng nào được sử dụng. Thông tin này không bao giờ bao gồm ghi chú, bản ghi âm, tệp hoặc liên kết của bạn. Nếu chúng tôi hỏi bạn một câu hỏi về sự cố, câu trả lời của bạn và ghi chú tùy chọn mà bạn nhập sẽ được gửi kèm cùng mã ngẫu nhiên đó. Bạn có thể tắt tính năng này bất cứ lúc nào trong menu tại mục Dữ liệu sử dụng ẩn danh.</string>
+    <string name="lifecycle_consent_allow">Cho phép</string>
+    <string name="lifecycle_consent_turn_off">Tắt</string>
+    <string name="feedback_prompt_send">Gửi</string>
+    <string name="feedback_prompt_not_now">Để sau</string>
+    <string name="feedback_prompt_never">Đừng hỏi lại</string>
+    <string name="feedback_prompt_note_hint">Còn điều gì khác không? (tùy chọn, không nhập thông tin cá nhân)</string>
+    <string name="fb_q_youtube">Video đó chưa được tạo thành ghi chú. Đã xảy ra chuyện gì?</string>
+    <string name="fb_q_upload">Tải lên của bạn không thành công. Đã xảy ra chuyện gì?</string>
+    <string name="fb_q_generation">Việc đó không thành công. Đã xảy ra chuyện gì?</string>
+    <string name="fb_q_return">Chào mừng bạn quay lại. Điều gì đã khiến bạn vắng bóng?</string>
+    <string name="fb_opt_no_result">Không có kết quả nào</string>
+    <string name="fb_opt_error_message">Tôi thấy thông báo lỗi</string>
+    <string name="fb_opt_too_slow">Quá chậm</string>
+    <string name="fb_opt_unsupported">Tệp hoặc video của tôi không được hỗ trợ</string>
+    <string name="fb_opt_other">Lý do khác</string>
+    <string name="fb_opt_was_broken">Ứng dụng hoạt động không tốt</string>
+    <string name="fb_opt_forgot">Tôi đã quên mất</string>
+    <string name="fb_opt_other_app">Tôi dùng ứng dụng khác</string>
+    <string name="fb_opt_busy">Tôi chỉ bận thôi</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Xóa dữ liệu sử dụng của tôi</string>
+    <string name="lifecycle_delete_subtitle">Xóa bản ghi sử dụng ẩn danh mà chúng tôi lưu cho lần cài đặt này và tắt chia sẻ dữ liệu sử dụng.</string>
+    <string name="lifecycle_delete_id">ID cài đặt: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Xóa dữ liệu sử dụng?</string>
+    <string name="lifecycle_delete_confirm_body">Thao tác này xóa khỏi máy chủ của chúng tôi bản ghi sử dụng và mọi câu trả lời được lưu cho ID cài đặt %1$s, đồng thời tắt chia sẻ dữ liệu sử dụng trên điện thoại này. Không thể hoàn tác.</string>
+    <string name="lifecycle_delete_confirm_ok">Xóa</string>
+    <string name="lifecycle_delete_cancel">Hủy</string>
+    <string name="lifecycle_delete_done">Dữ liệu sử dụng của bạn đã được xóa. Chia sẻ dữ liệu sử dụng đang tắt.</string>
+    <string name="lifecycle_delete_failed">Hiện không thể xóa. Không có gì thay đổi. Vui lòng thử lại sau.</string>
+    <string name="youtube_info_button_desc">Giới thiệu về bản tóm tắt YouTube</string>
 </resources>

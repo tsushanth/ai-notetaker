@@ -172,6 +172,8 @@
     <string name="processing_info">Izrada bilješki obično traje nekoliko minuta. Možete napustiti ovaj zaslon i vratiti se kasnije.</string>
     <string name="note_ready">Vaša bilješka je spremna!</string>
     <string name="note_ready_description">Transkribirali smo vašu snimku i izradili materijale za učenje.</string>
+    <string name="note_ready_video">Pretvorili smo video u bilješku.</string>
+    <string name="note_ready_document">Pretvorili smo vaš dokument u bilješku.</string>
     <string name="view_note">Prikaži bilješku</string>
     <string name="go_to_home">Idi na početnu</string>
     <string name="something_went_wrong">Nešto je pošlo po zlu</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI je besplatan za sve. Pro pokriva tri značajke čiji je rad najskuplji.</string>
+    <string name="pro_intro">ScribeAI je besplatan za sve. Pro pokriva tri značajke čiji je rad najskuplji, a donosi i veća dnevna ograničenja.</string>
     <string name="pro_needed_podcast">Podcasti su dio ScribeAI Pro paketa.</string>
     <string name="pro_needed_infographic">Infografike su dio ScribeAI Pro paketa.</string>
     <string name="pro_needed_meeting">Bot za sastanke dio je ScribeAI Pro paketa.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Pretvori svoje bilješke u vizualni sažetak</string>
     <string name="pro_feature_meeting">Bot za sastanke</string>
     <string name="pro_feature_meeting_desc">Pridružuje se tvojim online sastancima i piše bilješke</string>
+    <string name="pro_feature_limits">Veća dnevna ograničenja</string>
+    <string name="pro_feature_limits_desc">Više novih izvora i AI radnji svaki dan</string>
     <string name="pro_cancel_anytime">Automatski se obnavlja. Otkaži bilo kada u Google Play.</string>
     <string name="pro_go_pro">Postani Pro</string>
     <string name="pro_terms">Uvjeti korištenja</string>
@@ -287,4 +291,40 @@
     <string name="front_door_no_link_on_clipboard">Prvo kopiraj YouTube poveznicu (Podijeli, zatim Kopiraj poveznicu).</string>
     <string name="youtube_share_not_a_link">To nije poveznica na YouTube video. Podijeli video iz aplikacije YouTube.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonimni podaci o korištenju</string>
+    <string name="lifecycle_notice_title">Pomozite nam otkloniti probleme</string>
+    <string name="lifecycle_notice_body">ScribeAI otprilike jednom dnevno šalje anonimne podatke o korištenju na naš vlastiti poslužitelj: nasumični ID aplikacije, verziju aplikacije, model telefona, verziju Androida, državu i jezik iz postavki vašeg telefona, dan kada ste instalirali aplikaciju, koliko ste puta otvorili aplikaciju te posljednji zaslon ili kôd pogreške. Koristimo ih za pronalaženje i otklanjanje problema te za uvid u to koje se značajke koriste. Podaci nikada ne uključuju vaše bilješke, snimke, datoteke ni poveznice. Ako vam postavimo pitanje o nekom problemu, vaš odgovor i neobvezna napomena koju upišete šalju se s istim nasumičnim ID-om. To možete isključiti u bilo kojem trenutku u izborniku pod stavkom Anonimni podaci o korištenju.</string>
+    <string name="lifecycle_notice_body_optin">Dopustite aplikaciji ScribeAI da otprilike jednom dnevno šalje anonimne podatke o korištenju na naš vlastiti poslužitelj: nasumični ID aplikacije, verziju aplikacije, model telefona, verziju Androida, državu i jezik iz postavki vašeg telefona, dan kada ste instalirali aplikaciju, koliko ste puta otvorili aplikaciju te posljednji zaslon ili kôd pogreške. Koristimo ih za pronalaženje i otklanjanje problema te za uvid u to koje se značajke koriste. Podaci nikada ne uključuju vaše bilješke, snimke, datoteke ni poveznice. Ako vam postavimo pitanje o nekom problemu, vaš odgovor i neobvezna napomena koju upišete šalju se s istim nasumičnim ID-om. To možete isključiti u bilo kojem trenutku u izborniku pod stavkom Anonimni podaci o korištenju.</string>
+    <string name="lifecycle_consent_allow">Dopusti</string>
+    <string name="lifecycle_consent_turn_off">Isključi</string>
+    <string name="feedback_prompt_send">Pošalji</string>
+    <string name="feedback_prompt_not_now">Ne sada</string>
+    <string name="feedback_prompt_never">Ne pitaj ponovno</string>
+    <string name="feedback_prompt_note_hint">Ima li još nešto? (neobavezno, bez osobnih podataka)</string>
+    <string name="fb_q_youtube">Taj videozapis nije postao bilješka. Što se dogodilo?</string>
+    <string name="fb_q_upload">Vaše prenošenje nije uspjelo. Što se dogodilo?</string>
+    <string name="fb_q_generation">To nije uspjelo. Što se dogodilo?</string>
+    <string name="fb_q_return">Dobro došli natrag. Što vas je držalo podalje?</string>
+    <string name="fb_opt_no_result">Ništa se nije vratilo</string>
+    <string name="fb_opt_error_message">Vidio sam poruku o pogrešci</string>
+    <string name="fb_opt_too_slow">Bilo je prespor</string>
+    <string name="fb_opt_unsupported">Moja datoteka ili videozapis nije podržan</string>
+    <string name="fb_opt_other">Nešto drugo</string>
+    <string name="fb_opt_was_broken">Nije radilo dobro</string>
+    <string name="fb_opt_forgot">Zaboravio sam na nju</string>
+    <string name="fb_opt_other_app">Koristio sam drugu aplikaciju</string>
+    <string name="fb_opt_busy">Bio sam samo zauzet</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Izbriši moje podatke o korištenju</string>
+    <string name="lifecycle_delete_subtitle">Uklanja anonimni zapis o korištenju koji čuvamo za ovu instalaciju i isključuje dijeljenje podataka o korištenju.</string>
+    <string name="lifecycle_delete_id">ID instalacije: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Izbrisati podatke o korištenju?</string>
+    <string name="lifecycle_delete_confirm_body">Ovo briše zapis o korištenju i sve odgovore koje čuvamo za ID instalacije %1$s na našem poslužitelju i isključuje dijeljenje podataka o korištenju na ovom telefonu. Ovo se ne može poništiti.</string>
+    <string name="lifecycle_delete_confirm_ok">Izbriši</string>
+    <string name="lifecycle_delete_cancel">Odustani</string>
+    <string name="lifecycle_delete_done">Vaši podaci o korištenju su izbrisani. Dijeljenje je isključeno.</string>
+    <string name="lifecycle_delete_failed">Trenutačno nije moguće izbrisati. Ništa nije promijenjeno. Pokušajte ponovno kasnije.</string>
+    <string name="youtube_info_button_desc">O YouTube sažecima</string>
 </resources>

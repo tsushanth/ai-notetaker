@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">መቅዳት</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">ያልተላኩ ቅጂዎች</string>
+    <string name="recording_unsent_info">ያልተላኩ ቅጂዎች በዚህ ስልክ ላይ ለ30 ቀናት ይቆያሉ። ከዚህ ማያ ገጽ ሊልኳቸው ይችላሉ።</string>
+    <string name="recording_leave_title">ሳይልኩ ይውጡ?</string>
+    <string name="recording_leave_stops">ቀረጻው ይቆማል።</string>
+    <string name="recording_leave">ውጣ</string>
+    <string name="recording_cut_off">መተግበሪያው ሲዘጋ ይህ ቅጂ ተቋርጧል። ሊከፈት አይችልም።</string>
 </resources>

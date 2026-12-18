@@ -203,6 +203,8 @@
     <!-- Recording Success -->
     <string name="note_ready">\u0906\u092a\u0915\u093e \u0928\u094b\u091f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948!</string>
     <string name="note_ready_description">\u0939\u092e\u0928\u0947 \u0906\u092a\u0915\u0940 \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u091f\u094d\u0930\u093e\u0902\u0938\u094d\u0915\u094d\u0930\u093e\u0907\u092c \u0915\u0930 \u0926\u0940 \u0939\u0948 \u0914\u0930 \u0905\u0927\u094d\u092f\u092f\u0928 \u0938\u093e\u092e\u0917\u094d\u0930\u0940 \u092c\u0928\u093e \u0926\u0940 \u0939\u0948\u0964</string>
+    <string name="note_ready_video">हमने वीडियो को नोट में बदल दिया है।</string>
+    <string name="note_ready_document">हमने आपके दस्तावेज़ को नोट में बदल दिया है।</string>
     <string name="view_note">\u0928\u094b\u091f \u0926\u0947\u0916\u0947\u0902</string>
     <string name="go_to_home">\u0939\u094b\u092e \u092a\u0930 \u091c\u093e\u090f\u0902</string>
 
@@ -319,7 +321,7 @@
 
     <!-- Go Pro screen (podcasts, infographics, meeting bot) -->
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI सभी के लिए मुफ़्त है। Pro उन तीन सुविधाओं के लिए है जिन्हें चलाने में सबसे ज़्यादा खर्च आता है।</string>
+    <string name="pro_intro">ScribeAI सभी के लिए मुफ़्त है। Pro उन तीन सुविधाओं के लिए है जिन्हें चलाने में सबसे ज़्यादा खर्च आता है, और इसमें रोज़ाना की ऊँची सीमाएँ भी मिलती हैं।</string>
     <string name="pro_needed_podcast">पॉडकास्ट ScribeAI Pro का हिस्सा हैं।</string>
     <string name="pro_needed_infographic">इन्फोग्राफ़िक ScribeAI Pro का हिस्सा हैं।</string>
     <string name="pro_needed_meeting">मीटिंग बॉट ScribeAI Pro का हिस्सा है।</string>
@@ -329,6 +331,8 @@
     <string name="pro_feature_infographic_desc">अपने नोट्स को विज़ुअल सारांश में बदलें</string>
     <string name="pro_feature_meeting">मीटिंग बॉट</string>
     <string name="pro_feature_meeting_desc">आपकी ऑनलाइन मीटिंग में शामिल होकर नोट्स लिखता है</string>
+    <string name="pro_feature_limits">रोज़ाना की ऊँची सीमाएँ</string>
+    <string name="pro_feature_limits_desc">हर दिन ज़्यादा नए स्रोत और AI कार्रवाइयाँ</string>
     <string name="pro_cancel_anytime">अपने आप रिन्यू होता है। Google Play में कभी भी रद्द करें।</string>
     <string name="pro_go_pro">Pro लें</string>
     <string name="pro_terms">सेवा की शर्तें</string>
@@ -349,4 +353,40 @@
     <string name="front_door_other_ways">या इससे शुरू करें</string>
     <string name="front_door_no_link_on_clipboard">पहले YouTube लिंक कॉपी करें (शेयर करें, फिर लिंक कॉपी करें)।</string>
     <string name="youtube_share_not_a_link">यह YouTube वीडियो का लिंक नहीं है. YouTube ऐप्लिकेशन से कोई वीडियो शेयर करें.</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">गुमनाम उपयोग डेटा</string>
+    <string name="lifecycle_notice_title">समस्याओं को ठीक करने में हमारी मदद करें</string>
+    <string name="lifecycle_notice_body">ScribeAI लगभग दिन में एक बार हमारे अपने सर्वर पर गुमनाम उपयोग जानकारी भेजता है: एक यादृच्छिक ऐप आईडी, ऐप का संस्करण, फ़ोन का मॉडल, Android संस्करण, आपके फ़ोन की सेटिंग से देश और भाषा, ऐप इंस्टॉल करने का दिन, आपने ऐप कितनी बार खोला, और आख़िरी स्क्रीन या एरर कोड। हम इसका उपयोग समस्याओं को ढूँढकर ठीक करने और यह देखने के लिए करते हैं कि कौन-सी सुविधाओं का उपयोग होता है। इसमें आपके नोट्स, रिकॉर्डिंग, फ़ाइलें या लिंक कभी शामिल नहीं होते। यदि हम किसी समस्या के बारे में आपसे कोई प्रश्न पूछते हैं, तो आपका उत्तर और आपके द्वारा लिखा गया वैकल्पिक नोट उसी यादृच्छिक आईडी के साथ भेजे जाते हैं। आप किसी भी समय मेनू में गुमनाम उपयोग डेटा में जाकर इसे बंद कर सकते हैं।</string>
+    <string name="lifecycle_notice_body_optin">ScribeAI को लगभग दिन में एक बार हमारे अपने सर्वर पर गुमनाम उपयोग जानकारी भेजने की अनुमति दें: एक यादृच्छिक ऐप आईडी, ऐप का संस्करण, फ़ोन का मॉडल, Android संस्करण, आपके फ़ोन की सेटिंग से देश और भाषा, ऐप इंस्टॉल करने का दिन, आपने ऐप कितनी बार खोला, और आख़िरी स्क्रीन या एरर कोड। हम इसका उपयोग समस्याओं को ढूँढकर ठीक करने और यह देखने के लिए करते हैं कि कौन-सी सुविधाओं का उपयोग होता है। इसमें आपके नोट्स, रिकॉर्डिंग, फ़ाइलें या लिंक कभी शामिल नहीं होते। यदि हम किसी समस्या के बारे में आपसे कोई प्रश्न पूछते हैं, तो आपका उत्तर और आपके द्वारा लिखा गया वैकल्पिक नोट उसी यादृच्छिक आईडी के साथ भेजे जाते हैं। आप किसी भी समय मेनू में गुमनाम उपयोग डेटा में जाकर इसे बंद कर सकते हैं।</string>
+    <string name="lifecycle_consent_allow">अनुमति दें</string>
+    <string name="lifecycle_consent_turn_off">बंद करें</string>
+    <string name="feedback_prompt_send">भेजें</string>
+    <string name="feedback_prompt_not_now">अभी नहीं</string>
+    <string name="feedback_prompt_never">दोबारा न पूछें</string>
+    <string name="feedback_prompt_note_hint">कुछ और? (वैकल्पिक, कोई निजी जानकारी न लिखें)</string>
+    <string name="fb_q_youtube">वह वीडियो नोट नहीं बन पाया। क्या हुआ?</string>
+    <string name="fb_q_upload">आपका अपलोड नहीं हो पाया। क्या हुआ?</string>
+    <string name="fb_q_generation">यह काम नहीं किया। क्या हुआ?</string>
+    <string name="fb_q_return">वापसी पर स्वागत है। आप क्यों दूर रहे?</string>
+    <string name="fb_opt_no_result">कुछ भी नतीजा नहीं आया</string>
+    <string name="fb_opt_error_message">मुझे एरर संदेश दिखा</string>
+    <string name="fb_opt_too_slow">यह बहुत धीमा था</string>
+    <string name="fb_opt_unsupported">मेरी फ़ाइल या वीडियो समर्थित नहीं थी</string>
+    <string name="fb_opt_other">कुछ और</string>
+    <string name="fb_opt_was_broken">यह ठीक से काम नहीं कर रहा था</string>
+    <string name="fb_opt_forgot">मैं इसे भूल गया</string>
+    <string name="fb_opt_other_app">मैंने दूसरे ऐप का उपयोग किया</string>
+    <string name="fb_opt_busy">मैं बस व्यस्त था</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">मेरा उपयोग डेटा हटाएं</string>
+    <string name="lifecycle_delete_subtitle">इस इंस्टॉल के लिए हमारे पास मौजूद गुमनाम उपयोग रिकॉर्ड को हटाता है और उपयोग साझा करना बंद कर देता है।</string>
+    <string name="lifecycle_delete_id">इंस्टॉल आईडी: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">उपयोग डेटा हटाएं?</string>
+    <string name="lifecycle_delete_confirm_body">इससे इंस्टॉल आईडी %1$s के लिए हमारे सर्वर पर मौजूद उपयोग रिकॉर्ड और कोई भी उत्तर हट जाएंगे, और इस फ़ोन पर उपयोग साझा करना बंद हो जाएगा। इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="lifecycle_delete_confirm_ok">हटाएं</string>
+    <string name="lifecycle_delete_cancel">रद्द करें</string>
+    <string name="lifecycle_delete_done">आपका उपयोग डेटा हटा दिया गया। उपयोग साझा करना बंद है।</string>
+    <string name="lifecycle_delete_failed">अभी हटाया नहीं जा सका। कुछ भी नहीं बदला। कृपया बाद में फिर प्रयास करें।</string>
+    <string name="youtube_info_button_desc">YouTube सारांश के बारे में</string>
 </resources>

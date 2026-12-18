@@ -25,12 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.kreativekoala.scribeai.data.local.NoteCacheRepository
 import com.kreativekoala.scribeai.data.local.ScribeDatabase
+import com.kreativekoala.scribeai.lifecycle.FeedbackPrompts
+import com.kreativekoala.scribeai.lifecycle.LifecycleReporter
 import com.kreativekoala.scribeai.navigation.AppNavigation
+import com.kreativekoala.scribeai.ui.lifecycle.FeedbackPromptHost
 import com.kreativekoala.scribeai.ui.theme.AINotetakerTheme
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.AuthManager
@@ -47,7 +48,6 @@ import com.kreativekoala.scribeai.viewmodel.AuthViewModelFactory
 
 class MainActivity : AppCompatActivity() {
 
-    // Create AuthManager at class level so it's a single instance
     private lateinit var authManager: AuthManager
     private lateinit var subscriptionManager: SubscriptionManager
 
@@ -56,7 +56,7 @@ class MainActivity : AppCompatActivity() {
         PromoCodeManager.handleIntent(intent)
 
         // Initialize managers ONCE - these are the single instances
-        authManager = AuthManager(applicationContext)
+        authManager = AuthManager.getInstance(applicationContext)
         subscriptionManager = SubscriptionManager(applicationContext)
 
         // Initialize error reporting service
@@ -65,6 +65,9 @@ class MainActivity : AppCompatActivity() {
         // Initialize analytics service and track app launch
         AnalyticsService.initialize(applicationContext, authManager)
         AnalyticsService.trackAppLaunch()
+
+        // Install lifecycle (OFF by default): one count per cold start, not per rotation.
+        if (savedInstanceState == null) FeedbackPrompts.onColdStart(LifecycleReporter.onSessionStart())
 
         // A YouTube link saved before the app was killed (shared by someone still signing up) is picked up again here;
         // a link in the Intent that started us is read once, never again after a rotation or from Recents.
@@ -98,11 +101,9 @@ class MainActivity : AppCompatActivity() {
             subscriptionManager.refreshAccessStatus()
         }
 
-        // Identify RC user when auth is available
+        // Pro belongs to the account: ask again for each one that signs in, and forget it on sign-out.
         lifecycleScope.launch {
-            authManager.userId.filterNotNull().first().let { userId ->
-                subscriptionManager.identify(userId)
-            }
+            authManager.userId.collect { subscriptionManager.identify(it) }
         }
 
         setContent {
@@ -111,6 +112,10 @@ class MainActivity : AppCompatActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    // A moment at start-up: until the stored sign-in is read, nobody knows whether to show Home or sign-in.
+                    val signInLoaded by authManager.loaded.collectAsState()
+                    if (!signInLoaded) return@Surface
+
                     // FIXED: Pass the SAME authManager instance to the factory
                     val authViewModel: AuthViewModel = ViewModelProvider(
                         this,
@@ -134,7 +139,7 @@ class MainActivity : AppCompatActivity() {
                         authViewModel = authViewModel,
                         subscriptionManager = subscriptionManager
                     )
-
+                    FeedbackPromptHost()
                 }
             }
         }
@@ -159,6 +164,7 @@ class MainActivity : AppCompatActivity() {
         // referrer is android-app://<package> when the sharing app is known; only the package name is sent.
         val fromApp = runCatching { referrer?.takeIf { it.scheme == "android-app" }?.host }.getOrNull()
         AnalyticsService.trackYoutubeShareTargetOpen(match?.kind, fromApp, signedIn = authManager.authToken.value != null)
+        if (match == null) AnalyticsService.trackYoutubeLinkRejected("share_target", YouTubeLink.classifyRejection(text), text)
         // Handled: a second delivery of the same Intent (for example from Recents) must not start it again.
         intent.action = null
         if (match != null) {
@@ -170,11 +176,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        FeedbackPrompts.onUiVisible(true)
         AnalyticsService.startSession()
     }
 
     override fun onStop() {
         super.onStop()
+        FeedbackPrompts.onUiVisible(false)
         AnalyticsService.endSession()
     }
 }

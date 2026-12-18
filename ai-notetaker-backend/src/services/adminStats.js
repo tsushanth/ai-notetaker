@@ -72,9 +72,35 @@ async function fetchAll(db, table, columns, apply = (q) => q, { pageSize = 1000,
   return rows;
 }
 
+/** Every account of the sign-in service (id and two dates only). The public.users table stopped being filled in 2025, so it cannot be used. */
+async function listAuthUsers(db, { perPage = 1000, maxPages = 50 } = {}) {
+  const out = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const { data, error } = await db.auth.admin.listUsers({ page, perPage });
+    if (error) throw new Error(error.message);
+    const users = data?.users || [];
+    for (const u of users) out.push({ id: u.id, created_at: u.created_at, last_sign_in_at: u.last_sign_in_at });
+    // nextPage is null on the last page; the length test covers a client that does not say.
+    if (!users.length || data?.nextPage === null || (data?.nextPage === undefined && users.length < perPage)) break;
+  }
+  return out;
+}
+
+/**
+ * Accounts for the signup numbers. The sign-in service is the truth: public.users has not been written since 2025-12-12
+ * (5,238 accounts against 4,235 rows on 2026-12-15), so signups read from it were zero and the "signups dropped" item could never fire.
+ * Falls back to the table when the list cannot be read.
+ */
+async function loadUsers(db) {
+  if (db.auth?.admin?.listUsers) {
+    try { return await listAuthUsers(db); } catch { /* fall through to the table */ }
+  }
+  return fetchAll(db, 'users', 'id,created_at');
+}
+
 async function loadStats({ db, days = 30, now = Date.now() }) {
   const [users, notes, recordings, aiContent, subs] = await Promise.all([
-    fetchAll(db, 'users', 'id,created_at'),
+    loadUsers(db),
     fetchAll(db, 'notes', 'id,user_id,source_type,created_at'),
     fetchAll(db, 'recordings', 'user_id,status,duration,created_at'),
     fetchAll(db, 'ai_content', 'note_id,content_type,created_at'),
@@ -112,4 +138,4 @@ async function loadStats({ db, days = 30, now = Date.now() }) {
   };
 }
 
-module.exports = { loadStats, bucketByDay, countBy, subscriptionSummary, buildFunnel, attentionItems, fetchAll, distinct };
+module.exports = { loadStats, bucketByDay, countBy, subscriptionSummary, buildFunnel, attentionItems, fetchAll, distinct, listAuthUsers };

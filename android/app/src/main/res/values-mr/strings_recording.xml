@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">रेकॉर्डिंग</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">न पाठवलेली रेकॉर्डिंग</string>
+    <string name="recording_unsent_info">न पाठवलेली रेकॉर्डिंग या फोनवर 30 दिवस राहतात. तुम्ही ती या स्क्रीनवरून पाठवू शकता.</string>
+    <string name="recording_leave_title">न पाठवता बाहेर पडायचे?</string>
+    <string name="recording_leave_stops">रेकॉर्डिंग थांबेल.</string>
+    <string name="recording_leave">बाहेर पडा</string>
+    <string name="recording_cut_off">ॲप बंद झाल्यावर हे रेकॉर्डिंग मध्येच तुटले. ते उघडता येत नाही.</string>
 </resources>

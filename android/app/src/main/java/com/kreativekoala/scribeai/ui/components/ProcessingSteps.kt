@@ -259,6 +259,7 @@ private fun UploadCompleteCard() {
 
 // MARK: - Success View
 
+/** Shown only after a YouTube import; the recording and document screens have their own. */
 @Composable
 fun ProcessingSuccessView(
     onViewNote: () -> Unit,
@@ -303,7 +304,7 @@ fun ProcessingSuccessView(
         Spacer(Modifier.height(12.dp))
 
         Text(
-            stringResource(R.string.note_ready_description),
+            stringResource(R.string.note_ready_video),
             fontSize = 16.sp,
             color = TextSecondary,
             textAlign = TextAlign.Center
@@ -351,8 +352,23 @@ fun ProcessingErrorView(
     onRetry: () -> Unit,
     onGoBack: () -> Unit,
     modifier: Modifier = Modifier,
-    title: String = stringResource(R.string.something_went_wrong)
+    title: String = stringResource(R.string.something_went_wrong),
+    /** False when trying the same thing again cannot work (the buttons are then only "go back"). */
+    showRetry: Boolean = true,
+    /** Replaces "Try Again" (for example "Try another video"). */
+    retryLabel: String? = null,
+    /** A daily limit, not a failure: only the message and "Go Back" (no red icon, no title, no retry). */
+    dailyLimit: Boolean = false
 ) {
+    if (dailyLimit) {
+        DailyLimitNotice(
+            message = message,
+            actionLabel = stringResource(R.string.go_back),
+            onAction = onGoBack,
+            modifier = modifier.background(DarkBackground)
+        )
+        return
+    }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -393,21 +409,23 @@ fun ProcessingErrorView(
         Spacer(Modifier.weight(1f))
 
         // Buttons
-        Button(
-            onClick = onRetry,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Purple80),
-            shape = RoundedCornerShape(12.dp)
-        ) {
-            Icon(Icons.Default.Refresh, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(R.string.try_again_button),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold
-            )
+        if (showRetry) {
+            Button(
+                onClick = onRetry,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Purple80),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(Icons.Default.Refresh, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    retryLabel ?: stringResource(R.string.try_again_button),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
         }
 
         Spacer(Modifier.height(16.dp))

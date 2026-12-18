@@ -39,6 +39,8 @@ const MODELS = {
 const PRICING = {
   'claude-sonnet-4-6': { input: 0.003, output: 0.015 },
   'claude-haiku-4-5-20251001': { input: 0.001, output: 0.005 },
+  'claude-sonnet-5-5': { input: 0.002, output: 0.01 }, // parts of long notes (utils/cheapModel.js)
+  'claude-haiku-5-5': { input: 0.0001, output: 0.0005 }, // prompts up to 100k tokens; used by the features in utils/cheapModel.js
   'whisper-1': { perMinute: 0.006 },
   'dall-e-3': { perImage: { '1024x1024': 0.04, '1024x1792': 0.08, '1792x1024': 0.08 } },
 };

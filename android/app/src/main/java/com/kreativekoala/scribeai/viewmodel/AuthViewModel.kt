@@ -29,13 +29,15 @@ import com.kreativekoala.scribeai.utils.ReportRules
 sealed class AuthState {
     object Idle : AuthState()
     object Loading : AuthState()
-    data class Authenticated(val token: String) : AuthState()
+    object Authenticated : AuthState()
     data class Error(val message: String) : AuthState()
 }
 
 class AuthViewModel(application: Application, private val authManager: AuthManager, private val tutorialManager: TutorialManager) : AndroidViewModel(application) {
 
-    private val _authState = MutableStateFlow<AuthState>(AuthState.Idle)
+    private val _authState = MutableStateFlow<AuthState>(
+        if (authManager.authToken.value != null) AuthState.Authenticated else AuthState.Idle
+    )
     val authState: StateFlow<AuthState> = _authState
 
     private val client = OkHttpClient.Builder()
@@ -47,34 +49,15 @@ class AuthViewModel(application: Application, private val authManager: AuthManag
     private val supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNodWZta29jZm5qbmx3c2hxcnVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIyNzkzMTksImV4cCI6MjA3Nzg1NTMxOX0.WPmgPldx4bt82JCr7K-20-z-53q8926qtDV5rLMSAnw"
 
     init {
-        checkExistingAuth()
-    }
-
-    private fun checkExistingAuth() {
         viewModelScope.launch {
-            // Just check once - don't use .collect { } which creates continuous emissions
-            val token = authManager.authToken.value
-
-            if (token != null && isValidJWT(token)) {
-                if (authManager.isTokenExpired(token)) {
-                    Log.d("AuthViewModel", "Cached token expired, attempting refresh")
-                    val refreshedToken = authManager.refreshToken()
-                    if (refreshedToken != null) {
-                        // Seed tutorial for returning users too
-                        val userId = UserIdHelper.extractUserIdFromToken(refreshedToken)
-                        tutorialManager.seedTutorialIfNeeded(userId)
-                        _authState.value = AuthState.Authenticated(refreshedToken)
-                    } else {
-                        Log.w("AuthViewModel", "Token refresh failed, user needs to log in")
-                        _authState.value = AuthState.Idle
-                    }
-                } else {
-                    // Seed tutorial for returning users too
-                    val userId = UserIdHelper.extractUserIdFromToken(token)
-                    tutorialManager.seedTutorialIfNeeded(userId)
-                    _authState.value = AuthState.Authenticated(token)
-                }
+            // Signed out, or the server said the login is gone: to the sign-in screen at once.
+            authManager.authToken.collect { token ->
+                if (token == null && _authState.value is AuthState.Authenticated) _authState.value = AuthState.Idle
             }
+        }
+        // Seed tutorial for returning users too
+        authManager.getCurrentUserId()?.let { userId ->
+            viewModelScope.launch { tutorialManager.seedTutorialIfNeeded(userId) }
         }
     }
 
@@ -160,7 +143,7 @@ class AuthViewModel(application: Application, private val authManager: AuthManag
                 // Meta attribution — dedupes per install, safe to call on every signin.
                 FacebookSDKHelper.logSignUp("email")
                 withContext(Dispatchers.Main) {
-                    _authState.value = AuthState.Authenticated(accessToken)
+                    _authState.value = AuthState.Authenticated
                 }
 
             } catch (e: Exception) {
@@ -314,7 +297,7 @@ class AuthViewModel(application: Application, private val authManager: AuthManag
                 // Meta attribution — explicit signup flow.
                 FacebookSDKHelper.logSignUp("email")
                 withContext(Dispatchers.Main) {
-                    _authState.value = AuthState.Authenticated(accessToken)
+                    _authState.value = AuthState.Authenticated
                 }
 
             } catch (e: Exception) {
@@ -409,7 +392,7 @@ class AuthViewModel(application: Application, private val authManager: AuthManag
                 Log.d("AuthViewModel", "✅ Google tokens saved successfully")
                 FacebookSDKHelper.logSignUp("google")
                 withContext(Dispatchers.Main) {
-                    _authState.value = AuthState.Authenticated(accessToken)
+                    _authState.value = AuthState.Authenticated
                 }
 
             } catch (e: Exception) {

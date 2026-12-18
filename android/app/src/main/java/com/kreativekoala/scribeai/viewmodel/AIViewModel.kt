@@ -13,6 +13,7 @@ import com.kreativekoala.scribeai.ScribeAIApplication
 import com.kreativekoala.scribeai.data.repository.NoteRepository
 import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.ErrorReportingService
+import com.kreativekoala.scribeai.utils.FreeTierErrors
 import com.kreativekoala.scribeai.utils.TutorialContent
 import com.kreativekoala.scribeai.utils.TutorialManager
 import kotlinx.coroutines.delay
@@ -27,8 +28,47 @@ sealed class AIContentState {
     object Idle : AIContentState()
     object Loading : AIContentState()
     data class Success<T>(val content: T) : AIContentState()
-    data class Error(val message: String) : AIContentState()
+    /** [dailyLimit]: a daily limit stopped the request. Not something that broke: no error icon and no retry. */
+    data class Error(val message: String, val dailyLimit: Boolean = false) : AIContentState()
 }
+
+/**
+ * A message about a generate request that did not replace what the tab shows (the earlier result is still there).
+ * [upgradeOffered]: the app-wide Go Pro dialog already shows this message (free daily allowance).
+ */
+data class GenerationNotice(val message: String, val dailyLimit: Boolean, val upgradeOffered: Boolean)
+
+/** What a tab shows after a failed generate request: its [state], and a [notice] when the state is the earlier result. */
+data class FailedGeneration(val state: AIContentState, val notice: GenerationNotice?)
+
+/**
+ * A failed generate or regenerate must not take away a result the user already has. When [previous] (the state before
+ * the request) is a result, it stays and the failure becomes a notice; otherwise the tab shows the failure. A daily
+ * limit is marked so that it is not presented as an error. [fallback] is the text when the failure has none.
+ */
+internal fun afterFailedGeneration(previous: AIContentState, error: Throwable, fallback: String): FailedGeneration {
+    val message = error.message?.takeIf { it.isNotBlank() } ?: fallback
+    val limit = error as? FreeTierErrors.DailyLimitException
+    return if (previous is AIContentState.Success<*>) {
+        FailedGeneration(previous, GenerationNotice(message, limit != null, limit?.upgradeOffered == true))
+    } else {
+        FailedGeneration(AIContentState.Error(message, dailyLimit = limit != null), null)
+    }
+}
+
+/**
+ * Whether the note screen shows [notice] itself. Not when the Go Pro dialog already shows the same message; but a user
+ * the app knows as Pro never gets that dialog, so then the notice is shown.
+ */
+internal fun showsGenerationNotice(notice: GenerationNotice?, hasProAccess: Boolean): Boolean =
+    notice != null && (!notice.upgradeOffered || hasProAccess)
+
+/**
+ * The result in [state] when the tab has not shown it yet ([shown] is the last one it showed), else null. A refused
+ * regenerate puts the earlier result back: that is the same result, so progress in it (a quiz half answered) stays.
+ */
+internal fun newResult(shown: Any?, state: AIContentState): Any? =
+    (state as? AIContentState.Success<*>)?.content?.takeIf { it !== shown }
 
 class AIViewModel : ViewModel() {
 
@@ -58,8 +98,29 @@ class AIViewModel : ViewModel() {
     private val _ttsState = MutableStateFlow<AIContentState>(AIContentState.Idle)
     val ttsState: StateFlow<AIContentState> = _ttsState.asStateFlow()
 
+    /** A failed regenerate whose earlier result is still on screen (see [afterFailedGeneration]). */
+    private val _generationNotice = MutableStateFlow<GenerationNotice?>(null)
+    val generationNotice: StateFlow<GenerationNotice?> = _generationNotice.asStateFlow()
+
+    fun clearGenerationNotice() { _generationNotice.value = null }
+
+    /** Puts a failed request's outcome into [state]. */
+    private fun failGeneration(
+        state: MutableStateFlow<AIContentState>,
+        previous: AIContentState,
+        error: Throwable,
+        fallback: String,
+        flow: ErrorReportingService.UserFlow?
+    ) {
+        if (flow != null) ErrorReportingService.reportError(flow, error) // a daily limit is dropped there
+        val failed = afterFailedGeneration(previous, error, fallback)
+        state.value = failed.state
+        if (failed.notice != null) _generationNotice.value = failed.notice
+    }
+
     fun generateSummary(token: String, noteId: String, length: String = "medium", language: String = "english") {
         viewModelScope.launch {
+            val previous = _summaryState.value
             _summaryState.value = AIContentState.Loading
 
             // Use pre-generated content for tutorial note
@@ -82,20 +143,20 @@ class AIViewModel : ViewModel() {
                         }
                     },
                     onFailure = { exception ->
-                        ErrorReportingService.reportError(ErrorReportingService.UserFlow.GENERATE_SUMMARY, exception)
-                        _summaryState.value = AIContentState.Error(exception.message ?: "Failed to generate summary")
+                        failGeneration(_summaryState, previous, exception, "Failed to generate summary", ErrorReportingService.UserFlow.GENERATE_SUMMARY)
                     }
                 )
             } catch (e: Exception) {
                 Log.e("AIViewModel", "Unexpected error generating summary", e)
+                failGeneration(_summaryState, previous, Exception("Failed to generate summary. Please try again."), "", null)
                 ErrorReportingService.reportError(ErrorReportingService.UserFlow.GENERATE_SUMMARY, e)
-                _summaryState.value = AIContentState.Error("Failed to generate summary. Please try again.")
             }
         }
     }
 
     fun generateQuiz(token: String, noteId: String, difficulty: String = "medium", numQuestions: Int = 5, language: String = "english") {
         viewModelScope.launch {
+            val previous = _quizState.value
             _quizState.value = AIContentState.Loading
 
             // Use pre-generated content for tutorial note
@@ -113,8 +174,7 @@ class AIViewModel : ViewModel() {
                     AnalyticsService.trackQuizGenerated(content.questions?.quizQuestions?.size ?: 0)
                 },
                 onFailure = { exception ->
-                    ErrorReportingService.reportError(ErrorReportingService.UserFlow.GENERATE_QUIZ, exception)
-                    _quizState.value = AIContentState.Error(exception.message ?: "Failed to generate quiz")
+                    failGeneration(_quizState, previous, exception, "Failed to generate quiz", ErrorReportingService.UserFlow.GENERATE_QUIZ)
                 }
             )
         }
@@ -127,6 +187,7 @@ class AIViewModel : ViewModel() {
         language: String = "english"
     ) {
         viewModelScope.launch {
+            val previous = _flashcardsState.value
             _flashcardsState.value = AIContentState.Loading
 
             // Use pre-generated content for tutorial note
@@ -145,8 +206,7 @@ class AIViewModel : ViewModel() {
                     AnalyticsService.trackFlashcardsGenerated(content.flashcards?.size ?: 0)
                 },
                 onFailure = { exception ->
-                    ErrorReportingService.reportError(ErrorReportingService.UserFlow.GENERATE_FLASHCARDS, exception)
-                    _flashcardsState.value = AIContentState.Error(exception.message ?: "Failed to generate flashcards")
+                    failGeneration(_flashcardsState, previous, exception, "Failed to generate flashcards", ErrorReportingService.UserFlow.GENERATE_FLASHCARDS)
                 }
             )
         }
@@ -175,7 +235,10 @@ class AIViewModel : ViewModel() {
                             exception,
                             "Note: $noteId, Style: $style"
                         )
-                        _infographicState.value = AIContentState.Error(exception.message ?: "Failed to generate infographic")
+                        _infographicState.value = AIContentState.Error(
+                            exception.message ?: "Failed to generate infographic",
+                            dailyLimit = exception is FreeTierErrors.DailyLimitException
+                        )
                     }
                 )
             } catch (e: Exception) {
@@ -474,6 +537,7 @@ class AIViewModel : ViewModel() {
         _infographicState.value = AIContentState.Idle
         _mindMapState.value = AIContentState.Idle
         _ttsState.value = AIContentState.Idle
+        _generationNotice.value = null
     }
 
     fun generateMindMap(
@@ -483,6 +547,7 @@ class AIViewModel : ViewModel() {
         language: String = "english"
     ) {
         viewModelScope.launch {
+            val previous = _mindMapState.value
             _mindMapState.value = AIContentState.Loading
             try {
                 repository.generateMindMap(token, noteId, includeExploration, language).fold(
@@ -491,12 +556,12 @@ class AIViewModel : ViewModel() {
                     },
                     onFailure = { exception ->
                         Log.e("AIViewModel", "Failed to generate mind map", exception)
-                        _mindMapState.value = AIContentState.Error(exception.message ?: "Failed to generate mind map")
+                        failGeneration(_mindMapState, previous, exception, "Failed to generate mind map", null)
                     }
                 )
             } catch (e: Exception) {
                 Log.e("AIViewModel", "Unexpected error generating mind map", e)
-                _mindMapState.value = AIContentState.Error(e.message ?: "Failed to generate mind map")
+                failGeneration(_mindMapState, previous, e, "Failed to generate mind map", null)
             }
         }
     }

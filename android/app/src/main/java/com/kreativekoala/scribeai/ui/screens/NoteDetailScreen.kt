@@ -40,6 +40,8 @@ import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.viewmodel.AIViewModel
 import com.kreativekoala.scribeai.viewmodel.AIContentState
+import com.kreativekoala.scribeai.viewmodel.newResult
+import com.kreativekoala.scribeai.viewmodel.showsGenerationNotice
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.rememberCoroutineScope
 import okhttp3.MediaType.Companion.toMediaType
@@ -84,6 +86,8 @@ import com.kreativekoala.scribeai.utils.ExportManager
 import com.kreativekoala.scribeai.utils.ExportFormat
 import com.kreativekoala.scribeai.utils.ExportResult
 import com.kreativekoala.scribeai.utils.IntegrationHelper
+import com.kreativekoala.scribeai.data.models.isWelcomeNote
+import com.kreativekoala.scribeai.ui.components.WithFreshToken
 import android.content.ClipData
 import android.content.ClipboardManager
 import coil.compose.AsyncImage
@@ -114,6 +118,12 @@ fun NoteDetailScreen(
         if (!isTabAvailable(selectedTab, featureFlags)) selectedTab = 0
     }
     val authToken by authManager.authToken.collectAsState(initial = null)
+    // Asked in the background when a note opens; until the server says yes the menu simply has no Google Drive item.
+    var driveAvailable by remember { mutableStateOf(false) }
+    LaunchedEffect(note.id, authToken != null) {
+        val token = authToken
+        driveAvailable = token != null && !note.isWelcomeNote && IntegrationHelper.isGoogleDriveAvailable(token)
+    }
     val context = LocalContext.current
     val sharedPrefs = context.getSharedPreferences("scribe_prefs", Context.MODE_PRIVATE)
     val preferredLanguage = AiLanguage.preferred(context, sharedPrefs)
@@ -176,7 +186,8 @@ fun NoteDetailScreen(
         AnalyticsService.trackNoteViewed(note.id, note.sourceType ?: "unknown")
     }
 
-    LaunchedEffect(note.id, authToken) {
+    // Not again when the token is renewed: it would replace the state of a tab that is generating.
+    LaunchedEffect(note.id, authToken != null) {
         authToken?.let { token ->
             aiViewModel.loadExistingContent(token, note.id)
         }
@@ -366,28 +377,30 @@ fun NoteDetailScreen(
                                     Icon(Icons.Default.Link, contentDescription = null, tint = TextSecondary)
                                 }
                             )
-                            HorizontalDivider(color = DarkSurfaceVariant)
-                            // Free: Google Drive
-                            DropdownMenuItem(
-                                text = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(stringResource(R.string.ui_save_to_google_drive), color = TextPrimary)
-                                    }
-                                },
-                                onClick = {
-                                    showMenu = false
-                                    scope.launch {
-                                            authToken?.let { token ->
-                                                Toast.makeText(context, context.getString(R.string.note_toast_exporting_drive), Toast.LENGTH_SHORT).show()
-                                                IntegrationHelper.exportToProvider(context, token, note.id, "google-drive/export")
-                                            }
+                            if (offersDriveExport(driveAvailable, note)) {
+                                HorizontalDivider(color = DarkSurfaceVariant)
+                                // Free: Google Drive
+                                DropdownMenuItem(
+                                    text = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Text(stringResource(R.string.ui_save_to_google_drive), color = TextPrimary)
                                         }
+                                    },
+                                    onClick = {
+                                        showMenu = false
+                                        scope.launch {
+                                                authToken?.let { token ->
+                                                    Toast.makeText(context, context.getString(R.string.note_toast_exporting_drive), Toast.LENGTH_SHORT).show()
+                                                    IntegrationHelper.exportToProvider(context, token, note.id, "google-drive/export")
+                                                }
+                                            }
                                     
-                                },
-                                leadingIcon = {
-                                    Icon(Icons.Default.CloudUpload, contentDescription = null, tint = Purple80)
-                                }
-                            )
+                                    },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.CloudUpload, contentDescription = null, tint = Purple80)
+                                    }
+                                )
+                            }
                             HorizontalDivider(color = DarkSurfaceVariant)
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.delete), color = AccentRed) },
@@ -431,8 +444,8 @@ fun NoteDetailScreen(
                         showChallengeFriends = featureFlags.compete
                     )
                     1 -> LearnTab(note, authToken, authManager)
-                    2 -> CreateTab(note, authToken)
-                    3 -> CompeteTab(note, authToken)
+                    2 -> WithFreshToken(authManager) { CreateTab(note, it) }
+                    3 -> WithFreshToken(authManager) { CompeteTab(note, it) }
                     4 -> ChatTab(note, aiViewModel, authToken, preferredLanguage)
                     5 -> QuizTab(note, aiViewModel, authToken, preferredLanguage)
                     6 -> FlashcardsTab(note, aiViewModel, authToken, preferredLanguage)
@@ -449,6 +462,17 @@ fun NoteDetailScreen(
                 // Every tab is free (the server only applies a daily abuse backstop) except Podcast; see selectTab.
                 onTabSelected = { tab -> selectTab(tab) }
             )
+        }
+    }
+
+    // A regenerate that did not happen (a daily limit, or a failure): the earlier result stays on screen and this says why.
+    // The free-allowance case is already said by the app-wide Go Pro dialog (DailyAllowanceUpgradeHost).
+    val generationNotice by aiViewModel.generationNotice.collectAsState()
+    generationNotice?.let { notice ->
+        if (showsGenerationNotice(notice, hasProAccess = subscriptionManager?.hasProAccess() == true)) {
+            com.kreativekoala.scribeai.ui.components.GenerationNoticeDialog(notice.message) { aiViewModel.clearGenerationNotice() }
+        } else {
+            LaunchedEffect(notice) { aiViewModel.clearGenerationNotice() }
         }
     }
 
@@ -541,11 +565,15 @@ private fun BottomTabBar(
     if (showMoreSheet) {
         ModalBottomSheet(
             onDismissRequest = { showMoreSheet = false },
+            // Half open, the list is cut off at the middle of the screen and its last item is under the navigation bar.
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = CardBackground
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .verticalScroll(rememberScrollState())
                     .padding(bottom = 32.dp)
             ) {
                 Text(
@@ -1262,6 +1290,17 @@ private fun SummarySection(
                                 NoSummaryContent(onGenerateSummary)
                             }
                         }
+                        is AIContentState.Error -> {
+                            // Say why it did not work (a daily limit, for one) instead of only bringing the button back.
+                            Text(
+                                summaryState.message,
+                                fontSize = 13.sp,
+                                color = TextSecondary,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+                            )
+                            NoSummaryContent(onGenerateSummary)
+                        }
                         else -> {
                             NoSummaryContent(onGenerateSummary)
                         }
@@ -1271,6 +1310,11 @@ private fun SummarySection(
         }
     }
 }
+
+/** A daily limit is not an error: its message is shown as written. Anything else keeps the "Sorry, ..." wrapper. */
+internal fun chatFailureText(e: Throwable, wrap: (String) -> String = { AppStrings.get(R.string.note_chat_error, it) }): String =
+    if (e is com.kreativekoala.scribeai.utils.FreeTierErrors.DailyLimitException && !e.message.isNullOrBlank()) e.message!!
+    else wrap(e.message ?: "")
 
 @Composable
 private fun NoSummaryContent(onGenerateSummary: () -> Unit) {
@@ -1577,16 +1621,12 @@ private fun formatTTSTime(ms: Int): String {
     return "%d:%02d".format(minutes, seconds)
 }
 
-private fun formatNoteDate(dateString: String): String {
-    return try {
-        val inputFormat = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.getDefault())
-        val outputFormat = java.text.SimpleDateFormat("MMM d, yyyy 'at' h:mm a", java.util.Locale.getDefault())
-        val date = inputFormat.parse(dateString.substringBefore(".").substringBefore("Z"))
-        date?.let { outputFormat.format(it) } ?: dateString
-    } catch (e: Exception) {
-        dateString
-    }
-}
+/** "Save to Google Drive" needs the server's yes, and a note the server has: never the built-in welcome note. */
+internal fun offersDriveExport(driveAvailable: Boolean, note: Note): Boolean = driveAvailable && !note.isWelcomeNote
+
+/** Date and time of a note, in the phone's time zone. */
+internal fun formatNoteDate(dateString: String, zone: java.util.TimeZone = java.util.TimeZone.getDefault()): String =
+    com.kreativekoala.scribeai.utils.ServerTime.format(dateString, "MMM d, yyyy 'at' h:mm a", zone)
 
 /**
  * Get a user-friendly label for the source type
@@ -1709,7 +1749,7 @@ fun SummaryTab(note: Note, aiViewModel: AIViewModel, authToken: String?, languag
                 }
             }
             is AIContentState.Error -> {
-                ErrorContent(state.message) {
+                ErrorContent(state.message, dailyLimit = state.dailyLimit, onDismiss = { aiViewModel.resetState("summary") }) {
                     if (authToken != null) {
                         aiViewModel.generateSummary(authToken, note.id, selectedLength, language)
                     }
@@ -2152,7 +2192,7 @@ private fun sendChatMessage(
         } catch (e: Exception) {
             val errorMessage = ChatMessage(
                 id = System.currentTimeMillis().toString(),
-                text = AppStrings.get(R.string.note_chat_error, e.message ?: ""),
+                text = chatFailureText(e),
                 isUser = false
             )
             onMessagesUpdate(messages + userMessage + errorMessage)
@@ -2370,7 +2410,7 @@ private fun sendChatMessage(
         } catch (e: Exception) {
             val errorMessage = ChatMessage(
                 id = System.currentTimeMillis().toString(),
-                text = AppStrings.get(R.string.note_chat_error, e.message ?: ""),
+                text = chatFailureText(e),
                 isUser = false
             )
             onMessagesUpdate(messages + userMessage + errorMessage)
@@ -2695,7 +2735,7 @@ fun InfographicTab(
                 }
             }
             is AIContentState.Error -> {
-                ErrorContent(state.message) {
+                ErrorContent(state.message, dailyLimit = state.dailyLimit, onDismiss = { aiViewModel.resetState("infographic") }) {
                     if (authToken != null) {
                         aiViewModel.generateInfographic(authToken, note.id, language = preferredLanguage)
                     }
@@ -3591,9 +3631,12 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
     var score by remember { mutableStateOf(0) }
     var quizCompleted by remember { mutableStateOf(false) }
 
-    // Reset state when quiz changes
+    // Start again only for a quiz this tab has not shown yet. A refused regenerate puts the same quiz back
+    // (afterFailedGeneration), and the answers given so far must stay.
+    var shownQuiz by remember { mutableStateOf<Any?>(null) }
     LaunchedEffect(quizState) {
-        if (quizState is AIContentState.Success<*>) {
+        newResult(shownQuiz, quizState)?.let { quiz ->
+            shownQuiz = quiz
             currentQuestionIndex = 0
             selectedAnswer = null
             showExplanation = false
@@ -3647,8 +3690,6 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                             quizCompleted = false
                         },
                         onGenerateNew = {
-                            // Reset state and generate new quiz
-                            aiViewModel.resetState("quiz")
                             if (authToken != null) {
                                 aiViewModel.generateQuiz(authToken, note.id, language = preferredLanguage)
                             }
@@ -3662,17 +3703,11 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(bottom = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.End,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                stringResource(R.string.question_count_format, questions.size, questions.size),
-                                fontSize = 14.sp,
-                                color = TextSecondary
-                            )
                             TextButton(
                                 onClick = {
-                                    aiViewModel.resetState("quiz")
                                     if (authToken != null) {
                                         aiViewModel.generateQuiz(authToken, note.id, language = preferredLanguage)
                                     }
@@ -3728,7 +3763,7 @@ fun QuizTab(note: Note, aiViewModel: AIViewModel, authToken: String?, preferredL
                 }
             }
             is AIContentState.Error -> {
-                ErrorContent(state.message) {
+                ErrorContent(state.message, dailyLimit = state.dailyLimit, onDismiss = { aiViewModel.resetState("quiz") }) {
                     if (authToken != null) {
                         aiViewModel.generateQuiz(authToken, note.id, language = preferredLanguage)
                     }
@@ -4270,22 +4305,16 @@ fun FlashcardsTab(
                     }
                 } else {
                     Column(modifier = Modifier.fillMaxSize()) {
-                        // Flashcard count header
+                        // Header with generate more button
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(bottom = 16.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.End,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                stringResource(R.string.flashcard_count_format, flashcards.size, flashcards.size),
-                                fontSize = 14.sp,
-                                color = TextSecondary
-                            )
                             TextButton(
                                 onClick = {
-                                    aiViewModel.resetState("flashcards")
                                     if (authToken != null) {
                                         aiViewModel.generateFlashcards(authToken, note.id, language = preferredLanguage)
                                     }
@@ -4305,7 +4334,7 @@ fun FlashcardsTab(
                         // Scrollable flashcards
                         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                             flashcards.forEachIndexed { index, card ->
-                                FlashcardItem(index + 1, card.front, card.back)
+                                FlashcardItem(index + 1, flashcards.size, card.front, card.back)
                                 Spacer(Modifier.height(12.dp))
                             }
                         }
@@ -4313,7 +4342,7 @@ fun FlashcardsTab(
                 }
             }
             is AIContentState.Error -> {
-                ErrorContent(state.message) {
+                ErrorContent(state.message, dailyLimit = state.dailyLimit, onDismiss = { aiViewModel.resetState("flashcards") }) {
                     if (authToken != null) {
                         aiViewModel.generateFlashcards(authToken, note.id, language = preferredLanguage)
                     }
@@ -4390,8 +4419,20 @@ fun LoadingContent(message: String) {
     }
 }
 
+/**
+ * A failed generation. A daily limit ([dailyLimit]) is not a failure: its message is shown plainly with OK ([onDismiss],
+ * back to the tab's start), without the red icon and without Retry, which cannot work until the limit resets.
+ */
 @Composable
-fun ErrorContent(message: String, onRetry: () -> Unit) {
+fun ErrorContent(message: String, dailyLimit: Boolean = false, onDismiss: () -> Unit = {}, onRetry: () -> Unit) {
+    if (dailyLimit) {
+        com.kreativekoala.scribeai.ui.components.DailyLimitNotice(
+            message = message,
+            actionLabel = stringResource(R.string.ok),
+            onAction = onDismiss
+        )
+        return
+    }
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -4494,9 +4535,16 @@ private fun VoiceOptionCard(
 }
 
 @Composable
-fun FlashcardItem(number: Int, front: String, back: String) {
+fun FlashcardItem(number: Int, total: Int, front: String, back: String) {
     var flipped by remember { mutableStateOf(false) }
 
+    // All cards are in one scrolling list, so each card says which one it is.
+    Text(
+        stringResource(R.string.flashcard_count_format, number, total),
+        fontSize = 14.sp,
+        color = TextSecondary,
+        modifier = Modifier.padding(bottom = 8.dp)
+    )
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -4592,7 +4640,6 @@ fun MindMapTab(
                                 )
                                 TextButton(
                                     onClick = {
-                                        aiViewModel.resetState("mindmap")
                                         if (authToken != null) {
                                             aiViewModel.generateMindMap(authToken, note.id, includeExploration, preferredLanguage)
                                         }
@@ -4665,6 +4712,7 @@ fun MindMapTab(
                     includeExploration = includeExploration,
                     onIncludeExplorationChange = { includeExploration = it },
                     errorMessage = state.message,
+                    errorIsDailyLimit = state.dailyLimit,
                     onGenerate = {
                         if (authToken != null) {
                             aiViewModel.generateMindMap(authToken, note.id, includeExploration, preferredLanguage)
@@ -4694,6 +4742,7 @@ private fun MindMapGeneratePrompt(
     includeExploration: Boolean,
     onIncludeExplorationChange: (Boolean) -> Unit,
     errorMessage: String?,
+    errorIsDailyLimit: Boolean = false,
     onGenerate: () -> Unit
 ) {
     Column(
@@ -4777,10 +4826,11 @@ private fun MindMapGeneratePrompt(
             Text(
                 errorMessage,
                 fontSize = 13.sp,
-                color = AccentRed,
+                // A daily limit is not an error: no red.
+                color = if (errorIsDailyLimit) TextSecondary else AccentRed,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(AccentRed.copy(alpha = 0.1f), RoundedCornerShape(8.dp))
+                    .background((if (errorIsDailyLimit) TextSecondary else AccentRed).copy(alpha = 0.1f), RoundedCornerShape(8.dp))
                     .padding(12.dp)
             )
         }

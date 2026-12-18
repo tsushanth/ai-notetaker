@@ -2,8 +2,12 @@ const { supabaseAdmin } = require('../config/supabase');
 const { logger } = require('../utils/logger');
 const { AppError } = require('../middleware/errorHandler');
 const noteService = require('./noteService');
+const { randomUUID } = require('crypto');
 const axios = require('axios');
 const { checkPublicUrl, postJson } = require('../utils/safeOutbound');
+const { notConnectedError, reconnectError } = require('../utils/googleDriveConnect');
+const { driveDocument } = require('../utils/driveDocument');
+const { withoutNotice } = require('../utils/longNote');
 
 class IntegrationService {
   // ============================================
@@ -50,13 +54,13 @@ class IntegrationService {
       .single();
 
     if (error || !data) {
-      throw new AppError('Google Drive not connected. Please connect in settings.', 400);
+      throw notConnectedError();
     }
 
     // Check if token is expired
     if (data.expires_at && new Date(data.expires_at) < new Date()) {
       if (!data.refresh_token) {
-        throw new AppError('Google Drive session expired. Please reconnect.', 401);
+        throw reconnectError();
       }
       // Refresh the token
       return this._refreshGoogleToken(userId, data.refresh_token);
@@ -80,7 +84,9 @@ class IntegrationService {
       return credentials.access_token;
     } catch (error) {
       logger.error('Failed to refresh Google token', { error: error.message, userId });
-      throw new AppError('Failed to refresh Google Drive connection', 401);
+      // invalid_grant: the person removed our access, or the grant expired. Anything else is ours or Google's fault.
+      if (/invalid_grant/.test(`${error.message} ${error.response?.data?.error}`)) throw reconnectError();
+      throw new AppError('Google Drive could not be reached. Please try again.', 502);
     }
   }
 
@@ -92,8 +98,8 @@ class IntegrationService {
     const note = await noteService.getNoteById(userId, noteId);
     if (!note) throw new AppError('Note not found', 404);
 
-    const content = note.formatted_content || note.content || '';
     const title = note.title || 'Scribe AI Note';
+    const file = driveDocument(title, note);
 
     // Create a Google Doc via Drive API
     const metadata = {
@@ -102,16 +108,16 @@ class IntegrationService {
     };
 
     // Use multipart upload: metadata + content
-    const boundary = 'scribeai_boundary';
+    const boundary = `scribeai_${randomUUID()}`;
     const body = [
       `--${boundary}`,
       'Content-Type: application/json; charset=UTF-8',
       '',
       JSON.stringify(metadata),
       `--${boundary}`,
-      'Content-Type: text/plain; charset=UTF-8',
+      `Content-Type: ${file.type}; charset=UTF-8`,
       '',
-      `${title}\n\n${content}\n\n---\nCreated with Scribe AI`,
+      file.text,
       `--${boundary}--`
     ].join('\r\n');
 
@@ -124,7 +130,12 @@ class IntegrationService {
           'Content-Type': `multipart/related; boundary=${boundary}`
         }
       }
-    );
+    ).catch((error) => {
+      const status = error.response?.status;
+      logger.error('Google Drive upload failed', { userId, noteId, status, error: error.response?.data?.error?.message || error.message });
+      if (status === 401) throw reconnectError();
+      throw new AppError('Google Drive did not accept the note. Please try again.', 502);
+    });
 
     logger.info('Note exported to Google Drive', { userId, noteId, fileId: response.data.id });
 
@@ -420,7 +431,7 @@ class IntegrationService {
     const note = await noteService.getNoteById(userId, noteId);
     if (!note) throw new AppError('Note not found', 404);
 
-    const content = note.formatted_content || note.content || '';
+    const content = note.formatted_content ? withoutNotice(note.formatted_content) : note.content || '';
     const preview = content.substring(0, 500) + (content.length > 500 ? '...' : '');
 
     const webhookUrl = integration.metadata?.webhook_url;
@@ -556,12 +567,12 @@ class IntegrationService {
   }
 
   /**
-   * Disconnect an integration
+   * Disconnect an integration. The keys to the person's account are erased, not just marked unused; connecting again gets new ones.
    */
   async disconnectIntegration(userId, provider) {
     const { error } = await supabaseAdmin
       .from('user_integrations')
-      .update({ is_active: false })
+      .update({ is_active: false, access_token: null, refresh_token: null, expires_at: null, metadata: null, updated_at: new Date().toISOString() })
       .eq('user_id', userId)
       .eq('provider', provider);
 

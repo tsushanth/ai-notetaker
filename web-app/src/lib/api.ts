@@ -8,19 +8,22 @@ const API_BASE_URL = 'https://ai-notetaker-backend.fly.dev';
 export class ApiError extends Error {
   status: number;
   code?: string;
-  constructor(message: string, status: number, code?: string) {
+  /** The backend's `details` object, when it sent one (for example { upgradeRequired, feature, limit, retryAfterSeconds }). */
+  details?: Record<string, unknown>;
+  constructor(message: string, status: number, code?: string, details?: Record<string, unknown>) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
 
 const DEFAULT_LIMIT_MESSAGE = "You have reached today's free limit, try again later";
 
 /**
- * Message to show for a failed call. The backend answers HTTP 429 when a free daily backstop is hit (voice
- * transcription or AI generation): that is not a paywall, so the server text is shown as is, with no upgrade nudge.
+ * Message to show for a failed call. The backend answers HTTP 429 when a daily limit is hit: the server text is shown as is.
+ * Whether that 429 is also an upgrade moment (the free daily allowance) is decided by upgradeOffer() in lib/upgrade.ts.
  */
 export function limitAwareMessage(err: unknown, fallback: string): string {
   if (err instanceof ApiError) {
@@ -69,7 +72,8 @@ async function apiRequest<T>(endpoint: string, options: ApiOptions = {}): Promis
     const errorData = await response.json().catch(() => ({ message: 'Request failed' }));
     // Backend returns errors as { success: false, error: "message" } or { message: "message" }
     const errorMessage = errorData.error || errorData.message || `API Error: ${response.status}`;
-    throw new ApiError(errorMessage, response.status, typeof errorData.code === 'string' ? errorData.code : undefined);
+    const details = errorData.details && typeof errorData.details === 'object' && !Array.isArray(errorData.details) ? errorData.details : undefined;
+    throw new ApiError(errorMessage, response.status, typeof errorData.code === 'string' ? errorData.code : undefined, details);
   }
 
   return response.json();
@@ -262,6 +266,28 @@ export const userApi = {
     const response = await apiRequest<{ success: boolean; data?: Record<string, unknown> }>('/api/user/data-export', { token });
     if (!response.data) throw new Error('The data export came back empty. Please try again.');
     return response.data;
+  },
+};
+
+// Connected apps. Connecting happens here; the mobile apps then save notes to the connected Google Drive.
+export const integrationsApi = {
+  /** `available` is absent on an older backend, which counts as "cannot be connected". */
+  list: async (token: string) => {
+    const response = await apiRequest<{ data?: Array<{ provider: string }>; available?: { google_drive?: boolean } }>('/api/integrations', { token });
+    return {
+      googleDriveConnected: (response.data || []).some((i) => i.provider === 'google_drive'),
+      googleDriveAvailable: response.available?.google_drive === true,
+    };
+  },
+
+  /** The Google page where the person allows access. Google sends them back to /settings?integration=google_drive&status=... */
+  googleDriveAuthUrl: async (token: string) => {
+    const response = await apiRequest<{ data: { authUrl: string } }>('/api/integrations/google-drive/auth-url', { token });
+    return response.data.authUrl;
+  },
+
+  disconnectGoogleDrive: async (token: string) => {
+    await apiRequest<{ success: boolean }>('/api/integrations/google_drive', { method: 'DELETE', token });
   },
 };
 
@@ -651,6 +677,7 @@ export const subscriptionApi = {
       success: boolean;
       data: Array<{
         id: string;
+        plan?: 'monthly' | 'yearly';
         name: string;
         description: string;
         amount: number;
@@ -662,7 +689,16 @@ export const subscriptionApi = {
     }>('/api/subscriptions/stripe/prices');
   },
 
-  createCheckout: async (token: string, plan: 'monthly' | 'yearly', priceId?: string) => {
+  /** Counts one visit to the public /upgrade page, with the link's source tag. Works signed out (no token). */
+  trackUpgradeView: async (args: { token?: string | null; source: string | null; plan: string | null; deviceId: string | null }) => {
+    return apiRequest<{ success: boolean }>('/api/subscriptions/track/web', {
+      method: 'POST',
+      token: args.token || undefined,
+      body: { eventType: 'paywall_viewed', source: args.source, plan: args.plan, deviceId: args.deviceId },
+    });
+  },
+
+  createCheckout: async (token: string, plan: 'monthly' | 'yearly', priceId?: string, source?: string | null) => {
     return apiRequest<{
       success: boolean;
       data: {
@@ -673,7 +709,7 @@ export const subscriptionApi = {
     }>('/api/subscriptions/stripe/checkout', {
       method: 'POST',
       token,
-      body: { plan, priceId },
+      body: { plan, priceId, ...(source ? { source } : {}) },
     });
   },
 

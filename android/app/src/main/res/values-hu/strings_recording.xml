@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Felvétel</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">El nem küldött felvételek</string>
+    <string name="recording_unsent_info">Az el nem küldött felvételek 30 napig ezen a telefonon maradnak. Erről a képernyőről küldheted el őket.</string>
+    <string name="recording_leave_title">Kilépsz küldés nélkül?</string>
+    <string name="recording_leave_stops">A felvétel leáll.</string>
+    <string name="recording_leave">Kilépés</string>
+    <string name="recording_cut_off">Ez a felvétel megszakadt, amikor az alkalmazás bezárult. Nem nyitható meg.</string>
 </resources>

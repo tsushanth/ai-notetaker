@@ -174,6 +174,8 @@
     <string name="processing_info">Det tar vanligtvis några minuter att skapa anteckningar. Du kan lämna den här skärmen och komma tillbaka senare.</string>
     <string name="note_ready">Din anteckning är klar!</string>
     <string name="note_ready_description">Vi har transkriberat din inspelning och skapat studiematerial.</string>
+    <string name="note_ready_video">Vi har gjort om videon till en anteckning.</string>
+    <string name="note_ready_document">Vi har gjort om ditt dokument till en anteckning.</string>
     <string name="view_note">Visa anteckning</string>
     <string name="go_to_home">Gå till startsidan</string>
     <string name="something_went_wrong">Något gick fel</string>
@@ -262,7 +264,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">\u0939\u093f\u0928\u094d\u0926\u0940</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI är gratis för alla. Pro omfattar de tre funktioner som kostar mest att driva.</string>
+    <string name="pro_intro">ScribeAI är gratis för alla. Pro omfattar de tre funktioner som kostar mest att driva, plus högre dagliga gränser.</string>
     <string name="pro_needed_podcast">Podcasts ingår i ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Infografik ingår i ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Mötesboten ingår i ScribeAI Pro.</string>
@@ -272,6 +274,8 @@
     <string name="pro_feature_infographic_desc">Förvandla dina anteckningar till en visuell sammanfattning</string>
     <string name="pro_feature_meeting">Mötesbot</string>
     <string name="pro_feature_meeting_desc">Ansluter till dina onlinemöten och skriver anteckningarna</string>
+    <string name="pro_feature_limits">Högre dagliga gränser</string>
+    <string name="pro_feature_limits_desc">Fler nya källor och AI-åtgärder varje dag</string>
     <string name="pro_cancel_anytime">Förnyas automatiskt. Avsluta när som helst i Google Play.</string>
     <string name="pro_go_pro">Skaffa Pro</string>
     <string name="pro_terms">Användarvillkor</string>
@@ -289,4 +293,40 @@
     <string name="front_door_other_ways">Eller börja med</string>
     <string name="front_door_no_link_on_clipboard">Kopiera först en YouTube-länk (Dela, sedan Kopiera länk).</string>
     <string name="youtube_share_not_a_link">Det där är inte en länk till en YouTube-video. Dela en video från YouTube-appen.</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Anonym användningsdata</string>
+    <string name="lifecycle_notice_title">Hjälp oss att åtgärda problem</string>
+    <string name="lifecycle_notice_body">ScribeAI skickar anonym användningsinformation till vår egen server ungefär en gång om dagen: ett slumpmässigt app-ID, appversion, telefonmodell, Androidversion, land och språk från telefonens inställningar, dagen då du installerade appen, hur många gånger du har öppnat appen samt den senaste skärmen eller felkoden. Vi använder informationen för att hitta och åtgärda problem och för att se vilka funktioner som används. Den innehåller aldrig dina anteckningar, inspelningar, filer eller länkar. Om vi ställer en fråga till dig om ett problem skickas ditt svar och den valfria anteckning du skriver tillsammans med samma slumpmässiga ID. Du kan när som helst stänga av detta i menyn under Anonym användningsdata.</string>
+    <string name="lifecycle_notice_body_optin">Tillåt ScribeAI att skicka anonym användningsinformation till vår egen server ungefär en gång om dagen: ett slumpmässigt app-ID, appversion, telefonmodell, Androidversion, land och språk från telefonens inställningar, dagen då du installerade appen, hur många gånger du har öppnat appen samt den senaste skärmen eller felkoden. Vi använder informationen för att hitta och åtgärda problem och för att se vilka funktioner som används. Den innehåller aldrig dina anteckningar, inspelningar, filer eller länkar. Om vi ställer en fråga till dig om ett problem skickas ditt svar och den valfria anteckning du skriver tillsammans med samma slumpmässiga ID. Du kan när som helst stänga av detta i menyn under Anonym användningsdata.</string>
+    <string name="lifecycle_consent_allow">Tillåt</string>
+    <string name="lifecycle_consent_turn_off">Stäng av</string>
+    <string name="feedback_prompt_send">Skicka</string>
+    <string name="feedback_prompt_not_now">Inte nu</string>
+    <string name="feedback_prompt_never">Fråga inte igen</string>
+    <string name="feedback_prompt_note_hint">Något mer? (valfritt, inga personuppgifter)</string>
+    <string name="fb_q_youtube">Videon blev ingen anteckning. Vad hände?</string>
+    <string name="fb_q_upload">Din uppladdning fungerade inte. Vad hände?</string>
+    <string name="fb_q_generation">Det fungerade inte. Vad hände?</string>
+    <string name="fb_q_return">Välkommen tillbaka. Vad gjorde att du höll dig borta?</string>
+    <string name="fb_opt_no_result">Inget resultat kom tillbaka</string>
+    <string name="fb_opt_error_message">Jag fick ett felmeddelande</string>
+    <string name="fb_opt_too_slow">Det gick för långsamt</string>
+    <string name="fb_opt_unsupported">Min fil eller video stöddes inte</string>
+    <string name="fb_opt_other">Något annat</string>
+    <string name="fb_opt_was_broken">Det fungerade inte bra</string>
+    <string name="fb_opt_forgot">Jag glömde bort den</string>
+    <string name="fb_opt_other_app">Jag använde en annan app</string>
+    <string name="fb_opt_busy">Jag hade bara het fullt upp</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Radera mina användningsdata</string>
+    <string name="lifecycle_delete_subtitle">Tar bort den anonyma användningsposten vi har för den här installationen och stänger av delning av användning.</string>
+    <string name="lifecycle_delete_id">Installations-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Radera användningsdata?</string>
+    <string name="lifecycle_delete_confirm_body">Detta raderar användningsposten och eventuella svar vi har för installations-ID %1$s på vår server och stänger av delning av användning på den här telefonen. Det går inte att ångra.</string>
+    <string name="lifecycle_delete_confirm_ok">Radera</string>
+    <string name="lifecycle_delete_cancel">Avbryt</string>
+    <string name="lifecycle_delete_done">Dina användningsdata har raderats. Delning av användning är avstängd.</string>
+    <string name="lifecycle_delete_failed">Det gick inte att radera just nu. Inget har ändrats. Försök igen senare.</string>
+    <string name="youtube_info_button_desc">Om YouTube-sammanfattningar</string>
 </resources>

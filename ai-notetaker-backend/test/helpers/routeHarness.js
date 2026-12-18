@@ -35,6 +35,7 @@ function table(name) {
   q.gte = (c, v) => add((r) => r[c] >= v);
   q.lte = (c, v) => add((r) => r[c] <= v);
   q.is = (c, v) => add((r) => (r[c] ?? null) === v);
+  q.ilike = (c, v) => add((r) => String(r[c] ?? '').toLowerCase() === String(v).replace(/\\([\\%_])/g, '$1').toLowerCase()); // exact, case-insensitive (no wildcards)
   q.not = () => q;
   q.order = () => q;
   q.limit = () => q;
@@ -76,6 +77,11 @@ const auth = (req, res, next) => {
   const id = req.headers['x-test-user'];
   if (!id) return res.status(401).json({ success: false, error: 'Authentication required' });
   req.userId = id; req.user = { id };
+  // Optional: x-test-email sets the account's email, x-test-email-proof marks the sign-in as one that proved it (utils/emailProof.js).
+  const email = req.headers['x-test-email'];
+  if (email) { req.userEmail = email; req.user.email = email; }
+  const proof = req.headers['x-test-email-proof'];
+  if (proof) { req.authMethod = 'custom_jwt'; req.user.email_proof = proof; }
   next();
 };
 
@@ -131,9 +137,11 @@ function makeApp(mounts) {
 
 const listen = (app) => new Promise((resolve) => { const s = http.createServer(app).listen(0, '127.0.0.1', () => resolve(s)); });
 
-async function call(server, method, p, { user, body } = {}) {
+async function call(server, method, p, { user, body, email, emailProof } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (user) headers['x-test-user'] = user;
+  if (email) headers['x-test-email'] = email;
+  if (emailProof) headers['x-test-email-proof'] = emailProof;
   const res = await fetch(`http://127.0.0.1:${server.address().port}${p}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' });
   let json = null;
   try { json = await res.json(); } catch { /* binary or empty body */ }
@@ -144,5 +152,5 @@ const nowIso = (offsetMs = 0) => new Date(Date.now() + offsetMs).toISOString();
 /** n usage_tracking rows for a user (created now unless an offset is given). */
 const usage = (userId, type, n, offsetMs = -1000) => Array.from({ length: n }, () => ({ user_id: userId, feature_type: type, created_at: nowIso(offsetMs) }));
 
-Object.assign(harness, { makeApp, listen, call, nowIso, usage });
+Object.assign(harness, { makeApp, listen, call, nowIso, usage, table, auth });
 module.exports = harness;

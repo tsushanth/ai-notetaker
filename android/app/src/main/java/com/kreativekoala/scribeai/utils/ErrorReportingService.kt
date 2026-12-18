@@ -93,6 +93,8 @@ object ErrorReportingService {
      * @param additionalInfo Any additional context
      */
     fun reportError(flow: UserFlow, error: Throwable, additionalInfo: String? = null) {
+        // A daily limit is not a failed flow, on any screen: no alert, no "last error", no feedback question.
+        if (ReportRules.isDailyLimit(error)) return
         val errorMessage = buildString {
             append(error.message ?: error.javaClass.simpleName)
             if (additionalInfo != null) {
@@ -121,6 +123,8 @@ object ErrorReportingService {
      * @param additionalInfo Any additional context
      */
     fun reportError(flow: UserFlow, errorMessage: String, additionalInfo: String? = null) {
+        // Install lifecycle (OFF by default): the flow's fixed code becomes "last error", and a failing content flow may raise one question.
+        try { com.kreativekoala.scribeai.lifecycle.LifecycleReporter.onFailure(flow) } catch (_: Throwable) {}
         // Unified reporter dedupes and emails; the legacy /api/alerts/error path would double-email.
         com.kreativekoala.scribeai.FailureReporter.failure(
             flow = flow.displayName,

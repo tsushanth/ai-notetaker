@@ -172,6 +172,8 @@
     <string name="processing_info">Það tekur venjulega nokkrar mínútur að búa til glósur. Þú getur yfirgefið þennan skjá og komið aftur síðar.</string>
     <string name="note_ready">Glósan þín er tilbúin!</string>
     <string name="note_ready_description">Við skrifuðum upp upptökuna þína og bjuggum til námsefni.</string>
+    <string name="note_ready_video">Við breyttum myndbandinu í glósu.</string>
+    <string name="note_ready_document">Við breyttum skjalinu þínu í glósu.</string>
     <string name="view_note">Skoða glósu</string>
     <string name="go_to_home">Fara á heimaskjá</string>
     <string name="something_went_wrong">Eitthvað fór úrskeiðis</string>
@@ -260,7 +262,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="pro_title">ScribeAI Pro</string>
-    <string name="pro_intro">ScribeAI er ókeypis fyrir alla. Pro nær yfir þrjá eiginleika sem kosta mest í rekstri.</string>
+    <string name="pro_intro">ScribeAI er ókeypis fyrir alla. Pro nær yfir þrjá eiginleika sem kosta mest í rekstri, auk hærri daglegra takmarka.</string>
     <string name="pro_needed_podcast">Hlaðvörp eru hluti af ScribeAI Pro.</string>
     <string name="pro_needed_infographic">Upplýsingamyndir eru hluti af ScribeAI Pro.</string>
     <string name="pro_needed_meeting">Fundavélmennið er hluti af ScribeAI Pro.</string>
@@ -270,6 +272,8 @@
     <string name="pro_feature_infographic_desc">Breyttu glósunum þínum í myndrænt yfirlit</string>
     <string name="pro_feature_meeting">Fundavélmenni</string>
     <string name="pro_feature_meeting_desc">Tekur þátt í netfundunum þínum og skrifar glósurnar</string>
+    <string name="pro_feature_limits">Hærri dagleg takmörk</string>
+    <string name="pro_feature_limits_desc">Fleiri nýjar heimildir og gervigreindaraðgerðir á hverjum degi</string>
     <string name="pro_cancel_anytime">Endurnýjast sjálfkrafa. Hægt er að segja upp hvenær sem er í Google Play.</string>
     <string name="pro_go_pro">Fá Pro</string>
     <string name="pro_terms">Þjónustuskilmálar</string>
@@ -287,4 +291,40 @@
     <string name="front_door_no_link_on_clipboard">Afritaðu YouTube tengil fyrst (Deila, síðan Afrita tengil).</string>
     <string name="youtube_share_not_a_link">Þetta er ekki tengill á YouTube myndband. Deildu myndbandi úr YouTube appinu.</string>
     <string name="web_client_id">917362189743-mllfqc9jjog1a3n8mie52grd3qk9at00.apps.googleusercontent.com</string>
+
+    <!-- Anonymous usage data notice + feedback questions (install lifecycle feature, OFF by default). Machine translation: needs a native read before the feature is turned on. -->
+    <string name="menu_usage_data">Nafnlaus notkunargögn</string>
+    <string name="lifecycle_notice_title">Hjálpaðu okkur að laga vandamál</string>
+    <string name="lifecycle_notice_body">ScribeAI sendir nafnlausar notkunarupplýsingar til okkar eigin netþjóns um það bil einu sinni á dag: handahófskennt auðkenni forrits, útgáfu forritsins, símagerð, Android-útgáfu, land og tungumál úr stillingum símans, daginn sem þú settir forritið upp, hversu oft þú opnaðir forritið og síðasta skjá eða villukóða. Við notum þetta til að finna og laga vandamál og til að sjá hvaða eiginleikar eru notaðir. Upplýsingarnar innihalda aldrei glósurnar þínar, upptökur, skrár eða tengla. Ef við spyrjum þig spurningar um vandamál eru svarið þitt og valfrjáls athugasemd sem þú skrifar send með sama handahófskennda auðkenninu. Þú getur slökkt á þessu hvenær sem er í valmyndinni undir Nafnlaus notkunargögn.</string>
+    <string name="lifecycle_notice_body_optin">Leyfðu ScribeAI að senda nafnlausar notkunarupplýsingar til okkar eigin netþjóns um það bil einu sinni á dag: handahófskennt auðkenni forrits, útgáfu forritsins, símagerð, Android-útgáfu, land og tungumál úr stillingum símans, daginn sem þú settir forritið upp, hversu oft þú opnaðir forritið og síðasta skjá eða villukóða. Við notum þetta til að finna og laga vandamál og til að sjá hvaða eiginleikar eru notaðir. Upplýsingarnar innihalda aldrei glósurnar þínar, upptökur, skrár eða tengla. Ef við spyrjum þig spurningar um vandamál eru svarið þitt og valfrjáls athugasemd sem þú skrifar send með sama handahófskennda auðkenninu. Þú getur slökkt á þessu hvenær sem er í valmyndinni undir Nafnlaus notkunargögn.</string>
+    <string name="lifecycle_consent_allow">Leyfa</string>
+    <string name="lifecycle_consent_turn_off">Slökkva</string>
+    <string name="feedback_prompt_send">Senda</string>
+    <string name="feedback_prompt_not_now">Ekki núna</string>
+    <string name="feedback_prompt_never">Ekki spyrja aftur</string>
+    <string name="feedback_prompt_note_hint">Eitthvað fleira? (valfrjálst, engar persónuupplýsingar)</string>
+    <string name="fb_q_youtube">Myndbandið varð ekki að minnismiða. Hvað gerðist?</string>
+    <string name="fb_q_upload">Upphleðslan virkaði ekki. Hvað gerðist?</string>
+    <string name="fb_q_generation">Þetta virkaði ekki. Hvað gerðist?</string>
+    <string name="fb_q_return">Velkomin aftur. Hvað hélt þér frá?</string>
+    <string name="fb_opt_no_result">Ekkert skilaði sér</string>
+    <string name="fb_opt_error_message">Ég sá villuskilaboð</string>
+    <string name="fb_opt_too_slow">Það var of hægt</string>
+    <string name="fb_opt_unsupported">Skráin mín eða myndbandið var ekki studd</string>
+    <string name="fb_opt_other">Eitthvað annað</string>
+    <string name="fb_opt_was_broken">Það virkaði ekki vel</string>
+    <string name="fb_opt_forgot">Ég gleymdi því</string>
+    <string name="fb_opt_other_app">Ég notaði annað forrit</string>
+    <string name="fb_opt_busy">Ég hafði bara í nógu að snúast</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Eyða notkunargögnum mínum</string>
+    <string name="lifecycle_delete_subtitle">Fjarlægir nafnlausu notkunarskrána sem við geymum fyrir þessa uppsetningu og slekkur á deilingu notkunar.</string>
+    <string name="lifecycle_delete_id">Auðkenni uppsetningar: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Eyða notkunargögnum?</string>
+    <string name="lifecycle_delete_confirm_body">Þetta eyðir notkunarskránni og svörum sem við geymum fyrir auðkenni uppsetningar %1$s á netþjóni okkar og slekkur á deilingu notkunar í þessum síma. Ekki er hægt að afturkalla þetta.</string>
+    <string name="lifecycle_delete_confirm_ok">Eyða</string>
+    <string name="lifecycle_delete_cancel">Hætta við</string>
+    <string name="lifecycle_delete_done">Notkunargögnunum þínum var eytt. Slökkt er á deilingu notkunar.</string>
+    <string name="lifecycle_delete_failed">Ekki tókst að eyða núna. Engu var breytt. Reyndu aftur síðar.</string>
+    <string name="youtube_info_button_desc">Um YouTube-samantektir</string>
 </resources>

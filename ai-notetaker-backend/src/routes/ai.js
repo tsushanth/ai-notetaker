@@ -346,7 +346,7 @@ router.get('/podcast/status/:note_id', asyncHandler(async (req, res) => {
 
   // Check if it has audio (completed)
   if (content.content.audio_url) {
-    logger.info('Returning ready status with audio', { noteId: note_id, contentId: content.id, audioUrl: content.content.audio_url?.substring(0, 50) });
+    logger.info('Returning ready status with audio', { noteId: note_id, contentId: content.id });
     return res.json({
       success: true,
       data: {
@@ -407,8 +407,8 @@ router.get('/podcast/:id/audio', requireSubscription, asyncHandler(async (req, r
     });
   }
 
-  // Redirect to audio URL
-  res.redirect(audioUrl);
+  // Not JSON, so the link is signed here (services/fileLinks.js).
+  res.redirect(await require('../services/fileLinks').linkFor(audioUrl, userId));
 }));
 
 /**

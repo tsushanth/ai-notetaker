@@ -2,4 +2,12 @@
 <resources>
     <!-- Used by the Phone Call screen (PhoneScreen) as its "Recording" label. -->
     <string name="rec_channel_recording">Ηχογράφηση</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Μη απεσταλμένες ηχογραφήσεις</string>
+    <string name="recording_unsent_info">Οι μη απεσταλμένες ηχογραφήσεις μένουν σε αυτό το τηλέφωνο για 30 ημέρες. Μπορείτε να τις στείλετε από αυτήν την οθόνη.</string>
+    <string name="recording_leave_title">Έξοδος χωρίς αποστολή;</string>
+    <string name="recording_leave_stops">Η ηχογράφηση θα σταματήσει.</string>
+    <string name="recording_leave">Έξοδος</string>
+    <string name="recording_cut_off">Αυτή η ηχογράφηση διακόπηκε όταν έκλεισε η εφαρμογή. Δεν είναι δυνατό να ανοίξει.</string>
 </resources>

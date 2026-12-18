@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">အသံသွင်းနေသည်</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">မပို့ရသေးသော အသံဖမ်းချက်များ</string>
+    <string name="recording_unsent_info">မပို့ရသေးသော အသံဖမ်းချက်များသည် ဤဖုန်းတွင် ရက် 30 ရှိနေမည်။ ဤစခရင်မှ ပို့နိုင်သည်။</string>
+    <string name="recording_leave_title">မပို့ဘဲ ထွက်မလား။</string>
+    <string name="recording_leave_stops">အသံဖမ်းခြင်း ရပ်သွားမည်။</string>
+    <string name="recording_leave">ထွက်ရန်</string>
+    <string name="recording_cut_off">အက်ပ်ပိတ်သွားချိန်တွင် ဤအသံဖမ်းချက် ပြတ်တောက်သွားသည်။ ဖွင့်၍ မရပါ။</string>
 </resources>

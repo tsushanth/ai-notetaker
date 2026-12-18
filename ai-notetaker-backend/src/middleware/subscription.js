@@ -236,7 +236,7 @@ const checkUsageLimits = (featureType, { dailyLimiter, breaker } = {}) => {
 /**
  * Record usage after successful operation
  */
-const recordUsage = async (userId, featureType, metadata = {}) => {
+const recordUsage = async (userId, featureType, metadata = {}, { id } = {}) => {
   try {
     const now = new Date();
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -245,6 +245,7 @@ const recordUsage = async (userId, featureType, metadata = {}) => {
     const { error } = await supabase
       .from('usage_tracking')
       .insert({
+        ...(id ? { id } : {}), // the caller chose the row id, so it can mark this row later (freeTierLimits: slot given back)
         user_id: userId,
         feature_type: featureType,
         month_year: monthStart.toISOString().slice(0, 7), // "2024-01"
@@ -349,6 +350,52 @@ async function getSubscriptionStatus(userId) {
     reason: trialStatus.trialExpired ? 'trial_expired' : 'no_subscription',
     trialDaysRemaining: 0
   };
+}
+
+/**
+ * Link a creator row to the signed-in account when the creator registered on the website
+ * (which has no sign-in, so creators.user_id starts empty) and then signed in with the same email.
+ * Without the link, getCreatorPremiumAccess never finds the creator and the account stays Free.
+ * Trust rule, shared with POST /api/creators/login: the account's email equals the creator's email AND the caller
+ * shows that this sign-in proved the address (`proof` from utils/emailProof.js). Email + password sign-up never checks
+ * the address, so a matching email alone would hand a creator's record to whoever signs up with it first.
+ * Never throws; returns true only when a row was linked.
+ */
+async function linkCreatorByEmail(userId, email, { proof } = {}) {
+  if (!userId || !email || !proof) return false;
+  try {
+    // % and _ are wildcards in ILIKE; escape them so the match is exact apart from letter case
+    const pattern = String(email).trim().replace(/[\\%_]/g, '\\$&');
+    const { data: unlinked } = await supabase
+      .from('creators')
+      .select('id')
+      .ilike('email', pattern)
+      .is('user_id', null)
+      .limit(2);
+    if (!unlinked || unlinked.length !== 1) return false;
+
+    const { data: alreadyMine } = await supabase
+      .from('creators')
+      .select('id')
+      .eq('user_id', userId)
+      .limit(1);
+    if (alreadyMine && alreadyMine.length) return false;
+
+    const { error } = await supabase
+      .from('creators')
+      .update({ user_id: userId })
+      .eq('id', unlinked[0].id)
+      .is('user_id', null);
+    if (error) {
+      logger.warn('Could not link creator to account', { userId, creatorId: unlinked[0].id, error: error.message });
+      return false;
+    }
+    logger.info('Linked creator to account by email', { userId, creatorId: unlinked[0].id, proof });
+    return true;
+  } catch (err) {
+    logger.warn('Creator link check failed', { userId, error: err.message });
+    return false;
+  }
 }
 
 /**
@@ -618,6 +665,7 @@ module.exports = {
   requireProFeature,
   getSubscriptionStatus,
   getCreatorPremiumAccess,
+  linkCreatorByEmail,
   getServerTrialStatus,
   trackSubscriptionMetric,
   FREE_TIER_LIMITS

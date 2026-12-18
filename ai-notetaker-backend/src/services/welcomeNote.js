@@ -6,7 +6,8 @@ const { LOCAL_ONLY_NOTE_IDS } = require('../middleware/localOnlyNote');
 
 /**
  * SHA-256 of each welcome text the Android app has shipped (utils/TutorialContent.kt TUTORIAL_CONTENT, newest first).
- * Add the new hash when that text changes; until then the new text is simply treated like any other note.
+ * Add the new hash when that text changes; until then the new text is simply treated like any other note (and is sent to the
+ * model to be formatted). On 2026-12-15 these three were every welcome text in the database, all English: 467 notes since March.
  */
 const STOCK_CONTENT_SHA256 = new Set([
   '2dcbe9045456ea5405b524bc3e162e93f8ca3df4b15a93d5da8fa2bf6bca7b0c',

@@ -1,8 +1,8 @@
-const { verifyStripeWebhook } = require('../utils/stripeWebhook');
+const { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag, isScribeSubscription } = require('../utils/stripeWebhook');
 const express = require('express');
 const { adminSecretMatches: secretsMatch } = require('../middleware/adminSecret');
 const router = express.Router();
-const { authenticate } = require('../middleware/auth');
+const { authenticate, optionalAuth } = require('../middleware/auth');
 const { asyncHandler } = require('../middleware/errorHandler');
 const { createClient } = require('@supabase/supabase-js');
 const { logger } = require('../utils/logger');
@@ -24,7 +24,7 @@ const crypto = require('crypto');
 const Stripe = require('stripe');
 const { trackSubscriptionMetric, getServerTrialStatus } = require('../middleware/subscription');
 const { getUserActiveRedemption } = require('../services/creatorService');
-const { getOrCreateCustomer, findOpenSession, createSession } = require('../utils/stripeCheckout');
+const { getOrCreateCustomer, findOpenSession, createSession, hasRunningSubscription, resolvePriceId, planForPriceId, listPlanPrices, cleanSource } = require('../utils/stripeCheckout');
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -300,11 +300,17 @@ router.get('/status', authenticate, asyncHandler(async (req, res) => {
 // ============================================
 router.get('/access', authenticate, asyncHandler(async (req, res) => {
   const userId = req.userId;
-  const { getSubscriptionStatus, FREE_TIER_LIMITS } = require('../middleware/subscription');
+  const { getSubscriptionStatus, linkCreatorByEmail, FREE_TIER_LIMITS } = require('../middleware/subscription');
+  const { creatorLinkProof } = require('../utils/emailProof');
   const { legacyLimitsEnabled, getFreeTierConfig, freeExceptCostly, PRO_FEATURES } = require('../utils/freeTierPolicy');
   const legacyLimits = legacyLimitsEnabled();
   // Real subscription state stays in hasAccess/isSubscribed/isInTrial above; only the feature flags below follow FREE_EXCEPT_COSTLY.
   const freeExceptCostlyOn = freeExceptCostly();
+
+  // A creator who registered on the website and then signed in with the same email gets linked here,
+  // so the complimentary creator access below applies without a visit to the creator dashboard.
+  // Only when this sign-in proves the address (Google, Apple, an emailed code or link): no proof, no link.
+  await linkCreatorByEmail(userId, req.userEmail || (req.user && req.user.email), { proof: creatorLinkProof(req) });
 
   // Get comprehensive subscription status
   const status = await getSubscriptionStatus(userId);
@@ -360,6 +366,10 @@ router.get('/access', authenticate, asyncHandler(async (req, res) => {
       isSubscribed: status.isSubscribed,
       isInTrial: status.isInTrial,
       reason: status.reason,
+
+      // Complimentary creator access (additive fields; older clients ignore them)
+      isCreator: !!status.isCreator,
+      creatorGracePeriodEnds: status.creatorGracePeriodEnds || null,
 
       // Trial info
       trialDaysRemaining: status.trialDaysRemaining || 0,
@@ -743,8 +753,10 @@ async function getOrCreatePromoCoupon() {
 router.post('/stripe/checkout', authenticate, asyncHandler(async (req, res) => {
   const userId = req.userId;
   const { priceId, plan } = req.body;
+  // Where the visitor came from (?src= on the /upgrade link), kept on the funnel rows and on the Stripe subscription.
+  const source = cleanSource(req.body.source);
 
-  logger.info('Creating Stripe checkout session', { userId, plan, priceId });
+  logger.info('Creating Stripe checkout session', { userId, plan, priceId, source });
 
   try {
     // Get user email from auth middleware (already authenticated)
@@ -764,9 +776,18 @@ router.post('/stripe/checkout', authenticate, asyncHandler(async (req, res) => {
     // Check if user already has a Stripe customer ID
     let { data: existingSubscription } = await supabase
       .from('subscriptions')
-      .select('stripe_customer_id')
+      .select('stripe_customer_id, status, platform, current_period_end')
       .eq('user_id', userId)
       .single();
+
+    // An account with a running subscription (from a store or the web) is not sold a second one.
+    if (hasRunningSubscription(existingSubscription)) {
+      return res.status(409).json({
+        success: false,
+        code: 'ALREADY_SUBSCRIBED',
+        error: 'This account already has an active subscription.'
+      });
+    }
 
     let customerId = existingSubscription?.stripe_customer_id;
     logger.info('Existing subscription check', { userId, hasExistingCustomerId: !!customerId });
@@ -784,7 +805,8 @@ router.post('/stripe/checkout', authenticate, asyncHandler(async (req, res) => {
     logger.info('Stripe customer for checkout', { userId, customerId, source: found.source });
 
     // Determine price ID
-    const selectedPriceId = priceId || (plan === 'yearly' ? STRIPE_PRICES.yearly : STRIPE_PRICES.monthly);
+    const selectedPriceId = resolvePriceId({ plan, priceId, prices: STRIPE_PRICES });
+    const selectedPlan = planForPriceId(selectedPriceId, STRIPE_PRICES);
     logger.info('Selected price ID', { userId, selectedPriceId, plan });
 
     // Check if user has an active promo code with discount eligibility
@@ -820,7 +842,7 @@ router.post('/stripe/checkout', authenticate, asyncHandler(async (req, res) => {
       success_url: `${process.env.WEB_APP_URL || 'https://scribeai.online'}/subscription/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.WEB_APP_URL || 'https://scribeai.online'}/subscription?cancelled=true`,
       subscription_data: {
-        metadata: { userId, platform: 'web' },
+        metadata: { userId, platform: 'web', ...(source && { source }) },
         trial_period_days: 7, // 7-day trial
       },
       billing_address_collection: 'auto',
@@ -829,7 +851,7 @@ router.post('/stripe/checkout', authenticate, asyncHandler(async (req, res) => {
         name: 'auto',
       },
       // Lets a repeat tap return the still-open session instead of minting another one.
-      metadata: { userId, priceId: selectedPriceId, discount: discountCouponId ? '1' : '0' },
+      metadata: { userId, priceId: selectedPriceId, discount: discountCouponId ? '1' : '0', ...(source && { source }) },
     };
 
     // Apply promo discount coupon if user has one
@@ -855,6 +877,9 @@ router.post('/stripe/checkout', authenticate, asyncHandler(async (req, res) => {
       sessionId: session.id,
       hasPromoCoupon: !!discountCouponId
     });
+
+    // Funnel: one row per checkout start (same table and event name the apps use), with the link's source tag.
+    await trackSubscriptionMetric(userId, null, 'purchase_initiated', 'web', source, { plan: selectedPlan, reused_session: !!openSession });
 
     res.json({
       success: true,
@@ -885,53 +910,29 @@ router.post('/stripe/checkout', authenticate, asyncHandler(async (req, res) => {
 // Stripe Checkout - Get available plans/prices
 // ============================================
 router.get('/stripe/prices', asyncHandler(async (req, res) => {
-  try {
-    // Fetch active prices from Stripe
-    const prices = await stripe.prices.list({
-      active: true,
-      expand: ['data.product'],
-      limit: 20
-    });
+  // The two configured prices, read by id (see listPlanPrices for why the account-wide list was dropped).
+  const plans = await listPlanPrices({ stripe, prices: STRIPE_PRICES, log: (msg, meta) => logger.error(msg, meta) });
+  res.json({
+    success: true,
+    // trialDays: the trial every web checkout gets (trial_period_days in POST /stripe/checkout)
+    data: plans.map((p) => ({ ...p, trialDays: 7 }))
+  });
+}));
 
-    // Filter for only Scribe AI Premium prices
-    const scribeAiPriceIds = [
-      process.env.STRIPE_PRICE_MONTHLY,
-      process.env.STRIPE_PRICE_YEARLY
-    ].filter(Boolean);
-
-    const plans = prices.data
-      .filter(price => {
-        // Filter by price ID if configured, otherwise by product name
-        if (scribeAiPriceIds.length > 0) {
-          return scribeAiPriceIds.includes(price.id);
-        }
-        // Fallback: filter by product name containing "Scribe"
-        return price.product && !price.product.deleted &&
-               price.product.name && price.product.name.toLowerCase().includes('scribe');
-      })
-      .map(price => ({
-        id: price.id,
-        name: price.product.name,
-        description: price.product.description,
-        amount: price.unit_amount,
-        currency: price.currency,
-        interval: price.recurring?.interval,
-        intervalCount: price.recurring?.interval_count,
-        trialDays: price.recurring?.trial_period_days || 7
-      }))
-      .sort((a, b) => a.amount - b.amount);
-
-    res.json({
-      success: true,
-      data: plans
-    });
-  } catch (error) {
-    logger.error('Failed to fetch Stripe prices', { error: error.message });
-    res.json({
-      success: true,
-      data: [] // Return empty if Stripe prices not configured yet
-    });
+// ============================================
+// Web funnel: a visit to the public /upgrade page
+// Signed-out visitors are counted too (user_id stays empty), so the route takes a token when there is one but does not
+// need it. Only this one event, platform fixed to 'web'; checkout starts and completed checkouts are recorded by the server.
+// ============================================
+router.post('/track/web', optionalAuth, asyncHandler(async (req, res) => {
+  const body = req.body || {};
+  if (body.eventType !== 'paywall_viewed') {
+    return res.status(400).json({ success: false, error: 'Unsupported event type' });
   }
+  const deviceId = typeof body.deviceId === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(body.deviceId) ? body.deviceId : null;
+  const plan = body.plan === 'yearly' || body.plan === 'monthly' ? body.plan : null;
+  await trackSubscriptionMetric(req.userId || null, deviceId, 'paywall_viewed', 'web', cleanSource(body.source), { plan, page: 'upgrade' });
+  res.json({ success: true });
 }));
 
 // ============================================
@@ -1014,9 +1015,8 @@ router.post('/stripe/sync', authenticate, asyncHandler(async (req, res) => {
     });
 
     // Update our database
-    const currentPeriodEnd = stripeSubscription.current_period_end
-      ? new Date(stripeSubscription.current_period_end * 1000).toISOString()
-      : null;
+    const syncPeriod = stripePeriod(stripeSubscription);
+    const currentPeriodEnd = syncPeriod.end ? new Date(syncPeriod.end * 1000).toISOString() : null;
 
     const subscriptionData = {
       user_id: userId,
@@ -1024,10 +1024,8 @@ router.post('/stripe/sync', authenticate, asyncHandler(async (req, res) => {
       stripe_customer_id: customer.id,
       product_id: stripeSubscription.items?.data?.[0]?.price?.id || 'stripe_subscription',
       platform: 'web',
-      status: stripeSubscription.status === 'active' || stripeSubscription.status === 'trialing' ? 'active' : stripeSubscription.status,
-      current_period_start: stripeSubscription.current_period_start
-        ? new Date(stripeSubscription.current_period_start * 1000).toISOString()
-        : null,
+      status: mapStripeStatus(stripeSubscription.status),
+      current_period_start: syncPeriod.start ? new Date(syncPeriod.start * 1000).toISOString() : null,
       current_period_end: currentPeriodEnd,
       is_trial: stripeSubscription.status === 'trialing',
       trial_end: stripeSubscription.trial_end
@@ -1083,6 +1081,7 @@ router.post('/webhook/stripe', express.raw({ type: 'application/json' }), asyncH
   });
   if (!verified.ok) {
     logger.error('Stripe webhook rejected', { code: verified.code, error: verified.message });
+    require('../services/signals').count('webhook_stripe_rejected', [verified.code]);
     if (verified.code !== 'MISSING_SIGNATURE') {
       reportFailure('webhook_stripe', new Error(`Stripe webhook rejected: ${verified.code}`), { code: verified.code });
     }
@@ -1149,13 +1148,17 @@ async function handleStripeSubscriptionUpdate(subscription, eventType) {
 
     if (!existingSub) {
       logger.warn('Stripe subscription update: No user found', { customerId, subscriptionId: subscription.id });
+      // A paid or trialing subscription nobody here owns: the customer has no access. Ended ones are not worth a report.
+      if (['active', 'trialing', 'past_due'].includes(subscription.status)) {
+        // The first line names the subscription (not a secret, no email or card detail): one open item per customer at the failure reporter.
+        reportCounted('web_checkout', `Stripe subscription event has no user to attach to${caseTag(subscription.id)}`, { event_type: String(eventType), stripe_status: String(subscription.status) });
+      }
       return;
     }
   }
 
-  const currentPeriodEnd = subscription.current_period_end
-    ? new Date(subscription.current_period_end * 1000).toISOString()
-    : null;
+  const period = stripePeriod(subscription);
+  const currentPeriodEnd = period.end ? new Date(period.end * 1000).toISOString() : null;
 
   const subscriptionData = {
     user_id: userId || undefined,
@@ -1163,10 +1166,8 @@ async function handleStripeSubscriptionUpdate(subscription, eventType) {
     stripe_customer_id: customerId,
     product_id: subscription.items?.data?.[0]?.price?.id || 'stripe_subscription',
     platform: 'web',
-    status: subscription.status === 'active' || subscription.status === 'trialing' ? 'active' : subscription.status,
-    current_period_start: subscription.current_period_start
-      ? new Date(subscription.current_period_start * 1000).toISOString()
-      : null,
+    status: mapStripeStatus(subscription.status),
+    current_period_start: period.start ? new Date(period.start * 1000).toISOString() : null,
     current_period_end: currentPeriodEnd,
     is_trial: subscription.status === 'trialing',
     trial_end: subscription.trial_end
@@ -1185,13 +1186,35 @@ async function handleStripeSubscriptionUpdate(subscription, eventType) {
 
   if (error) {
     logger.error('Failed to update subscription from Stripe webhook', { error: error.message });
+    // The event was acknowledged, so Stripe will not send it again: without this report a paid customer silently had no access.
+    reportFailure('web_checkout', new Error(`Stripe subscription could not be saved${caseTag(subscription.id)}`), { event_type: String(eventType), db_code: String(error.code || 'unknown'), stripe_status: String(subscription.status) });
   } else {
     logger.info('Subscription updated from Stripe', {
       userId,
       status: subscriptionData.status,
       eventType
     });
+    // Funnel: a finished web checkout, with the source tag the checkout carried (same table and event name the apps use).
+    // With the 7-day trial this is the moment the card is saved, not the first charge: see 'subscription_renewed' below.
+    if (eventType === 'checkout_completed' && userId) {
+      await trackSubscriptionMetric(userId, null, 'purchase_completed', 'web', cleanSource(subscription.metadata?.source), {
+        plan: planForPriceId(subscriptionData.product_id, STRIPE_PRICES),
+        trial: subscriptionData.is_trial
+      });
+    }
   }
+}
+
+// Funnel: money actually collected on a web subscription (the first charge after the trial and every renewal).
+async function trackStripeInvoicePaid(invoice, sub) {
+  const userId = sub?.metadata?.userId;
+  if (!userId || !(invoice.amount_paid > 0)) return;
+  await trackSubscriptionMetric(userId, null, 'subscription_renewed', 'web', cleanSource(sub.metadata?.source), {
+    plan: planForPriceId(sub.items?.data?.[0]?.price?.id, STRIPE_PRICES),
+    amount_paid: invoice.amount_paid,
+    currency: invoice.currency,
+    billing_reason: invoice.billing_reason || null
+  });
 }
 
 // Helper: Handle Stripe subscription deletion
@@ -1958,6 +1981,14 @@ function calculatePlatformBreakdown(subscriptions) {
  * This is exported separately because the webhook route needs to be
  * defined before the JSON parser middleware in app.js
  */
+/** Another app's subscription on the shared Stripe account: counted, never stored, never reported as a failure. */
+function ownSubscription(sub, eventType) {
+  if (isScribeSubscription(sub, { prices: Object.values(STRIPE_PRICES) })) return true;
+  logger.info('Stripe event for another app ignored', { eventType, subscriptionId: sub && sub.id });
+  require('../services/signals').count('stripe_event_other_app', [String(eventType)]);
+  return false;
+}
+
 async function handleStripeWebhook(event, stripeClient) {
   const subscription = event.data.object;
 
@@ -1967,25 +1998,27 @@ async function handleStripeWebhook(event, stripeClient) {
       const session = event.data.object;
       if (session.mode === 'subscription' && session.subscription) {
         const stripeSubscription = await stripeClient.subscriptions.retrieve(session.subscription);
-        await handleStripeSubscriptionUpdate(stripeSubscription, 'checkout_completed');
+        if (ownSubscription(stripeSubscription, event.type)) await handleStripeSubscriptionUpdate(stripeSubscription, 'checkout_completed');
       }
       break;
     }
 
     case 'customer.subscription.created':
     case 'customer.subscription.updated':
-      await handleStripeSubscriptionUpdate(subscription, event.type);
+      if (ownSubscription(subscription, event.type)) await handleStripeSubscriptionUpdate(subscription, event.type);
       break;
 
     case 'customer.subscription.deleted':
-      await handleStripeSubscriptionDeleted(subscription);
+      if (ownSubscription(subscription, event.type)) await handleStripeSubscriptionDeleted(subscription);
       break;
 
     case 'invoice.payment_succeeded':
       // Renewal successful
-      if (subscription.subscription) {
-        const sub = await stripeClient.subscriptions.retrieve(subscription.subscription);
+      if (invoiceSubscriptionId(subscription)) {
+        const sub = await stripeClient.subscriptions.retrieve(invoiceSubscriptionId(subscription));
+        if (!ownSubscription(sub, event.type)) break;
         await handleStripeSubscriptionUpdate(sub, 'invoice_paid');
+        await trackStripeInvoicePaid(subscription, sub);
       }
       break;
 

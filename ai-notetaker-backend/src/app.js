@@ -50,6 +50,7 @@ const phoneRoutes = require('./routes/phone');
 const adminRoutes = require('./routes/admin');
 const twilioWebhookRoutes = require('./routes/twilioWebhooks');
 const { createJobRoutes, initializeCronJobs } = require('./jobs/creatorPayoutJobs');
+const { createUserEmailJobRoutes } = require('./jobs/userEmailJobs');
 
 const app = express();
 
@@ -169,6 +170,7 @@ app.post('/api/subscriptions/webhook/stripe',
     });
     if (!verified.ok) {
       logger.error('Stripe webhook rejected', { code: verified.code, error: verified.message });
+      require('./services/signals').count('webhook_stripe_rejected', [verified.code]); // every rejection, scanner noise included
       // A missing header is internet scanner noise; a bad signature or a missing secret is worth an alert.
       if (verified.code !== 'MISSING_SIGNATURE') {
         reportFailure('webhook_stripe', new Error(`Stripe webhook rejected: ${verified.code}`), { code: verified.code });
@@ -211,7 +213,7 @@ const rateLimitDisabled = process.env.RATE_LIMIT_DISABLED === 'true';
 const limiter = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW) || 15 * 60 * 1000, // 15 minutes
   max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || 1000,
-  message: 'Too many requests from this IP, please try again later.',
+  message: 'Too many requests. Please wait a few minutes and try again.',
   standardHeaders: true,
   legacyHeaders: false,
   // Per verified user, so people behind a shared NAT do not use up each other's allowance; per client address
@@ -242,11 +244,13 @@ const limiter = rateLimit({
     console.log(`Rate limit exceeded for IP: ${clientAddress(req)}`);
     res.status(429).json({
       success: false,
-      error: 'Too many requests from this IP, please try again later.'
+      error: 'Too many requests. Please wait a few minutes and try again.'
     });
   }
 });
 app.use('/api/', limiter);
+// Stored-file links in answers (FILE_LINKS=signed makes them expire). Must stay before the routes.
+app.use('/api/', require('./services/fileLinks').signFileLinks());
 
 // Routes
 app.use('/health', healthRoutes);
@@ -275,6 +279,8 @@ app.use('/api/learn', requireFeature('learn', { except: /^\/webhook\// }), learn
 app.use('/api/create', requireFeature('create'), createContentRoutes);
 app.use('/api/compete', requireFeature('compete'), competeRoutes);
 app.use('/api/phone', requireFeature('phone_calls'), phoneRoutes);
+// Before the admin router: that one asks every /api/admin request for an admin sign-in, this endpoint takes the cron secret.
+app.use('/api/admin/user-email', createUserEmailJobRoutes());
 app.use('/api/admin', adminRoutes);
 // Twilio webhooks need to be reachable without the /api prefix to match
 // the Voice/Status callback URLs configured in twilioService.js.
@@ -317,6 +323,8 @@ app.listen(PORT, () => {
   require('./services/recordingReconciler').startRecordingReconciler();
   require('./services/meetingSweeper').startMeetingSweeper();
   require('./services/featureHealth').startFeatureHealth();
+  require('./services/webCheckoutWatch').startWebCheckoutWatch();
+  require('./services/transcriptCreditWatch').startTranscriptCreditWatch();
   require('./services/llmMonitor').startProbe({ log: (m) => console.warn(`[llm-monitor] ${m}`) });
 });
 

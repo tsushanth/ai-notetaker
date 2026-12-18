@@ -3,6 +3,7 @@ const { AppError } = require('../middleware/errorHandler');
 const { TranscriptError } = require('../utils/transcriptError');
 const { createSupadataClient } = require('./supadataClient');
 const { createTranscriptGeneration } = require('./transcriptGeneration');
+const { reportCreditRefusal } = require('./transcriptCreditWatch');
 const noteService = require('./noteService');
 const { detectLanguage, decodeEntities, normalizeHint } = require('../utils/languageDetect');
 
@@ -29,6 +30,12 @@ class YouTubeTranscriptService {
   isGenerating(userId, videoUrl) {
     const videoId = typeof videoUrl === 'string' ? this.extractYouTubeId(videoUrl) : null;
     return !!videoId && !!this.generation?.isRunning(userId, videoId.slice(0, 11));
+  }
+
+  /** The running transcript job for this user and link on this machine (settles when it ends), or null. */
+  generationJob(userId, videoUrl) {
+    const videoId = typeof videoUrl === 'string' ? this.extractYouTubeId(videoUrl) : null;
+    return (videoId && this.generation?.job(userId, videoId.slice(0, 11))) || null;
   }
 
   /**
@@ -93,7 +100,8 @@ class YouTubeTranscriptService {
       // Asked again after "still writing": hand back that note. The vendor serves a transcript it has generated as if it
       // were captions, so going on would make a second copy.
       const saved = await this.generator().savedNote(userId, videoId);
-      if (saved) return answer(saved, 'supadata_generated');
+      // `reused` is not enumerable: it is for the route (no new allowance slot for a note that already exists), not for the response.
+      if (saved) return Object.defineProperty(answer(saved, 'supadata_generated'), 'reused', { value: true });
 
       const native = await this.getCaptions(videoId, Math.max(1000, began + budgetMs - Date.now()), { title: (await getInfo()).title });
       if (!native) {
@@ -151,6 +159,7 @@ class YouTubeTranscriptService {
       logger.info('YouTube captions are English but the title is not: asking for the title language', { videoId, spoken, vendorLang: first.lang, availableLangs: first.availableLangs });
       let second = null;
       try { second = await fetchTrack(spoken); } catch (error) {
+        void reportCreditRefusal(error, 'captions', this.client());
         logger.warn('Caption track in the video language could not be fetched, keeping the first', { videoId, spoken, code: error.code });
       }
       const got = second && detectLanguage(second.content, { hint: second.lang });
@@ -158,6 +167,7 @@ class YouTubeTranscriptService {
       return { ...first, mismatch: spoken };
     } catch (error) {
       if (error.code === 'transcript-unavailable') return null;
+      void reportCreditRefusal(error, 'captions', this.client());
       logger.error('Supadata captions request failed', { videoId, code: error.code, error: error.message });
       if (['not-found', 'forbidden'].includes(error.code)) throw new TranscriptError('VIDEO_UNAVAILABLE');
       if (error.code === 'invalid-request') throw new TranscriptError('NO_TRANSCRIPT');

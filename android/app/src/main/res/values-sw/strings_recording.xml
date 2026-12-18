@@ -2,4 +2,12 @@
 <resources>
     <!-- i18n-1206: machine-translated, needs native review -->
     <string name="rec_channel_recording">Inarekodi</string>
+
+    <!-- Recordings not sent yet (RecordingScreen), machine-translated -->
+    <string name="recording_unsent_title">Rekodi ambazo hazijatumwa</string>
+    <string name="recording_unsent_info">Rekodi ambazo hazijatumwa hubaki kwenye simu hii kwa siku 30. Unaweza kuzituma kutoka skrini hii.</string>
+    <string name="recording_leave_title">Uondoke bila kutuma?</string>
+    <string name="recording_leave_stops">Kurekodi kutasimama.</string>
+    <string name="recording_leave">Ondoka</string>
+    <string name="recording_cut_off">Rekodi hii ilikatika programu ilipofungwa. Haiwezi kufunguliwa.</string>
 </resources>

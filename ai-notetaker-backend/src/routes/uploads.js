@@ -208,6 +208,9 @@ router.post('/process', asyncHandler(async (req, res) => {
 
   // Daily upload cap: counted here (not at request-upload) and only for a job that is really about to start.
   if (!(await admitFeature('upload', req, res))) return;
+  // Free daily allowance: this request is answered before the document is read, so the job gives the slot back if it fails.
+  // Non-enumerable, so it can never end up in a logged or serialised job.
+  Object.defineProperty(job, 'sourceSlot', { value: req.sourceSlot || null, enumerable: false });
 
   // Update job status
   job.status = 'processing';
@@ -344,6 +347,8 @@ async function processDocumentAsync(jobId) {
 
     job.status = 'failed';
     job.error = error.message || 'Processing failed';
+    // No note came out of it: under the free daily allowance the attempt does not use up a slot (it still counts as an attempt).
+    if (job.sourceSlot) void job.sourceSlot.giveBack('processing_failed');
     // The client only sees this by polling /status; nothing else raises it, and the job map dies with the process.
     reportFailure('document_processing_failed', new Error('Document processing failed (async job)'), documentFailureContext(job, error));
 
@@ -425,6 +430,17 @@ router.post('/pdf', featureDailyCap('upload'), upload.single('file'), asyncHandl
 // Longer than a transcript job can run (a 20 minute video takes about 7 minutes).
 const HOLD_BUDGET_MS = 15 * 60_000;
 
+// Free daily allowance, "still writing the transcript" (409): the slot stays with the note that is on its way. It is given back
+// if the job on this machine then fails, or at once when this machine is not the one writing it (the request that started the job
+// holds the slot for that note).
+function settlePendingSlot(req, youtube, url) {
+  const slot = req.sourceSlot;
+  if (!slot) return;
+  const job = youtube.generationJob?.(req.userId, url);
+  if (job) job.then(() => {}, () => slot.giveBack('generation_failed'));
+  else void slot.giveBack('pending_elsewhere');
+}
+
 // Asking again while this user's transcript is still being written does not spend the daily upload allowance.
 const videoCap = featureDailyCap('upload');
 function capUnlessGenerating(req, res, next) {
@@ -450,13 +466,18 @@ router.post('/video-url', capUnlessGenerating, validate('processVideoUrl'), asyn
     if (error.publicCode !== 'TRANSCRIPT_PENDING') throw error;
     // Released Android apps would call this a failure: hold their request until the job on this machine ends.
     if (showsPendingAsFailure(req) && youtubeTranscriptService.isGenerating?.(req.userId, url)) {
+      settlePendingSlot(req, youtubeTranscriptService, url); // the app may hang up before the job ends
       return answerWhenDone(res, () => youtubeTranscriptService.processVideoUrl(req.userId, url, title, { budgetMs: HOLD_BUDGET_MS }));
     }
     // Not a failure: the transcript is still being written and the note is saved when it is done.
+    settlePendingSlot(req, youtubeTranscriptService, url);
     res.locals.outcome = 'pending';
     res.set('Retry-After', '60');
     return res.status(error.statusCode).json({ success: false, code: error.publicCode, error: error.message });
   }
+
+  // The note this link already made today (asked again after "still writing"): the first request holds the slot for it.
+  if (result && result.reused && req.sourceSlot) void req.sourceSlot.giveBack('note_reused');
 
   res.status(201).json({
     success: true,

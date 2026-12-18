@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <div className="py-16">
       <div className="max-w-[900px] mx-auto px-6">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-[var(--text-muted)] text-sm mb-12">Last updated: November 21, 2026</p>
+        <p className="text-[var(--text-muted)] text-sm mb-12">Last updated: December 14, 2026</p>
 
         <section className="mb-10">
           <h2 className="text-xl font-semibold mb-4">Introduction</h2>
@@ -89,6 +89,21 @@ export default function PrivacyPage() {
             <li><strong className="text-[var(--text-secondary)]">Legal Requirements:</strong> When required by law</li>
             <li><strong className="text-[var(--text-secondary)]">Business Transfers:</strong> In connection with a merger or acquisition</li>
           </ul>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold mb-4">Google Drive (Optional)</h2>
+          <p className="text-[var(--text-secondary)] leading-relaxed">
+            If you choose to connect your Google Drive in Settings, we can save a note to it when you ask us to. We ask Google only for
+            permission to the files that Scribe AI creates: we cannot see anything else in your Drive. We store the access keys Google
+            gives us so that saving keeps working, use them only for this, and do not share them. Disconnecting in Settings, or deleting
+            your account, erases those keys. You can also remove our access in your Google Account at any time. Files already saved stay in
+            your Drive. Our use of information received from Google APIs follows the{' '}
+            <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-[var(--accent-purple-light)] hover:underline">
+              Google API Services User Data Policy
+            </a>
+            , including the Limited Use requirements.
+          </p>
         </section>
 
         <section className="mb-10">

@@ -54,6 +54,17 @@ class ReportRulesTest {
         assertTrue(ReportRules.shouldReportCredential(IllegalStateException("provider configuration")))
     }
 
+    // Same shape as androidx.compose.runtime.ForgottenCoroutineScopeException: a CancellationException subclass.
+    private class ForgottenCoroutineScopeException :
+        java.util.concurrent.CancellationException("The coroutine scope left the composition")
+
+    @Test
+    fun leavingTheSignInScreenMidSignInIsNotReported() {
+        assertFalse(ReportRules.shouldReportCredential(ForgottenCoroutineScopeException()))
+        assertFalse(ReportRules.shouldReportException(ForgottenCoroutineScopeException()))
+        assertFalse(ReportRules.shouldReportException(kotlinx.coroutines.CancellationException("job cancelled")))
+    }
+
     @Test
     fun passwordResetLinkKeepsTheRecoverySession() {
         assertEquals(

@@ -36,6 +36,24 @@ internal const val MAX_UPLOAD_MB = 50
 internal fun tooLargeToSend(bytes: Long): Pair<String, Int>? =
     if (bytes > MAX_UPLOAD_MB * 1024L * 1024) formatFileSize(bytes) to MAX_UPLOAD_MB else null
 
+/**
+ * Seconds of nothing but zero samples before the screen says the microphone hears nothing. A real microphone in a quiet
+ * room still gives small, non-zero levels; only zero means the phone gave the app no sound at all (another app holds the
+ * microphone, or microphone access is turned off). Such recordings used to upload and then fail as "no speech".
+ */
+internal const val SILENT_MIC_SECONDS = 5
+
+/** Fed [android.media.MediaRecorder.getMaxAmplitude] once a second while recording; says whether the microphone is silent. */
+internal class SilentMicWatch(private val seconds: Int = SILENT_MIC_SECONDS) {
+    private var zeros = 0
+
+    /** True after [seconds] zero readings in a row; any sound clears it. */
+    fun reading(maxAmplitude: Int): Boolean {
+        zeros = if (maxAmplitude <= 0) zeros + 1 else 0
+        return zeros >= seconds
+    }
+}
+
 /** Holds the recorder and the recording, so a rotation touches neither. Leaving the screen stops the recorder and keeps the file. */
 internal class RecordingViewModel(application: Application) : AndroidViewModel(application) {
     private val authManager = AuthManager.getInstance(application)
@@ -55,6 +73,10 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
     var reopened by mutableStateOf(false)
         private set
 
+    /** The microphone has given only silence for the last [SILENT_MIC_SECONDS] seconds of recording. */
+    var micSilent by mutableStateOf(false)
+        private set
+
     private var recorder: MediaRecorder? = null
     private var clock: Job? = null
 
@@ -68,6 +90,7 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
         duration = 0L
         title = ""
         reopened = false
+        micSilent = false
         screenState = RecordingScreenState.Idle
         refreshUnsent()
     }
@@ -114,11 +137,17 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
         recorder = newRecorder
         audioFile = file
         duration = 0L
+        micSilent = false
         screenState = RecordingScreenState.Recording
+        val watch = SilentMicWatch()
         clock = viewModelScope.launch {
             while (true) {
                 delay(1000)
-                if (screenState == RecordingScreenState.Recording) duration += 1000
+                if (screenState == RecordingScreenState.Recording) {
+                    duration += 1000
+                    val level = try { recorder?.maxAmplitude } catch (e: IllegalStateException) { null }
+                    if (level != null) micSilent = watch.reading(level)
+                }
             }
         }
     }
@@ -183,6 +212,7 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
         duration = recording.durationMs ?: return
         title = ""
         reopened = true
+        micSilent = false
         screenState = RecordingScreenState.ReviewingRecording
     }
 

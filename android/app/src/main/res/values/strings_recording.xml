@@ -9,5 +9,7 @@
     <string name="recording_leave_title">Leave without sending?</string>
     <string name="recording_leave_stops">Recording will stop.</string>
     <string name="recording_leave">Leave</string>
+    <!-- DRAFT: awaiting the owner's approval of the wording; translated after that (LocalizationParityTest). -->
+    <string name="recording_mic_silent">Your microphone is not picking up any sound. Another app may be using it, or microphone access may be turned off on this phone.</string>
     <string name="recording_cut_off">This recording was cut off when the app closed. It cannot be opened.</string>
 </resources>

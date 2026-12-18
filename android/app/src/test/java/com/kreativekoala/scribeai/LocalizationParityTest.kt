@@ -27,7 +27,7 @@ class LocalizationParityTest {
      * DRAFT strings waiting for the owner's approval of the English wording. They are translated only after that, so they are exempt
      * from [everyDefaultStringIsTranslated] until then. Empty this set when the translations are added.
      */
-    private val draftStringsAwaitingApproval: Set<String> = setOf("failure_try_another_video")
+    private val draftStringsAwaitingApproval: Set<String> = setOf("failure_try_another_video", "recording_mic_silent")
 
     private class Entry(val plural: Boolean, val items: Map<String, String>)
 

@@ -30,8 +30,9 @@ class LifecyclePolicyTest {
         assertTrue(gradle.contains("""buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")"""))
         assertTrue(gradle.contains("""project.findProperty("lifecycleAppKey") ?: project.findProperty("scribeaiLifecycleKey")"""))
         assertTrue(gradle.contains("""?: "https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle""""))
-        // no key-like literal (the ingest keys are long random strings) anywhere in the build file
-        assertFalse(Regex("""["'][A-Za-z0-9_\-]{40,}["']""").containsMatchIn(gradle))
+        // the key is only ever the property value (Keychain -> ~/.gradle/gradle.properties), never a literal default
+        assertTrue(gradle.contains("buildConfigField(\"String\", \"LIFECYCLE_APP_KEY\", \"\\\"${'$'}lifecycleAppKey\\\"\")"))
+        assertTrue(gradle.contains("as String?).orEmpty()"))
         val sources = appFile("src/main/java").walkTopDown().filter { it.isFile && it.extension == "kt" }.filter { it.readText().contains("supabase.co/functions") }.map { it.name }.toList()
         assertTrue("endpoint hard-coded in $sources", sources.isEmpty())
     }

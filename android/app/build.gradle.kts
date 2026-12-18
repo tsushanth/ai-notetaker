@@ -6,6 +6,17 @@ plugins {
     id("com.google.gms.google-services")
 }
 
+// Install lifecycle endpoint and per-app ingest key (see defaultConfig). The key never goes in the repo.
+val lifecycleBaseUrl = (project.findProperty("lifecycleBaseUrl") as String?)
+    ?: "https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle"
+val lifecycleAppKey = ((project.findProperty("lifecycleAppKey") ?: project.findProperty("scribeaiLifecycleKey")) as String?).orEmpty()
+if (lifecycleAppKey.isBlank() && gradle.startParameter.taskNames.any { it.endsWith("Release") }) {
+    throw GradleException(
+        "Release builds ship the install lifecycle ON and need its ingest key: add scribeaiLifecycleKey to " +
+            "~/.gradle/gradle.properties (Keychain item LIFECYCLE_KEY_SCRIBEAI) or pass -PlifecycleAppKey."
+    )
+}
+
 android {
     namespace = "com.kreativekoala.scribeai"
     compileSdk = 36
@@ -67,23 +78,27 @@ android {
             ?: "ZFkOTdbeZ3RiXM4yAUwySQgfc1Zi039gtNPcOXVNn_c") as String
         buildConfigField("String", "RATE_LIMIT_BYPASS_TOKEN", "\"$bypassToken\"")
 
-        // Install lifecycle (daily heartbeat) and feedback questions: see docs/uninstall-capture.md. OFF unless ALL hold: this flag
-        // (or the remote `data.lifecycle` from GET /api/config/features), a non-empty https base URL and key, and the person tapped Allow.
-        // All three are empty/false in the default build, so nothing can be sent. For a test build:
-        // -PlifecycleDefault=true -PlifecycleBaseUrl=https://<ref>.supabase.co/functions/v1/lifecycle -PlifecycleAppKey=<key>
-        buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")
-        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"${(project.findProperty("lifecycleBaseUrl") as String?) ?: ""}\"")
-        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"${(project.findProperty("lifecycleAppKey") as String?) ?: ""}\"")
+        // Install lifecycle (daily check-in) and feedback questions (docs/uninstall-capture.md; the remote `data.lifecycle` from
+        // GET /api/config/features still overrides). Owner 2026-12-18: ON in release builds (LIFECYCLE_DEFAULT is set
+        // per build type below); debug builds stay OFF unless built with -PlifecycleDefault=true, and then send "<version>-debug".
+        // The endpoint is public. The per-app key is a write-only ingest key kept out of the repo: `scribeaiLifecycleKey` in
+        // ~/.gradle/gradle.properties (Keychain item LIFECYCLE_KEY_SCRIBEAI) or -PlifecycleAppKey. A release build without it fails.
+        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"$lifecycleBaseUrl\"")
+        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"$lifecycleAppKey\"")
     }
 
     buildTypes {
         release {
+            buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "true")
+            buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}\"")
             isMinifyEnabled = false
             isShrinkResources = false
             signingConfig = signingConfigs.getByName("release")
             buildConfigField("boolean", "DEBUG", "false")
         }
         debug {
+            buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")
+            buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}-debug\"")
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
         }

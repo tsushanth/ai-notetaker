@@ -99,7 +99,7 @@ object FeedbackPrompts {
                 val s = LifecycleReporter.snapshot()
                 val now = System.currentTimeMillis()
                 AnswerContext(
-                    sigId = s?.installId.orEmpty(), appVersion = BuildConfig.VERSION_NAME, osSdk = Build.VERSION.SDK_INT,
+                    sigId = s?.installId.orEmpty(), appVersion = BuildConfig.LIFECYCLE_VERSION, osSdk = Build.VERSION.SDK_INT,
                     locale = Locale.getDefault().toLanguageTag(),
                     daysSinceInstall = if (s == null || s.firstDay == 0L) 0 else epochDay(now) - s.firstDay,
                     screen = s?.lastScreen, error = s?.lastError,

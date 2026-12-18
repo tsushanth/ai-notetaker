@@ -3,7 +3,7 @@ package com.kreativekoala.scribeai.utils
 /**
  * The win-back offer: Google Play's developer-determined offer tagged [TAG] (14 days free, then the normal monthly price,
  * card required, renews unless cancelled). Google Play returns it to every app that asks, so:
- *  - the normal Go Pro screen never uses it ([standard] leaves it out), and
+ *  - the normal Go Pro screen never uses it (it sells only the trial or base plan named in [StandardOffer]), and
  *  - it is offered only when the server says this account is eligible (GET /api/offers/winback), and found by its tag,
  *    never by its place in Google Play's list ([pick]).
  */
@@ -19,9 +19,6 @@ object WinbackOffer {
     data class Terms(val freeDays: Int, val price: String, val offerToken: String)
 
     fun isWinback(offer: Candidate): Boolean = TAG in offer.tags
-
-    /** Every offer except the win-back one, in Google Play's order (what the Go Pro screen picked from before). */
-    fun standard(offers: List<Candidate>): List<Candidate> = offers.filterNot(::isWinback)
 
     /** The offer tagged [TAG] made of exactly one free phase then a paid monthly phase, or null. */
     fun pick(offers: List<Candidate>): Terms? {

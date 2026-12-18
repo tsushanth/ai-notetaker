@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d ದಿನಗಳ ಉಚಿತ ಪ್ರಯೋಗ</string>
     <string name="pro_plans_unavailable">Google Play ನಿಂದ ಪ್ಲಾನ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="pro_nothing_to_restore">ಸಕ್ರಿಯ ಚಂದಾದಾರಿಕೆ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="pro_linked_other_account">ಈ Google Play ಚಂದಾದಾರಿಕೆ ಮತ್ತೊಂದು ScribeAI ಖಾತೆಗೆ ಸೇರಿದೆ. Pro ಬಳಸಲು ಆ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
     <string name="error_reset_email_failed">ರೀಸೆಟ್ ಇಮೇಲ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="tts_still_generating">ಆಡಿಯೋ ಇನ್ನೂ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. ಒಂದು ನಿಮಿಷದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="front_door_title">YouTube ವೀಡಿಯೊವನ್ನು ಸಾರಾಂಶಗೊಳಿಸಿ</string>

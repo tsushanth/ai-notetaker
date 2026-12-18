@@ -338,6 +338,7 @@
     <string name="pro_trial_format">Dùng thử miễn phí %d ngày</string>
     <string name="pro_plans_unavailable">Không thể tải các gói từ Google Play. Vui lòng thử lại sau.</string>
     <string name="pro_nothing_to_restore">Không tìm thấy gói đăng ký đang hoạt động</string>
+    <string name="pro_linked_other_account">Gói đăng ký Google Play này thuộc về một tài khoản ScribeAI khác. Hãy đăng nhập bằng tài khoản đó để dùng Pro.</string>
     <string name="menu_manage_subscription">Quản lý gói đăng ký</string>
 
     <!-- wave2: machine-translated, needs native review -->

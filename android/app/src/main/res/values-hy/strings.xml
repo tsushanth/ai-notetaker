@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d օր անվճար փորձաշրջան</string>
     <string name="pro_plans_unavailable">Չհաջողվեց բեռնել պլանները Google Play-ից։ Փորձեք կրկին ավելի ուշ։</string>
     <string name="pro_nothing_to_restore">Ակտիվ բաժանորդագրություն չի գտնվել</string>
+    <string name="pro_linked_other_account">Այս Google Play բաժանորդագրությունը պատկանում է ScribeAI-ի այլ հաշվի։ Pro-ն օգտագործելու համար մուտք գործեք այդ հաշվով։</string>
     <string name="error_reset_email_failed">Չհաջողվեց ուղարկել վերականգնման էլ. նամակը։ Փորձեք կրկին ավելի ուշ։</string>
     <string name="tts_still_generating">Աուդիոն դեռ պատրաստվում է։ Փորձեք կրկին մեկ րոպեից։</string>
     <string name="front_door_title">Ամփոփել YouTube տեսանյութը</string>

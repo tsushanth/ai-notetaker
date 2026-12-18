@@ -280,6 +280,7 @@
     <string name="pro_trial_format">សាកល្បងឥតគិតថ្លៃ %d ថ្ងៃ</string>
     <string name="pro_plans_unavailable">មិនអាចផ្ទុកគម្រោងពី Google Play បានទេ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
     <string name="pro_nothing_to_restore">រកមិនឃើញការជាវដែលកំពុងដំណើរការទេ</string>
+    <string name="pro_linked_other_account">ការជាវ Google Play នេះជារបស់គណនី ScribeAI ផ្សេងទៀត។ ចូលដោយប្រើគណនីនោះ ដើម្បីប្រើ Pro។</string>
     <string name="error_reset_email_failed">យើងមិនអាចផ្ញើអ៊ីមែលកំណត់ឡើងវិញបានទេ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
     <string name="tts_still_generating">សំឡេងកំពុងត្រូវបានរៀបចំនៅឡើយ។ សូមព្យាយាមម្តងទៀតក្នុងរយៈពេលមួយនាទី។</string>
     <string name="front_door_title">សង្ខេបវីដេអូ YouTube</string>

@@ -172,8 +172,8 @@ fun PaywallScreen(
         onRestore = {
             subscriptionManager.restorePurchases(
                 onSuccess = { onSubscribe() },
-                onError = {
-                    Toast.makeText(context, context.getString(R.string.pro_nothing_to_restore), Toast.LENGTH_SHORT).show()
+                onError = { message ->
+                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                 }
             )
         }

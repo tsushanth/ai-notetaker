@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d daga ókeypis prufuáskrift</string>
     <string name="pro_plans_unavailable">Ekki tókst að hlaða áskriftarleiðum frá Google Play. Reyndu aftur síðar.</string>
     <string name="pro_nothing_to_restore">Engin virk áskrift fannst</string>
+    <string name="pro_linked_other_account">Þessi Google Play-áskrift tilheyrir öðrum ScribeAI-reikningi. Skráðu þig inn með þeim reikningi til að nota Pro.</string>
     <string name="error_reset_email_failed">Ekki tókst að senda tölvupóst til endurstillingar. Reyndu aftur síðar.</string>
     <string name="tts_still_generating">Verið er að undirbúa hljóðið. Reyndu aftur eftir eina mínútu.</string>
     <string name="front_door_title">Taka saman YouTube myndband</string>

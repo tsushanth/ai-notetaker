@@ -280,6 +280,7 @@
     <string name="pro_trial_format">Бесплатан пробни период од %d дана</string>
     <string name="pro_plans_unavailable">Планове није било могуће учитати из Google Play-а. Покушајте поново касније.</string>
     <string name="pro_nothing_to_restore">Није пронађена активна претплата</string>
+    <string name="pro_linked_other_account">Ова Google Play претплата припада другом ScribeAI налогу. Пријавите се тим налогом да бисте користили Pro.</string>
     <string name="error_reset_email_failed">Нисмо могли да пошаљемо имејл за ресетовање. Покушајте поново касније.</string>
     <string name="tts_still_generating">Аудио се још припрема. Покушајте поново за минут.</string>
     <string name="front_door_title">Резимирај YouTube видео</string>

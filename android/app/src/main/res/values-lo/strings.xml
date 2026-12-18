@@ -280,6 +280,7 @@
     <string name="pro_trial_format">ທົດລອງຟຣີ %d ວັນ</string>
     <string name="pro_plans_unavailable">ບໍ່ສາມາດໂຫຼດແພັກເກັດຈາກ Google Play ໄດ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
     <string name="pro_nothing_to_restore">ບໍ່ພົບການສະໝັກໃຊ້ທີ່ເປີດໃຊ້ງານຢູ່</string>
+    <string name="pro_linked_other_account">ການສະໝັກໃຊ້ Google Play ນີ້ເປັນຂອງບັນຊີ ScribeAI ອື່ນ. ເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີນັ້ນເພື່ອໃຊ້ Pro.</string>
     <string name="error_reset_email_failed">ພວກເຮົາບໍ່ສາມາດສົ່ງອີເມວຕັ້ງຄ່າໃໝ່ໄດ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
     <string name="tts_still_generating">ສຽງຍັງກຳລັງຖືກກະກຽມຢູ່. ລອງໃໝ່ອີກຫຼັງຈາກນຶ່ງນາທີ.</string>
     <string name="front_door_title">ສະຫຼຸບວິດີໂອ YouTube</string>

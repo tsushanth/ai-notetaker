@@ -280,6 +280,7 @@
     <string name="pro_trial_format">Provë falas %d ditë</string>
     <string name="pro_plans_unavailable">Planet nuk mund të ngarkoheshin nga Google Play. Ju lutemi provoni përsëri më vonë.</string>
     <string name="pro_nothing_to_restore">Nuk u gjet asnjë abonim aktiv</string>
+    <string name="pro_linked_other_account">Ky abonim në Google Play i përket një llogarie tjetër ScribeAI. Hyr me atë llogari për të përdorur Pro.</string>
     <string name="error_reset_email_failed">Nuk e dërguam dot email-in e rivendosjes. Ju lutemi provoni përsëri më vonë.</string>
     <string name="tts_still_generating">Audioja po përgatitet ende. Provoni përsëri pas një minute.</string>
     <string name="front_door_title">Përmblidh një video në YouTube</string>

@@ -280,6 +280,7 @@
     <string name="pro_trial_format">Бясплатны пробны перыяд: %d дн.</string>
     <string name="pro_plans_unavailable">Не ўдалося загрузіць планы з Google Play. Паспрабуйце пазней.</string>
     <string name="pro_nothing_to_restore">Актыўную падпіску не знойдзена</string>
+    <string name="pro_linked_other_account">Гэтая падпіска Google Play належыць іншаму ўліковаму запісу ScribeAI. Увайдзіце ў той уліковы запіс, каб карыстацца Pro.</string>
     <string name="error_reset_email_failed">Не ўдалося адправіць ліст для скіду. Паспрабуйце пазней.</string>
     <string name="tts_still_generating">Аўдыя яшчэ рыхтуецца. Паспрабуйце праз хвіліну.</string>
     <string name="front_door_title">Скараціць відэа з YouTube</string>

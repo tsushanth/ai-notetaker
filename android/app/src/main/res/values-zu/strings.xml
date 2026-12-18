@@ -280,6 +280,7 @@
     <string name="pro_trial_format">Ukuzama simahla izinsuku ezingu-%d</string>
     <string name="pro_plans_unavailable">Amapulani awakwazanga ukulayishwa kusuka ku-Google Play. Sicela uzame futhi emuva kwesikhathi.</string>
     <string name="pro_nothing_to_restore">Ayikho isingeniso esisebenzayo esitholakele</string>
+    <string name="pro_linked_other_account">Lokhu kubhalisa kwe-Google Play kungokwenye i-akhawunti ye-ScribeAI. Ngena ngaleyo akhawunti ukuze usebenzise i-Pro.</string>
     <string name="error_reset_email_failed">Asikwazanga ukuthumela i-imeyili yokusetha kabusha. Sicela uzame futhi emuva kwesikhathi.</string>
     <string name="tts_still_generating">Umsindo usalungiswa. Zama futhi emizuzwini embalwa.</string>
     <string name="front_door_title">Fingqa ividiyo ye-YouTube</string>

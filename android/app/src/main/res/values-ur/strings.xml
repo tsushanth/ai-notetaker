@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d دن کی مفت آزمائش</string>
     <string name="pro_plans_unavailable">Google Play سے پلانز لوڈ نہیں ہو سکے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔</string>
     <string name="pro_nothing_to_restore">کوئی فعال سبسکرپشن نہیں ملی</string>
+    <string name="pro_linked_other_account">یہ Google Play سبسکرپشن کسی دوسرے ScribeAI اکاؤنٹ کی ہے۔ Pro استعمال کرنے کے لیے اسی اکاؤنٹ سے سائن ان کریں۔</string>
     <string name="error_reset_email_failed">ہم ری سیٹ ای میل نہیں بھیج سکے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔</string>
     <string name="tts_still_generating">آڈیو ابھی تیار ہو رہی ہے۔ ایک منٹ بعد دوبارہ کوشش کریں۔</string>
     <string name="front_door_title">YouTube ویڈیو کا خلاصہ بنائیں</string>

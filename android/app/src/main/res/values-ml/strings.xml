@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d ദിവസത്തെ സൗജന്യ ട്രയൽ</string>
     <string name="pro_plans_unavailable">Google Play-യിൽ നിന്ന് പ്ലാനുകൾ ലോഡ് ചെയ്യാനായില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="pro_nothing_to_restore">സജീവമായ സബ്സ്ക്രിപ്ഷൻ കണ്ടെത്തിയില്ല</string>
+    <string name="pro_linked_other_account">ഈ Google Play സബ്സ്ക്രിപ്ഷൻ മറ്റൊരു ScribeAI അക്കൗണ്ടിന്റേതാണ്. Pro ഉപയോഗിക്കാൻ ആ അക്കൗണ്ട് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.</string>
     <string name="error_reset_email_failed">റീസെറ്റ് ഇമെയിൽ അയയ്ക്കാൻ കഴിഞ്ഞില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="tts_still_generating">ഓഡിയോ ഇപ്പോഴും തയ്യാറാക്കുകയാണ്. ഒരു മിനിറ്റിനു ശേഷം വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="front_door_title">ഒരു YouTube വീഡിയോ സംഗ്രഹിക്കുക</string>

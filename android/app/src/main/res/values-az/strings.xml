@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d günlük pulsuz sınaq</string>
     <string name="pro_plans_unavailable">Planlar Google Play-dən yüklənə bilmədi. Sonra yenidən cəhd edin.</string>
     <string name="pro_nothing_to_restore">Aktiv abunəlik tapılmadı</string>
+    <string name="pro_linked_other_account">Bu Google Play abunəliyi başqa ScribeAI hesabına aiddir. Pro-dan istifadə etmək üçün həmin hesabla daxil olun.</string>
     <string name="error_reset_email_failed">Sıfırlama e-poçtunu göndərə bilmədik. Sonra yenidən cəhd edin.</string>
     <string name="tts_still_generating">Audio hələ hazırlanır. Bir dəqiqə sonra yenidən cəhd edin.</string>
     <string name="front_door_title">YouTube videosunu xülasə et</string>

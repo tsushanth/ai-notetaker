@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d dní zadarmo</string>
     <string name="pro_plans_unavailable">Plány sa nepodarilo načítať z Google Play. Skúste to neskôr.</string>
     <string name="pro_nothing_to_restore">Nenašlo sa žiadne aktívne predplatné</string>
+    <string name="pro_linked_other_account">Toto predplatné Google Play patrí inému účtu ScribeAI. Ak chcete používať Pro, prihláste sa týmto účtom.</string>
     <string name="error_reset_email_failed">Nepodarilo sa nám odoslať e-mail na obnovenie. Skúste to neskôr.</string>
     <string name="tts_still_generating">Zvuk sa ešte pripravuje. Skúste to znova o minútu.</string>
     <string name="front_door_title">Zhrnúť video z YouTube</string>

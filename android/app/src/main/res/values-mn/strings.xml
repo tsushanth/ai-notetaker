@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d хоногийн үнэгүй туршилт</string>
     <string name="pro_plans_unavailable">Google Play-ээс багцуудыг ачаалж чадсангүй. Дараа дахин оролдоно уу.</string>
     <string name="pro_nothing_to_restore">Идэвхтэй захиалга олдсонгүй</string>
+    <string name="pro_linked_other_account">Энэ Google Play захиалга өөр ScribeAI бүртгэлд хамаарна. Pro ашиглахын тулд тэр бүртгэлээр нэвтэрнэ үү.</string>
     <string name="error_reset_email_failed">Сэргээх имэйл илгээж чадсангүй. Дараа дахин оролдоно уу.</string>
     <string name="tts_still_generating">Аудиог бэлтгэж байна. Нэг минутын дараа дахин оролдоно уу.</string>
     <string name="front_door_title">YouTube видеог хураангуйлах</string>

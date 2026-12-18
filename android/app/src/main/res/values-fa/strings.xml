@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d روز استفاده‌ی رایگان</string>
     <string name="pro_plans_unavailable">بارگیری طرح‌ها از Google Play ممکن نبود. لطفاً بعداً دوباره امتحان کنید.</string>
     <string name="pro_nothing_to_restore">اشتراک فعالی پیدا نشد</string>
+    <string name="pro_linked_other_account">این اشتراک Google Play متعلق به حساب دیگری در ScribeAI است. برای استفاده از Pro با همان حساب وارد شوید.</string>
     <string name="error_reset_email_failed">ارسال ایمیل بازنشانی ممکن نبود. لطفاً بعداً دوباره امتحان کنید.</string>
     <string name="tts_still_generating">صوت هنوز در حال آماده‌سازی است. یک دقیقه‌ی دیگر دوباره امتحان کنید.</string>
     <string name="front_door_title">خلاصه‌سازی یک ویدیوی YouTube</string>

@@ -280,6 +280,7 @@
     <string name="pro_trial_format">ניסיון חינם ל-%d ימים</string>
     <string name="pro_plans_unavailable">לא ניתן היה לטעון את התוכניות מ-Google Play. נא לנסות שוב מאוחר יותר.</string>
     <string name="pro_nothing_to_restore">לא נמצא מנוי פעיל</string>
+    <string name="pro_linked_other_account">המינוי הזה ב-Google Play שייך לחשבון ScribeAI אחר. יש להיכנס עם החשבון הזה כדי להשתמש ב-Pro.</string>
     <string name="error_reset_email_failed">לא הצלחנו לשלוח את אימייל האיפוס. נא לנסות שוב מאוחר יותר.</string>
     <string name="tts_still_generating">האודיו עדיין בהכנה. נסו שוב בעוד דקה.</string>
     <string name="front_door_title">סכם סרטון YouTube</string>

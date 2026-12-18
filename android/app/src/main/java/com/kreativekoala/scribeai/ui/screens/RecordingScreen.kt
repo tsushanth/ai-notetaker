@@ -224,6 +224,7 @@ fun RecordingScreen(
                     RecordingContent(
                         isRecording = state == RecordingScreenState.Recording,
                         duration = recording.duration,
+                        micSilent = recording.micSilent,
                         onPause = recording::pause,
                         onResume = recording::resume,
                         onStop = recording::stop,
@@ -235,6 +236,7 @@ fun RecordingScreen(
                     ReviewContent(
                         duration = recording.duration,
                         file = recording.audioFile,
+                        micSilent = recording.micSilent,
                         title = recording.title,
                         onTitleChange = { recording.title = it },
                         onProcess = { recording.send(subscriptionManager) },
@@ -303,6 +305,18 @@ private fun ScreenColumn(verticalArrangement: Arrangement.Vertical = Arrangement
             content = content
         )
     }
+}
+
+/** The phone is giving the app no sound, so the recording would come back with no speech in it. */
+@Composable
+private fun MicSilentWarning() {
+    Spacer(Modifier.height(12.dp))
+    Text(
+        stringResource(R.string.recording_mic_silent),
+        fontSize = 14.sp,
+        color = AccentRed,
+        textAlign = TextAlign.Center
+    )
 }
 
 private fun clockText(millis: Long): String {
@@ -444,6 +458,7 @@ private fun PlayButton(file: File) {
 private fun RecordingContent(
     isRecording: Boolean,
     duration: Long,
+    micSilent: Boolean,
     onPause: () -> Unit,
     onResume: () -> Unit,
     onStop: () -> Unit,
@@ -464,6 +479,7 @@ private fun RecordingContent(
             fontWeight = FontWeight.Medium,
             color = if (isRecording) AccentRed else TextSecondary
         )
+        if (isRecording && micSilent) MicSilentWarning()
         Spacer(Modifier.height(24.dp))
         TurboWaveform(active = isRecording)
         Spacer(Modifier.weight(1f))
@@ -539,6 +555,7 @@ private fun RecordingContent(
 private fun ReviewContent(
     duration: Long,
     file: File?,
+    micSilent: Boolean,
     title: String,
     onTitleChange: (String) -> Unit,
     onProcess: () -> Unit,
@@ -570,6 +587,8 @@ private fun ReviewContent(
             fontSize = 16.sp,
             color = TextSecondary
         )
+
+        if (micSilent) MicSilentWarning()
 
         if (file != null) {
             Spacer(Modifier.height(16.dp))

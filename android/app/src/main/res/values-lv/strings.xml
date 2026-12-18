@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d dienu bezmaksas izmēģinājums</string>
     <string name="pro_plans_unavailable">Plānus neizdevās ielādēt no Google Play. Lūdzu, mēģiniet vēlreiz vēlāk.</string>
     <string name="pro_nothing_to_restore">Aktīvs abonements nav atrasts</string>
+    <string name="pro_linked_other_account">Šis Google Play abonements pieder citam ScribeAI kontam. Lai izmantotu Pro, pierakstieties ar šo kontu.</string>
     <string name="error_reset_email_failed">Neizdevās nosūtīt atiestatīšanas e-pastu. Lūdzu, mēģiniet vēlreiz vēlāk.</string>
     <string name="tts_still_generating">Audio vēl tiek sagatavots. Mēģiniet vēlreiz pēc minūtes.</string>
     <string name="front_door_title">Apkopot YouTube video</string>

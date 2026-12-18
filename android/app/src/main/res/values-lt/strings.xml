@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d d. nemokamas bandomasis laikotarpis</string>
     <string name="pro_plans_unavailable">Nepavyko įkelti planų iš Google Play. Bandykite dar kartą vėliau.</string>
     <string name="pro_nothing_to_restore">Aktyvios prenumeratos nerasta</string>
+    <string name="pro_linked_other_account">Ši „Google Play“ prenumerata priklauso kitai ScribeAI paskyrai. Norėdami naudoti Pro, prisijunkite ta paskyra.</string>
     <string name="error_reset_email_failed">Nepavyko išsiųsti slaptažodžio atkūrimo laiško. Bandykite dar kartą vėliau.</string>
     <string name="tts_still_generating">Garso įrašas dar ruošiamas. Bandykite dar kartą po minutės.</string>
     <string name="front_door_title">Apibendrinkite YouTube vaizdo įrašą</string>

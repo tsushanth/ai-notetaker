@@ -324,6 +324,7 @@ app.listen(PORT, () => {
   require('./services/meetingSweeper').startMeetingSweeper();
   require('./services/featureHealth').startFeatureHealth();
   require('./services/webCheckoutWatch').startWebCheckoutWatch();
+  require('./services/playPurchases').startPlayRecheck();
   require('./services/transcriptCreditWatch').startTranscriptCreditWatch();
   require('./services/llmMonitor').startProbe({ log: (m) => console.warn(`[llm-monitor] ${m}`) });
 });

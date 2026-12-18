@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d dages gratis prøveperiode</string>
     <string name="pro_plans_unavailable">Abonnementerne kunne ikke indlæses fra Google Play. Prøv igen senere.</string>
     <string name="pro_nothing_to_restore">Intet aktivt abonnement fundet</string>
+    <string name="pro_linked_other_account">Dette Google Play-abonnement tilhører en anden ScribeAI-konto. Log ind med den konto for at bruge Pro.</string>
     <string name="error_reset_email_failed">Vi kunne ikke sende nulstillingsmailen. Prøv igen senere.</string>
     <string name="tts_still_generating">Lyden er stadig under forberedelse. Prøv igen om lidt.</string>
     <string name="front_door_title">Opsummér en YouTube-video</string>

@@ -4,6 +4,8 @@ import android.app.Activity
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
 import android.content.Context
 import android.util.Log
+import android.widget.Toast
+import com.kreativekoala.scribeai.R
 import com.android.billingclient.api.*
 import com.kreativekoala.scribeai.data.api.RetrofitClient
 import com.kreativekoala.scribeai.data.models.AccessStatusData
@@ -21,6 +23,20 @@ import java.util.*
 
 /** The server's answer about Pro is for one account. False before the first sign-in of this run, when nothing is known yet. */
 internal fun isOtherAccount(before: String?, now: String?): Boolean = before != null && before != now
+
+/** What the server said about a purchase this phone presented (POST /api/subscriptions/sync). */
+enum class SyncOutcome { OK, LINKED_TO_OTHER_ACCOUNT, NOT_VERIFIED, FAILED, NOT_SIGNED_IN }
+
+/** Server error code -> outcome. 409 PURCHASE_LINKED_TO_OTHER_ACCOUNT: one Play purchase belongs to one ScribeAI account. */
+internal fun syncOutcomeFor(httpCode: Int, errorBody: String?): SyncOutcome = when {
+    httpCode in 200..299 -> SyncOutcome.OK
+    httpCode == 409 && errorBody?.contains("PURCHASE_LINKED_TO_OTHER_ACCOUNT") == true -> SyncOutcome.LINKED_TO_OTHER_ACCOUNT
+    httpCode == 403 -> SyncOutcome.NOT_VERIFIED
+    else -> SyncOutcome.FAILED
+}
+
+/** Play's obfuscatedAccountId: the account id, when it is one Play accepts (at most 64 characters). */
+internal fun obfuscatedAccountIdFor(userId: String?): String? = userId?.takeIf { it.isNotBlank() && it.length <= 64 }
 
 class SubscriptionManager(private val context: Context) {
 
@@ -177,7 +193,7 @@ class SubscriptionManager(private val context: Context) {
         val productId = purchase.products.firstOrNull() ?: return
         acknowledgePurchaseIfNeeded(purchase)
         lastPurchaseToken = purchase.purchaseToken
-        updateSubscriptionState(productId, purchase.purchaseTime)
+        updateSubscriptionState(productId, purchase.purchaseTime, sync = false)
 
         val price = getFormattedPrice(productId)
         val currency = getPriceCurrencyCode(productId)
@@ -208,7 +224,12 @@ class SubscriptionManager(private val context: Context) {
             InAppReviewHelper.checkAndShowPromptIfEligible()
         }
         PromoCodeManager.clearAfterConversion()
-        syncWithServer(productId, purchase.orderId, purchase.purchaseTime)
+        val outcome = syncNow(productId, purchase.orderId, purchase.purchaseTime, purchase.purchaseToken)
+        if (outcome == SyncOutcome.LINKED_TO_OTHER_ACCOUNT) {
+            withContext(Dispatchers.Main) {
+                Toast.makeText(context, context.getString(R.string.pro_linked_other_account), Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private suspend fun acknowledgePurchaseIfNeeded(purchase: Purchase) {
@@ -226,7 +247,7 @@ class SubscriptionManager(private val context: Context) {
         }
     }
 
-    private fun updateSubscriptionState(productId: String, purchaseTimeMs: Long? = null) {
+    private fun updateSubscriptionState(productId: String, purchaseTimeMs: Long? = null, sync: Boolean = true) {
         val type = when {
             productId.contains("yearly") || productId.contains("annual") -> SubscriptionType.YEARLY
             else -> SubscriptionType.MONTHLY
@@ -237,7 +258,7 @@ class SubscriptionManager(private val context: Context) {
             .putBoolean(KEY_HAS_ACCESS, true)
             .apply()
         Log.d(TAG, "Subscription active: $productId, type=$type")
-        syncWithServer()
+        if (sync) syncWithServer(productId)
     }
 
     private fun reportBillingFailure(what: String, responseCode: Int) {
@@ -268,9 +289,11 @@ class SubscriptionManager(private val context: Context) {
             .setOfferToken(offerToken)
             .build()
 
-        val params = BillingFlowParams.newBuilder()
+        val builder = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(productDetailsParams))
-            .build()
+        // The purchase carries the buyer's account id, so the server can tell which account bought it (and refuse any other).
+        obfuscatedAccountIdFor(authManager?.getCurrentUserId() ?: account)?.let { builder.setObfuscatedAccountId(it) }
+        val params = builder.build()
 
         val result = billingClient.launchBillingFlow(activity, params)
         if (result.responseCode != BillingClient.BillingResponseCode.OK) {
@@ -296,11 +319,15 @@ class SubscriptionManager(private val context: Context) {
                 val productId = purchase.products.firstOrNull() ?: ""
                 acknowledgePurchaseIfNeeded(purchase)
                 lastPurchaseToken = purchase.purchaseToken
-                updateSubscriptionState(productId, purchase.purchaseTime)
-                refreshAccessStatus()
-                withContext(Dispatchers.Main) { onSuccess() }
+                updateSubscriptionState(productId, purchase.purchaseTime, sync = false)
+                // Wait for the server: it decides whether this account gets Pro from this purchase.
+                val outcome = syncNow(productId, purchase.orderId, purchase.purchaseTime, purchase.purchaseToken)
+                withContext(Dispatchers.Main) {
+                    if (outcome == SyncOutcome.LINKED_TO_OTHER_ACCOUNT) onError(context.getString(R.string.pro_linked_other_account))
+                    else onSuccess()
+                }
             } else {
-                withContext(Dispatchers.Main) { onError("No active subscriptions found") }
+                withContext(Dispatchers.Main) { onError(context.getString(R.string.pro_nothing_to_restore)) }
             }
         }
     }
@@ -411,39 +438,58 @@ class SubscriptionManager(private val context: Context) {
     // ── Server sync ───────────────────────────────────────────────────────────
 
     fun syncWithServer(productId: String? = null, orderId: String? = null, purchaseTimeMs: Long? = null) {
-        scope.launch {
-            try {
-                val token = authManager?.getFreshToken() ?: return@launch
-                val resolvedProductId = productId ?: when ((_subscriptionState.value as? SubscriptionState.Subscribed)?.type) {
-                    SubscriptionType.YEARLY -> YEARLY_SUB_ID
-                    SubscriptionType.MONTHLY -> MONTHLY_SUB_ID
-                    else -> return@launch
-                }
-                val request = SubscriptionSyncRequest(
-                    productId = resolvedProductId,
-                    platform = "android",
-                    status = if (isSubscribed()) "active" else "cancelled",
-                    transactionId = orderId,
-                    originalTransactionId = orderId,
-                    purchaseDate = purchaseTimeMs?.let { isoFormatter.format(Date(it)) },
-                    isTrial = false,
-                    autoRenewEnabled = true,
-                    priceAmount = getFormattedPrice(resolvedProductId).replace(Regex("[^0-9.]"), ""),
-                    priceCurrency = getPriceCurrencyCode(resolvedProductId),
-                    purchaseToken = lastPurchaseToken
-                )
-                val response = RetrofitClient.apiService.syncSubscription("Bearer $token", request)
-                if (response.isSuccessful) {
+        scope.launch { syncNow(productId, orderId, purchaseTimeMs, lastPurchaseToken) }
+    }
+
+    /**
+     * Present the Play purchase to the server, which asks Google and alone decides Pro. Older servers ignored the token;
+     * this one refuses a purchase that belongs to another account (409): then this phone does not show Pro either.
+     */
+    suspend fun syncNow(productId: String? = null, orderId: String? = null, purchaseTimeMs: Long? = null, purchaseToken: String? = lastPurchaseToken): SyncOutcome {
+        try {
+            val token = authManager?.getFreshToken() ?: return SyncOutcome.NOT_SIGNED_IN
+            val resolvedProductId = productId ?: when ((_subscriptionState.value as? SubscriptionState.Subscribed)?.type) {
+                SubscriptionType.YEARLY -> YEARLY_SUB_ID
+                SubscriptionType.MONTHLY -> MONTHLY_SUB_ID
+                else -> return SyncOutcome.FAILED
+            }
+            val request = SubscriptionSyncRequest(
+                productId = resolvedProductId,
+                platform = "android",
+                status = if (isSubscribed()) "active" else "cancelled",
+                transactionId = orderId,
+                originalTransactionId = orderId,
+                purchaseDate = purchaseTimeMs?.let { isoFormatter.format(Date(it)) },
+                isTrial = false,
+                autoRenewEnabled = true,
+                priceAmount = getFormattedPrice(resolvedProductId).replace(Regex("[^0-9.]"), ""),
+                priceCurrency = getPriceCurrencyCode(resolvedProductId),
+                purchaseToken = purchaseToken
+            )
+            val response = RetrofitClient.apiService.syncSubscription("Bearer $token", request)
+            val outcome = syncOutcomeFor(response.code(), if (response.isSuccessful) null else response.errorBody()?.string())
+            when (outcome) {
+                SyncOutcome.OK -> {
                     Log.d(TAG, "Subscription synced with server")
                     refreshAccessStatus()
-                } else if (response.code() != 401 && response.code() < 500) { // 5xx: the interceptor reports it
+                }
+                SyncOutcome.LINKED_TO_OTHER_ACCOUNT -> {
+                    // Pro from this purchase belongs to the account that bought it, not to the one signed in now.
+                    Log.w(TAG, "Play purchase is linked to another account")
+                    _subscriptionState.value = SubscriptionState.Free
+                    prefs.edit().putBoolean(KEY_IS_SUBSCRIBED, false).apply()
+                    refreshAccessStatus()
+                }
+                else -> if (response.code() != 401 && response.code() < 500) { // 5xx: the interceptor reports it
                     // 403 here means the server could not confirm a purchase the phone believes in.
                     ErrorReportingService.reportError(ErrorReportingService.UserFlow.PURCHASE, "Subscription sync refused: HTTP ${response.code()}") // i18n-ok
                 }
-            } catch (e: Exception) {
-                Log.e(TAG, "Error syncing subscription", e)
-                ErrorReportingService.reportException(ErrorReportingService.UserFlow.PURCHASE, e)
             }
+            return outcome
+        } catch (e: Exception) {
+            Log.e(TAG, "Error syncing subscription", e)
+            ErrorReportingService.reportException(ErrorReportingService.UserFlow.PURCHASE, e)
+            return SyncOutcome.FAILED
         }
     }
 

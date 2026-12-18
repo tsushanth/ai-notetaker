@@ -339,6 +339,7 @@
     <string name="pro_trial_format">Prova gratuita di %d giorni</string>
     <string name="pro_plans_unavailable">Impossibile caricare i piani da Google Play. Riprova più tardi.</string>
     <string name="pro_nothing_to_restore">Nessun abbonamento attivo trovato</string>
+    <string name="pro_linked_other_account">Questo abbonamento Google Play appartiene a un altro account ScribeAI. Accedi con quell’account per usare Pro.</string>
 
     <!-- wave2: machine-translated, needs native review -->
     <string name="tab_podcast">Podcast</string>

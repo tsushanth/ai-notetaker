@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d दिनको निःशुल्क परीक्षण</string>
     <string name="pro_plans_unavailable">Google Play बाट योजनाहरू लोड गर्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।</string>
     <string name="pro_nothing_to_restore">कुनै सक्रिय सदस्यता फेला परेन</string>
+    <string name="pro_linked_other_account">यो Google Play सदस्यता अर्को ScribeAI खाताको हो। Pro प्रयोग गर्न त्यही खाताबाट साइन इन गर्नुहोस्।</string>
     <string name="error_reset_email_failed">हामीले रिसेट इमेल पठाउन सकेनौं। कृपया पछि फेरि प्रयास गर्नुहोस्।</string>
     <string name="tts_still_generating">अडियो अझै तयार हुँदैछ। एक मिनेटपछि फेरि प्रयास गर्नुहोस्।</string>
     <string name="front_door_title">YouTube भिडियोको सारांश बनाउनुहोस्</string>

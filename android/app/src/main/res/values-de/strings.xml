@@ -339,6 +339,7 @@
     <string name="pro_trial_format">%d Tage kostenlos testen</string>
     <string name="pro_plans_unavailable">Die Pläne konnten nicht aus Google Play geladen werden. Bitte versuche es später erneut.</string>
     <string name="pro_nothing_to_restore">Kein aktives Abo gefunden</string>
+    <string name="pro_linked_other_account">Dieses Google Play-Abo gehört zu einem anderen ScribeAI-Konto. Melde dich mit diesem Konto an, um Pro zu nutzen.</string>
 
     <!-- wave2: machine-translated, needs native review -->
     <string name="tab_podcast">Podcast</string>

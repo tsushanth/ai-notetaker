@@ -280,6 +280,7 @@
     <string name="pro_trial_format">የ%d ቀን ነፃ ሙከራ</string>
     <string name="pro_plans_unavailable">ዕቅዶችን ከGoogle Play መጫን አልተቻለም። እባክዎ ቆይተው እንደገና ይሞክሩ።</string>
     <string name="pro_nothing_to_restore">ንቁ የሆነ የደንበኝነት ምዝገባ አልተገኘም</string>
+    <string name="pro_linked_other_account">ይህ የGoogle Play ደንበኝነት የሌላ ScribeAI መለያ ነው። Proን ለመጠቀም በዚያ መለያ ይግቡ።</string>
     <string name="error_reset_email_failed">የዳግም ማስጀመሪያ ኢሜይሉን መላክ አልተቻለም። እባክዎ ቆይተው እንደገና ይሞክሩ።</string>
     <string name="tts_still_generating">ድምፁ አሁንም በመዘጋጀት ላይ ነው። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።</string>
     <string name="front_door_title">የYouTube ቪዲዮ ያጠቃልሉ</string>

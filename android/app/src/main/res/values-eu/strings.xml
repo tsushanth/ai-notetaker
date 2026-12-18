@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d eguneko proba doakoa</string>
     <string name="pro_plans_unavailable">Ezin izan dira planak kargatu Google Play-tik. Saiatu berriro geroago.</string>
     <string name="pro_nothing_to_restore">Ez da harpidetza aktiborik aurkitu</string>
+    <string name="pro_linked_other_account">Google Play harpidetza hau beste ScribeAI kontu batena da. Hasi saioa kontu horrekin Pro erabiltzeko.</string>
     <string name="error_reset_email_failed">Ezin izan dugu berrezartzeko mezu elektronikoa bidali. Saiatu berriro geroago.</string>
     <string name="tts_still_generating">Audioa prestatzen ari da oraindik. Saiatu berriro minutu bat barru.</string>
     <string name="front_door_title">Laburbildu YouTube bideo bat</string>

@@ -339,6 +339,7 @@
     <string name="pro_trial_format">%d 天免费试用</string>
     <string name="pro_plans_unavailable">无法从 Google Play 加载套餐，请稍后重试。</string>
     <string name="pro_nothing_to_restore">未找到有效订阅</string>
+    <string name="pro_linked_other_account">此 Google Play 订阅属于另一个 ScribeAI 账号。请使用该账号登录以使用 Pro。</string>
 
     <!-- wave2: machine-translated, needs native review -->
     <string name="tab_podcast">播客</string>

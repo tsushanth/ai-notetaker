@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d-ਦਿਨ ਦਾ ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼</string>
     <string name="pro_plans_unavailable">Google Play ਤੋਂ ਪਲਾਨ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="pro_nothing_to_restore">ਕੋਈ ਸਰਗਰਮ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ ਮਿਲੀ</string>
+    <string name="pro_linked_other_account">ਇਹ Google Play ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਕਿਸੇ ਹੋਰ ScribeAI ਖਾਤੇ ਦੀ ਹੈ। Pro ਵਰਤਣ ਲਈ ਉਸ ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
     <string name="error_reset_email_failed">ਅਸੀਂ ਰੀਸੈੱਟ ਈਮੇਲ ਨਹੀਂ ਭੇਜ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="tts_still_generating">ਆਡੀਓ ਹਾਲੇ ਤਿਆਰ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ। ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="front_door_title">YouTube ਵੀਡੀਓ ਦਾ ਸਾਰ ਬਣਾਓ</string>

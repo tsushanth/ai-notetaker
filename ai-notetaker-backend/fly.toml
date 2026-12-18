@@ -5,10 +5,16 @@ primary_region = "iad"
   dockerfile = "Dockerfile"
 
 [env]
-  # Log only until the server can check Google Play purchases (GOOGLE_PLAY_SERVICE_ACCOUNT_JSON): without it, enforcing
-  # would hold every new Android purchase as pending. Remove this line to enforce, once that key is set AND the app
-  # release that sends the purchase token is out (see src/utils/subscriptionTrust.js).
-  SUBSCRIPTION_VERIFY_MODE = "log"
+  # Android Pro comes only from Google Play's answer (2026-12-18, src/services/playPurchases.js). "auto" enforces once the
+  # Play key (GOOGLE_PLAY_SERVICE_ACCOUNT_JSON secret) is set, and stays in log mode without it. Enforced on Android only:
+  # iOS keeps today's log mode. A new Android grant needs a purchase token Google confirms; an account that already has
+  # Pro keeps it unchanged (see src/utils/subscriptionTrust.js). Emergency rollback: "log" and deploy.
+  SUBSCRIPTION_VERIFY_MODE = "auto"
+  SUBSCRIPTION_VERIFY_ENFORCE_PLATFORMS = "android"
+  # Play Real-time developer notifications: Pub/Sub topic projects/summaryai-483115/topics/scribeai-play-rtdn, push
+  # subscription scribeai-play-rtdn-push with an OIDC token for this account and audience (src/utils/pubsubPushAuth.js).
+  PLAY_RTDN_AUDIENCE = "https://ai-notetaker-backend.fly.dev/api/subscriptions/webhook/play"
+  PLAY_RTDN_PUSH_SERVICE_ACCOUNT = "scribeai-rtdn-push@summaryai-483115.iam.gserviceaccount.com"
   # YouTube videos without captions: let Supadata write the transcript (limits in src/services/transcriptGeneration.js:
   # 20 minute videos, 3 per user per day). Kill switch: set to "false" and deploy.
   YOUTUBE_GENERATE_ENABLED = "true"

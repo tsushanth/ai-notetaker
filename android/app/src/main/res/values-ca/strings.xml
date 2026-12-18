@@ -280,6 +280,7 @@
     <string name="pro_trial_format">Prova gratuïta de %d dies</string>
     <string name="pro_plans_unavailable">No s\'han pogut carregar els plans de Google Play. Torna-ho a provar més tard.</string>
     <string name="pro_nothing_to_restore">No s\'ha trobat cap subscripció activa</string>
+    <string name="pro_linked_other_account">Aquesta subscripció de Google Play pertany a un altre compte de ScribeAI. Inicia la sessió amb aquell compte per utilitzar Pro.</string>
     <string name="error_reset_email_failed">No hem pogut enviar el correu de restabliment. Torna-ho a provar més tard.</string>
     <string name="tts_still_generating">L\'àudio encara s\'està preparant. Torna-ho a provar d\'aquí a un minut.</string>
     <string name="front_door_title">Resumeix un vídeo de YouTube</string>

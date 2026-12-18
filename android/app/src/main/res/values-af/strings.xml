@@ -280,6 +280,7 @@
     <string name="pro_trial_format">%d-dag gratis proeftydperk</string>
     <string name="pro_plans_unavailable">Planne kon nie vanaf Google Play gelaai word nie. Probeer asseblief later weer.</string>
     <string name="pro_nothing_to_restore">Geen aktiewe intekening gevind nie</string>
+    <string name="pro_linked_other_account">Hierdie Google Play-intekening behoort aan ’n ander ScribeAI-rekening. Meld aan met daardie rekening om Pro te gebruik.</string>
     <string name="error_reset_email_failed">Ons kon nie die terugstel-e-pos stuur nie. Probeer asseblief later weer.</string>
     <string name="tts_still_generating">Die klank word nog voorberei. Probeer oor \'n minuut weer.</string>
     <string name="front_door_title">Som \'n YouTube-video op</string>

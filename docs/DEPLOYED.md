@@ -2,6 +2,37 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-18 Play custom store listing for lapsed and churned users: saved, NOT sent for review
+
+| Field | Value |
+|---|---|
+| Listing (reference name, cannot be changed) | `Lapsed and churned users 2026-12` |
+| Package | `com.kreativekoala.scribeai` |
+| Audience | User state: Lapsed and churned users (uninstalled, or not opened in the last 28 days), all countries |
+| Rollout | 100% of that audience, no end date (owner rule: straight to 100%) |
+| Made from | Duplicate of the Default store listing: same app name, full description, icon, feature graphic, screenshots and translations |
+| Only change | en-US short description: "New: share a YouTube link for notes; PDF and Word exports in every language" (75 chars) |
+| Evidence for the claims | ai-notetaker #121 (paste or share a YouTube link, Play 58.33+), #215 (PDF and Word exports show every language, backend v87). The draft's "Free now:" prefix was dropped: no row in the drafts backs a change to free |
+| Status | Saved in Play Console; shows "Ready to send for review" |
+
+- Not sent because the app had production 58.44, a Default store listing full-description change and a Data safety update in review. Play's help says a change submitted while other changes are in review may push the app to the back of the review queue. Send it from Publishing overview ("Submit N changes for review", all items named "Custom store listing: Lapsed and churned users 2026-12") once that review finishes.
+- Other languages keep the default listing's translated short description (no new claim there). Main listing untouched by this change. AI asset declaration: "Don't label assets" (same assets as the default listing).
+- Made in Play Console on the Pixel 9 Pro's Chrome over CDP (no API exists for custom store listings).
+
+- Priority: the new listing sits last (3 of 3), under the two URL listings "Meetings (Pro)" and "ScribeAI: Meeting Notebook", so it never replaces them for people arriving by those URLs. Publishing overview also lists two "Reorder listing" items for those URL listings; they ride with this send.
+## 2026-12-18 Google Play retention offers (cancel flow): live
+
+| Package | Subscription | Base plan | Offer id | Discount | Regions | State (read back) |
+|---|---|---|---|---|---|---|
+| `com.kreativekoala.scribeai` | `scribe_ai_monthly` | `monthly-base` | `retention-monthly-30x2` | 30% off for 2 months | 174 + other regions | ACTIVE |
+| `com.kreativekoala.scribeai` | `scribe_ai_yearly` | `yearly-base` | `retention-yearly-25x1` | 25% off for 1 year | 174 + other regions | ACTIVE |
+
+- How: Play Developer API `monetization.subscriptions.basePlans.offers.create` (regionsVersion `2026/01`) then `:activate`, on the owner's approval of 2026-12-18 ("turn on the retention offers"; win-back design Phase 0, decision D3: 30% off 2 months on monthly, 25% off the next year on yearly).
+- Eligibility: "Existing subscribers trying to cancel", cohort-level `retentionRule`: scope this subscription, `minDuration` P0D (any tenure), `allowMultipleClaims` false (once per subscriber). One pricing phase with a relative discount in every region the base plan sells in, and in new regions. Offer tag `retention`.
+- Where it shows: only in Play's own cancel flow (Play Store subscription centre and the web). The Billing Library never returns retention offers, so no app change or release is involved. The API activated each offer at once (ACTIVE on read-back) with nothing sent for review.
+- Unchanged: every base plan read back identical to the snapshot taken before (prices included), and every existing offer kept its state.
+- Stop: offers cannot be deleted and ids cannot be reused; deactivate with `.../offers/{offerId}:deactivate`. Kill rule from the design: deactivate if accepted retention offers lower net revenue two months running, or if nobody is offered one in 90 days.
+
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
 | Android (`android/`, Google Play) | – | merged, not yet released (ships with the next Android release after 58.44) | – | `origin/main` at `51d86af` (PR #260: In-App Review may be requested again every 30 days, hard cap 4 requests per install; same moment and 2-hour error rule, no question before the card) | 2026-12-18 (merged) |

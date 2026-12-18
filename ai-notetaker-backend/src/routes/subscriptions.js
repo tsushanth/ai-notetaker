@@ -1,4 +1,4 @@
-const { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag, isScribeSubscription } = require('../utils/stripeWebhook');
+const { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag, isOwnScribeSubscription, STRIPE_PRICES } = require('../utils/stripeWebhook');
 const express = require('express');
 const { adminSecretMatches: secretsMatch } = require('../middleware/adminSecret');
 const router = express.Router();
@@ -34,11 +34,7 @@ const supabase = createClient(
 // Initialize Stripe
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-// Stripe Price IDs — hardcoded fallbacks so deploys can't wipe them
-const STRIPE_PRICES = {
-  monthly: process.env.STRIPE_PRICE_MONTHLY || 'price_1Ssq3iKFBTQTkmztweW9EgST',
-  yearly: process.env.STRIPE_PRICE_YEARLY || 'price_1Sjv8UKFBTQTkmztT2AC3ae9'
-};
+// Stripe Price IDs (STRIPE_PRICES) live in utils/stripeWebhook.js, next to the product check that uses them.
 
 const SYNC_STATUSES = ['active', 'grace_period', 'cancelled', 'expired'];
 const GRANTING = ['active', 'grace_period'];
@@ -1099,24 +1095,26 @@ router.post('/webhook/stripe', express.raw({ type: 'application/json' }), asyncH
       const session = event.data.object;
       if (session.mode === 'subscription' && session.subscription) {
         const stripeSubscription = await stripe.subscriptions.retrieve(session.subscription);
-        await handleStripeSubscriptionUpdate(stripeSubscription, 'checkout_completed');
+        // Same product check as handleStripeWebhook (one Stripe account serves every app).
+        if (ownSubscription(stripeSubscription, event.type)) await handleStripeSubscriptionUpdate(stripeSubscription, 'checkout_completed');
       }
       break;
     }
 
     case 'customer.subscription.created':
     case 'customer.subscription.updated':
-      await handleStripeSubscriptionUpdate(subscription, event.type);
+      if (ownSubscription(subscription, event.type)) await handleStripeSubscriptionUpdate(subscription, event.type);
       break;
 
     case 'customer.subscription.deleted':
-      await handleStripeSubscriptionDeleted(subscription);
+      if (ownSubscription(subscription, event.type)) await handleStripeSubscriptionDeleted(subscription);
       break;
 
     case 'invoice.payment_succeeded':
       // Renewal successful
       if (subscription.subscription) {
         const sub = await stripe.subscriptions.retrieve(subscription.subscription);
+        if (!ownSubscription(sub, event.type)) break;
         await handleStripeSubscriptionUpdate(sub, 'invoice_paid');
       }
       break;
@@ -1983,7 +1981,7 @@ function calculatePlatformBreakdown(subscriptions) {
  */
 /** Another app's subscription on the shared Stripe account: counted, never stored, never reported as a failure. */
 function ownSubscription(sub, eventType) {
-  if (isScribeSubscription(sub, { prices: Object.values(STRIPE_PRICES) })) return true;
+  if (isOwnScribeSubscription(sub)) return true;
   logger.info('Stripe event for another app ignored', { eventType, subscriptionId: sub && sub.id });
   require('../services/signals').count('stripe_event_other_app', [String(eventType)]);
   return false;

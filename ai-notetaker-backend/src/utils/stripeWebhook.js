@@ -88,4 +88,18 @@ function isScribeSubscription(subscription, { prices = [], env = process.env } =
   });
 }
 
-module.exports = { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag, isScribeSubscription, SCRIBEAI_PRODUCT };
+// The prices ScribeAI's checkout sells. Hardcoded fallbacks so deploys can't wipe them.
+const STRIPE_PRICES = {
+  monthly: process.env.STRIPE_PRICE_MONTHLY || 'price_1Ssq3iKFBTQTkmztweW9EgST',
+  yearly: process.env.STRIPE_PRICE_YEARLY || 'price_1Sjv8UKFBTQTkmztT2AC3ae9'
+};
+
+/**
+ * The one check every Stripe path uses (webhook, the older router webhook, the web checkout watch): ScribeAI's product, or
+ * one of the prices above.
+ */
+function isOwnScribeSubscription(subscription) {
+  return isScribeSubscription(subscription, { prices: Object.values(STRIPE_PRICES) });
+}
+
+module.exports = { verifyStripeWebhook, mapStripeStatus, stripePeriod, invoiceSubscriptionId, caseTag, isScribeSubscription, isOwnScribeSubscription, STRIPE_PRICES, SCRIBEAI_PRODUCT };

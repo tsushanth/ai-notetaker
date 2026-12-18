@@ -296,7 +296,10 @@ test('the hourly check reads the recent rows without test accounts, reports each
 
 const stripeWith = (sessions) => ({ checkout: { sessions: { list: async (q) => { stripeWith.query = q; return { data: sessions }; } } } });
 const subsDb = (rowsBySub) => ({ from: () => ({ select: () => ({ eq: (_c, id) => ({ limit: async () => ({ data: rowsBySub[id] ? [rowsBySub[id]] : [], error: null }) }) }) }) });
-const session = (id, sub, minutesAgo = 20) => ({ id, mode: 'subscription', subscription: sub, created: Math.floor((NOW - minutesAgo * 60_000) / 1000) });
+// The list call expands each session's subscription, so a session carries its items (and the product the watch checks).
+const { SCRIBEAI_PRODUCT } = require('../src/utils/stripeWebhook');
+const expanded = (sub, product = SCRIBEAI_PRODUCT) => ({ id: sub, items: { data: [{ price: { id: 'price_made_up', product } }] } });
+const session = (id, sub, minutesAgo = 20, product = SCRIBEAI_PRODUCT) => ({ id, mode: 'subscription', subscription: expanded(sub, product), created: Math.floor((NOW - minutesAgo * 60_000) / 1000) });
 
 // What the failure reporter Worker does to a first line before it names the open item (app-failure-reporter worker/src/openItems.ts,
 // reportKey): hex runs of 8 or more and digits become "#". Two cases must still read differently afterwards.
@@ -358,6 +361,32 @@ test('a row that arrives in time, or a customer who cancelled since, is not repo
   const out = await watch.checkWebCheckouts({ stripe, db: subsDb(rows), now: NOW + 10 * 60_000 });
   assert.deepEqual(out, { completed: 3, missing: 1, reported: 1 });
   assert.equal(reports[0].ctx.row, 'status pending');
+});
+
+test('another app\'s completed checkout on the shared Stripe account is ignored silently: no report, no lookup, still a beat', async () => {
+  watch._resetForTests(); reports.length = 0; beats.length = 0;
+  const vibe = session('cs_vibe', 'sub_vibe', 20, 'prod_U5vpHSIsRxVExy'); // VibeCoder's product
+  const stripe = stripeWith([vibe, session('cs_ours', 'sub_ours')]);
+  const looked = [];
+  const db = { from: () => ({ select: () => ({ eq: (_c, id) => ({ limit: async () => { looked.push(id); return { data: [], error: null }; } }) }) }) };
+  assert.deepEqual(await watch.checkWebCheckouts({ stripe, db, now: NOW }), { completed: 1, missing: 1, reported: 0 });
+  assert.deepEqual(stripeWith.query.expand, ['data.subscription']);
+  assert.deepEqual(await watch.checkWebCheckouts({ stripe, db, now: NOW + 10 * 60_000 }), { completed: 1, missing: 1, reported: 1 });
+  assert.deepEqual(reports.map((r) => r.message), ['Stripe checkout completed but no active web subscription was recorded [case cs_ours]']);
+  assert.equal(reports[0].ctx.completed_last_6h, '1');
+  assert.deepEqual([...new Set(looked)], ['sub_ours']); // the other app's subscription is never looked up
+  assert.deepEqual(beats, ['web-checkout-watch', 'web-checkout-watch']);
+});
+
+test('a session whose subscription came back unexpanded is fetched and checked the same way', async () => {
+  watch._resetForTests(); reports.length = 0;
+  const subs = { sub_ours: expanded('sub_ours'), sub_vibe: expanded('sub_vibe', 'prod_U5vpHSIsRxVExy') };
+  const plain = (id, sub) => ({ ...session(id, sub), subscription: sub });
+  const stripe = { checkout: { sessions: { list: async () => ({ data: [plain('cs_o', 'sub_ours'), plain('cs_v', 'sub_vibe')] }) } }, subscriptions: { retrieve: async (id) => subs[id] } };
+  await watch.checkWebCheckouts({ stripe, db: subsDb({}), now: NOW });
+  const out = await watch.checkWebCheckouts({ stripe, db: subsDb({}), now: NOW + 10 * 60_000 });
+  assert.deepEqual(out, { completed: 1, missing: 1, reported: 1 });
+  assert.deepEqual(reports.map((r) => r.message), ['Stripe checkout completed but no active web subscription was recorded [case cs_o]']);
 });
 
 test('when Stripe or the database cannot be asked the watch reports nothing and does not beat', async () => {

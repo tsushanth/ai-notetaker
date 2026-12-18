@@ -8,6 +8,10 @@
  * sessions completed in the last six hours and reports each one that still has no row a few minutes after it was first seen
  * missing. Read-only on both sides: one Stripe list call per pass, one select per completed session.
  *
+ * One Stripe account serves every app, so the list holds VibeBuild's, Meeting Mind's ... checkouts too. Only checkouts whose
+ * subscription is ScribeAI's (utils/stripeWebhook.js isOwnScribeSubscription, the same check the webhook uses) are looked at;
+ * the others are skipped without a report. The list expands each session's subscription so the check costs no extra call.
+ *
  * Each report's first line ends with the case it is about, "[case cs_...]" (the Stripe checkout session id: an identifier to
  * look the payment up in Stripe, not a secret). The failure reporter keeps one open item per distinct first line, so without
  * it a second customer in the same state would be counted under the first one's item and nobody would be told. Never an
@@ -16,7 +20,7 @@
  */
 const { logger } = require('../utils/logger');
 const { reportFailure, heartbeat } = require('../utils/failureReporter');
-const { caseTag } = require('../utils/stripeWebhook');
+const { caseTag, isOwnScribeSubscription } = require('../utils/stripeWebhook');
 
 const MIN = 60_000;
 const CFG = { intervalMs: 10 * MIN, firstPassMs: 3 * MIN, lookbackMs: 6 * 60 * MIN, graceMs: 5 * MIN };
@@ -33,8 +37,14 @@ const reported = new Set();
  */
 async function checkWebCheckouts({ stripe, db, now = Date.now(), report = reportFailure, beat = heartbeat } = {}) {
   try {
-    const list = await stripe.checkout.sessions.list({ created: { gte: Math.floor((now - CFG.lookbackMs) / 1000) }, status: 'complete', limit: 100 });
-    const sessions = (list?.data || []).filter((s) => s && s.mode === 'subscription' && s.subscription);
+    const list = await stripe.checkout.sessions.list({ created: { gte: Math.floor((now - CFG.lookbackMs) / 1000) }, status: 'complete', limit: 100, expand: ['data.subscription'] });
+    const sessions = []; // ScribeAI's own completed subscription checkouts
+    for (const s of (list?.data || [])) {
+      if (!s || s.mode !== 'subscription' || !s.subscription) continue;
+      // Not expanded (should not happen): ask for it, rather than skip a ScribeAI customer unseen.
+      const sub = typeof s.subscription === 'string' ? await stripe.subscriptions.retrieve(s.subscription) : s.subscription;
+      if (isOwnScribeSubscription(sub)) sessions.push(s); // another app's checkout: not ours, no report
+    }
     let missing = 0; let sent = 0;
     for (const s of sessions) {
       const subId = typeof s.subscription === 'string' ? s.subscription : s.subscription.id;

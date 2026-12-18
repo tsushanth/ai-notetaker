@@ -2,6 +2,7 @@ package com.kreativekoala.scribeai.utils
 
 import java.net.ConnectException
 import java.net.UnknownHostException
+import java.util.concurrent.CancellationException
 
 /**
  * Which failures are worth telling the owner about. A daily limit, a wrong password, a cancelled dialog or a phone with
@@ -47,7 +48,13 @@ object ReportRules {
     fun shouldReportException(error: Throwable): Boolean =
         error !is ExpectedFailure && !isDailyLimit(error) &&
             error !is UnknownHostException && error !is ConnectException &&
-            error.javaClass.simpleName != "CancellationException" && error.javaClass.simpleName != "JobCancellationException"
+            !isCancellation(error)
+
+    /**
+     * A coroutine being cancelled (screen left, scope gone) is not a failure. Covers every subclass, e.g. Compose's
+     * ForgottenCoroutineScopeException when the sign-in screen leaves composition while the Google sheet is open.
+     */
+    fun isCancellation(error: Throwable): Boolean = error is CancellationException
 
     fun shouldReportBilling(responseCode: Int): Boolean = responseCode !in EXPECTED_BILLING_CODES
 
@@ -55,7 +62,7 @@ object ReportRules {
     fun shouldReportCredential(error: Throwable): Boolean {
         val name = error.javaClass.simpleName
         val message = error.message?.lowercase().orEmpty()
-        return !name.contains("Cancellation") && !name.startsWith("NoCredential") &&
+        return !isCancellation(error) && !name.contains("Cancellation") && !name.startsWith("NoCredential") &&
             !message.contains("canceled") && !message.contains("cancelled") && !message.contains("no credentials")
     }
 }

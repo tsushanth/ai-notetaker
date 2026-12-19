@@ -247,6 +247,25 @@ test('RTDN refund (voided purchase): re-verified and Pro ends', async () => {
   assert.equal(subOf(A).status, 'expired');
 });
 
+// Play Console sends one-time products (scribe_ai_lifetime) once RTDN content includes them: acknowledged (2xx), nothing changes.
+test('RTDN one-time product (lifetime) is acknowledged without asking Google and changes no account', async () => {
+  await linked();
+  const before = JSON.stringify(subOf(A));
+  const out = await pp.handleNotification(db(), { messageId: 'o1', data: { packageName: real.PACKAGE_NAME, eventTimeMillis: String(now), oneTimeProductNotification: { version: '1.0', notificationType: 1, purchaseToken: 'life-1', sku: 'scribe_ai_lifetime' } } }, deps());
+  assert.deepEqual(out, { kind: 'one_time', outcome: 'ignored' });
+  assert.equal(asked.length, 0);
+  assert.equal(JSON.stringify(subOf(A)), before);
+  assert.equal(purchase('life-1'), undefined);
+});
+
+test('RTDN refund of a one-time product: Google does not know it as a subscription, so it is logged and nothing changes', async () => {
+  await linked();
+  verdict = { result: 'invalid', reason: 'google_400' };
+  const out = await pp.handleNotification(db(), { messageId: 'v2', data: { packageName: real.PACKAGE_NAME, voidedPurchaseNotification: { purchaseToken: 'life-1', orderId: 'GPA.y', productType: 2, refundType: 1 } } }, deps());
+  assert.deepEqual(out, { kind: 'voided', outcome: 'invalid:google_400' });
+  assert.equal(subOf(A).status, 'active');
+});
+
 test('RTDN purchase from a current app version is linked by the account id it carries, and acknowledged', async () => {
   verdict = entitled({ accountId: A, acknowledged: false });
   const out = await pp.handleNotification(db(), note(4, 'fresh'), deps());

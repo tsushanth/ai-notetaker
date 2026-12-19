@@ -48,3 +48,9 @@
 # TikTok Business SDK reflects on its own classes and on Play Billing.
 -keep class com.tiktok.** { *; }
 -dontwarn com.tiktok.**
+
+# WorkManager < 2.10 under R8 full mode: its consumer rule keeps InputMerger subclasses
+# but not their constructors, and WorkManager creates OverwritingInputMerger by
+# reflection. Without this every job fails with "Could not create Input Merger".
+# (Worker constructors are already kept by work-runtime's own public <init>(...) rule.)
+-keep class * extends androidx.work.InputMerger { <init>(); }

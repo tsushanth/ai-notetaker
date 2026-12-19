@@ -24,3 +24,27 @@
 -dontwarn com.android.installreferrer.api.InstallReferrerClient$Builder
 -dontwarn com.android.installreferrer.api.InstallReferrerClient
 -dontwarn com.android.installreferrer.api.InstallReferrerStateListener
+
+# ---- R8 (minify + obfuscation) rules, added 2026-12 ----
+# Keep line numbers so Play can deobfuscate stack traces with mapping.txt.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+-keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*
+
+# Gson models: Gson reads and writes field names by reflection, and many
+# fields here have no @SerializedName. Keep every Retrofit request/response
+# model (data.models and the phone DTOs) with their fields and constructors.
+-keep class com.kreativekoala.scribeai.data.models.** { *; }
+-keep class com.kreativekoala.scribeai.phone.PhoneCallStatusDto { *; }
+-keep class com.kreativekoala.scribeai.phone.*Dto { *; }
+-keep class com.kreativekoala.scribeai.phone.*Request { *; }
+-keep class com.kreativekoala.scribeai.phone.*Response { *; }
+
+# Twilio Voice SDK: JNI calls back into these classes by name.
+-keep class com.twilio.** { *; }
+-keep class tvo.webrtc.** { *; }
+-dontwarn tvo.webrtc.**
+
+# TikTok Business SDK reflects on its own classes and on Play Billing.
+-keep class com.tiktok.** { *; }
+-dontwarn com.tiktok.**

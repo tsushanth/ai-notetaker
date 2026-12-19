@@ -30,6 +30,11 @@ class ScribeAIApplication : Application() {
         // Inert unless the lifecycle switch, endpoint, key and the person's Allow are all present (see lifecycle/LifecycleGate).
         FeedbackPrompts.attach(applicationContext)
         LifecycleReporter.init(applicationContext)
+        // "Update available / What's new" card from the per-app changelog feed (RatingKit-Android :whatsnew).
+        com.kreativekoala.whatsnew.WhatsNew.init(this)
+        com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params ->
+            com.kreativekoala.scribeai.utils.AnalyticsService.trackEvent(name, params)
+        }
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { FeatureFlags.refresh(applicationContext) }
     }
 

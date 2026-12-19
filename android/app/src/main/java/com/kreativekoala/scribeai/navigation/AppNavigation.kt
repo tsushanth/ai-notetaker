@@ -168,6 +168,10 @@ fun AppNavigation(
         val notes = (noteViewModel.uiState.value as? NoteUiState.Success)?.notes.orEmpty()
         val somethingElseToShow = IncomingYouTubeLink.pending.value != null || UpgradePrompts.pending.value != null
         if (!somethingElseToShow) InAppReviewHelper.homeShown(ownNotes = notes.count { !it.isWelcomeNote })
+        // "Update available / What's new" card (RatingKit-Android :whatsnew): same quiet-Home moment, never with the review card.
+        if (!somethingElseToShow && !InAppReviewHelper.reviewPending.value) {
+            (context as? android.app.Activity)?.let { com.kreativekoala.whatsnew.WhatsNew.maybeShow(it) }
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

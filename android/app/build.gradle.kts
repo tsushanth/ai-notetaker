@@ -223,6 +223,7 @@ dependencies {
     // PaywallKit
     implementation(project(":paywallkit"))
     implementation(project(":crosspromokit"))
+    implementation(project(":whatsnew"))
 
     // Room Database (Local Cache)
     implementation(libs.androidx.room.runtime)

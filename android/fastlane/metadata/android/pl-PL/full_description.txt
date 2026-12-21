@@ -1,0 +1,30 @@
+ScribeAI to darmowa aplikacja AI do robienia notatek i streszczeń na potrzeby nauki. Zamienia filmy z YouTube, wykłady, nagrania i dokumenty w notatki, z których można się uczyć. Wklej link do YouTube, nagraj dźwięk, dodaj plik PDF, DOCX, PPT lub TXT albo zeskanuj tekst ze zdjęć. ScribeAI napisze dla Ciebie streszczenie i najważniejsze punkty.
+
+ScribeAI jest darmowy. Notatki, transkrypcja głosu, streszczenia AI, czat, quizy, fiszki, mapy myśli, eksport i linki do udostępniania są bezpłatne, w ramach rozsądnych dziennych limitów. Podcasty i bot do spotkań wymagają ScribeAI Pro.
+
+CO MOŻESZ ZROBIĆ
+
+• Streszczaj filmy: wklej link do YouTube i otrzymaj streszczenie z najważniejszymi punktami.
+• Transkrybuj dźwięk: nagraj wykład, wywiad lub notatkę głosową i otrzymaj tekst. Twórz notatki z wykładu na podstawie nagrania.
+• Czytaj dokumenty szybciej: dodaj plik PDF, DOCX, PPT lub TXT i otrzymaj streszczenie oraz najważniejsze punkty.
+• Skanuj tekst: zamieniaj zdjęcia wydrukowanych stron w notatki. Skanowanie odczytuje tekst w alfabecie łacińskim, na przykład po angielsku, hiszpańsku lub francusku.
+• Rozmawiaj z notatkami: zadawaj pytania i otrzymuj odpowiedzi na podstawie własnej notatki.
+• Ćwicz: zamień notatkę w fiszki i quizy albo otwórz ją jako mapę myśli.
+• Eksportuj i udostępniaj: zapisuj notatki jako PDF lub Word, wysyłaj je do Google Drive albo udostępniaj link.
+• Twój język: wybierz język notatek tworzonych przez AI.
+
+SCRIBEAI PRO
+
+Pro jest opcjonalny. Dodaje:
+• Podcasty: słuchaj swoich notatek jako czytanego na głos nagrania w stylu podcastu.
+• Bot do spotkań: wyślij bota, który nagra i zapisze spotkania w Zoom, Google Meet, Teams i Webex.
+
+Wszystko inne opisane powyżej jest darmowe. Darmowe konta mają rozsądne dzienne limity, dzięki czemu aplikacja może pozostać darmowa dla wszystkich.
+
+JAK TO DZIAŁA
+
+1. Zaloguj się i dotknij +, aby dodać link do YouTube, nagranie audio, dokument lub skan.
+2. ScribeAI zamienia to na tekst i pisze Twoje notatki.
+3. Ucz się z czatem, fiszkami, quizami i mapami myśli albo eksportuj i udostępniaj.
+
+Pobierz ScribeAI i zamieniaj długie filmy, wykłady i dokumenty w notatki, z których naprawdę skorzystasz.

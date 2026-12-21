@@ -1,0 +1,30 @@
+O ScribeAI é uma aplicação gratuita de notas e resumos com IA para estudar. Transforma vídeos do YouTube, aulas, gravações e documentos em notas a partir das quais pode estudar. Cole uma ligação do YouTube, grave áudio, adicione um ficheiro PDF, DOCX, PPT ou TXT, ou digitalize texto a partir de fotografias. O ScribeAI escreve um resumo e os pontos principais por si.
+
+O ScribeAI é de utilização gratuita. As notas, a transcrição de voz, os resumos com IA, o chat, os quizzes, os flashcards, os mapas mentais, as exportações e as ligações de partilha são gratuitos, com limites diários razoáveis. Os podcasts e o bot de reuniões requerem o ScribeAI Pro.
+
+O QUE PODE FAZER
+
+• Resumir vídeos: cole uma ligação do YouTube e obtenha um resumo com os pontos principais.
+• Transcrever áudio: grave uma aula, uma entrevista ou uma nota de voz e obtenha o texto. Crie apontamentos de aulas a partir de uma gravação.
+• Ler documentos mais depressa: adicione um ficheiro PDF, DOCX, PPT ou TXT e obtenha um resumo e os pontos principais.
+• Digitalizar texto: transforme fotografias de páginas impressas em notas. A digitalização lê texto em alfabeto latino, como inglês, espanhol ou francês.
+• Conversar com as suas notas: faça perguntas e obtenha respostas com base na sua própria nota.
+• Praticar: transforme uma nota em flashcards e quizzes, ou abra-a como mapa mental.
+• Exportar e partilhar: guarde as notas em PDF ou Word, envie-as para o Google Drive ou partilhe uma ligação.
+• O seu idioma: escolha o idioma das notas geradas por IA.
+
+SCRIBEAI PRO
+
+O Pro é opcional. Acrescenta:
+• Podcasts: ouça as suas notas como áudio falado, ao estilo de um podcast.
+• Bot de reuniões: envie um bot para gravar e transcrever reuniões no Zoom, no Google Meet, no Teams e no Webex.
+
+Tudo o resto descrito acima é gratuito. As contas gratuitas têm limites diários razoáveis para que a aplicação possa continuar gratuita para todos.
+
+COMO FUNCIONA
+
+1. Inicie sessão e toque em + para adicionar uma ligação do YouTube, uma gravação de áudio, um documento ou uma digitalização.
+2. O ScribeAI transcreve o conteúdo e escreve as suas notas.
+3. Estude com o chat, flashcards, quizzes e mapas mentais, ou exporte e partilhe.
+
+Transfira o ScribeAI e transforme vídeos longos, aulas e documentos em notas que pode usar.

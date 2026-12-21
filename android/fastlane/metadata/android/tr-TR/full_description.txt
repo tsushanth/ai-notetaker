@@ -1,0 +1,30 @@
+ScribeAI, ders çalışmak için ücretsiz bir yapay zeka not alma ve özetleme uygulamasıdır. YouTube videolarını, dersleri, kayıtları ve belgeleri çalışabileceğiniz notlara dönüştürür. Bir YouTube bağlantısı yapıştırın, ses kaydedin, PDF, DOCX, PPT veya TXT dosyası ekleyin ya da fotoğraftaki metni tarayın. ScribeAI sizin için özet ve ana noktaları yazar.
+
+ScribeAI ücretsiz kullanılır. Notlar, sesli yazıya dökme, yapay zeka özetleri, sohbet, testler, bilgi kartları, zihin haritaları, dışa aktarma ve paylaşım bağlantıları makul günlük limitlerle ücretsizdir. Podcast'ler ve toplantı botu için ScribeAI Pro gerekir.
+
+NELER YAPABİLİRSİNİZ
+
+• Videoları özetleyin: bir YouTube bağlantısı yapıştırın ve ana noktalarıyla bir özet alın.
+• Sesi yazıya dökün: bir ders, röportaj veya sesli not kaydedin ve metnini alın. Kayıttan ders notu çıkarın.
+• Belgeleri daha hızlı okuyun: bir PDF, DOCX, PPT veya TXT dosyası ekleyin ve özet ile ana noktaları alın.
+• Metin tarayın: basılı sayfaların fotoğraflarını nota dönüştürün. Tarama, İngilizce, İspanyolca veya Fransızca gibi Latin alfabeli metinleri okur.
+• Notlarınızla sohbet edin: soru sorun ve kendi notunuza dayanan yanıtlar alın.
+• Pratik yapın: bir notu bilgi kartlarına ve testlere dönüştürün ya da zihin haritası olarak açın.
+• Dışa aktarın ve paylaşın: notları PDF veya Word olarak kaydedin, Google Drive'a gönderin ya da bağlantı paylaşın.
+• Dilinizi seçin: yapay zekayla oluşturulan notlarınızın dilini belirleyin.
+
+SCRIBEAI PRO
+
+Pro isteğe bağlıdır. Şunları ekler:
+• Podcast'ler: notlarınızı podcast tarzı sesli anlatım olarak dinleyin.
+• Toplantı botu: Zoom, Google Meet, Teams ve Webex toplantılarını kaydetmesi ve yazıya dökmesi için bir bot gönderin.
+
+Yukarıda anlatılan her şey ücretsizdir. Uygulama herkes için ücretsiz kalabilsin diye ücretsiz hesaplarda makul günlük limitler vardır.
+
+NASIL ÇALIŞIR
+
+1. Giriş yapın ve + düğmesine dokunarak bir YouTube bağlantısı, ses kaydı, belge veya tarama ekleyin.
+2. ScribeAI içeriği yazıya döker ve notlarınızı yazar.
+3. Sohbet, bilgi kartları, testler ve zihin haritalarıyla çalışın ya da dışa aktarıp paylaşın.
+
+ScribeAI'yi indirin ve uzun videoları, dersleri ve belgeleri işinize yarayan notlara dönüştürün.

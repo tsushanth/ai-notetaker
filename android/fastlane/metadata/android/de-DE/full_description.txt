@@ -1,4 +1,4 @@
-ScribeAI macht aus Videos, Aufnahmen und Dokumenten Notizen, mit denen du lernen kannst. Füge einen YouTube-Link ein, nimm Audio auf, lade eine PDF-, DOCX-, PPT- oder TXT-Datei hoch oder scanne Text von Fotos. ScribeAI schreibt dir eine Zusammenfassung und die wichtigsten Punkte.
+ScribeAI macht KI-Notizen und eine YouTube Zusammenfassung aus Videos, Aufnahmen und Dokumenten, damit du lernen kannst. Füge einen YouTube-Link ein, nimm Audio auf, lade eine PDF-, DOCX-, PPT- oder TXT-Datei hoch oder scanne Text von Fotos. ScribeAI schreibt dir eine Zusammenfassung und die wichtigsten Punkte.
 
 ScribeAI ist kostenlos nutzbar. Notizen, Sprachtranskription, KI-Zusammenfassungen, Chat, Quizze, Lernkarten, Mindmaps, Exporte und Freigabelinks sind kostenlos, mit fairen Tageslimits. Podcasts und der Meeting-Bot erfordern ScribeAI Pro.
 

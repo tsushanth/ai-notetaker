@@ -1,0 +1,30 @@
+ScribeAI is een gratis AI-notitie-app en samenvatter om mee te studeren. Het maakt van YouTube-video's, colleges, opnames en documenten notities waar je mee kunt leren. Plak een YouTube-link, neem audio op, voeg een PDF-, DOCX-, PPT- of TXT-bestand toe of scan tekst van foto's. ScribeAI schrijft een samenvatting en de kernpunten voor je.
+
+ScribeAI is gratis te gebruiken. Notities, spraaktranscriptie, AI-samenvattingen, chat, quizzen, flashcards, mindmaps, exports en deellinks zijn gratis, met redelijke dagelijkse limieten. Podcasts en de vergaderbot vereisen ScribeAI Pro.
+
+WAT JE KUNT DOEN
+
+• Video's samenvatten: plak een YouTube-link en krijg een samenvatting met kernpunten.
+• Audio transcriberen: neem een college, interview of spraakmemo op en krijg de tekst. Maak collegenotities van een opname.
+• Documenten sneller lezen: voeg een PDF-, DOCX-, PPT- of TXT-bestand toe en krijg een samenvatting en kernpunten.
+• Tekst scannen: maak van foto's van gedrukte pagina's notities. Scannen leest tekst in het Latijnse alfabet, zoals Engels, Spaans of Frans.
+• Chatten met je notities: stel vragen en krijg antwoorden op basis van je eigen notitie.
+• Oefenen: maak van een notitie flashcards en quizzen, of open hem als mindmap.
+• Exporteren en delen: bewaar notities als PDF of Word, stuur ze naar Google Drive of deel een link.
+• Jouw taal: kies de taal van je door AI gemaakte notities.
+
+SCRIBEAI PRO
+
+Pro is optioneel. Het voegt toe:
+• Podcasts: luister naar je notities als voorgelezen audio in podcaststijl.
+• Vergaderbot: stuur een bot om Zoom-, Google Meet-, Teams- en Webex-vergaderingen op te nemen en te transcriberen.
+
+Al het andere hierboven is gratis. Gratis accounts hebben redelijke dagelijkse limieten, zodat de app gratis kan blijven voor iedereen.
+
+ZO WERKT HET
+
+1. Log in en tik op + om een YouTube-link, een audio-opname, een document of een scan toe te voegen.
+2. ScribeAI transcribeert het en schrijft je notities.
+3. Studeer met chat, flashcards, quizzen en mindmaps, of exporteer en deel.
+
+Download ScribeAI en maak van lange video's, colleges en documenten notities die je echt kunt gebruiken.

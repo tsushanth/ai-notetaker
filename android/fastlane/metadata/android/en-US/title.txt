@@ -1,1 +1,1 @@
-ScribeAI: AI Notes & Summaries
+ScribeAI: YouTube Summarizer

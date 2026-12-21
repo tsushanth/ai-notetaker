@@ -1,0 +1,30 @@
+Ang ScribeAI ay libreng AI note taker at tagabuod para sa pag-aaral. Ginagawa nitong mga notes na maaari mong pag-aralan ang YouTube videos, lecture, recording, at dokumento. Mag-paste ng YouTube link, mag-record ng audio, magdagdag ng PDF, DOCX, PPT, o TXT file, o mag-scan ng teksto mula sa mga larawan. Susulat ang ScribeAI ng buod at mahahalagang punto para sa iyo.
+
+Libre gamitin ang ScribeAI. Libre ang notes, voice transcription, AI summaries, chat, quizzes, flashcards, mind maps, exports, at share links, na may makatwirang pang-araw-araw na limitasyon. Kailangan ng ScribeAI Pro para sa podcasts at meeting bot.
+
+ANO ANG MAGAGAWA MO
+
+• Buodin ang mga video: mag-paste ng YouTube link at makakuha ng buod na may mahahalagang punto.
+• I-transcribe ang audio: mag-record ng lecture, interview, o voice note at makuha ang teksto. Gumawa ng lecture notes mula sa recording.
+• Magbasa ng dokumento nang mas mabilis: magdagdag ng PDF, DOCX, PPT, o TXT file at makakuha ng buod at mahahalagang punto.
+• Mag-scan ng teksto: gawing notes ang mga larawan ng nakaimprentang pahina. Nababasa ng scanning ang tekstong Latin ang sulat gaya ng English, Spanish, o French.
+• Makipag-chat sa iyong notes: magtanong at makakuha ng sagot batay sa sarili mong note.
+• Magsanay: gawing flashcards at quizzes ang isang note, o buksan ito bilang mind map.
+• I-export at ibahagi: i-save ang notes bilang PDF o Word, ipadala sa Google Drive, o magbahagi ng link.
+• Ang iyong wika: piliin ang wika ng iyong mga AI-generated na notes.
+
+SCRIBEAI PRO
+
+Opsyonal ang Pro. Nagdaragdag ito ng:
+• Podcasts: pakinggan ang iyong notes bilang binasang audio na estilong podcast.
+• Meeting bot: magpadala ng bot para mag-record at mag-transcribe ng mga meeting sa Zoom, Google Meet, Teams, at Webex.
+
+Libre ang lahat ng iba pang inilarawan sa itaas. May makatwirang pang-araw-araw na limitasyon ang libreng accounts para manatiling libre ang app para sa lahat.
+
+PAANO ITO GUMAGANA
+
+1. Mag-sign in at i-tap ang + para magdagdag ng YouTube link, audio recording, dokumento, o scan.
+2. Itatranscribe ito ng ScribeAI at isusulat ang iyong notes.
+3. Mag-aral gamit ang chat, flashcards, quizzes, at mind maps, o mag-export at magbahagi.
+
+I-download ang ScribeAI at gawing notes na magagamit mo ang mahahabang video, lecture, at dokumento.

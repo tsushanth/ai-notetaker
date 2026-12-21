@@ -1,4 +1,4 @@
-O ScribeAI transforma vídeos, gravações e documentos em notas para estudar. Cole um link do YouTube, grave áudio, adicione um arquivo PDF, DOCX, PPT ou TXT, ou escaneie texto de fotos. O ScribeAI escreve um resumo e os pontos principais para você.
+O ScribeAI faz anotações com IA de vídeos, gravações e documentos para você estudar. Cole um link do YouTube, grave áudio, adicione um arquivo PDF, DOCX, PPT ou TXT, ou escaneie texto de fotos. O ScribeAI escreve um resumo e os pontos principais para você.
 
 O ScribeAI é gratuito. Notas, transcrição de voz, resumos com IA, chat, quizzes, flashcards, mapas mentais, exportações e links de compartilhamento são grátis, com limites diários justos. Podcasts e o bot de reuniões exigem o ScribeAI Pro.
 

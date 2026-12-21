@@ -4,14 +4,14 @@ ScribeAI is free to use. Notes, voice transcription, AI summaries, chat, quizzes
 
 WHAT YOU CAN DO
 
-• Summarize videos: paste a YouTube link and get a summary with key points.
+• Summarize videos: paste a YouTube link, or tap Share in the YouTube app and pick ScribeAI. Videos without captions work too. On a computer, the ScribeAI for YouTube Chrome extension does the same.
 • Transcribe audio: record a lecture, interview or voice note and get the text. Make lecture notes from a recording.
 • Read documents faster: add a PDF, DOCX, PPT or TXT file and get a summary and key points.
 • Scan text: turn photos of printed pages into notes. Scanning reads Latin-script text such as English, Spanish or French.
 • Chat with your notes: ask questions and get answers based on your own note.
 • Practice: turn a note into flashcards and quizzes, or open it as a mind map.
-• Export and share: save notes as PDF or Word, send them to Google Drive, or share a link.
-• Your language: choose the language of your AI-generated notes.
+• Export and share: save notes as PDF or Word in any language, send them to Google Drive as formatted documents, or share a link.
+• Your language: the app comes in 75 languages, and you choose the language of your AI-generated notes.
 
 SCRIBEAI PRO
 

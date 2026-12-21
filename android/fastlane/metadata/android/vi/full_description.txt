@@ -1,0 +1,30 @@
+ScribeAI là ứng dụng ghi chú và tóm tắt bằng AI miễn phí để học tập. Ứng dụng biến video YouTube, bài giảng, bản ghi âm và tài liệu thành ghi chú để bạn học. Dán liên kết YouTube, ghi âm, thêm tệp PDF, DOCX, PPT hoặc TXT, hoặc quét văn bản từ ảnh. ScribeAI sẽ viết bản tóm tắt và các ý chính cho bạn.
+
+ScribeAI miễn phí sử dụng. Ghi chú, chuyển giọng nói thành văn bản, tóm tắt bằng AI, trò chuyện, bài kiểm tra, thẻ ghi nhớ, sơ đồ tư duy, xuất tệp và liên kết chia sẻ đều miễn phí, với giới hạn hằng ngày hợp lý. Podcast và bot cuộc họp cần ScribeAI Pro.
+
+BẠN CÓ THỂ LÀM GÌ
+
+• Tóm tắt video: dán liên kết YouTube và nhận bản tóm tắt cùng các ý chính.
+• Chuyển âm thanh thành văn bản: ghi âm bài giảng, buổi phỏng vấn hoặc ghi chú thoại và nhận văn bản. Tạo ghi chú bài giảng từ bản ghi âm.
+• Đọc tài liệu nhanh hơn: thêm tệp PDF, DOCX, PPT hoặc TXT và nhận bản tóm tắt cùng các ý chính.
+• Quét văn bản: biến ảnh chụp trang in thành ghi chú. Tính năng quét đọc được văn bản chữ Latin như tiếng Anh, tiếng Tây Ban Nha hoặc tiếng Pháp.
+• Trò chuyện với ghi chú: đặt câu hỏi và nhận câu trả lời dựa trên chính ghi chú của bạn.
+• Luyện tập: biến ghi chú thành thẻ ghi nhớ và bài kiểm tra, hoặc mở dưới dạng sơ đồ tư duy.
+• Xuất và chia sẻ: lưu ghi chú dạng PDF hoặc Word, gửi lên Google Drive hoặc chia sẻ liên kết.
+• Ngôn ngữ của bạn: chọn ngôn ngữ cho các ghi chú do AI tạo.
+
+SCRIBEAI PRO
+
+Pro là tùy chọn. Gói này bổ sung:
+• Podcast: nghe ghi chú của bạn dưới dạng âm thanh đọc theo phong cách podcast.
+• Bot cuộc họp: gửi bot đến ghi âm và chuyển thành văn bản các cuộc họp Zoom, Google Meet, Teams và Webex.
+
+Mọi thứ khác nêu ở trên đều miễn phí. Tài khoản miễn phí có giới hạn hằng ngày hợp lý để ứng dụng có thể luôn miễn phí cho mọi người.
+
+CÁCH HOẠT ĐỘNG
+
+1. Đăng nhập và chạm + để thêm liên kết YouTube, bản ghi âm, tài liệu hoặc ảnh quét.
+2. ScribeAI chuyển thành văn bản và viết ghi chú cho bạn.
+3. Học bằng trò chuyện, thẻ ghi nhớ, bài kiểm tra và sơ đồ tư duy, hoặc xuất và chia sẻ.
+
+Tải ScribeAI và biến video dài, bài giảng và tài liệu thành những ghi chú hữu ích.

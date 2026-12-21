@@ -1,1 +1,1 @@
-ScribeAI
+ScribeAI: YouTube视频摘要

@@ -158,6 +158,21 @@ object FirebaseAnalyticsHelper {
         logEvent("review_prompt_shown")
     }
 
+    /**
+     * Google's review flow returned. review_prompt_likely_shown when it stayed open at least 1 s (it almost certainly showed
+     * the card; RatingKit's threshold), review_prompt_not_shown otherwise. Google never says which, so this is the estimate.
+     */
+    fun logReviewPromptCompleted(likelyShown: Boolean, elapsedMs: Long) {
+        logEvent(if (likelyShown) "review_prompt_likely_shown" else "review_prompt_not_shown", Bundle().apply {
+            putLong("elapsed_ms", elapsedMs.coerceIn(0, 600_000))
+        })
+    }
+
+    /** Events from the "Enjoying ScribeAI?" question (enjoy_*; string params such as placement and has_text only). */
+    fun logEnjoyEvent(name: String, params: Map<String, String>) {
+        logEvent(name, Bundle().apply { params.forEach { (k, v) -> putString(k, v.take(100)) } })
+    }
+
 
     // MARK: - Retention Events
 

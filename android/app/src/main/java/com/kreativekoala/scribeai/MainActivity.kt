@@ -68,6 +68,8 @@ class MainActivity : AppCompatActivity() {
 
         // Install lifecycle (OFF by default): one count per cold start, not per rotation.
         if (savedInstanceState == null) FeedbackPrompts.onColdStart(LifecycleReporter.onSessionStart())
+        // Exit questions (feedback/ExitFeedback): id-free, independent of the lifecycle switch.
+        if (savedInstanceState == null) com.kreativekoala.scribeai.feedback.ExitFeedback.onColdStart(this)
 
         // A YouTube link saved before the app was killed (shared by someone still signing up) is picked up again here;
         // a link in the Intent that started us is read once, never again after a rotation or from Recents.
@@ -172,6 +174,12 @@ class MainActivity : AppCompatActivity() {
         } else {
             Toast.makeText(this, R.string.youtube_share_not_a_link, Toast.LENGTH_LONG).show()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from Google Play's subscription page: "Why are you cancelling?" (if it was opened from the menu).
+        com.kreativekoala.scribeai.feedback.ExitFeedback.onResumed(this)
     }
 
     override fun onStart() {

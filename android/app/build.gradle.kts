@@ -46,8 +46,8 @@ android {
         applicationId = "com.kreativekoala.scribeai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 107
-        versionName = "58.46"
+        versionCode = 108
+        versionName = "58.47"
 
         // 16KB page size support
         ndk {
@@ -224,6 +224,11 @@ dependencies {
     implementation(project(":paywallkit"))
     implementation(project(":crosspromokit"))
     implementation(project(":whatsnew"))
+    // Google's review card stays ScribeAI's own (utils/InAppReviewHelper); RatingKit only keeps one prompt per app session.
+    implementation(project(":ratingkit"))
+    // "Enjoying ScribeAI?" (only after the review card was requested in an earlier session) and the exit questions (feedback/).
+    implementation(project(":enjoy"))
+    implementation(project(":usersignal"))
 
     // Room Database (Local Cache)
     implementation(libs.androidx.room.runtime)

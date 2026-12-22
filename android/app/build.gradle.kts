@@ -46,8 +46,8 @@ android {
         applicationId = "com.kreativekoala.scribeai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 106
-        versionName = "58.45"
+        versionCode = 107
+        versionName = "58.46"
 
         // 16KB page size support
         ndk {
@@ -91,8 +91,8 @@ android {
         release {
             buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "true")
             buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}\"")
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false // portfolio rule: never minify or shrink (MM 1.5.7, Audexa 12.3.6 outages)
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

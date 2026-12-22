@@ -3,6 +3,14 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-22 16:34 UTC Backend v102: chat WENT_QUIET false alarm and Chat with Note 400s (PR #278, main 65bbd6e)
+- Image `ai-notetaker-backend:deployment-01MAF9M4F141D6GSQVWWHE6P3Z`, release v102, deployed with `fly deploy --remote-only` from a clean detached checkout of origin/main 65bbd6e (no diff against origin/main for `ai-notetaker-backend/`).
+- Cause of the 12-21 WENT_QUIET on `POST /api/ai/chat`: not an outage. No deploy since v101, `ANTHROPIC_API_KEY` present on Fly, `llm_calls` probe 144/day OK and live calls OK every day, chat succeeded 12-20 21:40Z and 12-22 04:51Z. One account made 50 of chat's 78 weekly successes in an hour on 12-19, which inflated chat's expected share; the next quiet day was reported. The share now leaves out the feature's heaviest single user.
+- Cause of the "Chat with Note" HTTP 400 fingerprint (Android 58.45, one device, 3 in a row 12-19 14:04Z): request validation, the only 400 on that route. The app has no question limit; the server refused over 1000 characters and empty history text. Now: question trimmed, up to 4000; empty history bubbles accepted and dropped before the model call; refusals log the failing rule (no values). Exact field of the 12-19 refusals not recorded (Fly logs had rotated).
+- Live check on v102 with the uptime test account: a 1,377-character question with an empty history bubble (a 400 before) answered 200 with a correct answer; a short question answered 200; the test note deleted.
+- claudevin: deploy-notes listed nothing riding this deploy.
+- Rollback: v101 image.
+
 ## 2026-12-19 00:25 UTC Play RTDN content now includes one-time products (PR #268, test only, no deploy)
 - Play Console > ScribeAI > Monetization setup: RTDN content changed from "Subscriptions and voided purchases only" to "Subscriptions, voided purchases, and all one-time products" (so `scribe_ai_lifetime` is included). The topic `projects/summaryai-483115/topics/scribeai-play-rtdn` is unchanged. Done in the Pixel 9 Pro's Chrome over CDP; it saved with "Your changes have been saved", no review prompt, and Publishing overview shows no new change. Read back after a reload.
 - No backend change needed. `handleNotification` already answers 2xx to `oneTimeProductNotification` (`one_time` / `ignored`; Google not asked; no account change) and to a refunded one-time product (`invalid:google_400`; no account change). PR #268 (merge 88fdf25) adds two tests for this; `test/playPurchases.test.js` 33/33 pass. The other subscriber of the topic, the failure reporter's `afr-cancel-reasons-scribeai-rtdn`, answers 200 to anything that is not a subscription.

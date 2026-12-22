@@ -250,7 +250,7 @@ test('went quiet: no success for a feature while the rest of the app is in use, 
   const video = 'POST /api/uploads/video-url';
   // The week before today: video is one third of the signed-in traffic (300 of 900).
   const week = [...Array.from({ length: 300 }, (_, i) => row(video, 'ok', 30 + i * 0.4, `v${i % 9}`)), ...Array.from({ length: 600 }, (_, i) => row('GET /api/notes', 'ok', 30 + i * 0.2, `n${i % 9}`))];
-  const busy = Array.from({ length: 45 }, (_, i) => row('GET /api/notes', 'ok', 0.2 + i * 0.1, `u${i % 5}`)); // 45 other successes in 6 hours, 5 people
+  const busy = Array.from({ length: 50 }, (_, i) => row('GET /api/notes', 'ok', 0.2 + i * 0.1, `u${i % 5}`)); // 50 other successes in 6 hours, 5 people
   let out = health.evaluateRecent([...week, ...busy], NOW);
   assert.deepEqual(out.map((x) => [x.feature, x.code, x.hours]), [[video, 'WENT_QUIET', 6]]);
   assert.ok(out[0].expected >= 20);
@@ -265,6 +265,21 @@ test('went quiet: no success for a feature while the rest of the app is in use, 
   assert.deepEqual(health.evaluateRecent([...week, ...busy.map((r) => ({ ...r, user_id: 'solo' }))], NOW), []);
   // Requests without an account (the uptime probe's sign-ins) are not traffic for this rule.
   assert.deepEqual(health.evaluateRecent([...week, ...busy.map((r) => ({ ...r, user_id: null }))], NOW), []);
+});
+
+test('went quiet: one heavy user\'s burst does not set what the feature is expected to do (chat, 2026-12-21)', () => {
+  const chat = 'POST /api/ai/chat';
+  // Production shape at 2026-12-21 22:29Z: chat had 78 successes in the week, 50 of them from one account within an hour on
+  // 12-19; 3,303 signed-in successes in all; 859 in the last 24 hours from 14 people and none of them chat. Reported
+  // WENT_QUIET with 21 expected although chat was working (it succeeded again a few hours later).
+  const burst = Array.from({ length: 50 }, (_, i) => row(chat, 'ok', 56 + i * 0.015, 'heavy'));
+  const others = Array.from({ length: 28 }, (_, i) => row(chat, 'ok', 30 + i * 4.5, `c${i % 8}`));
+  const weekOther = Array.from({ length: 2366 }, (_, i) => row('GET /api/notes', 'ok', 25 + i * 0.06, `n${i % 14}`));
+  const day = Array.from({ length: 859 }, (_, i) => row('GET /api/notes', 'ok', 0.1 + i * 0.027, `n${i % 14}`));
+  assert.deepEqual(health.evaluateRecent([...burst, ...others, ...weekOther, ...day], NOW), []);
+  // A busier week spread over many people (no single burst) is still judged.
+  const spread = Array.from({ length: 90 }, (_, i) => row(chat, 'ok', 30 + i * 1.4, `s${i % 12}`));
+  assert.deepEqual(health.evaluateRecent([...spread, ...weekOther, ...day], NOW).map((x) => [x.feature, x.code]), [[chat, 'WENT_QUIET']]);
 });
 
 test('not recording: no outcome row of any account for six hours in a week that has traffic', () => {

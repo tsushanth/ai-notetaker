@@ -1,4 +1,5 @@
 const Joi = require('joi');
+const { logger } = require('../utils/logger');
 
 /** Supported languages for AI-generated content (matches the iOS, Android and web client lists). */
 const { SUPPORTED_LANGUAGES } = require('../utils/languages');
@@ -56,12 +57,13 @@ const schemas = {
 
   chatWithNote: Joi.object({
     note_id: Joi.string().uuid().required(),
-    question: Joi.string().min(1).max(1000).required(),
+    // 4000, not 1000: the Android app has no input limit, and a pasted passage was refused with a bare 400 (2026-12-19, 3 in a row).
+    question: Joi.string().trim().min(1).max(4000).required(),
     language: Joi.string().valid(...SUPPORTED_LANGUAGES, 'auto', 'english_explicit'),
     language_source: Joi.string().valid('user', 'default'),
     conversation_history: Joi.array().items(
       Joi.object({
-        text: Joi.string().required(),
+        text: Joi.string().allow('').required(), // an empty bubble in the app's history is dropped, not a reason to refuse the question
         isUser: Joi.boolean().required()
       })
     ).optional()
@@ -89,6 +91,8 @@ const validate = (schemaName) => {
 
     if (error) {
       const errorMessage = error.details.map(detail => detail.message).join(', ');
+      // Which rule refused it (field names and limits only, never the values), so a client 400 can be traced from the logs.
+      logger.warn('Validation refused a request', { schema: schemaName, path: req.originalUrl, rules: error.details.map((d) => `${d.path.join('.')}:${d.type}`).join(',') });
       return res.status(400).json({
         success: false,
         error: 'Validation error',

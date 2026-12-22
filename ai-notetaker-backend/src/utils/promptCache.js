@@ -39,7 +39,7 @@ function boundedHistory(history, env = process.env) {
   const maxMessages = n(env.CHAT_HISTORY_MAX_MESSAGES, 40);
   const maxChars = n(env.CHAT_HISTORY_MAX_CHARS, 8000);
   if (!Array.isArray(history)) return [];
-  let list = history.filter((m) => m && typeof m.text === 'string');
+  let list = history.filter((m) => m && typeof m.text === 'string' && m.text.trim() !== ''); // an empty turn would be refused by the model API
   if (maxMessages > 0 && list.length > maxMessages) list = list.slice(-maxMessages);
   if (maxChars > 0) list = list.map((m) => (m.text.length > maxChars ? { ...m, text: m.text.slice(0, maxChars) } : m));
   return list;

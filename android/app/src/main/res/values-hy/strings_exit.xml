@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Ինչո՞ւ եք չեղարկում բաժանորդագրությունը</string>
+    <string name="exit_q_leaving">Ինչո՞ւ եք հեռանում</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">為什麼要取消訂閱？</string>
+    <string name="exit_q_leaving">為什麼要離開？</string>
+</resources>

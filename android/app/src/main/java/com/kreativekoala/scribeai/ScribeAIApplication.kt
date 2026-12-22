@@ -35,7 +35,7 @@ class ScribeAIApplication : Application() {
         com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params ->
             com.kreativekoala.scribeai.utils.AnalyticsService.trackEvent(name, params)
         }
-        // "Enjoying ScribeAI?" (RatingKit-Android :enjoy). Offered only after Google's review card was requested in an earlier
+        // the Enjoy question (RatingKit-Android :enjoy). Offered only after Google's review card was requested in an earlier
         // session (InAppReviewHelper.enjoyMayShow); its answer never decides whether the card shows.
         com.kreativekoala.enjoy.Enjoy.init(
             this,

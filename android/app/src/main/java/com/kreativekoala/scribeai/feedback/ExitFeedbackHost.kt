@@ -15,7 +15,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.kreativekoala.scribeai.R
 import com.kreativekoala.usersignal.Answer
 import com.kreativekoala.usersignal.FieldMode
 import com.kreativekoala.usersignal.QuestionType
@@ -30,25 +32,24 @@ import com.kreativekoala.usersignal.QuestionType
 fun ExitFeedbackHost() {
     val handle by ExitFeedback.pending.collectAsState()
     val h = handle ?: return
-    val config = remember { ExitFeedback.config() }
     val question = h.form.questions.firstOrNull { it.type == QuestionType.CHIPS } ?: return
     var chosen by remember(h) { mutableStateOf<String?>(null) }
     var note by remember(h) { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = { h.dismiss(); ExitFeedback.finished(h) },
-        title = { Text(question.prompt.resolve("en") ?: "") },
+        title = { Text(stringResource(ExitFeedback.questionRes(question.id))) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     question.options.forEach { o ->
-                        FilterChip(selected = chosen == o.id, onClick = { chosen = o.id }, label = { Text(config.optionLabel(o, "en")) })
+                        FilterChip(selected = chosen == o.id, onClick = { chosen = o.id }, label = { Text(stringResource(ExitFeedback.optionRes(o.id))) })
                     }
                 }
                 if (h.form.note == FieldMode.OPTIONAL) {
                     OutlinedTextField(
                         value = note, onValueChange = { note = it.take(500) },
-                        label = { Text("Anything else? (optional, no personal details)") },
+                        label = { Text(stringResource(R.string.feedback_prompt_note_hint)) },
                     )
                 }
             }
@@ -57,12 +58,12 @@ fun ExitFeedbackHost() {
             TextButton(enabled = chosen != null, onClick = {
                 chosen?.let { h.answer(Answer(chips = listOf(it), note = note.trim().ifBlank { null })) }
                 ExitFeedback.finished(h)
-            }) { Text("Send") }
+            }) { Text(stringResource(R.string.feedback_prompt_send)) }
         },
         dismissButton = {
             Column {
-                TextButton(onClick = { h.dismiss(); ExitFeedback.finished(h) }) { Text("Not now") }
-                TextButton(onClick = { h.dontAskAgain(); ExitFeedback.finished(h) }) { Text("Don't ask again") }
+                TextButton(onClick = { h.dismiss(); ExitFeedback.finished(h) }) { Text(stringResource(R.string.feedback_prompt_not_now)) }
+                TextButton(onClick = { h.dontAskAgain(); ExitFeedback.finished(h) }) { Text(stringResource(R.string.feedback_prompt_never)) }
             }
         },
     )

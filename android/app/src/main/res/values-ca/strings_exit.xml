@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Per què cancel·les la subscripció?</string>
+    <string name="exit_q_leaving">Per què te\'n vas?</string>
+</resources>

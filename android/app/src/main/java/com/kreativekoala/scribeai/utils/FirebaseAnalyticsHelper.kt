@@ -168,7 +168,7 @@ object FirebaseAnalyticsHelper {
         })
     }
 
-    /** Events from the "Enjoying ScribeAI?" question (enjoy_*; string params such as placement and has_text only). */
+    /** Events from the the Enjoy question question (enjoy_*; string params such as placement and has_text only). */
     fun logEnjoyEvent(name: String, params: Map<String, String>) {
         logEvent(name, Bundle().apply { params.forEach { (k, v) -> putString(k, v.take(100)) } })
     }

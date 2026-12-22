@@ -3,6 +3,7 @@ package com.kreativekoala.scribeai.feedback
 import android.content.Context
 import android.os.Build
 import com.kreativekoala.scribeai.BuildConfig
+import com.kreativekoala.scribeai.R
 import com.kreativekoala.usersignal.AndroidSignalStores
 import com.kreativekoala.usersignal.DeviceInfo
 import com.kreativekoala.usersignal.FieldMode
@@ -30,9 +31,9 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * Exit questions (UserSignalKit, same server as the app's lifecycle questions: Supabase app_lifecycle.feedback, app id "scribeai").
  *
- * - "Why are you cancelling?" when the person comes back from Google Play's subscription page (opened from the menu). It never
+ * - Why are you cancelling? when the person comes back from Google Play's subscription page (opened from the menu). It never
  *   stands between them and cancelling: the page opens first, the question waits until they return.
- * - "Why are you leaving?" after the account was deleted, only when no reason was picked in the delete dialog (never asked twice).
+ * - Why are you leaving? after the account was deleted, only when no reason was picked in the delete dialog (never asked twice).
  *
  * Each question is shown at most once, always dismissible, and "Don't ask again" stops both. Nothing identifies the person: no
  * install id (sendSigId = false), no context keys, no account data. Only the chosen option id, the optional note they type, app
@@ -49,34 +50,42 @@ object ExitFeedback {
 
     private val NOTE_MODE = FieldMode.OPTIONAL
 
-    private fun chips(id: String, prompt: String, options: List<Pair<String, String>>) = Question(
-        id = id, type = QuestionType.CHIPS, prompt = Localized.en(prompt),
-        options = options.map { (oid, label) -> Option(oid, Localized.en(label)) },
+    // The server stores ids only. The text on screen comes from string resources in every shipped language (ExitFeedbackHost):
+    // the questions from strings_exit.xml, the reasons from the delete dialog's translated reasons. The config carries the ids.
+    private fun chips(id: String, options: List<Pair<String, Int>>) = Question(
+        id = id, type = QuestionType.CHIPS, prompt = Localized.en(id),
+        options = options.map { (oid, _) -> Option(oid, Localized.en(oid)) },
     )
 
-    /** Why people leave ScribeAI. Option ids are what the server stores. */
-    val LEAVING_REASONS: List<Pair<String, String>> = listOf(
-        "price" to "The price",
-        "accuracy" to "Notes or transcripts were not accurate",
-        "not_working" to "Something did not work",
-        "missing_feature" to "A feature I need is missing",
-        "not_needed" to "I don't need it anymore",
-        "other_app" to "I found another app",
-        "privacy" to "Privacy",
-        "other" to "Something else",
+    const val QUESTION_CANCEL = "why_cancel"
+    const val QUESTION_LEAVING = "why_leaving"
+
+    /** Why people leave ScribeAI: option id (what the server stores) to its translated label. */
+    val LEAVING_REASONS: List<Pair<String, Int>> = listOf(
+        "price" to R.string.deletion_reason_too_expensive,
+        "not_useful" to R.string.deletion_reason_not_useful,
+        "not_working" to R.string.deletion_reason_bugs,
+        "too_complicated" to R.string.deletion_reason_too_complicated,
+        "other_app" to R.string.deletion_reason_found_alternative,
+        "privacy" to R.string.deletion_reason_privacy,
+        "other" to R.string.deletion_reason_other,
     )
+
+    fun questionRes(questionId: String): Int = if (questionId == QUESTION_CANCEL) R.string.exit_q_cancel else R.string.exit_q_leaving
+
+    fun optionRes(optionId: String): Int = LEAVING_REASONS.firstOrNull { it.first == optionId }?.second ?: R.string.deletion_reason_other
 
     fun config(): SignalConfig = SignalConfig(
         app = APP_ID,
         forms = listOf(
             FormConfig(
                 id = "exit_delete", family = FormFamily.EXIT, triggers = setOf(TRIGGER_DELETE),
-                questions = listOf(chips("why_leaving", "Why are you leaving?", LEAVING_REASONS)),
+                questions = listOf(chips(QUESTION_LEAVING, LEAVING_REASONS)),
                 maxShows = 1, note = NOTE_MODE,
             ),
             FormConfig(
                 id = "exit_cancel", family = FormFamily.EXIT, triggers = setOf(TRIGGER_CANCEL),
-                questions = listOf(chips("why_cancel", "Why are you cancelling?", LEAVING_REASONS)),
+                questions = listOf(chips(QUESTION_CANCEL, LEAVING_REASONS)),
                 maxShows = 1, note = NOTE_MODE,
             ),
         ),
@@ -159,7 +168,7 @@ object ExitFeedback {
             _pending.value?.ignore()
             _pending.value = r.handle
         }
-        android.util.Log.d("ExitFeedback", "request $trigger -> ${r.javaClass.simpleName}")
+        android.util.Log.d("ExitFeedback", "request $trigger -> ${r.javaClass.simpleName}") // i18n-ok
         return r
     }
 

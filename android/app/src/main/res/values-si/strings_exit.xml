@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">ඔබ දායකත්වය අවලංගු කරන්නේ ඇයි?</string>
+    <string name="exit_q_leaving">ඔබ යන්නේ ඇයි?</string>
+</resources>

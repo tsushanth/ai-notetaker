@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">ເປັນຫຍັງທ່ານຈຶ່ງຍົກເລີກການສະໝັກ?</string>
+    <string name="exit_q_leaving">ເປັນຫຍັງທ່ານຈຶ່ງອອກໄປ?</string>
+</resources>

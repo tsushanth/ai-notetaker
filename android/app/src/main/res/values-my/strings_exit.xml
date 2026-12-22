@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">စာရင်းသွင်းမှုကို ဘာကြောင့် ပယ်ဖျက်နေတာလဲ။</string>
+    <string name="exit_q_leaving">ဘာကြောင့် ထွက်သွားတာလဲ။</string>
+</resources>

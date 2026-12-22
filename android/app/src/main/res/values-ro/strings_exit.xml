@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">De ce anulezi abonamentul?</string>
+    <string name="exit_q_leaving">De ce pleci?</string>
+</resources>

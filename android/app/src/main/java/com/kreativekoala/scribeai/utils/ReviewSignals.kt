@@ -6,7 +6,7 @@ package com.kreativekoala.scribeai.utils
  * - Likely shown: Google never says whether its card appeared (it has its own quota). A flow that stayed open for at least
  *   [LIKELY_SHOWN_MIN_MS] almost certainly showed it; one that returned at once almost certainly did not. Same threshold
  *   as RatingKit's `shownMinMillis`, so the numbers compare across apps.
- * - "Enjoying ScribeAI?" (RatingKit-Android :enjoy) only ever comes AFTER the card: not before Google's flow has been
+ * - the Enjoy question (RatingKit-Android :enjoy) only ever comes AFTER the card: not before Google's flow has been
  *   requested once on this install, and never in the same app session as that request. It never decides whether the card
  *   shows: the card's own rules ([ReviewPromptPolicy]) have no answer of the user as an input.
  */

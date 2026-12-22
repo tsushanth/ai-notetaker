@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Waarom zegt u uw abonnement op?</string>
+    <string name="exit_q_leaving">Waarom gaat u weg?</string>
+</resources>

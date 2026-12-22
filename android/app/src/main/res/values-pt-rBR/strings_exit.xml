@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Por que você está cancelando a assinatura?</string>
+    <string name="exit_q_leaving">Por que você está saindo?</string>
+</resources>

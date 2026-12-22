@@ -124,14 +124,14 @@ object InAppReviewHelper {
                 .apply()
         }
         requestedThisProcess = true
-        // One prompt per app session: the WhatsNew card and the "Enjoying?" question stay away for the rest of it.
+        // One prompt per app session: the WhatsNew card and the the Enjoy question question stay away for the rest of it.
         RatingKit.noteOtherPromptShown()
         FirebaseAnalyticsHelper.logReviewPromptShown()
         launchReviewFlow(activity)
     }
 
     /**
-     * May "Enjoying ScribeAI?" be offered now? Only after Google's card was requested on this install, and not in the session
+     * May the Enjoy question be offered now? Only after Google's card was requested on this install, and not in the session
      * that requested it ([ReviewSignals.enjoyMayShow]). Reads only request counts, never an answer.
      */
     fun enjoyMayShow(): Boolean {

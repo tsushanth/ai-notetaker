@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <div className="py-16">
       <div className="max-w-[900px] mx-auto px-6">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-[var(--text-muted)] text-sm mb-12">Last updated: December 14, 2026</p>
+        <p className="text-[var(--text-muted)] text-sm mb-12">Last updated: December 22, 2026</p>
 
         <section className="mb-10">
           <h2 className="text-xl font-semibold mb-4">Introduction</h2>
@@ -33,6 +33,13 @@ export default function PrivacyPage() {
             <li><strong className="text-[var(--text-secondary)]">Account Information:</strong> Email address and password (stored securely via Supabase authentication), or the name and email address from your Google account if you sign in with Google</li>
             <li><strong className="text-[var(--text-secondary)]">Content:</strong> Notes, audio recordings, uploaded documents, YouTube links, and any content you create</li>
             <li><strong className="text-[var(--text-secondary)]">Preferences:</strong> Your app settings and customization choices</li>
+            <li><strong className="text-[var(--text-secondary)]">Feedback questions (Android app):</strong> Every question is optional and can be closed.
+              &quot;Enjoying ScribeAI?&quot; may appear some time after Google Play&apos;s rating card was offered; your Yes or No, the optional text you type,
+              the app&apos;s package name, version and language, and where in the app it was shown are sent to us. If you choose &quot;Email us for a reply&quot;,
+              your own email app opens and you decide whether to send the message. &quot;Why are you cancelling?&quot; (when you come back from Google Play&apos;s
+              subscription page) and &quot;Why are you leaving?&quot; (after you delete your account, if you did not pick a reason) send the reason you
+              choose, any note you type, the app version, Android version and language. These answers carry no account ID, install ID or email address,
+              and your answers never decide whether the rating card is shown</li>
           </ul>
 
           <h3 className="text-lg font-medium text-[var(--text-secondary)] mb-3">Information Collected Automatically</h3>

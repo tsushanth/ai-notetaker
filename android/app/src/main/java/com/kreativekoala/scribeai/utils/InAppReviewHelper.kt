@@ -3,8 +3,10 @@ package com.kreativekoala.scribeai.utils
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.SystemClock
 import android.util.Log
 import com.google.android.play.core.review.ReviewManagerFactory
+import com.kreativekoala.ratingkit.RatingKit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,6 +42,9 @@ object InAppReviewHelper {
     val reviewPending: StateFlow<Boolean> = _reviewPending.asStateFlow()
 
     private var prefs: SharedPreferences? = null
+
+    /** Google's flow was requested in this app session (not saved: a cold start is a new session). */
+    @Volatile private var requestedThisProcess = false
 
     fun initialize(context: Context) {
         prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -118,8 +123,20 @@ object InAppReviewHelper {
                 .putInt(KEY_REVIEW_REQUESTS, requestsMade(it) + 1)
                 .apply()
         }
+        requestedThisProcess = true
+        // One prompt per app session: the WhatsNew card and the the Enjoy question question stay away for the rest of it.
+        RatingKit.noteOtherPromptShown()
         FirebaseAnalyticsHelper.logReviewPromptShown()
         launchReviewFlow(activity)
+    }
+
+    /**
+     * May the Enjoy question be offered now? Only after Google's card was requested on this install, and not in the session
+     * that requested it ([ReviewSignals.enjoyMayShow]). Reads only request counts, never an answer.
+     */
+    fun enjoyMayShow(): Boolean {
+        val prefs = prefs ?: return false
+        return ReviewSignals.enjoyMayShow(requestsMade(prefs), requestedThisProcess)
     }
 
     private fun requestsMade(prefs: SharedPreferences): Int =
@@ -135,9 +152,13 @@ object InAppReviewHelper {
         requestFlow.addOnCompleteListener { request ->
             if (request.isSuccessful) {
                 val reviewInfo = request.result
+                val started = SystemClock.elapsedRealtime()
                 val flow = reviewManager.launchReviewFlow(activity, reviewInfo)
                 flow.addOnCompleteListener {
-                    Log.d(TAG, "Review flow completed")
+                    val elapsed = SystemClock.elapsedRealtime() - started
+                    val likely = ReviewSignals.likelyShown(elapsed)
+                    Log.d(TAG, "Review flow completed elapsed_ms=$elapsed likely_shown=$likely")
+                    FirebaseAnalyticsHelper.logReviewPromptCompleted(likely, elapsed)
                 }
             } else {
                 Log.e(TAG, "Failed to request review flow: ${request.exception?.message}")

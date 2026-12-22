@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">ನೀವು ಚಂದಾದಾರಿಕೆಯನ್ನು ಏಕೆ ರದ್ದುಗೊಳಿಸುತ್ತಿದ್ದೀರಿ?</string>
+    <string name="exit_q_leaving">ನೀವು ಏಕೆ ಹೊರಡುತ್ತಿದ್ದೀರಿ?</string>
+</resources>

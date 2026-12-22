@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Mengapa Anda membatalkan langganan?</string>
+    <string name="exit_q_leaving">Mengapa Anda pergi?</string>
+</resources>

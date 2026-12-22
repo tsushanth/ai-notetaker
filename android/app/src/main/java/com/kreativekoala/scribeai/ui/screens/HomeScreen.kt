@@ -214,7 +214,8 @@ fun HomeScreen(
                                 onClick = {
                                     showMenu = false
                                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(MANAGE_SUBSCRIPTION_URL))
-                                    try { context.startActivity(intent) } catch (_: Exception) {}
+                                    // "Why are you cancelling?" waits until they come back from Play (never before the page).
+                                    try { context.startActivity(intent); com.kreativekoala.scribeai.feedback.ExitFeedback.onSubscriptionPageOpened(context) } catch (_: Exception) {}
                                 },
                                 leadingIcon = {
                                     Icon(Icons.Default.WorkspacePremium, contentDescription = null, tint = Purple80)
@@ -697,6 +698,8 @@ fun HomeScreen(
                             showDeleteAccountDialog = false
                             account?.let { RecordingStore.getInstance(context).deleteAll(it) }
                             Toast.makeText(context, context.getString(R.string.account_deletion_requested), Toast.LENGTH_LONG).show()
+                            // "Why are you leaving?" only when no reason was picked in the dialog (never asked twice).
+                            com.kreativekoala.scribeai.feedback.ExitFeedback.onAccountDeleted(context, reasonPicked = reason != null)
                             onSignOut()
                         },
                         onFailure = { e ->

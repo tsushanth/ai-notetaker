@@ -172,6 +172,11 @@ fun AppNavigation(
         if (!somethingElseToShow && !InAppReviewHelper.reviewPending.value) {
             (context as? android.app.Activity)?.let { com.kreativekoala.whatsnew.WhatsNew.maybeShow(it) }
         }
+        // the Enjoy question only AFTER the review card: never before Google's flow was requested once on this install,
+        // never in the session that requested it, never with another prompt (Enjoy itself also keeps one prompt per session).
+        if (!somethingElseToShow && !InAppReviewHelper.reviewPending.value && InAppReviewHelper.enjoyMayShow()) {
+            (context as? android.app.Activity)?.let { com.kreativekoala.enjoy.Enjoy.maybeShow(it, placement = "home") }
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -437,5 +442,8 @@ fun AppNavigation(
 
         // Free daily allowance reached: the server's message with a Go Pro button, over whatever screen is open.
         com.kreativekoala.scribeai.ui.components.DailyAllowanceUpgradeHost(subscriptionManager)
+
+        // Exit questions ("Why are you cancelling / leaving?"), over any screen so they survive the sign-out after a deletion.
+        com.kreativekoala.scribeai.feedback.ExitFeedbackHost()
     }
 }

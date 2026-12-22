@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Hoekom kanselleer jy?</string>
+    <string name="exit_q_leaving">Hoekom gaan jy weg?</string>
+</resources>

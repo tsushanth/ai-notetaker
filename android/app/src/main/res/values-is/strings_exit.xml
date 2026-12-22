@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Hvers vegna segirðu upp áskriftinni?</string>
+    <string name="exit_q_leaving">Hvers vegna ertu að fara?</string>
+</resources>

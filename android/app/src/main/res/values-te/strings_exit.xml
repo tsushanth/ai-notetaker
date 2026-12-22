@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">మీరు సబ్‌స్క్రిప్షన్‌ను ఎందుకు రద్దు చేస్తున్నారు?</string>
+    <string name="exit_q_leaving">మీరు ఎందుకు వెళ్లిపోతున్నారు?</string>
+</resources>

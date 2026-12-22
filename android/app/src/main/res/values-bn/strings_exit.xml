@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">আপনি কেন সাবস্ক্রিপশন বাতিল করছেন?</string>
+    <string name="exit_q_leaving">আপনি কেন চলে যাচ্ছেন?</string>
+</resources>

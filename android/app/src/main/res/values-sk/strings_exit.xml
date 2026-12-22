@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Prečo rušíte predplatné?</string>
+    <string name="exit_q_leaving">Prečo odchádzate?</string>
+</resources>

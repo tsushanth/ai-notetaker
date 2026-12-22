@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">तुम्ही सदस्यता का रद्द करत आहात?</string>
+    <string name="exit_q_leaving">तुम्ही का जात आहात?</string>
+</resources>

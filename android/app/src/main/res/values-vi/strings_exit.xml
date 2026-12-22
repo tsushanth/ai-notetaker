@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exit questions (feedback/ExitFeedback.kt) -->
+    <string name="exit_q_cancel">Vì sao bạn hủy gói đăng ký?</string>
+    <string name="exit_q_leaving">Vì sao bạn rời đi?</string>
+</resources>

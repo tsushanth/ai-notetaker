@@ -86,12 +86,26 @@ function evaluateRecent(rows7d, now = Date.now(), { newestAny } = {}) {
   }
 
   const signedInOk = rows.filter((r) => r.user_id && r.outcome === 'ok');
-  const weekOk = new Map();
-  for (const r of signedInOk) weekOk.set(r.feature, (weekOk.get(r.feature) || 0) + 1);
+  const weekOk = new Map();      // feature -> successes in the week
+  const byPerson = new Map();    // feature -> Map(user -> successes)
+  const personTotal = new Map(); // user -> successes in the week, all features
+  for (const r of signedInOk) {
+    weekOk.set(r.feature, (weekOk.get(r.feature) || 0) + 1);
+    const m = byPerson.get(r.feature) || byPerson.set(r.feature, new Map()).get(r.feature);
+    m.set(r.user_id, (m.get(r.user_id) || 0) + 1);
+    personTotal.set(r.user_id, (personTotal.get(r.user_id) || 0) + 1);
+  }
   const totalWeekOk = signedInOk.length;
-  for (const [feature, ok7] of weekOk) {
-    if (ok7 < CFG.quietMinWeek || totalWeekOk <= ok7) continue;
-    const share = ok7 / totalWeekOk;
+  for (const [feature, rawOk7] of weekOk) {
+    // The feature's share of the week is taken without its single heaviest user (from the feature and from the total):
+    // one person's burst (2026-12-19: one account made 50 of chat's 78 successes in an hour) made the share several times
+    // its usual size, and the next ordinary quiet day was then reported as WENT_QUIET.
+    let heavy = null;
+    for (const [u, n] of byPerson.get(feature)) if (!heavy || n > heavy.n) heavy = { u, n };
+    const ok7 = rawOk7 - heavy.n;
+    const total = totalWeekOk - personTotal.get(heavy.u);
+    if (ok7 < CFG.quietMinWeek || total <= ok7) continue;
+    const share = ok7 / total;
     for (const hours of CFG.quietWindowsH) {
       const inWindow = signedInOk.filter((r) => now - r.t <= hours * HOUR);
       if (inWindow.some((r) => r.feature === feature)) break; // seen in the shorter window: seen in the longer one too

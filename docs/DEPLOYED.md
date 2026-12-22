@@ -3,6 +3,11 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-22 23:16 UTC Web v42: privacy policy covers the Android feedback questions (PR #283, main b571164)
+- Image `registry.fly.io/scribe-ai-web:deployment-01MAG097DRZXKR8KDREX6T7N5R`, release v42, `flyctl deploy --remote-only` from a clean detached checkout of origin/main b571164; `web-app/` tree `bbeaff55` = origin/main. The only `web-app/` change since v41 (fbeebd8) is the privacy page.
+- Privacy page: new item "Feedback questions (Android app)" for Enjoying ScribeAI? and the exit questions in Android 58.47 (108); live check `curl https://scribeai.online/privacy` shows the item and "Last updated: December 22, 2026".
+- Android 58.47 (108) is tagged `play/58.47-108` (b571164); not yet submitted to Play (the main session submits). Rollback for web: v41 image `deployment-01MA57VV4F90YADK8RM44DMDMS`.
+
 ## 2026-12-22 16:34 UTC Backend v102: chat WENT_QUIET false alarm and Chat with Note 400s (PR #278, main 65bbd6e)
 - Image `ai-notetaker-backend:deployment-01MAF9M4F141D6GSQVWWHE6P3Z`, release v102, deployed with `fly deploy --remote-only` from a clean detached checkout of origin/main 65bbd6e (no diff against origin/main for `ai-notetaker-backend/`).
 - Cause of the 12-21 WENT_QUIET on `POST /api/ai/chat`: not an outage. No deploy since v101, `ANTHROPIC_API_KEY` present on Fly, `llm_calls` probe 144/day OK and live calls OK every day, chat succeeded 12-20 21:40Z and 12-22 04:51Z. One account made 50 of chat's 78 weekly successes in an hour on 12-19, which inflated chat's expected share; the next quiet day was reported. The share now leaves out the feature's heaviest single user.

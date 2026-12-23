@@ -72,6 +72,10 @@ object LifecycleReporter {
     /** Everything holds: the record is being kept and sent. */
     val enabled: Boolean get() = on
 
+    @Volatile private var declinedState = false
+    /** The person tapped Not now or switched the record off. The id-free Enjoy counters (feedback/RatingCounters) respect it too. */
+    val declined: Boolean get() = declinedState
+
     /** The switch (flag, endpoint, key) is on, whatever the person has chosen: the menu entry and the consent screen may then show. */
     val featureOn: Boolean get() = switchedOn
 
@@ -90,6 +94,7 @@ object LifecycleReporter {
             val version = p.getInt("consent_v", 0)
             val noticeV = p.getInt("notice_v", 0)
             optInRegion = OptInRegion.required(countrySignals(c))
+            declinedState = state == ConsentState.DECLINED
             switchedOn = LifecycleGate.featureOn(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, opt(p, "override"), opt(p, "remote"), BuildConfig.LIFECYCLE_DEFAULT)
             on = switchedOn && LifecycleGate.permitted(optInRegion, state, version, noticeV)
             _featureOnFlow.value = switchedOn

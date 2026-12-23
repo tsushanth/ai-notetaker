@@ -14,12 +14,24 @@ class ReviewSignalsTest {
         assertTrue(ReviewSignals.likelyShown(25_000))
     }
 
-    /** Owner rule: "Enjoying?" never before the card. Only after one request, and never in the session that made it. */
-    @Test fun enjoyOnlyAfterTheCardInALaterSession() {
-        assertFalse(ReviewSignals.enjoyMayShow(requestsMade = 0, requestedThisProcess = false))
-        assertFalse(ReviewSignals.enjoyMayShow(requestsMade = 1, requestedThisProcess = true))
-        assertTrue(ReviewSignals.enjoyMayShow(requestsMade = 1, requestedThisProcess = false))
-        assertTrue(ReviewSignals.enjoyMayShow(requestsMade = 4, requestedThisProcess = false))
+    /** Owner rule 2026-12-23: the question after any finished action from the first, but never in the card's session. */
+    @Test fun enjoyNeverSharesASessionWithTheCard() {
+        assertFalse(ReviewSignals.enjoyMayShow(requestedThisProcess = true))
+        assertTrue(ReviewSignals.enjoyMayShow(requestedThisProcess = false))
+        val helper = File("src/main/java/com/kreativekoala/scribeai/utils/InAppReviewHelper.kt").readText()
+        assertTrue(helper.contains("if (enjoyShownThisProcess) return"))
+        val app = File("src/main/java/com/kreativekoala/scribeai/ScribeAIApplication.kt").readText()
+        assertTrue(app.contains("if (name == \"enjoy_prompt_shown\") com.kreativekoala.scribeai.utils.InAppReviewHelper.noteEnjoyShown()"))
+        for (k in listOf("minSuccesses", "minDistinctDays", "totalSuccesses")) assertFalse(k, app.contains(k))
+    }
+
+    /** Every finished piece of content is an Enjoy success (one hook, called by every content type). */
+    @Test fun everyFinishedActionRecordsAnEnjoySuccess() {
+        val analytics = File("src/main/java/com/kreativekoala/scribeai/utils/AnalyticsService.kt").readText()
+        assertTrue(analytics.contains("com.kreativekoala.enjoy.Enjoy.recordSuccess("))
+        for (t in listOf("\"quiz\"", "\"flashcards\"", "\"podcast\"", "\"summary\"", "\"diagram\"")) {
+            assertTrue(t, analytics.contains("trackReachedValue($t)"))
+        }
     }
 
     /** Play policy: the Enjoy answer never decides whether the card shows; the card code does not know Enjoy exists. */

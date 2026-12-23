@@ -399,7 +399,7 @@ object AnalyticsService {
 
             // Only counted here. The review card is opened later, on Home (see ReviewPromptPolicy), never over a new result.
             InAppReviewHelper.recordSuccessfulAction()
-            // Same success for the Enjoy question (it counts only; it is offered later, after the review card).
+            // Same success makes the Enjoy question eligible this session (offered on the next quiet Home, never with the card).
             com.kreativekoala.enjoy.Enjoy.recordSuccess(com.kreativekoala.scribeai.ScribeAIApplication.appContext)
         }
     }

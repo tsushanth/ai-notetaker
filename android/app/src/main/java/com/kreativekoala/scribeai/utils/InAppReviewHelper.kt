@@ -46,6 +46,12 @@ object InAppReviewHelper {
     /** Google's flow was requested in this app session (not saved: a cold start is a new session). */
     @Volatile private var requestedThisProcess = false
 
+    /** The Enjoy question was shown in this app session: no review card for the rest of it (Play: never right after it). */
+    @Volatile private var enjoyShownThisProcess = false
+
+    /** Called from the app's Enjoy event listener when the question appears. Reads no answer. */
+    fun noteEnjoyShown() { enjoyShownThisProcess = true }
+
     fun initialize(context: Context) {
         prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .also { if (it.contains(KEY_USER_DECLINED)) it.edit().remove(KEY_USER_DECLINED).apply() }
@@ -97,6 +103,7 @@ object InAppReviewHelper {
      */
     fun checkAndShowPromptIfEligible() {
         val prefs = prefs ?: return
+        if (enjoyShownThisProcess) return
         val facts = ReviewFacts(
             notesOnHome = notesOnHome,
             openedOwnNote = openedOwnNote,
@@ -131,13 +138,10 @@ object InAppReviewHelper {
     }
 
     /**
-     * May the Enjoy question be offered now? Only after Google's card was requested on this install, and not in the session
-     * that requested it ([ReviewSignals.enjoyMayShow]). Reads only request counts, never an answer.
+     * May the Enjoy question be offered now? Not in the session that requested Google's card ([ReviewSignals.enjoyMayShow]);
+     * the library decides the rest. Never reads an answer.
      */
-    fun enjoyMayShow(): Boolean {
-        val prefs = prefs ?: return false
-        return ReviewSignals.enjoyMayShow(requestsMade(prefs), requestedThisProcess)
-    }
+    fun enjoyMayShow(): Boolean = ReviewSignals.enjoyMayShow(requestedThisProcess)
 
     private fun requestsMade(prefs: SharedPreferences): Int =
         prefs.getInt(KEY_REVIEW_REQUESTS, if (prefs.getBoolean(KEY_USER_RATED, false)) 1 else 0)

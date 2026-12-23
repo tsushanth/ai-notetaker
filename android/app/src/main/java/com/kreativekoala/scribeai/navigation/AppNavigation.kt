@@ -172,8 +172,8 @@ fun AppNavigation(
         if (!somethingElseToShow && !InAppReviewHelper.reviewPending.value) {
             (context as? android.app.Activity)?.let { com.kreativekoala.whatsnew.WhatsNew.maybeShow(it) }
         }
-        // the Enjoy question only AFTER the review card: never before Google's flow was requested once on this install,
-        // never in the session that requested it, never with another prompt (Enjoy itself also keeps one prompt per session).
+        // The Enjoy question on the same quiet Home after a finished note/quiz/flashcards/podcast/summary/diagram (the library
+        // needs a success this session): never in the session that requested the review card, never with another prompt.
         if (!somethingElseToShow && !InAppReviewHelper.reviewPending.value && InAppReviewHelper.enjoyMayShow()) {
             (context as? android.app.Activity)?.let { com.kreativekoala.enjoy.Enjoy.maybeShow(it, placement = "home") }
         }

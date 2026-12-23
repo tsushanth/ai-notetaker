@@ -16,7 +16,7 @@ import java.util.TimeZone
 import java.util.concurrent.Executors
 
 /**
- * "Enjoying ScribeAI?" card events as id-free daily counters, so we can see how often the card is shown and answered.
+ * Events of the Enjoy card (RatingKit-Android :enjoy) as id-free daily counters, so we can see how often the card is shown and answered.
  * Same server and key as the exit questions (Supabase app_lifecycle.prompt_counters, app "scribeai"): each event adds 1 to a
  * (day, family, trigger, event) row. No install id, no version, no text. Debug builds and Test Lab robots send nothing.
  *

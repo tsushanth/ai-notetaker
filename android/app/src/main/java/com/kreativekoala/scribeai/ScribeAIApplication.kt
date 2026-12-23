@@ -41,8 +41,12 @@ class ScribeAIApplication : Application() {
             this,
             com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"),
         )
+        // The ONE Enjoy listener (a second setEventListener call would replace it): Firebase Analytics plus the id-free
+        // daily counters (feedback/RatingCounters.kt, app_lifecycle.prompt_counters).
+        com.kreativekoala.scribeai.feedback.RatingCounters.init(this)
         com.kreativekoala.enjoy.Enjoy.setEventListener { name, params ->
             com.kreativekoala.scribeai.utils.FirebaseAnalyticsHelper.logEnjoyEvent(name, params)
+            com.kreativekoala.scribeai.feedback.RatingCounters.onEnjoy(name, params)
         }
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { FeatureFlags.refresh(applicationContext) }
     }

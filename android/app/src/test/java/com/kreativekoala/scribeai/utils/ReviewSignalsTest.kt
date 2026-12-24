@@ -45,4 +45,13 @@ class ReviewSignalsTest {
         assertEquals(1, calls)
         assertTrue(nav.contains("!InAppReviewHelper.reviewPending.value && InAppReviewHelper.enjoyMayShow()) {"))
     }
+
+    @Test fun contentFailuresQuietTheCardButSignInMistakesDoNot() {
+        for (f in com.kreativekoala.scribeai.utils.ErrorReportingService.UserFlow.values()) {
+            val auth = f.name in setOf("SIGN_IN", "SIGN_UP", "SIGN_IN_WITH_GOOGLE", "SIGN_OUT", "PASSWORD_RESET")
+            assertEquals(f.name, !auth, ReviewSignals.quietsReviewCard(f.name))
+        }
+        val src = java.io.File("src/main/java/com/kreativekoala/scribeai/utils/ErrorReportingService.kt").readText()
+        assertTrue(src.contains("if (ReviewSignals.quietsReviewCard(flow.name)) InAppReviewHelper.recordCriticalError()"))
+    }
 }

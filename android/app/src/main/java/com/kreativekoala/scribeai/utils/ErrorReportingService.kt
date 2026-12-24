@@ -125,6 +125,8 @@ object ErrorReportingService {
     fun reportError(flow: UserFlow, errorMessage: String, additionalInfo: String? = null) {
         // Install lifecycle (OFF by default): the flow's fixed code becomes "last error", and a failing content flow may raise one question.
         try { com.kreativekoala.scribeai.lifecycle.LifecycleReporter.onFailure(flow) } catch (_: Throwable) {}
+        // A failure the user just saw: Google's review card stays away for 2 hours (never ask someone who just hit an error).
+        try { if (ReviewSignals.quietsReviewCard(flow.name)) InAppReviewHelper.recordCriticalError() } catch (_: Throwable) {}
         // Unified reporter dedupes and emails; the legacy /api/alerts/error path would double-email.
         com.kreativekoala.scribeai.FailureReporter.failure(
             flow = flow.displayName,

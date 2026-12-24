@@ -28,6 +28,21 @@ class RatingCountersTest {
         assertEquals("enjoy" to LifecycleEvent.IGNORED, RatingCounters.forEnjoy("enjoy_abandoned"))
     }
 
+    @Test fun reviewCardStepsUseTheRatingKitTriggers() {
+        assertEquals("rating_ask" to LifecycleEvent.SHOWN, RatingCounters.forReview(RatingCounters.Review.REQUESTED))
+        assertEquals("rating_card" to LifecycleEvent.SHOWN, RatingCounters.forReview(RatingCounters.Review.LIKELY_SHOWN))
+        assertEquals("rating_card" to LifecycleEvent.IGNORED, RatingCounters.forReview(RatingCounters.Review.NOT_SHOWN))
+        assertEquals("rating_request_failed" to LifecycleEvent.SHOWN, RatingCounters.forReview(RatingCounters.Review.REQUEST_FAILED))
+        for (s in RatingCounters.Review.values()) assertTrue(Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$").matches(RatingCounters.forReview(s).first))
+    }
+
+    @Test fun reviewHelperCountsRequestOutcomeAndFailure() {
+        val h = File("src/main/java/com/kreativekoala/scribeai/utils/InAppReviewHelper.kt").readText()
+        assertTrue(h.contains("RatingCounters.onReview(RatingCounters.Review.REQUESTED)"))
+        assertTrue(h.contains("RatingCounters.Review.LIKELY_SHOWN else RatingCounters.Review.NOT_SHOWN"))
+        assertTrue(h.contains("RatingCounters.onReview(RatingCounters.Review.REQUEST_FAILED)"))
+    }
+
     @Test fun unknownEventsAreNotCounted() {
         assertNull(RatingCounters.forEnjoy("enjoy_something_new"))
         assertNull(RatingCounters.forEnjoy(""))

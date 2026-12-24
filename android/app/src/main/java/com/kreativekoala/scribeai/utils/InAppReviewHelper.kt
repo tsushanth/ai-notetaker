@@ -7,6 +7,7 @@ import android.os.SystemClock
 import android.util.Log
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.kreativekoala.ratingkit.RatingKit
+import com.kreativekoala.scribeai.feedback.RatingCounters
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -68,7 +69,8 @@ object InAppReviewHelper {
     }
 
     /**
-     * Call when a critical error occurs
+     * A failure the user saw (from ErrorReportingService, see [ReviewSignals.quietsReviewCard]): no review card for 2 hours
+     * ([ReviewPromptPolicy]).
      */
     fun recordCriticalError() {
         prefs?.edit()?.putLong(KEY_LAST_ERROR_TIME, System.currentTimeMillis())?.apply()
@@ -134,6 +136,7 @@ object InAppReviewHelper {
         // One prompt per app session: the WhatsNew card and the the Enjoy question question stay away for the rest of it.
         RatingKit.noteOtherPromptShown()
         FirebaseAnalyticsHelper.logReviewPromptShown()
+        RatingCounters.onReview(RatingCounters.Review.REQUESTED)
         launchReviewFlow(activity)
     }
 
@@ -163,9 +166,11 @@ object InAppReviewHelper {
                     val likely = ReviewSignals.likelyShown(elapsed)
                     Log.d(TAG, "Review flow completed elapsed_ms=$elapsed likely_shown=$likely")
                     FirebaseAnalyticsHelper.logReviewPromptCompleted(likely, elapsed)
+                    RatingCounters.onReview(if (likely) RatingCounters.Review.LIKELY_SHOWN else RatingCounters.Review.NOT_SHOWN)
                 }
             } else {
                 Log.e(TAG, "Failed to request review flow: ${request.exception?.message}")
+                RatingCounters.onReview(RatingCounters.Review.REQUEST_FAILED)
             }
         }
     }

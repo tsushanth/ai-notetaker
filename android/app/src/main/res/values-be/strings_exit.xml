@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Чаму вы скасоўваеце падпіску?</string>
     <string name="exit_q_leaving">Чаму вы сыходзіце?</string>
+    <string name="menu_send_feedback">Адправіць водгук</string>
+    <string name="exit_q_not_working">Што вам не падыходзіць?</string>
+    <string name="exit_reason_missing_feature">Чагосьці не хапае</string>
 </resources>

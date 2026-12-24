@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Kāpēc jūs atceļat abonementu?</string>
     <string name="exit_q_leaving">Kāpēc jūs aizejat?</string>
+    <string name="menu_send_feedback">Sūtīt atsauksmi</string>
+    <string name="exit_q_not_working">Kas jums nedarbojas?</string>
+    <string name="exit_reason_missing_feature">Kaut kā trūkst</string>
 </resources>

@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Ինչո՞ւ եք չեղարկում բաժանորդագրությունը</string>
     <string name="exit_q_leaving">Ինչո՞ւ եք հեռանում</string>
+    <string name="menu_send_feedback">Ուղարկել կարծիք</string>
+    <string name="exit_q_not_working">Ի՞նչն է ձեզ համար չաշխատում</string>
+    <string name="exit_reason_missing_feature">Ինչ-որ բան պակասում է</string>
 </resources>

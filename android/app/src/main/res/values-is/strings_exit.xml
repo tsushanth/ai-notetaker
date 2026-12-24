@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Hvers vegna segirðu upp áskriftinni?</string>
     <string name="exit_q_leaving">Hvers vegna ertu að fara?</string>
+    <string name="menu_send_feedback">Senda ábendingu</string>
+    <string name="exit_q_not_working">Hvað virkar ekki fyrir þig?</string>
+    <string name="exit_reason_missing_feature">Eitthvað vantar</string>
 </resources>

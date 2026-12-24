@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Por que você está cancelando a assinatura?</string>
     <string name="exit_q_leaving">Por que você está saindo?</string>
+    <string name="menu_send_feedback">Enviar feedback</string>
+    <string name="exit_q_not_working">O que não está funcionando para você?</string>
+    <string name="exit_reason_missing_feature">Está faltando algo</string>
 </resources>

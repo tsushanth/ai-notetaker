@@ -1,6 +1,7 @@
 package com.kreativekoala.scribeai.feedback
 
 import com.kreativekoala.usersignal.Answer
+import com.kreativekoala.usersignal.FieldMode
 import com.kreativekoala.usersignal.FormFamily
 import com.kreativekoala.usersignal.Origin
 import com.kreativekoala.usersignal.Payload
@@ -29,8 +30,52 @@ class ExitFeedbackTest {
         assertEquals("scribeai", c.app)
         assertFalse(c.sendSigId)
         assertTrue(c.ctxKeys.isEmpty())
-        assertEquals(setOf("exit_delete", "exit_cancel"), c.forms.map { it.id }.toSet())
-        assertTrue(c.forms.all { it.family == FormFamily.EXIT && it.maxShows == 1 })
+        assertEquals(setOf("exit_delete", "exit_cancel", "exit_settings"), c.forms.map { it.id }.toSet())
+        assertTrue(c.forms.all { it.family == FormFamily.EXIT })
+        assertEquals(1, c.forms.single { it.id == "exit_delete" }.maxShows)
+        assertEquals(1, c.forms.single { it.id == "exit_cancel" }.maxShows)
+        assertEquals(3, c.forms.single { it.id == "exit_settings" }.maxShows)
+        assertEquals(setOf(ExitFeedback.TRIGGER_DELETE), c.forms.single { it.id == "exit_delete" }.triggers)
+        assertEquals(setOf(ExitFeedback.TRIGGER_CANCEL), c.forms.single { it.id == "exit_cancel" }.triggers)
+        assertEquals(setOf(ExitFeedback.TRIGGER_SETTINGS), c.forms.single { it.id == "exit_settings" }.triggers)
+        assertTrue(c.forms.all { it.note == FieldMode.OPTIONAL })
+    }
+
+    /** "Send feedback" is user-requested: it shows at once (no quiet period), sends id-free, and every tap shows it again. */
+    @Test fun settingsFeedbackShowsOnEveryTap() {
+        val t = Capture()
+        val s = ExitFeedback.create(SignalStores.inMemory(), t)
+        s.onSessionStart()
+        val r = s.requestPrompt(ExitFeedback.TRIGGER_SETTINGS, Origin.USER_REQUESTED, FormFamily.EXIT, PromptContext())
+        assertTrue(r is PromptResult.Granted)
+        val h = (r as PromptResult.Granted).handle
+        assertEquals(ExitFeedback.QUESTION_NOT_WORKING, h.form.questions.single().id)
+        h.answer(Answer(chips = listOf("missing_feature"), note = "offline mode"))
+        s.flush()
+        val answer = t.sent.single { it["type"] == "answer" }
+        assertEquals("exit", answer["form"])
+        assertEquals(ExitFeedback.TRIGGER_SETTINGS, answer["trigger"])
+        assertNull(answer["sig_id"])
+        repeat(4) {
+            val again = s.requestPrompt(ExitFeedback.TRIGGER_SETTINGS, Origin.USER_REQUESTED, FormFamily.EXIT, PromptContext())
+            (again as PromptResult.Granted).handle.dismiss()
+        }
+    }
+
+    /** "Don't ask again" on it stops the unasked cancel/delete questions; the row itself still works when tapped. */
+    @Test fun settingsDontAskAgainStopsTheActionQuestionsNotTheRow() {
+        val s = ExitFeedback.create(SignalStores.inMemory(), Capture())
+        s.onSessionStart()
+        val r = s.requestPrompt(ExitFeedback.TRIGGER_SETTINGS, Origin.USER_REQUESTED, FormFamily.EXIT, PromptContext())
+        (r as PromptResult.Granted).handle.dontAskAgain()
+        assertTrue(s.requestPrompt(ExitFeedback.TRIGGER_CANCEL, Origin.USER_ACTION, FormFamily.EXIT, PromptContext()) is PromptResult.Denied)
+        assertTrue(s.requestPrompt(ExitFeedback.TRIGGER_SETTINGS, Origin.USER_REQUESTED, FormFamily.EXIT, PromptContext()) is PromptResult.Granted)
+    }
+
+    /** Every option id the forms carry has a translated label (the chip text comes from string resources). */
+    @Test fun everyOptionHasALabel() {
+        val known = (ExitFeedback.LEAVING_REASONS + ExitFeedback.NOT_WORKING_REASONS).map { it.first }.toSet()
+        ExitFeedback.config().forms.flatMap { it.questions }.flatMap { it.options }.forEach { assertTrue(it.id, it.id in known) }
     }
 
     @Test fun cancelQuestionOnReturnSendsNoIdAndIsAskedOnce() {
@@ -71,5 +116,7 @@ class ExitFeedbackTest {
         assertTrue(home.contains("ExitFeedback.onAccountDeleted(context, reasonPicked = reason != null)"))
         val main = File("src/main/java/com/kreativekoala/scribeai/MainActivity.kt").readText()
         assertTrue(main.contains("ExitFeedback.onResumed(this)"))
+        assertTrue(home.contains("ExitFeedback.onSettingsFeedback(context)"))
+        assertTrue(home.contains("R.string.menu_send_feedback"))
     }
 }

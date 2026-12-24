@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">ทำไมคุณถึงยกเลิกการสมัครสมาชิก</string>
     <string name="exit_q_leaving">ทำไมคุณถึงเลิกใช้</string>
+    <string name="menu_send_feedback">ส่งความคิดเห็น</string>
+    <string name="exit_q_not_working">อะไรที่ไม่ตอบโจทย์คุณ</string>
+    <string name="exit_reason_missing_feature">มีบางอย่างขาดไป</string>
 </resources>

@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Waarom zegt u uw abonnement op?</string>
     <string name="exit_q_leaving">Waarom gaat u weg?</string>
+    <string name="menu_send_feedback">Feedback sturen</string>
+    <string name="exit_q_not_working">Wat werkt er niet voor u?</string>
+    <string name="exit_reason_missing_feature">Er ontbreekt iets</string>
 </resources>

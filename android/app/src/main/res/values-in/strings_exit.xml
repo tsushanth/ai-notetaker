@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Mengapa Anda membatalkan langganan?</string>
     <string name="exit_q_leaving">Mengapa Anda pergi?</string>
+    <string name="menu_send_feedback">Kirim masukan</string>
+    <string name="exit_q_not_working">Apa yang tidak berfungsi untuk Anda?</string>
+    <string name="exit_reason_missing_feature">Ada yang kurang</string>
 </resources>

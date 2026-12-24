@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Kwa nini unaghairi usajili?</string>
     <string name="exit_q_leaving">Kwa nini unaondoka?</string>
+    <string name="menu_send_feedback">Tuma maoni</string>
+    <string name="exit_q_not_working">Ni nini kisichokufaa?</string>
+    <string name="exit_reason_missing_feature">Kuna kitu kinakosekana</string>
 </resources>

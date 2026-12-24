@@ -20,6 +20,9 @@ const ZOOM_URL_PATTERNS = [
 ].map((path) => new RegExp(ZOOM_HOST + path, 'i'));
 const ZOOMGOV_URL = /https?:\/\/(?:[\w-]+\.)*zoomgov\.com(?![\w.-])/i;
 
+/** Recall recording_config.retention (docs: storage-and-playback): media deleted 720 h (30 days) after the recording is done. */
+const RECALL_RETENTION = { type: 'timed', hours: 30 * 24 };
+
 class RecallService {
   constructor() {
     if (!RECALL_API_KEY) {
@@ -94,6 +97,9 @@ class RecallService {
             },
           },
         },
+        // Recall deletes the media 30 days after the recording is done (owner, 2026-12-23). The video is copied to our storage
+        // when the meeting ends (meetingService.storeRecordingCopy, retried and reported on failure).
+        retention: RECALL_RETENTION,
       },
     };
 

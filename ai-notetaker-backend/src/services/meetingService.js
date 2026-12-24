@@ -9,6 +9,7 @@ const { AppError } = require('../middleware/errorHandler');
 const recallService = require('./recallService');
 const noteService = require('./noteService');
 const storageService = require('./storageService');
+const { reportFailure } = require('../utils/failureReporter');
 const axios = require('axios');
 const {
   BOT_STATUS, TERMINAL_BOT_STATUSES, MESSAGES,
@@ -575,46 +576,10 @@ class MeetingService {
       let recordingDuration = null;
       let recordingPath = null;
 
-      try {
-        const recordingData = await recallService.getRecordingUrl(recallBotId);
-
-        if (recordingData?.download_url) {
-          // Download and store recording
-          const recordingBuffer = await this.downloadRecording(recordingData.download_url);
-          const uploadPath = `meetings/${userId}/${meetingId}/recording.mp4`;
-
-          const supabaseAdmin2 = storageService.getAdminClient();
-          const { error: uploadError } = await supabaseAdmin2.storage
-            .from(storageService.bucket)
-            .upload(uploadPath, recordingBuffer, {
-              contentType: 'video/mp4',
-              upsert: true,
-            });
-
-          if (uploadError) {
-            logger.warn('Failed to upload recording', { error: uploadError.message });
-          } else {
-            recordingPath = uploadPath;
-            logger.info('Recording uploaded', { meetingId, path: recordingPath });
-
-            // Create recording record
-            await supabaseAdmin.from('meeting_recordings').insert({
-              meeting_id: meetingId,
-              bot_run_id: botRunId,
-              storage_path: recordingPath,
-              file_size_bytes: recordingBuffer.length,
-              duration_seconds: recordingData.duration_seconds,
-              status: 'stored',
-            });
-
-            recordingDuration = recordingData.duration_seconds;
-          }
-        }
-      } catch (recordingError) {
-        logger.warn('Failed to process recording', {
-          meetingId,
-          error: recordingError.message,
-        });
+      const copy = await this.storeRecordingCopy({ recallBotId, userId, meetingId, botRunId });
+      if (copy) {
+        recordingPath = copy.path;
+        recordingDuration = copy.durationSeconds;
       }
 
       // Update bot run with transcript
@@ -726,6 +691,55 @@ class MeetingService {
    * @param {Object} transcriptData - Raw transcript data
    * @returns {string} - Formatted transcript
    */
+  /**
+   * Copies the bot's recording from Recall to our storage and records it. Recall deletes its copy 30 days after the meeting
+   * (recording_config.retention), so a failed copy would lose the video for good: tried up to 3 times (the media can take a
+   * moment to be ready, and downloads/uploads fail transiently), then reported. Returns { path, durationSeconds } or null.
+   */
+  async storeRecordingCopy({ recallBotId, userId, meetingId, botRunId }) {
+    const maxAttempts = 3;
+    let stage = 'download_url';
+    let lastError = null;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        stage = 'download_url';
+        const recordingData = await recallService.getRecordingUrl(recallBotId);
+        if (!recordingData?.download_url) throw new Error('Recall returned no download URL');
+        stage = 'download';
+        const recordingBuffer = await this.downloadRecording(recordingData.download_url);
+        if (!recordingBuffer?.length) throw new Error('Downloaded recording is empty');
+        stage = 'upload';
+        const uploadPath = `meetings/${userId}/${meetingId}/recording.mp4`;
+        const { error: uploadError } = await storageService.getAdminClient().storage
+          .from(storageService.bucket)
+          .upload(uploadPath, recordingBuffer, { contentType: 'video/mp4', upsert: true });
+        if (uploadError) throw new Error(`Upload failed: ${uploadError.message}`);
+        logger.info('Recording uploaded', { meetingId, path: uploadPath, attempt });
+        stage = 'record';
+        await supabaseAdmin.from('meeting_recordings').insert({
+          meeting_id: meetingId,
+          bot_run_id: botRunId,
+          storage_path: uploadPath,
+          file_size_bytes: recordingBuffer.length,
+          duration_seconds: recordingData.duration_seconds,
+          status: 'stored',
+        });
+        return { path: uploadPath, durationSeconds: recordingData.duration_seconds ?? null };
+      } catch (error) {
+        lastError = error;
+        logger.warn('Recording copy attempt failed', { meetingId, stage, attempt, maxAttempts, error: error.message });
+        if (attempt < maxAttempts) await new Promise((resolve) => setTimeout(resolve, attempt * this.transcriptRetryMs));
+      }
+    }
+    // Stage and bot id only: no URLs (signed), names or titles.
+    reportFailure('recording_copy', lastError || new Error('Recording copy failed'), {
+      code: 'RECORDING_COPY_FAILED',
+      stage,
+      recall_bot_id: String(recallBotId),
+    });
+    return null;
+  }
+
   formatTranscript(transcriptData) {
     if (!transcriptData) return '';
 

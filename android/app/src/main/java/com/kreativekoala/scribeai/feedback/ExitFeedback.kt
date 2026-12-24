@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Build
 import com.kreativekoala.scribeai.BuildConfig
 import com.kreativekoala.scribeai.R
-import com.kreativekoala.ratingkit.RatingKit
 import com.kreativekoala.usersignal.AndroidSignalStores
 import com.kreativekoala.usersignal.DeviceInfo
 import com.kreativekoala.usersignal.FieldMode
@@ -203,8 +202,6 @@ object ExitFeedback {
         if (r is PromptResult.Granted) {
             _pending.value?.ignore()
             _pending.value = r.handle
-            // One prompt per session: a Play review ask waits for the next cold start (RatingKit's session gate).
-            try { RatingKit.noteOtherPromptShown() } catch (_: Throwable) {}
         }
         android.util.Log.d("ExitFeedback", "request $trigger -> ${r.javaClass.simpleName}") // i18n-ok
         return r

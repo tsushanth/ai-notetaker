@@ -3,6 +3,12 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-23 Web v43: Cloudflare Web Analytics beacon on public marketing pages (PR #288, main efdadf2)
+- Image `registry.fly.io/scribe-ai-web:deployment-01MAK25SEY82W3G69TYJFG36BQ`, release v43, `flyctl deploy --remote-only` from a clean detached checkout of origin/main efdadf2; `web-app/` tree `1fdf095f` = origin/main.
+- Adds the Cloudflare Web Analytics (RUM) beacon (token `09e0c6f6f78945c79e7be33d635d5538`, public, `spa: false`) to the server HTML of /, /contact, /privacy, /terms, /creators, /creators/register, /referral-terms, /flashtube-alternative. Not on /login, /signup, /auth, app, admin or token pages. Gaugemint and PostHog unchanged. Privacy page discloses Cloudflare Web Analytics (Last updated December 23, 2026).
+- Verified live with curl: the 8 marketing pages return 200 and contain the beacon with the token; /login, /signup, /notes, /reset-password return 200 without it. NOT verified: beacon data arriving in the Cloudflare dashboard (check the RUM site after a few visits).
+- Rollback: `flyctl releases rollback 42 -a scribe-ai-web` (image `deployment-01MAG097DRZXKR8KDREX6T7N5R`).
+
 ## 2026-12-22 23:16 UTC Web v42: privacy policy covers the Android feedback questions (PR #283, main b571164)
 - Image `registry.fly.io/scribe-ai-web:deployment-01MAG097DRZXKR8KDREX6T7N5R`, release v42, `flyctl deploy --remote-only` from a clean detached checkout of origin/main b571164; `web-app/` tree `bbeaff55` = origin/main. The only `web-app/` change since v41 (fbeebd8) is the privacy page.
 - Privacy page: new item "Feedback questions (Android app)" for Enjoying ScribeAI? and the exit questions in Android 58.47 (108); live check `curl https://scribeai.online/privacy` shows the item and "Last updated: December 22, 2026".

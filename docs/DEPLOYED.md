@@ -3,6 +3,13 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-24 04:30 UTC Backend v103: Recall media kept 30 days; recording copy retried and alerted (PR #291, main 3474554)
+- Image `registry.fly.io/ai-notetaker-backend:deployment-01MAK4ZRAM7DQWV32ASMZDG92T`, release v103, `flyctl deploy --remote-only` from a clean detached checkout of origin/main 3474554; `ai-notetaker-backend/` tree `f05f626b` = origin/main. /health healthy after deploy.
+- Create-bot now sends `recording_config.retention = {"type":"timed","hours":720}` (Recall deletes bot media 30 days after the recording is done; before this the workspace default applied).
+- The copy of the Recall recording to Supabase (`storeRecordingCopy`) is tried 3 times; a final failure is sent to the failure reporter as `recording_copy` / `RECORDING_COPY_FAILED` (it used to log a warning only). New test file `test/recordingCopy.test.js`; full suite 1211 pass, 0 fail.
+- claudevin: deploy-notes listed nothing riding this deploy.
+- Rollback: `flyctl releases rollback 102 -a ai-notetaker-backend` (image `deployment-01MAF9M4F141D6GSQVWWHE6P3Z`).
+
 ## 2026-12-23 Web v43: Cloudflare Web Analytics beacon on public marketing pages (PR #288, main efdadf2)
 - Image `registry.fly.io/scribe-ai-web:deployment-01MAK25SEY82W3G69TYJFG36BQ`, release v43, `flyctl deploy --remote-only` from a clean detached checkout of origin/main efdadf2; `web-app/` tree `1fdf095f` = origin/main.
 - Adds the Cloudflare Web Analytics (RUM) beacon (token `09e0c6f6f78945c79e7be33d635d5538`, public, `spa: false`) to the server HTML of /, /contact, /privacy, /terms, /creators, /creators/register, /referral-terms, /flashtube-alternative. Not on /login, /signup, /auth, app, admin or token pages. Gaugemint and PostHog unchanged. Privacy page discloses Cloudflare Web Analytics (Last updated December 23, 2026).

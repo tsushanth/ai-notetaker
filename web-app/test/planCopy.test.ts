@@ -79,7 +79,7 @@ test('the homepage FAQ answer comes from the same lists and never sells a free f
     assert.ok(!pro.toLowerCase().includes(word), `${word} must not be in the Pro part`);
   }
   for (const word of ['podcasts', 'infographics', 'meeting bot', 'higher daily limits']) assert.ok(pro.toLowerCase().includes(word), word);
-  assert.ok(web('app/page.tsx').includes('freePlanAnswer()'), 'the homepage must use freePlanAnswer()');
+  assert.ok(web('app/HomePage.tsx').includes('freePlanAnswer()'), 'the homepage must use freePlanAnswer()');
 });
 
 test('Settings "Your Features" locks podcasts, infographics and the meeting bot for free users and opens them for Pro', () => {
@@ -97,7 +97,7 @@ test('Settings "Your Features" locks podcasts, infographics and the meeting bot 
 
 test('the homepage only promises what the web upload page accepts (PDF)', () => {
   assert.match(web('app/(dashboard)/notes/new/upload/page.tsx'), /type !== 'application\/pdf'/);
-  assert.doesNotMatch(web('app/page.tsx'), /slide ?deck|powerpoint|word document/i);
+  assert.doesNotMatch(web('app/HomePage.tsx'), /slide ?deck|powerpoint|word document/i);
 });
 
 test('no plans page writes an amount or a "Save N%" claim: prices come from the backend', () => {

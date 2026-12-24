@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <div className="py-16">
       <div className="max-w-[900px] mx-auto px-6">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-[var(--text-muted)] text-sm mb-12">Last updated: December 22, 2026</p>
+        <p className="text-[var(--text-muted)] text-sm mb-12">Last updated: December 23, 2026</p>
 
         <section className="mb-10">
           <h2 className="text-xl font-semibold mb-4">Introduction</h2>
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
           <ul className="list-disc list-inside text-[var(--text-secondary)] space-y-2">
             <li><strong className="text-[var(--text-secondary)]">Usage Data:</strong> Features accessed, time spent, and interaction patterns</li>
             <li><strong className="text-[var(--text-secondary)]">Device Information:</strong> Device type, operating system, and unique identifiers</li>
-            <li><strong className="text-[var(--text-secondary)]">Analytics:</strong> App performance and user experience data, including product events we record in our own database and, in the Android app, Google Firebase Analytics. On the public pages of our website we count visits with Gaugemint, our own analytics: it sets no cookies and does not store your IP address, and it records the page address, the referring page, your browser and your country</li>
+            <li><strong className="text-[var(--text-secondary)]">Analytics:</strong> App performance and user experience data, including product events we record in our own database and, in the Android app, Google Firebase Analytics. On the public pages of our website we count visits with Gaugemint, our own analytics: it sets no cookies and does not store your IP address, and it records the page address, the referring page, your browser and your country. On the same public pages, Cloudflare Web Analytics measures visits and page load speed: it sets no cookies and does not use your IP address to track you, and it records the page address, the referring page, your browser and device type, your country and page timing</li>
             {POSTHOG_ON && (
               <li><strong className="text-[var(--text-secondary)]">Product analytics on the signed-in website (PostHog):</strong> When you are signed in on the website, we use PostHog to count which pages are opened and which errors happen. PostHog receives your Scribe AI account ID (not your email address), the address of each page you open, error details, your browser and device type, your approximate location worked out from your IP address, and, if you arrived through a link with a source tag, the source tag, the name of the site that referred you and the first page you opened. It stores an identifier in your browser, in a cookie and in local storage. It does not record your screen, and it does not receive your notes, recordings, documents or what you type. We do not run PostHog on the public pages of the website</li>
             )}
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold mb-4">Data Sharing</h2>
           <p className="text-[var(--text-secondary)] mb-3">We do not sell your personal information. We may share information with:</p>
           <ul className="list-disc list-inside text-[var(--text-secondary)] space-y-2">
-            <li><strong className="text-[var(--text-secondary)]">Service Providers:</strong> Third-party services that help us operate the Service: Supabase (accounts and storage), Fly.io (hosting), Deepgram (transcription), Anthropic (AI text generation), Google (sign-in, Firebase Analytics, Google Play billing){POSTHOG_ON ? ', PostHog (product analytics on the signed-in website)' : ''} and Stripe (web payments)</li>
+            <li><strong className="text-[var(--text-secondary)]">Service Providers:</strong> Third-party services that help us operate the Service: Supabase (accounts and storage), Fly.io (hosting), Cloudflare (website visit and speed measurement on the public pages), Deepgram (transcription), Anthropic (AI text generation), Google (sign-in, Firebase Analytics, Google Play billing){POSTHOG_ON ? ', PostHog (product analytics on the signed-in website)' : ''} and Stripe (web payments)</li>
             <li><strong className="text-[var(--text-secondary)]">Advertising Measurement (Android app):</strong> The Android app includes the Meta (Facebook) and TikTok SDKs, which receive your advertising ID, basic device information and events such as app open, sign-up and purchase so we can measure installs and sign-ups from ads. We do not send them your notes or recordings. You can reset or delete your advertising ID in Android Settings under Privacy and Ads.</li>
             <li><strong className="text-[var(--text-secondary)]">Legal Requirements:</strong> When required by law</li>
             <li><strong className="text-[var(--text-secondary)]">Business Transfers:</strong> In connection with a merger or acquisition</li>

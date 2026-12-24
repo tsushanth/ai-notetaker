@@ -474,15 +474,18 @@ class NoteRepository {
                 } else {
                     val errorBody = response.errorBody()?.string() ?: ""
                     val stillGenerating = errorBody.contains("TTS_STILL_GENERATING")
+                    // 422 + TTS_ code: the server explains why (no text, too long, busy) and has already counted it.
+                    val refusal = com.kreativekoala.scribeai.tts.ReadAloudRefusal.messageFor(response.code(), errorBody)
                     val errorMessage = when {
                         stillGenerating -> AppStrings.get(R.string.tts_still_generating)
+                        refusal != null -> refusal
                         response.code() == 401 -> AppStrings.get(R.string.error_session_expired)
                         response.code() == 402 || response.code() == 403 -> AppStrings.get(R.string.error_try_again_later)
                         response.code() == 429 -> FreeTierErrors.dailyLimitMessage(errorBody)
                         else -> AppStrings.get(R.string.error_audio_generate)
                     }
                     Log.e(TAG, "❌ generateTTS failed: ${response.code()} - $errorBody")
-                    if (!stillGenerating) ErrorReportingService.reportHttp(ErrorReportingService.UserFlow.READ_ALOUD, response.code())
+                    if (!stillGenerating && refusal == null) ErrorReportingService.reportHttp(ErrorReportingService.UserFlow.READ_ALOUD, response.code())
                     Result.failure(Exception(errorMessage))
                 }
             } catch (e: Exception) {

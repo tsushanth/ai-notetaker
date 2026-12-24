@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Build
 import com.kreativekoala.scribeai.BuildConfig
 import com.kreativekoala.scribeai.R
+import com.kreativekoala.ratingkit.RatingKit
 import com.kreativekoala.usersignal.AndroidSignalStores
 import com.kreativekoala.usersignal.DeviceInfo
 import com.kreativekoala.usersignal.FieldMode
@@ -34,8 +35,11 @@ import kotlinx.coroutines.flow.asStateFlow
  * - Why are you cancelling? when the person comes back from Google Play's subscription page (opened from the menu). It never
  *   stands between them and cancelling: the page opens first, the question waits until they return.
  * - Why are you leaving? after the account was deleted, only when no reason was picked in the delete dialog (never asked twice).
+ * - What is not working for you? from "Send feedback" in the menu, every time the person taps it (they asked for it). Where the
+ *   question cannot show (Android 7 or older), the row opens an email to support instead.
  *
- * Each question is shown at most once, always dismissible, and "Don't ask again" stops both. Nothing identifies the person: no
+ * The cancel and delete questions are shown at most once, every question is always dismissible, and "Don't ask again" stops the
+ * cancel and delete questions (not the row: tapping it is asking). Nothing identifies the person: no
  * install id (sendSigId = false), no context keys, no account data. Only the chosen option id, the optional note they type, app
  * version (+test for debug and .prtest builds), Android SDK and language. Independent of the daily lifecycle check-in switch:
  * nothing here can be linked to a person or an install. ScribeAI's own "welcome back" question stays in lifecycle/.
@@ -44,6 +48,8 @@ object ExitFeedback {
     const val APP_ID = "scribeai"
     const val TRIGGER_DELETE = "delete_account"
     const val TRIGGER_CANCEL = "cancel_subscription"
+    const val TRIGGER_SETTINGS = "settings_feedback"
+    const val SUPPORT_EMAIL = "support@kreativekoala.llc"
 
     private const val PREFS = "exit_feedback"
     private const val KEY_PENDING_TRIGGER = "pending_trigger"
@@ -59,6 +65,7 @@ object ExitFeedback {
 
     const val QUESTION_CANCEL = "why_cancel"
     const val QUESTION_LEAVING = "why_leaving"
+    const val QUESTION_NOT_WORKING = "not_working"
 
     /** Why people leave ScribeAI: option id (what the server stores) to its translated label. */
     val LEAVING_REASONS: List<Pair<String, Int>> = listOf(
@@ -71,9 +78,24 @@ object ExitFeedback {
         "other" to R.string.deletion_reason_other,
     )
 
-    fun questionRes(questionId: String): Int = if (questionId == QUESTION_CANCEL) R.string.exit_q_cancel else R.string.exit_q_leaving
+    /** "Send feedback": what is not working, for someone who is still here. */
+    val NOT_WORKING_REASONS: List<Pair<String, Int>> = listOf(
+        "not_working" to R.string.deletion_reason_bugs,
+        "missing_feature" to R.string.exit_reason_missing_feature,
+        "too_complicated" to R.string.deletion_reason_too_complicated,
+        "price" to R.string.deletion_reason_too_expensive,
+        "not_useful" to R.string.deletion_reason_not_useful,
+        "other" to R.string.deletion_reason_other,
+    )
 
-    fun optionRes(optionId: String): Int = LEAVING_REASONS.firstOrNull { it.first == optionId }?.second ?: R.string.deletion_reason_other
+    fun questionRes(questionId: String): Int = when (questionId) {
+        QUESTION_CANCEL -> R.string.exit_q_cancel
+        QUESTION_NOT_WORKING -> R.string.exit_q_not_working
+        else -> R.string.exit_q_leaving
+    }
+
+    fun optionRes(optionId: String): Int =
+        (LEAVING_REASONS + NOT_WORKING_REASONS).firstOrNull { it.first == optionId }?.second ?: R.string.deletion_reason_other
 
     fun config(): SignalConfig = SignalConfig(
         app = APP_ID,
@@ -87,6 +109,11 @@ object ExitFeedback {
                 id = "exit_cancel", family = FormFamily.EXIT, triggers = setOf(TRIGGER_CANCEL),
                 questions = listOf(chips(QUESTION_CANCEL, LEAVING_REASONS)),
                 maxShows = 1, note = NOTE_MODE,
+            ),
+            FormConfig(
+                id = "exit_settings", family = FormFamily.EXIT, triggers = setOf(TRIGGER_SETTINGS),
+                questions = listOf(chips(QUESTION_NOT_WORKING, NOT_WORKING_REASONS)),
+                maxShows = 3, note = NOTE_MODE,
             ),
         ),
         ctxKeys = emptyList(),
@@ -156,17 +183,28 @@ object ExitFeedback {
         request(TRIGGER_DELETE)
     }
 
+    /**
+     * The person tapped "Send feedback". Returns true when the question is on screen; false when it could not be shown (Android 7
+     * or older, the engine failed to start), and the caller opens an email to [SUPPORT_EMAIL] instead.
+     */
+    fun onSettingsFeedback(context: Context): Boolean {
+        engine(context)
+        return request(TRIGGER_SETTINGS, Origin.USER_REQUESTED) is PromptResult.Granted
+    }
+
     fun finished(handle: PromptHandle) {
         if (_pending.value === handle) _pending.value = null
         flushAsync()
     }
 
-    private fun request(trigger: String): PromptResult? {
+    private fun request(trigger: String, origin: Origin = Origin.USER_ACTION): PromptResult? {
         val e = signals ?: return null
-        val r = try { e.requestPrompt(trigger, Origin.USER_ACTION, FormFamily.EXIT, PromptContext()) } catch (_: Throwable) { return null }
+        val r = try { e.requestPrompt(trigger, origin, FormFamily.EXIT, PromptContext()) } catch (_: Throwable) { return null }
         if (r is PromptResult.Granted) {
             _pending.value?.ignore()
             _pending.value = r.handle
+            // One prompt per session: a Play review ask waits for the next cold start (RatingKit's session gate).
+            try { RatingKit.noteOtherPromptShown() } catch (_: Throwable) {}
         }
         android.util.Log.d("ExitFeedback", "request $trigger -> ${r.javaClass.simpleName}") // i18n-ok
         return r

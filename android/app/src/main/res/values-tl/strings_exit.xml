@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Bakit mo kinakansela ang subscription?</string>
     <string name="exit_q_leaving">Bakit ka aalis?</string>
+    <string name="menu_send_feedback">Magpadala ng feedback</string>
+    <string name="exit_q_not_working">Ano ang hindi gumagana para sa iyo?</string>
+    <string name="exit_reason_missing_feature">May kulang</string>
 </resources>

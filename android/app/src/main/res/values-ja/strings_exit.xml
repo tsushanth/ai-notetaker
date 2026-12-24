@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">解約する理由を教えてください</string>
     <string name="exit_q_leaving">退会する理由を教えてください</string>
+    <string name="menu_send_feedback">フィードバックを送信</string>
+    <string name="exit_q_not_working">うまくいかない点は何ですか？</string>
+    <string name="exit_reason_missing_feature">足りない機能がある</string>
 </resources>

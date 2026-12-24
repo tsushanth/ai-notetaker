@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Эмне үчүн жазылууну жокко чыгарып жатасыз?</string>
     <string name="exit_q_leaving">Эмне үчүн кетип жатасыз?</string>
+    <string name="menu_send_feedback">Пикир жөнөтүү</string>
+    <string name="exit_q_not_working">Сизге эмне туура келбей жатат?</string>
+    <string name="exit_reason_missing_feature">Бир нерсе жетишпейт</string>
 </resources>

@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">למה לבטל את המינוי?</string>
     <string name="exit_q_leaving">למה לעזוב?</string>
+    <string name="menu_send_feedback">שליחת משוב</string>
+    <string name="exit_q_not_working">מה לא עובד בשבילך?</string>
+    <string name="exit_reason_missing_feature">משהו חסר</string>
 </resources>

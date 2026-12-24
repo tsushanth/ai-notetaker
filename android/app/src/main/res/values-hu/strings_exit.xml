@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Miért mondja le az előfizetést?</string>
     <string name="exit_q_leaving">Miért távozik?</string>
+    <string name="menu_send_feedback">Visszajelzés küldése</string>
+    <string name="exit_q_not_working">Mi nem működik az Ön számára?</string>
+    <string name="exit_reason_missing_feature">Valami hiányzik</string>
 </resources>

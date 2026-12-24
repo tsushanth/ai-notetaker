@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Miks te tellimuse tühistate?</string>
     <string name="exit_q_leaving">Miks te lahkute?</string>
+    <string name="menu_send_feedback">Saada tagasisidet</string>
+    <string name="exit_q_not_working">Mis teie jaoks ei tööta?</string>
+    <string name="exit_reason_missing_feature">Midagi on puudu</string>
 </resources>

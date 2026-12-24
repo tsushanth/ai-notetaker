@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Hoekom kanselleer jy?</string>
     <string name="exit_q_leaving">Hoekom gaan jy weg?</string>
+    <string name="menu_send_feedback">Stuur terugvoer</string>
+    <string name="exit_q_not_working">Wat werk nie vir jou nie?</string>
+    <string name="exit_reason_missing_feature">Iets ontbreek</string>
 </resources>

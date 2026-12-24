@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">De ce anulezi abonamentul?</string>
     <string name="exit_q_leaving">De ce pleci?</string>
+    <string name="menu_send_feedback">Trimite feedback</string>
+    <string name="exit_q_not_working">Ce nu funcționează pentru dvs.?</string>
+    <string name="exit_reason_missing_feature">Lipsește ceva</string>
 </resources>

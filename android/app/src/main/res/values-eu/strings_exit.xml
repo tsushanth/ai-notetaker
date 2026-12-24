@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Zergatik ezeztatzen duzu harpidetza?</string>
     <string name="exit_q_leaving">Zergatik zoaz?</string>
+    <string name="menu_send_feedback">Bidali iritzia</string>
+    <string name="exit_q_not_working">Zer ez dizu funtzionatzen?</string>
+    <string name="exit_reason_missing_feature">Zerbait falta da</string>
 </resources>

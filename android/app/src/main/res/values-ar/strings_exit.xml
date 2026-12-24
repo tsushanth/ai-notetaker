@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">لماذا تلغي اشتراكك؟</string>
     <string name="exit_q_leaving">لماذا تغادر؟</string>
+    <string name="menu_send_feedback">إرسال ملاحظات</string>
+    <string name="exit_q_not_working">ما الذي لا يناسبك؟</string>
+    <string name="exit_reason_missing_feature">هناك شيء ناقص</string>
 </resources>

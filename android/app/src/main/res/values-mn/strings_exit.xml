@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Яагаад захиалгаа цуцалж байна вэ?</string>
     <string name="exit_q_leaving">Яагаад явж байна вэ?</string>
+    <string name="menu_send_feedback">Санал хүсэлт илгээх</string>
+    <string name="exit_q_not_working">Танд юу таарахгүй байна вэ?</string>
+    <string name="exit_reason_missing_feature">Ямар нэг зүйл дутуу байна</string>
 </resources>

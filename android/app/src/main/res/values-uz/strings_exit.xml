@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Nega obunani bekor qilyapsiz?</string>
     <string name="exit_q_leaving">Nega ketyapsiz?</string>
+    <string name="menu_send_feedback">Fikr yuborish</string>
+    <string name="exit_q_not_working">Sizga nima mos kelmayapti?</string>
+    <string name="exit_reason_missing_feature">Nimadir yetishmayapti</string>
 </resources>

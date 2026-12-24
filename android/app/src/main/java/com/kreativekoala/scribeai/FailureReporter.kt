@@ -51,6 +51,7 @@ object FailureReporter {
 
     /** A handled failure: a user-facing flow broke but the app did not crash. */
     fun failure(flow: String, t: Throwable? = null, message: String? = null, context: Map<String, String> = emptyMap()) {
+        noteEnjoyError(flow)
         // A daily limit is the product working as designed, never a failed flow.
         if (com.kreativekoala.scribeai.utils.ReportRules.isDailyLimit(t)) return
         send("failure", flow, message ?: t?.toString() ?: "failure", t?.stackTraceToString().orEmpty(), context)
@@ -67,6 +68,7 @@ object FailureReporter {
 
     /** A backend call returned 5xx. Used by the OkHttp interceptor. */
     fun backendError(flow: String, message: String, context: Map<String, String> = emptyMap()) {
+        noteEnjoyError(flow)
         send("backend_error", flow, message, "", context)
     }
 
@@ -135,5 +137,10 @@ object FailureReporter {
     private fun flushPendingCrash() {
         val pending = prefs()?.getString(PENDING, null) ?: return
         io.execute { try { if (post(pending, 8000)) prefs()?.edit()?.remove(PENDING)?.apply() } catch (_: Throwable) {} }
+    }
+
+    /** The failed flow as a short code for the feedback card's No step (attached only if the person sends feedback within 10 minutes). */
+    private fun noteEnjoyError(flow: String) {
+        try { com.kreativekoala.enjoy.Enjoy.noteError(flow.replace(Regex("[^A-Za-z0-9_.:-]"), "_").take(40)) } catch (_: Throwable) {}
     }
 }

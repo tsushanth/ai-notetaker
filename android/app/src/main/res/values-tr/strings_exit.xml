@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Aboneliği neden iptal ediyorsunuz?</string>
     <string name="exit_q_leaving">Neden ayrılıyorsunuz?</string>
+    <string name="menu_send_feedback">Geri bildirim gönder</string>
+    <string name="exit_q_not_working">Sizin için ne işe yaramıyor?</string>
+    <string name="exit_reason_missing_feature">Bir şey eksik</string>
 </resources>

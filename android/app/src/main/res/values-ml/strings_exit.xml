@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">എന്തുകൊണ്ടാണ് നിങ്ങൾ സബ്‌സ്‌ക്രിപ്‌ഷൻ റദ്ദാക്കുന്നത്?</string>
     <string name="exit_q_leaving">എന്തുകൊണ്ടാണ് നിങ്ങൾ പോകുന്നത്?</string>
+    <string name="menu_send_feedback">ഫീഡ്‌ബാക്ക് അയയ്ക്കുക</string>
+    <string name="exit_q_not_working">നിങ്ങൾക്ക് എന്താണ് ശരിയാകാത്തത്?</string>
+    <string name="exit_reason_missing_feature">എന്തോ കുറവുണ്ട്</string>
 </resources>

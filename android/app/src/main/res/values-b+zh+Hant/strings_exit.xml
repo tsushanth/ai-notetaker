@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">為什麼要取消訂閱？</string>
     <string name="exit_q_leaving">為什麼要離開？</string>
+    <string name="menu_send_feedback">傳送意見回饋</string>
+    <string name="exit_q_not_working">哪些地方不符合您的需求？</string>
+    <string name="exit_reason_missing_feature">缺少某些功能</string>
 </resources>

@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Hvorfor opsiger du abonnementet?</string>
     <string name="exit_q_leaving">Hvorfor forlader du os?</string>
+    <string name="menu_send_feedback">Send feedback</string>
+    <string name="exit_q_not_working">Hvad virker ikke for dig?</string>
+    <string name="exit_reason_missing_feature">Der mangler noget</string>
 </resources>

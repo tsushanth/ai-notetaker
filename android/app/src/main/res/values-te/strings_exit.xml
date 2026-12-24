@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">మీరు సబ్‌స్క్రిప్షన్‌ను ఎందుకు రద్దు చేస్తున్నారు?</string>
     <string name="exit_q_leaving">మీరు ఎందుకు వెళ్లిపోతున్నారు?</string>
+    <string name="menu_send_feedback">అభిప్రాయం పంపండి</string>
+    <string name="exit_q_not_working">మీకు ఏది సరిగా పని చేయడం లేదు?</string>
+    <string name="exit_reason_missing_feature">ఏదో లోటు ఉంది</string>
 </resources>

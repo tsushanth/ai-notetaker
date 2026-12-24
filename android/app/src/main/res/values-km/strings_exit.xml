@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">ហេតុអ្វីបានជាអ្នកបោះបង់ការជាវ?</string>
     <string name="exit_q_leaving">ហេតុអ្វីបានជាអ្នកចាកចេញ?</string>
+    <string name="menu_send_feedback">ផ្ញើមតិកែលម្អ</string>
+    <string name="exit_q_not_working">តើអ្វីដែលមិនដំណើរការសម្រាប់អ្នក?</string>
+    <string name="exit_reason_missing_feature">មានអ្វីមួយខ្វះ</string>
 </resources>

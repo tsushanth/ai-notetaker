@@ -260,6 +260,22 @@ fun HomeScreen(
                         )
                         HorizontalDivider()
 
+                        // "What is not working for you?" (feedback/ExitFeedback); an email to support when the question is not available.
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.menu_send_feedback)) },
+                            onClick = {
+                                showMenu = false
+                                if (!com.kreativekoala.scribeai.feedback.ExitFeedback.onSettingsFeedback(context)) {
+                                    val mail = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + com.kreativekoala.scribeai.feedback.ExitFeedback.SUPPORT_EMAIL))
+                                    try { context.startActivity(mail) } catch (_: Exception) {}
+                                }
+                            },
+                            leadingIcon = {
+                                Icon(Icons.Default.Feedback, contentDescription = null, tint = Purple80)
+                            }
+                        )
+                        HorizontalDivider()
+
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.menu_privacy_policy)) },
                             onClick = {

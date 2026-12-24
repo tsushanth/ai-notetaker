@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">စာရင်းသွင်းမှုကို ဘာကြောင့် ပယ်ဖျက်နေတာလဲ။</string>
     <string name="exit_q_leaving">ဘာကြောင့် ထွက်သွားတာလဲ။</string>
+    <string name="menu_send_feedback">အကြံပြုချက် ပို့ရန်</string>
+    <string name="exit_q_not_working">သင့်အတွက် ဘာက အဆင်မပြေသလဲ။</string>
+    <string name="exit_reason_missing_feature">တစ်ခုခု လိုအပ်နေသည်</string>
 </resources>

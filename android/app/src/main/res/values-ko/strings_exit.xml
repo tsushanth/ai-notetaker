@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">구독을 해지하시는 이유가 무엇인가요?</string>
     <string name="exit_q_leaving">떠나시는 이유가 무엇인가요?</string>
+    <string name="menu_send_feedback">의견 보내기</string>
+    <string name="exit_q_not_working">어떤 점이 불편하신가요?</string>
+    <string name="exit_reason_missing_feature">필요한 기능이 없음</string>
 </resources>

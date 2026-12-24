@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Зашто отказујете претплату?</string>
     <string name="exit_q_leaving">Зашто одлазите?</string>
+    <string name="menu_send_feedback">Пошаљи повратне информације</string>
+    <string name="exit_q_not_working">Шта вам не одговара?</string>
+    <string name="exit_reason_missing_feature">Нешто недостаје</string>
 </resources>

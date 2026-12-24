@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Γιατί ακυρώνετε τη συνδρομή;</string>
     <string name="exit_q_leaving">Γιατί φεύγετε;</string>
+    <string name="menu_send_feedback">Αποστολή σχολίων</string>
+    <string name="exit_q_not_working">Τι δεν λειτουργεί για εσάς;</string>
+    <string name="exit_reason_missing_feature">Κάτι λείπει</string>
 </resources>

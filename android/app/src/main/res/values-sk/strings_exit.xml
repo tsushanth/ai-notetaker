@@ -3,4 +3,7 @@
     <!-- Exit questions (feedback/ExitFeedback.kt) -->
     <string name="exit_q_cancel">Prečo rušíte predplatné?</string>
     <string name="exit_q_leaving">Prečo odchádzate?</string>
+    <string name="menu_send_feedback">Odoslať spätnú väzbu</string>
+    <string name="exit_q_not_working">Čo vám nevyhovuje?</string>
+    <string name="exit_reason_missing_feature">Niečo chýba</string>
 </resources>

@@ -16,7 +16,9 @@ import java.util.TimeZone
 import java.util.concurrent.Executors
 
 /**
- * Events of the Enjoy card (RatingKit-Android :enjoy) as id-free daily counters, so we can see how often the card is shown and answered.
+ * Events of the Enjoy card (RatingKit-Android :enjoy) and of Google's review card (InAppReviewHelper) as id-free daily counters, so we
+ * can see how often each is shown and answered. Review card triggers match the RatingKit apps: rating_ask (flow requested),
+ * rating_card shown/ignored (likely shown or not, same 1 s rule as RatingKit) and rating_request_failed.
  * Same server and key as the exit questions (Supabase app_lifecycle.prompt_counters, app "scribeai"): each event adds 1 to a
  * (day, family, trigger, event) row. No install id, no version, no text. Debug builds and Test Lab robots send nothing.
  *
@@ -38,6 +40,17 @@ object RatingCounters {
         else -> null
     }
 
+    /** Google's review flow, as InAppReviewHelper sees it. */
+    enum class Review { REQUESTED, LIKELY_SHOWN, NOT_SHOWN, REQUEST_FAILED }
+
+    /** (trigger, event) for a review card step: the same triggers and events as the RatingKit apps (family "pulse"). */
+    fun forReview(step: Review): Pair<String, LifecycleEvent> = when (step) {
+        Review.REQUESTED -> "rating_ask" to LifecycleEvent.SHOWN
+        Review.LIKELY_SHOWN -> "rating_card" to LifecycleEvent.SHOWN
+        Review.NOT_SHOWN -> "rating_card" to LifecycleEvent.IGNORED
+        Review.REQUEST_FAILED -> "rating_request_failed" to LifecycleEvent.SHOWN
+    }
+
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rating-counters").apply { isDaemon = true } }
     @Volatile private var enabled = false
 
@@ -53,6 +66,11 @@ object RatingCounters {
     /** Counts one Enjoy event (no-op when disabled or not counted). Never throws. */
     fun onEnjoy(name: String, params: Map<String, String>) {
         forEnjoy(name, params)?.let { send(it) }
+    }
+
+    /** Counts one review card step (no-op when disabled). Never throws. */
+    fun onReview(step: Review) {
+        try { send(forReview(step)) } catch (_: Throwable) {}
     }
 
     private fun isTestLab(context: Context): Boolean =

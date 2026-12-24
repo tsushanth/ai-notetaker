@@ -66,6 +66,16 @@ class ReportRulesTest {
     }
 
     @Test
+    fun leavingANoteWhileASummaryIsGeneratingIsNotReported() {
+        // viewModelScope cancelled mid-request: kotlinx's JobCancellationException, message "Job was cancelled".
+        assertTrue(ReportRules.isCancellation(kotlinx.coroutines.CancellationException("Job was cancelled")))
+        val service = java.io.File("src/main/java/com/kreativekoala/scribeai/utils/ErrorReportingService.kt").readText()
+        val reportError = service.substringAfter("fun reportError(flow: UserFlow, error: Throwable, additionalInfo: String? = null) {")
+            .substringBefore("val errorMessage")
+        assertTrue(reportError.contains("if (ReportRules.isCancellation(error)) return"))
+    }
+
+    @Test
     fun passwordResetLinkKeepsTheRecoverySession() {
         assertEquals(
             "https://scribeai.online/reset-password#access_token=a&type=recovery",

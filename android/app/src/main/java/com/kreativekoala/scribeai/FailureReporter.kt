@@ -56,6 +56,15 @@ object FailureReporter {
         send("failure", flow, message ?: t?.toString() ?: "failure", t?.stackTraceToString().orEmpty(), context)
     }
 
+    /**
+     * Something worth counting that is not a broken flow (e.g. NoCredentialException at Google sign-in, which points at a missing
+     * account or a SHA-1 / client-id setup problem). Recorded and counted by the server, never emailed ("refusal" kind).
+     * [message] must be a class name or a fixed code, never user content.
+     */
+    fun counted(flow: String, message: String) {
+        send("refusal", flow, message, "", emptyMap())
+    }
+
     /** A backend call returned 5xx. Used by the OkHttp interceptor. */
     fun backendError(flow: String, message: String, context: Map<String, String> = emptyMap()) {
         send("backend_error", flow, message, "", context)
@@ -75,11 +84,38 @@ object FailureReporter {
     }
 
     private fun build(kind: String, flow: String, message: String, stack: String, ctx: Map<String, String>): String {
-        val c = JSONObject(ctx + mapOf("device" to "${Build.MANUFACTURER} ${Build.MODEL}", "android" to Build.VERSION.RELEASE))
+        val c = JSONObject(ctx + mapOf("device" to "${Build.MANUFACTURER} ${Build.MODEL}", "android" to Build.VERSION.RELEASE) + robotLabels())
         return JSONObject()
             .put("kind", kind).put("platform", "android").put("version", version)
             .put("flow", flow).put("message", message).put("stack", stack).put("context", c)
             .toString()
+    }
+
+    /**
+     * Labels that let robot reports be filtered on the server: the installing package ("com.android.vending" for Play, "none" when
+     * unknown) and "test_lab" = "true" on Firebase Test Lab / Play pre-launch devices. Nothing is excluded because of them.
+     */
+    private fun robotLabels(): Map<String, String> {
+        val c = appCtx ?: return emptyMap()
+        return mapOf("installer" to installerOf(c)) + (if (isTestLab(c)) mapOf("test_lab" to "true") else emptyMap())
+    }
+
+    internal fun installerOf(context: Context): String = try {
+        val pm = context.packageManager
+        val name = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            pm.getInstallSourceInfo(context.packageName).installingPackageName
+        } else {
+            @Suppress("DEPRECATION") pm.getInstallerPackageName(context.packageName)
+        }
+        name?.takeIf { it.isNotBlank() } ?: "none"
+    } catch (_: Throwable) {
+        "none"
+    }
+
+    internal fun isTestLab(context: Context): Boolean = try {
+        android.provider.Settings.System.getString(context.contentResolver, "firebase.test.lab") == "true"
+    } catch (_: Throwable) {
+        false
     }
 
     private fun post(body: String, timeoutMs: Int): Boolean {

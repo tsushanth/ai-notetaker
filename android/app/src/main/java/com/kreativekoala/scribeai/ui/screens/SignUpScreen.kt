@@ -31,7 +31,6 @@ import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.ui.theme.*
 import com.kreativekoala.scribeai.viewmodel.AuthState
 import com.kreativekoala.scribeai.viewmodel.AuthViewModel
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,7 +49,6 @@ fun SignUpScreen(
 
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
-    val coroutineScope = rememberCoroutineScope()
 
     // Observe auth state
     val authState by viewModel.authState.collectAsState()
@@ -245,10 +243,8 @@ fun SignUpScreen(
                             focusManager.clearFocus()
                             if (email.isNotBlank() && password.isNotBlank() &&
                                 password == confirmPassword) {
-                                coroutineScope.launch {
-                                    isLoading = true
-                                    viewModel.signUp(email, password)
-                                }
+                                isLoading = true
+                                viewModel.signUp(email, password)
                             }
                         }
                     ),
@@ -299,10 +295,8 @@ fun SignUpScreen(
                             return@Button
                         }
 
-                        coroutineScope.launch {
-                            isLoading = true
-                            viewModel.signUp(email, password)
-                        }
+                        isLoading = true
+                        viewModel.signUp(email, password)
                     },
                     modifier = Modifier
                         .fillMaxWidth()

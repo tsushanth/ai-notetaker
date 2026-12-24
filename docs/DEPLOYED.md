@@ -3,6 +3,13 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-24 06:16 UTC Android 58.49 (110): Play production 100% (main 8fd52f4, tag play/58.49-110)
+- Production track committed `completed` (100%) through the Android Publisher API, edit 12483449564981719846; read back: production holds only 58.49 (110) completed (replaces 58.47 / 108; 58.48 / 109 was never uploaded). Google review and storefront availability are separate.
+- Contents: Google sign-in credential request moved from the composition scope into AuthViewModel (#294); NoCredentialException counted (class name only); failure reports carry installer + test_lab labels; Send feedback exit question (#293); Enjoy change from 58.48.
+- AAB built from a clean detached checkout of origin/main 8fd52f4 (`:app:bundleRelease`), sha256 `f61755f7fc00d7c955be410d25993bab92c03dae677c2bae3c49e3c3b70199df`, copy `~/Documents/ScribeAI-releases/58.49-110/app-release.aab`. `:app:testDebugUnitTest` 337 tests, 0 failures.
+- S22 (SM-S901U), release APK of the same commit installed over 58.43 (same key, data kept): signed out, "Don't keep activities" ON, Continue with Google -> Sign in -> landed on Home with the account's notes; rotating while the Google sheet was open dismissed the sheet and returned to the sign-in screen without an error or crash; no FATAL / ForgottenCoroutineScopeException in logcat. Menu shows Send feedback. Developer setting and rotation restored, app force-stopped.
+- Release notes from the changelog feed (kreative-koala-legal #274). Rollback: upload 108 again as a new completed release.
+
 ## 2026-12-24 04:30 UTC Backend v103: Recall media kept 30 days; recording copy retried and alerted (PR #291, main 3474554)
 - Image `registry.fly.io/ai-notetaker-backend:deployment-01MAK4ZRAM7DQWV32ASMZDG92T`, release v103, `flyctl deploy --remote-only` from a clean detached checkout of origin/main 3474554; `ai-notetaker-backend/` tree `f05f626b` = origin/main. /health healthy after deploy.
 - Create-bot now sends `recording_config.retention = {"type":"timed","hours":720}` (Recall deletes bot media 30 days after the recording is done; before this the workspace default applied).

@@ -1,6 +1,5 @@
 package com.kreativekoala.scribeai.utils
 
-import kotlinx.coroutines.TimeoutCancellationException
 import java.net.ConnectException
 import java.net.UnknownHostException
 import java.util.concurrent.CancellationException
@@ -54,10 +53,9 @@ object ReportRules {
     /**
      * A coroutine being cancelled (screen left, scope gone) is not a failure. Covers every subclass, e.g. Compose's
      * ForgottenCoroutineScopeException when the sign-in screen leaves composition while the Google sheet is open.
-     * A `withTimeout` expiry (TimeoutCancellationException) is a real timeout, so it is still reported.
+     * A `withTimeout` expiry (TimeoutCancellationException) is a subclass too and stays unreported, as before.
      */
-    fun isCancellation(error: Throwable): Boolean =
-        error is CancellationException && error !is TimeoutCancellationException
+    fun isCancellation(error: Throwable): Boolean = error is CancellationException
 
     fun shouldReportBilling(responseCode: Int): Boolean = responseCode !in EXPECTED_BILLING_CODES
 

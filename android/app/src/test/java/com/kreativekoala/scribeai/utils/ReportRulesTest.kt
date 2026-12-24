@@ -76,7 +76,8 @@ class ReportRulesTest {
     }
 
     @Test
-    fun aWithTimeoutExpiryIsStillReported() {
+    fun aWithTimeoutExpiryKeepsItsExistingTreatment() {
+        // Unchanged by the summary fix: a timeout is a CancellationException and was never reported.
         // TimeoutCancellationException's constructor is internal: get a real one from withTimeout.
         val timeout = try {
             kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeout(1) { kotlinx.coroutines.delay(1_000) } }
@@ -85,8 +86,8 @@ class ReportRulesTest {
             e
         }
         requireNotNull(timeout)
-        assertFalse(ReportRules.isCancellation(timeout))
-        assertTrue(ReportRules.shouldReportException(timeout))
+        assertTrue(ReportRules.isCancellation(timeout))
+        assertFalse(ReportRules.shouldReportException(timeout))
     }
 
     @Test

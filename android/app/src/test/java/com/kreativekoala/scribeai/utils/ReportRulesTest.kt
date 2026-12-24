@@ -76,6 +76,20 @@ class ReportRulesTest {
     }
 
     @Test
+    fun aWithTimeoutExpiryIsStillReported() {
+        // TimeoutCancellationException's constructor is internal: get a real one from withTimeout.
+        val timeout = try {
+            kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeout(1) { kotlinx.coroutines.delay(1_000) } }
+            null
+        } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+            e
+        }
+        requireNotNull(timeout)
+        assertFalse(ReportRules.isCancellation(timeout))
+        assertTrue(ReportRules.shouldReportException(timeout))
+    }
+
+    @Test
     fun passwordResetLinkKeepsTheRecoverySession() {
         assertEquals(
             "https://scribeai.online/reset-password#access_token=a&type=recovery",

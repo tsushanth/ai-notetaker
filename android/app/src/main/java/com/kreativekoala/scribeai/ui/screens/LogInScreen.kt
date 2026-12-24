@@ -30,19 +30,10 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.credentials.CredentialManager
-import androidx.credentials.GetCredentialRequest
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.ui.theme.*
 import com.kreativekoala.scribeai.viewmodel.AuthState
 import com.kreativekoala.scribeai.viewmodel.AuthViewModel
-import kotlinx.coroutines.launch
-import java.security.MessageDigest
-import java.util.UUID
-import com.kreativekoala.scribeai.utils.ErrorReportingService
-import com.kreativekoala.scribeai.utils.ReportRules
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,8 +54,6 @@ fun LoginScreen(
 
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
-    val coroutineScope = rememberCoroutineScope()
-    val credentialManager = remember { CredentialManager.create(context) }
 
     // Observe auth state
     val authState by viewModel.authState.collectAsState()
@@ -92,7 +81,8 @@ fun LoginScreen(
                     else -> error
                 }
             }
-            else -> {}
+            is AuthState.Loading -> isLoading = true
+            is AuthState.Idle -> isLoading = false
         }
     }
 
@@ -149,51 +139,13 @@ fun LoginScreen(
                 // IMPROVED: Google Sign In Button with better visibility
                 OutlinedButton(
                     onClick = {
-                        coroutineScope.launch {
-                            try {
-                                isLoading = true
-                                errorMessage = null
-
-                                val rawNonce = UUID.randomUUID().toString()
-                                val nonce = rawNonce.sha256()
-
-                                val googleIdOption = GetGoogleIdOption.Builder()
-                                    .setFilterByAuthorizedAccounts(false)
-                                    .setServerClientId(context.getString(R.string.web_client_id))
-                                    .setNonce(nonce)
-                                    .build()
-
-                                val request = GetCredentialRequest.Builder()
-                                    .addCredentialOption(googleIdOption)
-                                    .build()
-
-                                val result = credentialManager.getCredential(
-                                    request = request,
-                                    context = context
-                                )
-
-                                val credential = result.credential
-                                val googleIdTokenCredential = GoogleIdTokenCredential
-                                    .createFrom(credential.data)
-
-                                val idToken = googleIdTokenCredential.idToken
-
-                                // Sign in to Supabase via ViewModel
-                                viewModel.signInWithGoogle(idToken, rawNonce)
-
-                            } catch (e: Exception) {
-                                isLoading = false
-                                if (ReportRules.shouldReportCredential(e)) {
-                                    ErrorReportingService.reportException(ErrorReportingService.UserFlow.SIGN_IN_WITH_GOOGLE, e)
-                                }
-                                errorMessage = when {
-                                    e.message?.contains("canceled", ignoreCase = true) == true -> null  // User cancelled
-                                    e.message?.contains("no credentials", ignoreCase = true) == true ->
-                                        context.getString(R.string.error_no_google_account)
-                                    else -> e.message ?: context.getString(R.string.error_google_signin_failed)
-                                }
-                            }
-                        }
+                        // The ViewModel runs Google's sheet and the token exchange in a scope that outlives this screen (a
+                        // rotation or a recreated Activity behind the sheet used to cancel it silently). This screen only
+                        // follows authState.
+                        errorMessage = null
+                        val activity = context.findActivity()
+                        if (activity != null) viewModel.signInWithGoogle(activity)
+                        else errorMessage = context.getString(R.string.error_google_signin_failed)
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -344,10 +296,8 @@ fun LoginScreen(
                         onDone = {
                             focusManager.clearFocus()
                             if (email.isNotBlank() && password.isNotBlank()) {
-                                coroutineScope.launch {
-                                    isLoading = true
-                                    viewModel.signIn(email, password)
-                                }
+                                isLoading = true
+                                viewModel.signIn(email, password)
                             }
                         }
                     ),
@@ -411,10 +361,8 @@ fun LoginScreen(
                             return@Button
                         }
 
-                        coroutineScope.launch {
-                            isLoading = true
-                            viewModel.signIn(email, password)
-                        }
+                        isLoading = true
+                        viewModel.signIn(email, password)
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -592,8 +540,12 @@ fun LoginScreen(
     }
 }
 
-// Helper function to hash nonce
-private fun String.sha256(): String {
-    val bytes = MessageDigest.getInstance("SHA-256").digest(this.toByteArray())
-    return bytes.joinToString("") { "%02x".format(it) }
+/** The Activity behind a Compose context (Google's account sheet must be started from an Activity, not the app context). */
+internal fun android.content.Context.findActivity(): android.app.Activity? {
+    var c: android.content.Context? = this
+    while (c is android.content.ContextWrapper) {
+        if (c is android.app.Activity) return c
+        c = c.baseContext
+    }
+    return null
 }

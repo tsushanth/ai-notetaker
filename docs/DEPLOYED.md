@@ -3,6 +3,13 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-25 Backend v104: device fields + platform on analytics events, robot-free view (PR #302, main 20bbf42)
+- Image `registry.fly.io/ai-notetaker-backend:deployment-01MAQBFEB723VJ890561QXEZ05`, release v104, `flyctl deploy --remote-only` from a clean detached checkout of origin/main 20bbf42; `ai-notetaker-backend/` tree `daa1404e` = origin/main. /health 200 after deploy.
+- `POST /api/analytics/batch` (and `/event`) store `device_model`, `sdk_int`, `installer`, `is_test_lab`, `robot_suspect` (server-recomputed), `prtest`, `platform` in new nullable columns of `public.analytics_events`. Keys read at the top level of the body (every event) and per event (event wins); bad types -> null, never 400. `platform` from a `platform` key or the User-Agent (okhttp = android, CFNetwork/Darwin = ios).
+- Migration `ai-notetaker-backend/scripts/analytics-device-fields-2026-12-25.sql` applied to shufmkocfnjnlwshqrue before the deploy: 7 columns + view `public.analytics_events_real` (security_invoker=on, service role only; all 62,199 existing rows stay in it because their fields are null).
+- Verified live with the uptime test account: one `robot_tag_selftest` event with the six keys (OnePlus8Pro / sdk 30 / Play / prtest) stored with all columns, robot_suspect true (server rule), platform android, not in the view; one without keys (iOS User-Agent) stored with nulls, platform ios, in the view. Both selftest rows deleted.
+- Rollback: `flyctl releases rollback 103 -a ai-notetaker-backend` (image `deployment-01MAK4ZRAM7DQWV32ASMZDG92T`), then optionally `scripts/analytics-device-fields-2026-12-25-ROLLBACK.sql` (rollback the image first, or inserts fail).
+
 ## 2026-12-24 06:16 UTC Android 58.49 (110): Play production 100% (main 8fd52f4, tag play/58.49-110)
 - Production track committed `completed` (100%) through the Android Publisher API, edit 12483449564981719846; read back: production holds only 58.49 (110) completed (replaces 58.47 / 108; 58.48 / 109 was never uploaded). Google review and storefront availability are separate.
 - Contents: Google sign-in credential request moved from the composition scope into AuthViewModel (#294); NoCredentialException counted (class name only); failure reports carry installer + test_lab labels; Send feedback exit question (#293); Enjoy change from 58.48.

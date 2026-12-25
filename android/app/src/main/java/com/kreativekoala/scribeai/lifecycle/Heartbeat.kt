@@ -100,7 +100,7 @@ class LifecycleSender(
     fun send(body: String): SendOutcome {
         val u = url ?: return SendOutcome.RETRY_LATER
         if (appKey.isBlank()) return SendOutcome.RETRY_LATER
-        val bytes = body.toByteArray(Charsets.UTF_8)
+        val bytes = (if (path == "delete") body else withExtras(body)).toByteArray(Charsets.UTF_8)
         if (bytes.size > MAX_BODY_BYTES) return SendOutcome.DROP
         return try {
             val r = client.post(u, mapOf("Content-Type" to "application/json; charset=utf-8", "X-Report-Key" to appKey), bytes, 8_000, 8_000)
@@ -119,6 +119,23 @@ class LifecycleSender(
 
     companion object {
         const val MAX_BODY_BYTES = 4096
+
+        /**
+         * Top-level keys added to every heartbeat and signal body: RatingKit DeviceTags (device_model, sdk_int, installer,
+         * is_test_lab, app_version_code, prtest, robot_suspect, robot_reason), so robots and test phones can be left out
+         * (owner 2026-12-25). Set once in Application.onCreate; runs on the sending thread; never overrides a body key.
+         */
+        @Volatile var extras: (() -> Map<String, Any?>)? = null
+
+        fun withExtras(body: String): String {
+            val e = try { extras?.invoke() } catch (_: Throwable) { null }
+            if (e.isNullOrEmpty()) return body
+            return try {
+                val o = org.json.JSONObject(body)
+                for ((k, v) in e) if (!o.has(k)) o.put(k, v ?: org.json.JSONObject.NULL)
+                o.toString()
+            } catch (_: Throwable) { body }
+        }
 
         /** https only (http for localhost tests). */
         fun validUrl(base: String, path: String): String? {

@@ -19,6 +19,9 @@ class ScribeAIApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Device facts on every UserSignalKit answer and counter (robot filtering, owner 2026-12-25). Evaluated on the sender's thread.
+        com.kreativekoala.usersignal.WireExtras.supplier = { com.kreativekoala.ratingkit.DeviceTags.fields(this) }
+        com.kreativekoala.scribeai.lifecycle.LifecycleSender.extras = { com.kreativekoala.ratingkit.DeviceTags.fields(this) }
         FailureReporter.init(this, "scribeai", "afr_4e157f1621b41e23192afbecf48be0f6", BuildConfig.VERSION_NAME)
         appContext = applicationContext
         TikTokHelper.initialize(this)

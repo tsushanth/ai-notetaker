@@ -3,6 +3,14 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-25 Backend v105: YouTube links of every shape accepted on the server; captions hiccup retried once (PR #304, main ec0fc15)
+- Image `registry.fly.io/ai-notetaker-backend:deployment-01MAQC52RED21VYBR5ZGM7Z4AG`, release v105, `flyctl deploy --remote-only` from a clean detached checkout of origin/main ec0fc15 (on top of v104 / #302). Parity: hash of all 160 files under `ai-notetaker-backend/src` on the machine = origin/main (`4cf6d275`). /health/ready 200.
+- `POST /api/uploads/video-url` first turns whatever was sent as `url` into `https://www.youtube.com/watch?v=<id>` (`src/utils/youtubeUrl.js`): share text, no https://, m./music./gaming., youtube-nocookie, /e/, Google redirect, attribution_link, &amp;. Text with no video is passed on unchanged (refused as before). Android 58.33/58.34 send the typed text as it is: 11 bare 400s for 4 people on 6-15 Dec. Offline replay of 44 shapes: 28 accepted before, 44 after.
+- Captions request: one more try for a vendor timeout, network drop, 5xx or rate limit while 15 s of budget is left. Backend failure reports for "could not fetch the transcript" now carry `vendor_code`. Refused captionless videos over 20 minutes reported as `youtube_too_long` with a length bucket only (no id, no user). The 20 minute limit is unchanged. No user-facing text changed.
+- Verified live with the uptime test account: share text with `?si=`, `youtube.com/watch?v=` without https, youtube-nocookie embed, Google redirect, music.youtube.com all 201 (the first four were 400 on v104 by the same code path); a channel link still 400. The 5 test notes deleted. Cost: 5 Supadata credits.
+- Tests: backend 1227 pass, 1 skipped, 0 fail.
+- Rollback: `flyctl releases rollback 104 -a ai-notetaker-backend` (image `deployment-01MAQBFEB723VJ890561QXEZ05`). No schema change.
+
 ## 2026-12-25 Backend v104: device fields + platform on analytics events, robot-free view (PR #302, main 20bbf42)
 - Image `registry.fly.io/ai-notetaker-backend:deployment-01MAQBFEB723VJ890561QXEZ05`, release v104, `flyctl deploy --remote-only` from a clean detached checkout of origin/main 20bbf42; `ai-notetaker-backend/` tree `daa1404e` = origin/main. /health 200 after deploy.
 - `POST /api/analytics/batch` (and `/event`) store `device_model`, `sdk_int`, `installer`, `is_test_lab`, `robot_suspect` (server-recomputed), `prtest`, `platform` in new nullable columns of `public.analytics_events`. Keys read at the top level of the body (every event) and per event (event wins); bad types -> null, never 400. `platform` from a `platform` key or the User-Agent (okhttp = android, CFNetwork/Darwin = ios).

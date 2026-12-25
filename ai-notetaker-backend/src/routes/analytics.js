@@ -4,16 +4,37 @@ const { authenticate } = require('../middleware/auth');
 const { asyncHandler } = require('../middleware/errorHandler');
 const { createClient } = require('@supabase/supabase-js');
 const { logger } = require('../utils/logger');
+const { deviceColumns, platformOf } = require('../utils/deviceTags');
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_KEY
 );
 
+/** One analytics_events row. Device fields (src/utils/deviceTags.js) and platform go in their own nullable columns. */
+function analyticsRow(body, event, userId, userAgent, createdAt) {
+  return {
+    user_id: userId,
+    event_name: event.event,
+    event_data: {
+      ...event,
+      server_user_id: userId,
+      server_timestamp: new Date().toISOString()
+    },
+    created_at: createdAt,
+    platform: platformOf(body, event, userAgent),
+    ...deviceColumns(body, event),
+  };
+}
+
 // Batch track analytics events (non-blocking insert)
+// Body: { events: [...], device_model?, sdk_int?, installer?, is_test_lab?, robot_suspect?, prtest?, platform? }
+// The device keys may also be set on each event (the event's value wins).
 router.post('/batch', authenticate, asyncHandler(async (req, res) => {
-  const { events } = req.body;
+  const body = req.body || {};
+  const { events } = body;
   const userId = req.userId;
+  const userAgent = req.get('user-agent');
 
   // Respond immediately - don't wait for DB
   res.status(200).json({ success: true });
@@ -23,16 +44,10 @@ router.post('/batch', authenticate, asyncHandler(async (req, res) => {
     try {
       if (!Array.isArray(events) || events.length === 0) return;
 
-      const rows = events.map(event => ({
-        user_id: userId,
-        event_name: event.event,
-        event_data: {
-          ...event,
-          server_user_id: userId,
-          server_timestamp: new Date().toISOString()
-        },
-        created_at: event.timestamp || new Date().toISOString()
-      }));
+      const rows = events
+        .filter(event => event && typeof event === 'object' && !Array.isArray(event))
+        .map(event => analyticsRow(body, event, userId, userAgent, event.timestamp || new Date().toISOString()));
+      if (rows.length === 0) return;
 
       // Batch insert
       const { error } = await supabase
@@ -52,8 +67,9 @@ router.post('/batch', authenticate, asyncHandler(async (req, res) => {
 
 // Single event (backward compatibility)
 router.post('/event', authenticate, asyncHandler(async (req, res) => {
-  const eventData = req.body;
+  const eventData = req.body || {};
   const userId = req.userId;
+  const userAgent = req.get('user-agent');
 
   // Respond immediately
   res.status(200).json({ success: true });
@@ -63,16 +79,7 @@ router.post('/event', authenticate, asyncHandler(async (req, res) => {
     try {
       await supabase
         .from('analytics_events')
-        .insert({
-          user_id: userId,
-          event_name: eventData.event,
-          event_data: {
-            ...eventData,
-            server_user_id: userId,
-            server_timestamp: new Date().toISOString()
-          },
-          created_at: new Date().toISOString()
-        });
+        .insert(analyticsRow(eventData, eventData, userId, userAgent, new Date().toISOString()));
     } catch (err) {
       logger.error('Analytics insert error', { error: err.message });
     }
@@ -367,3 +374,4 @@ function calculateSessionMetrics(events) {
 }
 
 module.exports = router;
+module.exports.analyticsRow = analyticsRow;

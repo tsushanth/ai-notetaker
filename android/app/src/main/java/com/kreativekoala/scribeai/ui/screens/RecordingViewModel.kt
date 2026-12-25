@@ -11,7 +11,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.scribeai.R
+import com.kreativekoala.scribeai.data.models.AIOptions
+import com.kreativekoala.scribeai.data.repository.NoteRepository
+import com.kreativekoala.scribeai.utils.AiLanguage
 import com.kreativekoala.scribeai.utils.AppStrings
+import com.kreativekoala.scribeai.utils.NotesReady
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.utils.RecordingStore
 import com.kreativekoala.scribeai.utils.SubscriptionManager
@@ -280,12 +284,35 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
                 }
 
                 screenState = RecordingScreenState.Success(outcome.noteId)
+                notifyIfAway(token, outcome.noteId, title)
             } catch (e: Exception) {
                 Log.e(TAG, "Processing failed", e)
                 screenState = RecordingScreenState.Error(e.message ?: AppStrings.get(R.string.error_processing_failed))
             } finally {
                 store.release(file)
             }
+        }
+    }
+
+    /**
+     * Off screen when processing ends: make the summary (as the notice promises "a transcript and summary"; it is stored with the
+     * note, so opening the summary later shows it without another run) and post "Your notes are ready". Nothing when the app
+     * is on screen, the permission is missing, or the summary fails.
+     */
+    private suspend fun notifyIfAway(token: String, noteId: String, typedTitle: String) {
+        val app = getApplication<Application>()
+        if (!NotesReady.shouldPost(NotesReady.appInForeground(), NotesReady.canPost(app), noteId)) return
+        try {
+            val repo = NoteRepository()
+            val prefs = app.getSharedPreferences("scribe_prefs", android.content.Context.MODE_PRIVATE)
+            val language = AiLanguage.preferred(app, prefs)
+            val summary = repo.generateAIContent(token, noteId, "summary", AIOptions(length = "medium", language = language))
+            if (summary.isFailure) return
+            val title = typedTitle.trim().ifEmpty { repo.getNote(token, noteId).getOrNull()?.title.orEmpty() }
+            if (title.isBlank()) return
+            NotesReady.post(app, noteId, title)
+        } catch (e: Exception) {
+            Log.w(TAG, "notes-ready notice skipped: ${e.javaClass.simpleName}")
         }
     }
 

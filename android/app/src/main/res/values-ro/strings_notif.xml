@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
+    <string name="notif_notes_ready_title">Notițele tale sunt gata</string>
+    <string name="notif_notes_ready_body">„%1$s” are transcriere și rezumat. Atinge pentru a citi.</string>
+</resources>

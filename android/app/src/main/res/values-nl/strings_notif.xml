@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
+    <string name="notif_notes_ready_title">Je notities zijn klaar</string>
+    <string name="notif_notes_ready_body">‘%1$s’ heeft een transcript en samenvatting. Tik om te lezen.</string>
+</resources>

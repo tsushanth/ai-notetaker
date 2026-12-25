@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
+    <string name="notif_notes_ready_title">Your notes are ready</string>
+    <string name="notif_notes_ready_body">\"%1$s\" has a transcript and summary. Tap to read.</string>
+</resources>

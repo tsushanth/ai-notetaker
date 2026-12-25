@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
+    <string name="notif_notes_ready_title">Handa na ang iyong mga tala</string>
+    <string name="notif_notes_ready_body">May transcript at buod na ang “%1$s”. I-tap para basahin.</string>
+</resources>

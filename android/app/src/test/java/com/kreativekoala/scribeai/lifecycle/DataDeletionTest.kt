@@ -101,4 +101,21 @@ class DataDeletionTest {
             assertTrue("${d.name} body placeholder", m["lifecycle_delete_confirm_body"]!!.contains("%1\$s"))
         }
     }
+
+    @Test fun deviceExtrasGoOnSignalAndHeartbeatBodiesButNeverOnDelete() {
+        try {
+            LifecycleSender.extras = { mapOf("device_model" to "OnePlus OnePlus8Pro", "sdk_int" to 30, "installer" to null, "robot_suspect" to true, "app" to "evil") }
+            val c = Fake(200)
+            LifecycleSender("https://x.co", "k", "signal", c).send("""{"app":"scribeai","type":"event"}""")
+            val o = org.json.JSONObject(c.body)
+            org.junit.Assert.assertEquals("OnePlus OnePlus8Pro", o.getString("device_model"))
+            org.junit.Assert.assertEquals(30, o.getInt("sdk_int"))
+            org.junit.Assert.assertTrue(o.isNull("installer"))
+            org.junit.Assert.assertEquals("scribeai", o.getString("app"))
+            LifecycleSender("https://x.co", "k", "delete", c).send("""{"app":"scribeai","iid":"x"}""")
+            org.junit.Assert.assertEquals("""{"app":"scribeai","iid":"x"}""", c.body)
+        } finally {
+            LifecycleSender.extras = null
+        }
+    }
 }

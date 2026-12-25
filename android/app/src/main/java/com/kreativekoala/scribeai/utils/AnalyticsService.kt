@@ -313,6 +313,12 @@ object AnalyticsService {
 
                 val body = JSONObject().apply {
                     put("events", eventsArray)
+                    // Robot filtering (owner 2026-12-25): device facts for every event in the batch, plus the platform
+                    // (iOS shares this table). Never an identifier.
+                    put("platform", "android")
+                    try {
+                        appContext?.let { c -> for ((k, v) in com.kreativekoala.ratingkit.DeviceTags.fields(c)) if (!has(k)) put(k, v ?: JSONObject.NULL) }
+                    } catch (_: Throwable) {}
                 }
 
                 val request = Request.Builder()

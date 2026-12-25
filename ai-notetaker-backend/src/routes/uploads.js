@@ -3,6 +3,7 @@ const router = express.Router();
 const multer = require('multer');
 const { authenticate } = require('../middleware/auth');
 const { validate } = require('../middleware/validation');
+const { normalizeYouTubeVideoUrl } = require('../utils/youtubeUrl');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const pdfService = require('../services/pdfService');
 const videoService = require('../services/videoService');
@@ -453,7 +454,15 @@ function capUnlessGenerating(req, res, next) {
  * POST /api/uploads/video-url
  * Body: { url, title }
  */
-router.post('/video-url', capUnlessGenerating, validate('processVideoUrl'), asyncHandler(async (req, res) => {
+// The video in whatever was sent (share text, no https://, m./music./nocookie hosts, redirects) as one plain watch link, so older
+// apps that send the pasted text as it is are not refused by the link check (utils/youtubeUrl.js). Text with no video is left as it is.
+function normalizeVideoLink(req, res, next) {
+  const link = typeof req.body?.url === 'string' ? normalizeYouTubeVideoUrl(req.body.url) : null;
+  if (link) req.body.url = link;
+  next();
+}
+
+router.post('/video-url', normalizeVideoLink, capUnlessGenerating, validate('processVideoUrl'), asyncHandler(async (req, res) => {
   const { url, title } = req.validatedBody;
 
   // Import the new transcript service

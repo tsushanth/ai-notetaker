@@ -23,6 +23,12 @@ const JOB_RESUME_MS = 70 * 60_000;     // vendor job results expire an hour afte
 const WARN_SHARE = 0.8;
 const NOTHING_TO_HEAR = ['NO_SPEECH', 'transcript-unavailable'];
 
+/** Coarse length of a video, in minutes. */
+function lengthBucket(seconds) {
+  const m = seconds / 60;
+  return m <= 30 ? '20-30' : m <= 45 ? '30-45' : m <= 60 ? '45-60' : m <= 90 ? '60-90' : m <= 180 ? '90-180' : '180+';
+}
+
 const positive = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
 
 function getGenerationConfig(env = process.env) {
@@ -147,7 +153,11 @@ function createTranscriptGeneration({ supadata, ledger, env = process.env, now =
       throw unavailable('metadata', { videoId, code: error.code });
     }
     if (meta.type !== 'video' || !(meta.durationSeconds > 0)) throw new TranscriptError('NO_TRANSCRIPT');
-    if (meta.durationSeconds > cfg.maxSeconds) throw new TranscriptError('NO_CAPTIONS_TOO_LONG');
+    if (meta.durationSeconds > cfg.maxSeconds) {
+      // How long the refused videos are (never which video or who): the measure for whether a longer limit would be worth it.
+      reportCounted('youtube_too_long', `Captionless video over the length limit: ${lengthBucket(meta.durationSeconds)}`, { minutes: lengthBucket(meta.durationSeconds) });
+      throw new TranscriptError('NO_CAPTIONS_TOO_LONG');
+    }
 
     const credits = estimateCredits(meta.durationSeconds);
     try { balance = await vendor().balance(); } catch (error) { throw unavailable('balance', { code: error.code }); }
@@ -219,4 +229,4 @@ function createTranscriptGeneration({ supadata, ledger, env = process.env, now =
   };
 }
 
-module.exports = { createTranscriptGeneration, getGenerationConfig, estimateCredits };
+module.exports = { createTranscriptGeneration, getGenerationConfig, estimateCredits, lengthBucket };

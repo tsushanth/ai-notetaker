@@ -31,7 +31,7 @@ function reportBackendError(req, err, statusCode) {
   if (statusCode < 500) return;
   // Mark the response so the res.finish safety net (reportUnreportedServerError) does not report it twice.
   if (req.res && req.res.locals) req.res.locals.failureReported = true;
-  void post('backend_error', isAuthPath(req) ? flowFor(req) : `${req.method} ${req.path ?? ''}`, err, { status: String(statusCode) }, 5000);
+  void post('backend_error', isAuthPath(req) ? flowFor(req) : `${req.method} ${req.path ?? ''}`, err, { status: String(statusCode), ...(typeof err?.vendorCode === 'string' && { vendor_code: err.vendorCode.slice(0, 40) }) }, 5000);
 }
 
 /** Route pattern (e.g. /api/recordings/:id), never the concrete URL: no ids, no query string. */

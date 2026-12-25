@@ -9,6 +9,16 @@ const { detectLanguage, decodeEntities, normalizeHint } = require('../utils/lang
 
 // Released Android apps stop waiting after 60 seconds, so an answer goes out before that.
 const RESPONSE_BUDGET_MS = 50_000;
+// A second captions request is made only with at least this much of the budget left.
+const MIN_RETRY_LEFT_MS = 15_000;
+
+/** A vendor failure that may well not happen again a moment later. Used-up credits and refusals (4xx) are not. */
+function isTransientVendorError(error) {
+  if (!error || error.creditsUsedUp) return false;
+  if (['timeout', 'network', 'bad-response', 'internal-error'].includes(error.code)) return true;
+  if (error.code === 'limit-exceeded') return true; // without creditsUsedUp: the per-second rate limit
+  return Number(error.status) >= 500;
+}
 
 /**
  * YouTube Transcript Service
@@ -143,8 +153,21 @@ class YouTubeTranscriptService {
    */
   async getCaptions(videoId, pollTimeoutMs = RESPONSE_BUDGET_MS, { title } = {}) {
     const began = Date.now();
+    const ask = async (lang) => {
+      try {
+        return await this.client().transcript(videoId, 'native', lang ? { lang } : undefined);
+      } catch (error) {
+        // One more try for a vendor hiccup (timeout, dropped connection, its own server error, a short rate limit) while there is
+        // time left: three people got "could not fetch the transcript just now" on 17-19 Dec for videos that have captions.
+        const left = pollTimeoutMs - (Date.now() - began);
+        if (!isTransientVendorError(error) || left < MIN_RETRY_LEFT_MS) throw error;
+        logger.warn('Supadata captions request failed, trying once more', { videoId, code: error.code, status: error.status });
+        await new Promise((r) => setTimeout(r, this.retryDelayMs ?? 1500));
+        return this.client().transcript(videoId, 'native', lang ? { lang } : undefined);
+      }
+    };
     const fetchTrack = async (lang) => {
-      let result = await this.client().transcript(videoId, 'native', lang ? { lang } : undefined);
+      let result = await ask(lang);
       // Long videos are answered with a job to poll.
       if (result.jobId) result = await this.client().pollJob(result.jobId, { intervalMs: 2000, timeoutMs: Math.max(1000, pollTimeoutMs - (Date.now() - began)) });
       return result.content && result.content.trim() ? result : null;
@@ -171,7 +194,8 @@ class YouTubeTranscriptService {
       logger.error('Supadata captions request failed', { videoId, code: error.code, error: error.message });
       if (['not-found', 'forbidden'].includes(error.code)) throw new TranscriptError('VIDEO_UNAVAILABLE');
       if (error.code === 'invalid-request') throw new TranscriptError('NO_TRANSCRIPT');
-      throw new TranscriptError('TRANSCRIPT_SERVICE_ERROR');
+      // The vendor's code goes to the failure report (never to the app), so the next "could not fetch" says why.
+      throw Object.assign(new TranscriptError('TRANSCRIPT_SERVICE_ERROR'), { vendorCode: String(error.code || 'unknown') });
     }
   }
 

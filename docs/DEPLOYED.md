@@ -3,6 +3,12 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-26 ~17:50 UTC Android 58.53 (114): "Your notes are ready" also for YouTube summaries, Play production 100% (PR #312, main d94fd31)
+- Edit 03759218502955056588, read back production = 114 only, notes "Improvements and fixes.". Built from the branch whose android tree (17cdf70f) = origin/main after the squash.
+- Every video request also starts VideoNoteWorker (WorkManager), because Android freezes the app about 70 s after it leaves the screen. It asks /api/uploads/video-url again about once a minute (409 pending, or the saved note reused with no second charge) and posts the notice when the app is off screen. Permission is also asked at the first video link. No new text.
+- Tests: unit tests pass (VideoNoteWatchTest new). Pixel 9 prtest PASS: background video note, notice after about 60 s, tap opened the note.
+- Rollback: ship a build from main before #312 with versionCode 115 (no data change).
+
 ## 2026-12-26 ~04:05 UTC Backend v106: POST /api/uploads/example-video, the "Try this video" example note (PR #310, main 388c01a)
 - Image `registry.fly.io/ai-notetaker-backend:deployment-01MAR7WEA0G60232X8K4V4KW2C`, release v106, `flyctl deploy --remote-only` from a clean detached checkout of origin/main 388c01a (backend changes since v105 are #310 only). Parity: hash of all files under `ai-notetaker-backend/src` on the machine = origin/main (`bf048ec6`). /health 200; the route answers 401 without a login.
 - Copies a note written in advance (NASA "Ozone 101" captions + notes; 5 quiz questions and 10 flashcards in `ai_content`) into the caller's notes. No captions fetch, no model call, no allowance slot, one copy per user per example key. Nothing calls it yet: the ScribeAI app button is held for the owner's wording OK and video pick (`src/data/exampleVideo.js`; `ready: false` turns it off).

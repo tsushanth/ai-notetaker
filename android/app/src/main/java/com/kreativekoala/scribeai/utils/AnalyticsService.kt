@@ -83,6 +83,10 @@ object AnalyticsService {
         YOUTUBE_SUMMARY_CREATED("youtube_summary_created"),
         YOUTUBE_FIRST_SUMMARY("youtube_first_summary"),
         RECORDING_STARTED("recording_started"),
+        RECORDING_FINISHED("recording_finished"),
+        PDF_UPLOADED("pdf_uploaded"),
+        SCAN_CAPTURED("scan_captured"),
+        MEETINGS_OPENED("meetings_opened"),
         RECORDING_PROCESSED("recording_processed"),
         PDF_PROCESSED("pdf_processed"),
         AUDIO_RECORDED("audio_recorded"),
@@ -648,6 +652,35 @@ object AnalyticsService {
 
     fun trackRecordingStarted() {
         track(Event.RECORDING_STARTED)
+    }
+
+    /** The recorder closed the file (Stop). Seconds only. */
+    fun trackRecordingFinished(durationSeconds: Int) {
+        track(Event.RECORDING_FINISHED, mapOf("duration_seconds" to durationSeconds))
+    }
+
+    /** A document reached storage. [kind] is a fixed category (pdf/docx/pptx/txt/other), never the file name. */
+    fun trackPdfUploaded(kind: String) {
+        track(Event.PDF_UPLOADED, mapOf("kind" to kind))
+    }
+
+    /** Pages added on the scan screen: [source] camera or gallery; counts only. */
+    fun trackScanCaptured(source: String, pagesAdded: Int, pageCount: Int) {
+        track(Event.SCAN_CAPTURED, mapOf("source" to source, "pages_added" to pagesAdded, "page_count" to pageCount))
+    }
+
+    fun trackMeetingsOpened() {
+        track(Event.MEETINGS_OPENED)
+    }
+
+    /** Maps a MIME type to a fixed document category for [trackPdfUploaded]. */
+    fun documentKind(mimeType: String?): String = when {
+        mimeType == null -> "other"
+        mimeType.contains("pdf") -> "pdf"
+        mimeType.contains("wordprocessingml") -> "docx"
+        mimeType.contains("presentationml") -> "pptx"
+        mimeType.startsWith("text/") -> "txt"
+        else -> "other"
     }
 
     fun trackRecordingProcessed(durationSeconds: Int) {

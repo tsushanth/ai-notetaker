@@ -1,5 +1,6 @@
 package com.kreativekoala.scribeai.ui.screens
 
+import com.kreativekoala.scribeai.utils.AnalyticsService
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import android.content.Context
 import android.net.Uri
@@ -858,6 +859,7 @@ private suspend fun startUploadFlow(
         }
 
         Log.d(TAG, "Upload complete, starting processing")
+        AnalyticsService.trackPdfUploaded(AnalyticsService.documentKind(mimeType))
 
         // Step 3: Trigger processing
         val processBody = JSONObject().apply {

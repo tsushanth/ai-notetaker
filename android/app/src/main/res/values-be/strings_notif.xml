@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Вашы нататкі гатовыя</string>
     <string name="notif_notes_ready_body">«%1$s» мае расшыфроўку і кароткі змест. Націсніце, каб прачытаць.</string>
+    <string name="notif_notes_ready_switch">Апавяшчэнне пра гатовыя нататкі</string>
+    <string name="notif_video_ready_body">Кароткі змест «%1$s» гатовы. Націсніце, каб прачытаць.</string>
 </resources>

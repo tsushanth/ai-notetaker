@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Dina anteckningar är klara</string>
     <string name="notif_notes_ready_body">”%1$s” har en transkribering och en sammanfattning. Tryck för att läsa.</string>
+    <string name="notif_notes_ready_switch">Avisering om klara anteckningar</string>
+    <string name="notif_video_ready_body">”%1$s” har sammanfattats. Tryck för att läsa.</string>
 </resources>

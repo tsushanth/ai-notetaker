@@ -3,4 +3,7 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Your notes are ready</string>
     <string name="notif_notes_ready_body">\"%1$s\" has a transcript and summary. Tap to read.</string>
+    <!-- Proposed 2026-12-25, awaiting owner OK: menu switch label and the body for YouTube notes. -->
+    <string name="notif_notes_ready_switch">Notes ready notice</string>
+    <string name="notif_video_ready_body">\"%1$s\" is summarized. Tap to read.</string>
 </resources>

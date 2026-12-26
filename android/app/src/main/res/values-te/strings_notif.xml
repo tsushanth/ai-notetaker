@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">మీ నోట్స్ సిద్ధంగా ఉన్నాయి</string>
     <string name="notif_notes_ready_body">“%1$s” కు ట్రాన్స్‌క్రిప్ట్ మరియు సారాంశం సిద్ధం. చదవడానికి నొక్కండి.</string>
+    <string name="notif_notes_ready_switch">నోట్స్ సిద్ధం నోటిఫికేషన్</string>
+    <string name="notif_video_ready_body">“%1$s” సారాంశం సిద్ధంగా ఉంది. చదవడానికి నొక్కండి.</string>
 </resources>

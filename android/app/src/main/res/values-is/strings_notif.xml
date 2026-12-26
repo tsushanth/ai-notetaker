@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Glósurnar þínar eru tilbúnar</string>
     <string name="notif_notes_ready_body">„%1$s“ er með uppskrift og samantekt. Ýttu til að lesa.</string>
+    <string name="notif_notes_ready_switch">Tilkynning um tilbúnar glósur</string>
+    <string name="notif_video_ready_body">Samantekt á „%1$s“ er tilbúin. Ýttu til að lesa.</string>
 </resources>

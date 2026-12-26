@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Jou notas is gereed</string>
     <string name="notif_notes_ready_body">“%1$s” het \'n transkripsie en opsomming. Tik om te lees.</string>
+    <string name="notif_notes_ready_switch">Kennisgewing: notas gereed</string>
+    <string name="notif_video_ready_body">“%1$s” is opgesom. Tik om te lees.</string>
 </resources>

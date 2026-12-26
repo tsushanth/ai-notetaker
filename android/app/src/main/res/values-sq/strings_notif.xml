@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Shënimet tuaja janë gati</string>
     <string name="notif_notes_ready_body">“%1$s” ka transkript dhe përmbledhje. Prek për të lexuar.</string>
+    <string name="notif_notes_ready_switch">Njoftim për shënimet gati</string>
+    <string name="notif_video_ready_body">«%1$s» u përmblodh. Prek për ta lexuar.</string>
 </resources>

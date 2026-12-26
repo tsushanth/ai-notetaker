@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Vaše poznámky jsou hotové</string>
     <string name="notif_notes_ready_body">„%1$s“ má přepis a shrnutí. Klepnutím si je přečtete.</string>
+    <string name="notif_notes_ready_switch">Oznámení o hotových poznámkách</string>
+    <string name="notif_video_ready_body">Shrnutí „%1$s“ je hotové. Klepnutím si ho přečtete.</string>
 </resources>

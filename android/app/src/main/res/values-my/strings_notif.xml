@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">သင့်မှတ်စုများ အဆင်သင့်ဖြစ်ပြီ</string>
     <string name="notif_notes_ready_body">“%1$s” တွင် စာသားမှတ်တမ်းနှင့် အနှစ်ချုပ် ရှိပါပြီ။ ဖတ်ရန် တို့ပါ။</string>
+    <string name="notif_notes_ready_switch">မှတ်စုများ အသင့်ဖြစ် အသိပေးချက်</string>
+    <string name="notif_video_ready_body">“%1$s” ကို အကျဉ်းချုပ်ပြီးပါပြီ။ ဖတ်ရန် တို့ပါ။</string>
 </resources>

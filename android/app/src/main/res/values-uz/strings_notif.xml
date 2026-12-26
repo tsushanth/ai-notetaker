@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Qaydlaringiz tayyor</string>
     <string name="notif_notes_ready_body">“%1$s” uchun transkript va xulosa tayyor. O‘qish uchun bosing.</string>
+    <string name="notif_notes_ready_switch">Qaydlar tayyor bildirishnomasi</string>
+    <string name="notif_video_ready_body">«%1$s» xulosalandi. O‘qish uchun bosing.</string>
 </resources>

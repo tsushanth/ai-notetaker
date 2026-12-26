@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">你的笔记已就绪</string>
     <string name="notif_notes_ready_body">“%1$s”已有文字稿和摘要。点按即可阅读。</string>
+    <string name="notif_notes_ready_switch">笔记就绪通知</string>
+    <string name="notif_video_ready_body">“%1$s”已总结完毕。点按即可阅读。</string>
 </resources>

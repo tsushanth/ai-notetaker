@@ -33,6 +33,21 @@ object NotesReady {
     private const val CHANNEL = "notes_ready"
     private const val PREFS = "notes_ready_notif"
     private const val KEY_ASKED = "permission_asked_at_first_stop"
+    private const val KEY_ON = "notes_ready_on"
+
+    private val _enabled = MutableStateFlow(true)
+    /** The menu switch "Notes ready notice" (on by default). Off: no notice is posted. */
+    val enabled: StateFlow<Boolean> = _enabled
+
+    fun loadSwitch(c: Context) { _enabled.value = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ON, true) }
+
+    fun setEnabled(c: Context, on: Boolean) {
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ON, on).apply()
+        _enabled.value = on
+        log(c, "notif_setting", "kind" to KIND, "enabled" to if (on) "true" else "false")
+    }
+
+    private fun switchOn(c: Context): Boolean = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ON, true)
 
     private val _pendingNote = MutableStateFlow<String?>(null)
     /** A note a notification tap asked to open; AppNavigation opens it once signed in, then calls [consumed]. */
@@ -72,8 +87,8 @@ object NotesReady {
      * promises "a transcript and summary" (it is stored with the note, so opening it later shows it without another run), then
      * post the notice. Nothing when the app is on screen, the permission is missing, or the summary fails. Never throws.
      */
-    suspend fun notifyWhenAway(c: Context, token: String, noteId: String, knownTitle: String) {
-        if (!shouldPost(appInForeground(), canPost(c), noteId)) return
+    suspend fun notifyWhenAway(c: Context, token: String, noteId: String, knownTitle: String, video: Boolean = false) {
+        if (!switchOn(c) || !shouldPost(appInForeground(), canPost(c), noteId)) return
         try {
             val repo = com.kreativekoala.scribeai.data.repository.NoteRepository()
             val prefs = c.getSharedPreferences("scribe_prefs", Context.MODE_PRIVATE)
@@ -82,15 +97,15 @@ object NotesReady {
             if (summary.isFailure) return
             val title = knownTitle.trim().ifEmpty { repo.getNote(token, noteId).getOrNull()?.title.orEmpty() }
             if (title.isBlank()) return
-            post(c, noteId, title)
+            post(c, noteId, title, video)
         } catch (e: Exception) {
             android.util.Log.w("NotesReady", "notes-ready notice skipped: ${e.javaClass.simpleName}")
         }
     }
 
-    fun post(c: Context, noteId: String, title: String) {
+    fun post(c: Context, noteId: String, title: String, video: Boolean = false) {
         try {
-            if (!shouldPost(appInForeground(), canPost(c), noteId)) return
+            if (!switchOn(c) || !shouldPost(appInForeground(), canPost(c), noteId)) return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 c.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
                     NotificationChannel(CHANNEL, c.getString(R.string.notif_notes_ready_title), NotificationManager.IMPORTANCE_DEFAULT)
@@ -108,7 +123,7 @@ object NotesReady {
             val n = NotificationCompat.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle(c.getString(R.string.notif_notes_ready_title))
-                .setContentText(c.getString(R.string.notif_notes_ready_body, title))
+                .setContentText(c.getString(if (video) R.string.notif_video_ready_body else R.string.notif_notes_ready_body, title))
                 .setAutoCancel(true)
                 .setContentIntent(open)
                 .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)

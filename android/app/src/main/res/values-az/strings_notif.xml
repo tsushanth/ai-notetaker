@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Qeydləriniz hazırdır</string>
     <string name="notif_notes_ready_body">“%1$s” üçün transkript və xülasə hazırdır. Oxumaq üçün toxunun.</string>
+    <string name="notif_notes_ready_switch">Qeydlər hazır bildirişi</string>
+    <string name="notif_video_ready_body">“%1$s” xülasə edildi. Oxumaq üçün toxunun.</string>
 </resources>

@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Vaše bilješke su spremne</string>
     <string name="notif_notes_ready_body">„%1$s” ima transkript i sažetak. Dodirnite za čitanje.</string>
+    <string name="notif_notes_ready_switch">Obavijest o gotovim bilješkama</string>
+    <string name="notif_video_ready_body">Sažetak za „%1$s” je gotov. Dodirnite za čitanje.</string>
 </resources>

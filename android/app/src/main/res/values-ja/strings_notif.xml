@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">ノートの準備ができました</string>
     <string name="notif_notes_ready_body">「%1$s」の文字起こしと要約ができました。タップして読む。</string>
+    <string name="notif_notes_ready_switch">メモ完成の通知</string>
+    <string name="notif_video_ready_body">「%1$s」の要約ができました。タップして読む。</string>
 </resources>

@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Οι σημειώσεις σας είναι έτοιμες</string>
     <string name="notif_notes_ready_body">Το «%1$s» έχει απομαγνητοφώνηση και περίληψη. Πατήστε για ανάγνωση.</string>
+    <string name="notif_notes_ready_switch">Ειδοποίηση έτοιμων σημειώσεων</string>
+    <string name="notif_video_ready_body">Η περίληψη του «%1$s» είναι έτοιμη. Πατήστε για ανάγνωση.</string>
 </resources>

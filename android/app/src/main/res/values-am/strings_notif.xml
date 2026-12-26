@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">ማስታወሻዎችዎ ዝግጁ ናቸው</string>
     <string name="notif_notes_ready_body">“%1$s” ግልባጭ እና ማጠቃለያ አለው። ለማንበብ ይንኩ።</string>
+    <string name="notif_notes_ready_switch">የማስታወሻዎች ዝግጁ ማሳወቂያ</string>
+    <string name="notif_video_ready_body">«%1$s» ተጠቃሏል። ለማንበብ መታ ያድርጉ።</string>
 </resources>

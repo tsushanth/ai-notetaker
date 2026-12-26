@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">നിങ്ങളുടെ കുറിപ്പുകൾ തയ്യാർ</string>
     <string name="notif_notes_ready_body">“%1$s”-ന് ട്രാൻസ്ക്രിപ്റ്റും സംഗ്രഹവും തയ്യാർ. വായിക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="notif_notes_ready_switch">കുറിപ്പുകൾ തയ്യാറായ അറിയിപ്പ്</string>
+    <string name="notif_video_ready_body">“%1$s” സംഗ്രഹിച്ചു. വായിക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
 </resources>

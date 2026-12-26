@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">તમારી નોંધો તૈયાર છે</string>
     <string name="notif_notes_ready_body">“%1$s”ની ટ્રાન્સક્રિપ્ટ અને સારાંશ તૈયાર છે. વાંચવા ટૅપ કરો.</string>
+    <string name="notif_notes_ready_switch">નોંધો તૈયાર હોવાની સૂચના</string>
+    <string name="notif_video_ready_body">“%1$s”નો સારાંશ તૈયાર છે. વાંચવા માટે ટૅપ કરો.</string>
 </resources>

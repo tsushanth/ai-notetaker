@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Бележките ви са готови</string>
     <string name="notif_notes_ready_body">„%1$s“ има транскрипция и обобщение. Докоснете, за да прочетете.</string>
+    <string name="notif_notes_ready_switch">Известие за готови бележки</string>
+    <string name="notif_video_ready_body">Резюмето на „%1$s“ е готово. Докоснете, за да прочетете.</string>
 </resources>

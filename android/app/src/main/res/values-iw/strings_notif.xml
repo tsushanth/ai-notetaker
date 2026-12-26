@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">הסיכומים שלך מוכנים</string>
     <string name="notif_notes_ready_body">‏ל„%1$s” יש תמלול וסיכום. יש להקיש לקריאה.</string>
+    <string name="notif_notes_ready_switch">התראת פתקים מוכנים</string>
+    <string name="notif_video_ready_body">\"%1$s\" סוכם. יש להקיש לקריאה.</string>
 </resources>

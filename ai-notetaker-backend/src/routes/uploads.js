@@ -495,6 +495,23 @@ router.post('/video-url', normalizeVideoLink, capUnlessGenerating, validate('pro
 }));
 
 /**
+ * The example video ("Try this video" on the app's YouTube screen)
+ * POST /api/uploads/example-video
+ * Copies a note written in advance into the person's notes (one copy each). No daily-allowance cap: it costs nothing (no
+ * captions fetch, no model call). Same answer shape as /video-url, so the app opens it the same way.
+ */
+router.post('/example-video', asyncHandler(async (req, res) => {
+  const { openExampleNote } = require('../services/exampleVideo');
+  const { note, reused } = await openExampleNote(req.userId);
+  const text = String(note.content ?? '');
+  res.locals.outcome = reused ? 'example_reused' : 'example_created';
+  res.status(reused ? 200 : 201).json({
+    success: true,
+    data: { note, example: true, reused, stats: { segments: 1, characters: text.length, transcriptSource: 'example' } }
+  });
+}));
+
+/**
  * Upload and process slideshow (PPT, PPTX)
  * POST /api/uploads/slideshow
  * Multipart form data with 'file' field

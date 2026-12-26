@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">ملاحظاتك جاهزة</string>
     <string name="notif_notes_ready_body">«%1$s» له نص مكتوب وملخص. انقر للقراءة.</string>
+    <string name="notif_notes_ready_switch">إشعار جاهزية الملاحظات</string>
+    <string name="notif_video_ready_body">تم تلخيص «%1$s». انقر للقراءة.</string>
 </resources>

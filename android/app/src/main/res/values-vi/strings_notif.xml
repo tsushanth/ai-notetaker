@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Ghi chú của bạn đã sẵn sàng</string>
     <string name="notif_notes_ready_body">“%1$s” đã có bản chép lời và tóm tắt. Nhấn để đọc.</string>
+    <string name="notif_notes_ready_switch">Thông báo ghi chú sẵn sàng</string>
+    <string name="notif_video_ready_body">Đã tóm tắt “%1$s”. Nhấn để đọc.</string>
 </resources>

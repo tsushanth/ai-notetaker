@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Notițele tale sunt gata</string>
     <string name="notif_notes_ready_body">„%1$s” are transcriere și rezumat. Atinge pentru a citi.</string>
+    <string name="notif_notes_ready_switch">Notificare notițe gata</string>
+    <string name="notif_video_ready_body">„%1$s” a fost rezumat. Atinge pentru a citi.</string>
 </resources>

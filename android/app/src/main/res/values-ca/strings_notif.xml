@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Les teves notes estan a punt</string>
     <string name="notif_notes_ready_body">«%1$s» té transcripció i resum. Toca per llegir.</string>
+    <string name="notif_notes_ready_switch">Avís de notes llestes</string>
+    <string name="notif_video_ready_body">S\'ha resumit «%1$s». Toca per llegir-ho.</string>
 </resources>

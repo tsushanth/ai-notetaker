@@ -88,7 +88,7 @@ class VideoNoteWorker(context: Context, params: WorkerParameters) : CoroutineWor
                 when (VideoNoteWatch.next(resp.code, pending, runAttemptCount)) {
                     VideoNoteWatch.Next.DONE -> {
                         val noteId = CreatedNote.idFromVideoResponse(body)
-                        if (noteId != null) NotesReady.notifyWhenAway(applicationContext, token, noteId, VideoNoteWatch.titleFromVideoResponse(body))
+                        if (noteId != null) NotesReady.notifyWhenAway(applicationContext, token, noteId, VideoNoteWatch.titleFromVideoResponse(body), video = true)
                         Result.success()
                     }
                     VideoNoteWatch.Next.RETRY -> Result.retry()

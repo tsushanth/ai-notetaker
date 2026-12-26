@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Sinu märkmed on valmis</string>
     <string name="notif_notes_ready_body">„%1$s“ on transkribeeritud ja kokku võetud. Puuduta lugemiseks.</string>
+    <string name="notif_notes_ready_switch">Teade valmis märkmetest</string>
+    <string name="notif_video_ready_body">„%1$s“ on kokku võetud. Puudutage lugemiseks.</string>
 </resources>

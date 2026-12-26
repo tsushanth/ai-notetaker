@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Жазбаларыңыз дайын</string>
     <string name="notif_notes_ready_body">«%1$s» үшін транскрипт пен қорытынды дайын. Оқу үшін түртіңіз.</string>
+    <string name="notif_notes_ready_switch">Жазбалар дайын хабарландыруы</string>
+    <string name="notif_video_ready_body">«%1$s» қорытындыланды. Оқу үшін түртіңіз.</string>
 </resources>

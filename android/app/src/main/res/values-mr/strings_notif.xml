@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">तुमच्या नोट्स तयार आहेत</string>
     <string name="notif_notes_ready_body">“%1$s” चे ट्रान्सक्रिप्ट आणि सारांश तयार आहे. वाचण्यासाठी टॅप करा.</string>
+    <string name="notif_notes_ready_switch">नोट्स तयार झाल्याची सूचना</string>
+    <string name="notif_video_ready_body">“%1$s” चा सारांश तयार आहे. वाचण्यासाठी टॅप करा.</string>
 </resources>

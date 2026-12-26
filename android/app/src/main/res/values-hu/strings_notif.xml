@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Elkészültek a jegyzeteid</string>
     <string name="notif_notes_ready_body">„%1$s” átirata és összefoglalója elkészült. Koppints az olvasáshoz.</string>
+    <string name="notif_notes_ready_switch">Értesítés kész jegyzetekről</string>
+    <string name="notif_video_ready_body">Elkészült a(z) „%1$s” összefoglalója. Koppintson az olvasáshoz.</string>
 </resources>

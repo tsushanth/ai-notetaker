@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">თქვენი ჩანაწერები მზადაა</string>
     <string name="notif_notes_ready_body">„%1$s“-ს აქვს ტრანსკრიპტი და შეჯამება. შეეხეთ წასაკითხად.</string>
+    <string name="notif_notes_ready_switch">შენიშვნების მზადყოფნის შეტყობინება</string>
+    <string name="notif_video_ready_body">„%1$s“ შეჯამებულია. შეეხეთ წასაკითხად.</string>
 </resources>

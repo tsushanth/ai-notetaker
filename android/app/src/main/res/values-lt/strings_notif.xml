@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">Jūsų užrašai paruošti</string>
     <string name="notif_notes_ready_body">„%1$s“ turi transkripciją ir santrauką. Palieskite, kad perskaitytumėte.</string>
+    <string name="notif_notes_ready_switch">Pranešimas apie paruoštus užrašus</string>
+    <string name="notif_video_ready_body">„%1$s“ santrauka paruošta. Palieskite, kad perskaitytumėte.</string>
 </resources>

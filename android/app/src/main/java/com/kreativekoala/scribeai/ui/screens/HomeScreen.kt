@@ -289,6 +289,21 @@ fun HomeScreen(
                         )
                         HorizontalDivider()
 
+                        // "Notes ready notice" on/off (owner 2026-12-25: every notice has an in-app off switch).
+                        val notesReadyOn by com.kreativekoala.scribeai.utils.NotesReady.enabled.collectAsState()
+                        LaunchedEffect(Unit) { com.kreativekoala.scribeai.utils.NotesReady.loadSwitch(context) }
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.notif_notes_ready_switch)) },
+                            onClick = { com.kreativekoala.scribeai.utils.NotesReady.setEnabled(context, !notesReadyOn) },
+                            trailingIcon = {
+                                androidx.compose.material3.Switch(
+                                    checked = notesReadyOn,
+                                    onCheckedChange = { com.kreativekoala.scribeai.utils.NotesReady.setEnabled(context, it) }
+                                )
+                            }
+                        )
+                        HorizontalDivider()
+
                         // Only while the install lifecycle feature is switched on (OFF by default): see and change the anonymous usage record.
                         if (lifecycleAvailable) {
                             DropdownMenuItem(

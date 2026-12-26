@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">ඔබේ සටහන් සූදානම්</string>
     <string name="notif_notes_ready_body">“%1$s” සඳහා පිටපත සහ සාරාංශය සූදානම්. කියවීමට තට්ටු කරන්න.</string>
+    <string name="notif_notes_ready_switch">සටහන් සූදානම් දැනුම්දීම</string>
+    <string name="notif_video_ready_body">“%1$s” සාරාංශ කරන ලදී. කියවීමට තට්ටු කරන්න.</string>
 </resources>

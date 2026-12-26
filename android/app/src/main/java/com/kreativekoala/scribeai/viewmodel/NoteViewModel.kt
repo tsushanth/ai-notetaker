@@ -533,7 +533,7 @@ class NoteViewModel(
                 AnalyticsService.trackYoutubeResult(null)
                 // The person left while the video was being read: tell them when it is done (nothing when on screen).
                 CreatedNote.idFromVideoResponse(responseBody)?.let { id ->
-                    NotesReady.notifyWhenAway(ScribeAIApplication.appContext, cleanToken, id, VideoNoteWatch.titleFromVideoResponse(responseBody))
+                    NotesReady.notifyWhenAway(ScribeAIApplication.appContext, cleanToken, id, VideoNoteWatch.titleFromVideoResponse(responseBody), video = true)
                 }
                 withContext(Dispatchers.Main) {
                     onSuccess(CreatedNote.idFromVideoResponse(responseBody))

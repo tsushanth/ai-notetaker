@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">บันทึกของคุณพร้อมแล้ว</string>
     <string name="notif_notes_ready_body">“%1$s” มีข้อความถอดเสียงและสรุปแล้ว แตะเพื่ออ่าน</string>
+    <string name="notif_notes_ready_switch">การแจ้งเตือนโน้ตพร้อมแล้ว</string>
+    <string name="notif_video_ready_body">สรุป “%1$s” เรียบร้อยแล้ว แตะเพื่ออ่าน</string>
 </resources>

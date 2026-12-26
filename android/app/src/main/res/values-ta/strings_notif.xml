@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">உங்கள் குறிப்புகள் தயார்</string>
     <string name="notif_notes_ready_body">“%1$s”க்கு எழுத்துப்படியும் சுருக்கமும் தயார். படிக்கத் தட்டவும்.</string>
+    <string name="notif_notes_ready_switch">குறிப்புகள் தயார் அறிவிப்பு</string>
+    <string name="notif_video_ready_body">“%1$s” சுருக்கப்பட்டது. படிக்க தட்டவும்.</string>
 </resources>

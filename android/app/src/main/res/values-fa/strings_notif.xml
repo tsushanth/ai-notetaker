@@ -3,4 +3,6 @@
     <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
     <string name="notif_notes_ready_title">یادداشت‌های شما آماده است</string>
     <string name="notif_notes_ready_body">«%1$s» متن و خلاصه دارد. برای خواندن ضربه بزنید.</string>
+    <string name="notif_notes_ready_switch">اعلان آماده بودن یادداشت‌ها</string>
+    <string name="notif_video_ready_body">خلاصهٔ «%1$s» آماده است. برای خواندن ضربه بزنید.</string>
 </resources>

@@ -494,6 +494,11 @@ class NoteViewModel(
                     return@launch
                 }
 
+                // Android freezes an app about a minute after it leaves the screen, so this request cannot be relied on to finish
+                // then. A WorkManager watch asks the server again from a minute on and posts "Your notes are ready" when the note
+                // is there and the app is off screen (VideoNoteWatch). The server answers a repeat with the same note, no new charge.
+                VideoNoteWatch.start(ScribeAIApplication.appContext, url)
+
                 // Create request body
                 val json = JSONObject().apply {
                     put("url", url)
@@ -520,8 +525,9 @@ class NoteViewModel(
                 if (!response.isSuccessful) {
                     val failure = VideoErrors.fromResponse(response.code, responseBody)
                     Log.e(TAG, "Request failed: ${response.code} ${failure.code}")
-                    // Still writing: ask again in the background so "Your notes are ready" can follow if the person leaves.
-                    if (failure.isPending) VideoNoteWatch.start(ScribeAIApplication.appContext, url)
+                    // Still writing: the watch started above keeps asking in the background. Any other answer means no note
+                    // is coming, so the watch stops.
+                    if (!failure.isPending) VideoNoteWatch.cancel(ScribeAIApplication.appContext, url)
                     AnalyticsService.trackYoutubeResult(failure)
                     withContext(Dispatchers.Main) {
                         onError(failure)
@@ -531,10 +537,8 @@ class NoteViewModel(
 
                 Log.d(TAG, "✅ Video processed successfully")
                 AnalyticsService.trackYoutubeResult(null)
-                // The person left while the video was being read: tell them when it is done (nothing when on screen).
-                CreatedNote.idFromVideoResponse(responseBody)?.let { id ->
-                    NotesReady.notifyWhenAway(ScribeAIApplication.appContext, cleanToken, id, VideoNoteWatch.titleFromVideoResponse(responseBody), video = true)
-                }
+                // Seen on screen: no notice needed, so the background watch stops. Off screen it carries on and posts the notice.
+                if (NotesReady.appInForeground()) VideoNoteWatch.cancel(ScribeAIApplication.appContext, url)
                 withContext(Dispatchers.Main) {
                     onSuccess(CreatedNote.idFromVideoResponse(responseBody))
                     loadNotes(token)

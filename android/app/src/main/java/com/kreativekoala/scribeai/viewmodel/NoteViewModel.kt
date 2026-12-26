@@ -35,6 +35,9 @@ import java.util.concurrent.TimeUnit
 import com.kreativekoala.scribeai.utils.AppStrings
 import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.FailureReporterInterceptor
+import com.kreativekoala.scribeai.ScribeAIApplication
+import com.kreativekoala.scribeai.utils.NotesReady
+import com.kreativekoala.scribeai.utils.VideoNoteWatch
 import com.kreativekoala.scribeai.data.api.FreshTokenInterceptor
 
 sealed class NoteUiState {
@@ -517,6 +520,8 @@ class NoteViewModel(
                 if (!response.isSuccessful) {
                     val failure = VideoErrors.fromResponse(response.code, responseBody)
                     Log.e(TAG, "Request failed: ${response.code} ${failure.code}")
+                    // Still writing: ask again in the background so "Your notes are ready" can follow if the person leaves.
+                    if (failure.isPending) VideoNoteWatch.start(ScribeAIApplication.appContext, url)
                     AnalyticsService.trackYoutubeResult(failure)
                     withContext(Dispatchers.Main) {
                         onError(failure)
@@ -526,6 +531,10 @@ class NoteViewModel(
 
                 Log.d(TAG, "✅ Video processed successfully")
                 AnalyticsService.trackYoutubeResult(null)
+                // The person left while the video was being read: tell them when it is done (nothing when on screen).
+                CreatedNote.idFromVideoResponse(responseBody)?.let { id ->
+                    NotesReady.notifyWhenAway(ScribeAIApplication.appContext, cleanToken, id, VideoNoteWatch.titleFromVideoResponse(responseBody))
+                }
                 withContext(Dispatchers.Main) {
                     onSuccess(CreatedNote.idFromVideoResponse(responseBody))
                     loadNotes(token)

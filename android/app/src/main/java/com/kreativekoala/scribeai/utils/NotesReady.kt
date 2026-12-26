@@ -61,8 +61,32 @@ object NotesReady {
 
     fun markAsked(c: Context) { c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ASKED, true).apply() }
 
-    fun permissionResult(c: Context, granted: Boolean) =
-        log(c, "notif_permission", "result" to if (granted) "granted" else "denied", "source" to "first_recording_stop")
+    fun permissionResult(c: Context, granted: Boolean, source: String = SOURCE_RECORDING) =
+        log(c, "notif_permission", "result" to if (granted) "granted" else "denied", "source" to source)
+
+    const val SOURCE_RECORDING = "first_recording_stop"
+    const val SOURCE_YOUTUBE = "first_youtube_link"
+
+    /**
+     * Off screen when a note is done (a recording's processing, or a YouTube link's transcript): make the summary, as the notice
+     * promises "a transcript and summary" (it is stored with the note, so opening it later shows it without another run), then
+     * post the notice. Nothing when the app is on screen, the permission is missing, or the summary fails. Never throws.
+     */
+    suspend fun notifyWhenAway(c: Context, token: String, noteId: String, knownTitle: String) {
+        if (!shouldPost(appInForeground(), canPost(c), noteId)) return
+        try {
+            val repo = com.kreativekoala.scribeai.data.repository.NoteRepository()
+            val prefs = c.getSharedPreferences("scribe_prefs", Context.MODE_PRIVATE)
+            val language = AiLanguage.preferred(c, prefs)
+            val summary = repo.generateAIContent(token, noteId, "summary", com.kreativekoala.scribeai.data.models.AIOptions(length = "medium", language = language))
+            if (summary.isFailure) return
+            val title = knownTitle.trim().ifEmpty { repo.getNote(token, noteId).getOrNull()?.title.orEmpty() }
+            if (title.isBlank()) return
+            post(c, noteId, title)
+        } catch (e: Exception) {
+            android.util.Log.w("NotesReady", "notes-ready notice skipped: ${e.javaClass.simpleName}")
+        }
+    }
 
     fun post(c: Context, noteId: String, title: String) {
         try {

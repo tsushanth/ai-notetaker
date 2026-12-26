@@ -66,6 +66,12 @@ fun YouTubeInputScreen(
 
     val authToken by authManager.authToken.collectAsState()
 
+    // Notification permission (Android 13+), asked once ever (shared with the first recording stop): when the first video
+    // summary starts, so "Your notes are ready" can reach a person who leaves while it is written.
+    val notifPermissionLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { granted -> com.kreativekoala.scribeai.utils.NotesReady.permissionResult(context, granted, com.kreativekoala.scribeai.utils.NotesReady.SOURCE_YOUTUBE) }
+
     // Check auth with delay
     LaunchedEffect(authToken) {
         delay(500)
@@ -114,6 +120,11 @@ fun YouTubeInputScreen(
             // Keep the link so it starts after sign-in instead of being lost.
             IncomingYouTubeLink.offer(context, url, entry)
             return
+        }
+
+        if (com.kreativekoala.scribeai.utils.NotesReady.shouldAskPermission(context)) {
+            com.kreativekoala.scribeai.utils.NotesReady.markAsked(context)
+            notifPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
         }
 
         // Track analytics

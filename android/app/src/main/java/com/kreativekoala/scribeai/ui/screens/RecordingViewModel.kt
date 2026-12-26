@@ -294,27 +294,9 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
         }
     }
 
-    /**
-     * Off screen when processing ends: make the summary (as the notice promises "a transcript and summary"; it is stored with the
-     * note, so opening the summary later shows it without another run) and post "Your notes are ready". Nothing when the app
-     * is on screen, the permission is missing, or the summary fails.
-     */
-    private suspend fun notifyIfAway(token: String, noteId: String, typedTitle: String) {
-        val app = getApplication<Application>()
-        if (!NotesReady.shouldPost(NotesReady.appInForeground(), NotesReady.canPost(app), noteId)) return
-        try {
-            val repo = NoteRepository()
-            val prefs = app.getSharedPreferences("scribe_prefs", android.content.Context.MODE_PRIVATE)
-            val language = AiLanguage.preferred(app, prefs)
-            val summary = repo.generateAIContent(token, noteId, "summary", AIOptions(length = "medium", language = language))
-            if (summary.isFailure) return
-            val title = typedTitle.trim().ifEmpty { repo.getNote(token, noteId).getOrNull()?.title.orEmpty() }
-            if (title.isBlank()) return
-            NotesReady.post(app, noteId, title)
-        } catch (e: Exception) {
-            Log.w(TAG, "notes-ready notice skipped: ${e.javaClass.simpleName}")
-        }
-    }
+    /** Off screen when processing ends: summary + "Your notes are ready" (shared with YouTube notes, see NotesReady). */
+    private suspend fun notifyIfAway(token: String, noteId: String, typedTitle: String) =
+        NotesReady.notifyWhenAway(getApplication<Application>(), token, noteId, typedTitle)
 
     /** The person left, signed out, was signed out, or closed the app: end the recording properly and keep it. */
     override fun onCleared() {

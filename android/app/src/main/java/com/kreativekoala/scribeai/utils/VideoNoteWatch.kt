@@ -20,10 +20,12 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 /**
- * A YouTube link the server answered "still writing the transcript" (409 TRANSCRIPT_PENDING): the server saves the note itself
- * when the transcript is done, and asking again with the same link then returns that note (reused, no second charge). This asks
- * again about once a minute for up to [MAX_ATTEMPTS] tries; when the note is there and the app is not on screen, it posts
- * "Your notes are ready" (NotesReady), so a person who left the "still writing" screen hears when the video is done.
+ * Background watch for a YouTube link being turned into a note. Android freezes an app's process about a minute after it leaves the
+ * screen, so the screen's own request cannot post a notice reliably. This WorkManager job asks the server again from a minute on
+ * (about once a minute, up to [MAX_ATTEMPTS] tries). While the transcript is being written the server answers 409 TRANSCRIPT_PENDING
+ * (this app sends x-accepts-pending); when it is done, the same link returns the saved note (reused, no second charge). Then, if the
+ * app is not on screen, it posts "Your notes are ready" (NotesReady). The screen cancels the watch when the person saw the result
+ * on screen, or when the server refused the link.
  */
 object VideoNoteWatch {
     const val MAX_ATTEMPTS = 30
@@ -49,9 +51,15 @@ object VideoNoteWatch {
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .build()
             WorkManager.getInstance(c.applicationContext)
-                .enqueueUniqueWork("video_note:" + url.hashCode(), ExistingWorkPolicy.KEEP, req)
+                .enqueueUniqueWork(workName(url), ExistingWorkPolicy.REPLACE, req)
         } catch (_: Throwable) { }
     }
+
+    fun cancel(c: Context, url: String) {
+        try { WorkManager.getInstance(c.applicationContext).cancelUniqueWork(workName(url)) } catch (_: Throwable) { }
+    }
+
+    private fun workName(url: String) = "video_note:" + url.hashCode()
 
     internal val client: OkHttpClient by lazy {
         OkHttpClient.Builder()

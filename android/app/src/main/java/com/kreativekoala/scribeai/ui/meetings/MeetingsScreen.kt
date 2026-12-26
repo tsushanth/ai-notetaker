@@ -24,6 +24,7 @@ import com.kreativekoala.scribeai.R
 import com.kreativekoala.scribeai.data.models.Meeting
 import com.kreativekoala.scribeai.data.models.MeetingPlatform
 import com.kreativekoala.scribeai.data.models.MeetingStatus
+import com.kreativekoala.scribeai.utils.AnalyticsService
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.utils.SubscriptionManager
 import com.kreativekoala.scribeai.viewmodel.MeetingUiState
@@ -49,6 +50,7 @@ fun MeetingsScreen(
     LaunchedEffect(token) {
         token?.let { meetingViewModel.loadMeetings(it) }
     }
+    LaunchedEffect(Unit) { AnalyticsService.trackMeetingsOpened() }
 
     Scaffold(
         topBar = {

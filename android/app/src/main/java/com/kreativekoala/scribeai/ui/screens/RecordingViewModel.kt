@@ -1,5 +1,6 @@
 package com.kreativekoala.scribeai.ui.screens
 
+import com.kreativekoala.scribeai.utils.AnalyticsService
 import android.app.Application
 import android.media.MediaRecorder
 import android.os.Build
@@ -143,6 +144,7 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
         duration = 0L
         micSilent = false
         screenState = RecordingScreenState.Recording
+        AnalyticsService.trackRecordingStarted()
         val watch = SilentMicWatch()
         clock = viewModelScope.launch {
             while (true) {
@@ -176,6 +178,7 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
 
     fun stop() {
         val failure = closeRecorder()
+        if (failure == null) AnalyticsService.trackRecordingFinished((duration / 1000).toInt())
         screenState = if (failure == null) RecordingScreenState.ReviewingRecording
         else RecordingScreenState.Error(AppStrings.get(R.string.error_stop_recording, failure.message.toString()))
     }

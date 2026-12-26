@@ -1,5 +1,6 @@
 package com.kreativekoala.scribeai.ui.screens
 
+import com.kreativekoala.scribeai.utils.AnalyticsService
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import android.Manifest
 import android.content.Context
@@ -117,6 +118,7 @@ fun ScanDocumentScreen(
                 try {
                     val remainingSlots = 10 - scannedPages.size
                     val urisToProcess = uris.take(remainingSlots)
+                    val before = scannedPages.size
 
                     for (uri in urisToProcess) {
                         val bitmap = loadBitmapFromUri(context, uri)
@@ -129,6 +131,8 @@ fun ScanDocumentScreen(
                             )
                         }
                     }
+                    val added = scannedPages.size - before
+                    if (added > 0) AnalyticsService.trackScanCaptured("gallery", added, scannedPages.size)
 
                     if (uris.size > remainingSlots) {
                         errorMessage = AppStrings.plural(R.plurals.scan_error_added_images, remainingSlots, remainingSlots)
@@ -467,6 +471,7 @@ fun ScanDocumentScreen(
                                                         text = text,
                                                         pageNumber = scannedPages.size + 1
                                                     )
+                                                    AnalyticsService.trackScanCaptured("camera", 1, scannedPages.size)
 
                                                     // Debug: Log total size
                                                     val totalSizeMB = scannedPages.sumOf { it.bitmap.byteCount } / (1024.0 * 1024.0)

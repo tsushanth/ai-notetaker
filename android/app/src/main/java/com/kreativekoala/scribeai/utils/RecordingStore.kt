@@ -153,15 +153,15 @@ internal suspend fun sendRecording(
     title: String,
     upload: suspend () -> String?,
     transcribe: suspend (id: String) -> TranscriptionOutcome,
-    onUploaded: () -> Unit = {},
+    onUploaded: (id: String) -> Unit = {},
 ): TranscriptionOutcome? {
     suspend fun uploadNow() = upload()?.takeIf { it.isNotBlank() }?.also { store.saveServerId(file, it, title) }
 
     val known = store.serverId(file, title)
     val id = known ?: uploadNow() ?: return null
-    onUploaded()
+    onUploaded(id)
     var outcome = transcribe(id)
-    if (known != null && outcome.unknownRecording) outcome = transcribe(uploadNow() ?: return null)
+    if (known != null && outcome.unknownRecording) outcome = transcribe((uploadNow() ?: return null).also(onUploaded))
     if (outcome.noteId != null) store.delete(file)
     return outcome
 }

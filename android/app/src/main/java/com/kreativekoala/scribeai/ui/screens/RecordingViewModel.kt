@@ -16,6 +16,7 @@ import com.kreativekoala.scribeai.data.repository.NoteRepository
 import com.kreativekoala.scribeai.utils.AiLanguage
 import com.kreativekoala.scribeai.utils.AppStrings
 import com.kreativekoala.scribeai.utils.NotesReady
+import com.kreativekoala.scribeai.utils.RecordingNoteWatch
 import com.kreativekoala.scribeai.utils.AuthManager
 import com.kreativekoala.scribeai.utils.RecordingStore
 import com.kreativekoala.scribeai.utils.SubscriptionManager
@@ -241,13 +242,19 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
         screenState = RecordingScreenState.Processing(currentStep = RecordingStep.UPLOADING_AUDIO)
 
         // Not viewModelScope: sending goes on when the person leaves the screen, as the screen tells them.
+        val app = getApplication<Application>()
+        var recordingId: String? = null
         sending.launch {
             try {
                 val outcome = sendRecording(
                     store, file, title,
                     upload = { uploadAudio(file, token, title) },
                     transcribe = { startTranscription(it, token) },
-                    onUploaded = {
+                    onUploaded = { id ->
+                        // From here a background job can finish the notice even if Android freezes this process.
+                        recordingId?.takeIf { it != id }?.let { RecordingNoteWatch.cancel(app, it) }
+                        recordingId = id
+                        RecordingNoteWatch.start(app, id, title)
                         screenState = RecordingScreenState.Processing(
                             currentStep = RecordingStep.TRANSCRIBING_AUDIO,
                             completedSteps = setOf(RecordingStep.UPLOADING_AUDIO),
@@ -260,6 +267,8 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
                     return@launch
                 }
                 if (outcome.noteId == null) {
+                    // A definite server answer ends the watch; a timeout or a frozen process (no answer) leaves it running.
+                    if (outcome.limitMessage != null || outcome.unknownRecording) recordingId?.let { RecordingNoteWatch.cancel(app, it) }
                     // HTTP 429 = daily free-tier backstop: plain message from the server, not a generic failure.
                     screenState = RecordingScreenState.Error(
                         outcome.limitMessage ?: AppStrings.get(R.string.error_transcribe_failed),
@@ -284,7 +293,7 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
                 }
 
                 screenState = RecordingScreenState.Success(outcome.noteId)
-                notifyIfAway(token, outcome.noteId, title)
+                notifyIfAway(recordingId, outcome.noteId, title)
             } catch (e: Exception) {
                 Log.e(TAG, "Processing failed", e)
                 screenState = RecordingScreenState.Error(e.message ?: AppStrings.get(R.string.error_processing_failed))
@@ -294,9 +303,17 @@ internal class RecordingViewModel(application: Application) : AndroidViewModel(a
         }
     }
 
-    /** Off screen when processing ends: summary + "Your notes are ready" (shared with YouTube notes, see NotesReady). */
-    private suspend fun notifyIfAway(token: String, noteId: String, typedTitle: String) =
-        NotesReady.notifyWhenAway(getApplication<Application>(), token, noteId, typedTitle)
+    /**
+     * On screen: the person sees the note, so the background watch is cancelled. Off screen: the watch posts "Your notes are ready"
+     * now (summary + notice, see NotesReady), from a WorkManager job that Android's freezer cannot stop halfway.
+     */
+    private fun notifyIfAway(recordingId: String?, noteId: String, typedTitle: String) {
+        val app = getApplication<Application>()
+        when {
+            NotesReady.appInForeground() -> recordingId?.let { RecordingNoteWatch.cancel(app, it) }
+            recordingId != null -> RecordingNoteWatch.startWithNote(app, recordingId, noteId, typedTitle)
+        }
+    }
 
     /** The person left, signed out, was signed out, or closed the app: end the recording properly and keep it. */
     override fun onCleared() {

@@ -42,4 +42,13 @@ class AiLanguageTest {
     @Test fun everyListedLanguageNameIsLowerCaseAscii() {
         assertTrue(AiLanguage.ALL.all { (name, tag) -> name.matches(Regex("[a-z_]+")) && tag.isNotEmpty() })
     }
+
+    @Test fun requestsFollowTheNoteUntilALanguageIsChosen() {
+        assertEquals("auto", AiLanguage.requestValue(null))
+        assertEquals("auto", AiLanguage.requestValue(""))
+        assertEquals("auto", AiLanguage.requestValue("klingon"))
+        assertEquals("polish", AiLanguage.requestValue("polish"))
+        assertEquals("chinese_traditional_hk", AiLanguage.requestValue("chinese_traditional_hk"))
+        assertEquals("english_explicit", AiLanguage.requestValue("english"))
+    }
 }

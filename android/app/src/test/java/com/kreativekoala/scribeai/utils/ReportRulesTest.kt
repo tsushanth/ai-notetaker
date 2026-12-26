@@ -66,6 +66,31 @@ class ReportRulesTest {
     }
 
     @Test
+    fun leavingANoteWhileASummaryIsGeneratingIsNotReported() {
+        // viewModelScope cancelled mid-request: kotlinx's JobCancellationException, message "Job was cancelled".
+        assertTrue(ReportRules.isCancellation(kotlinx.coroutines.CancellationException("Job was cancelled")))
+        val service = java.io.File("src/main/java/com/kreativekoala/scribeai/utils/ErrorReportingService.kt").readText()
+        val reportError = service.substringAfter("fun reportError(flow: UserFlow, error: Throwable, additionalInfo: String? = null) {")
+            .substringBefore("val errorMessage")
+        assertTrue(reportError.contains("if (ReportRules.isCancellation(error)) return"))
+    }
+
+    @Test
+    fun aWithTimeoutExpiryKeepsItsExistingTreatment() {
+        // Unchanged by the summary fix: a timeout is a CancellationException and was never reported.
+        // TimeoutCancellationException's constructor is internal: get a real one from withTimeout.
+        val timeout = try {
+            kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeout(1) { kotlinx.coroutines.delay(1_000) } }
+            null
+        } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+            e
+        }
+        requireNotNull(timeout)
+        assertTrue(ReportRules.isCancellation(timeout))
+        assertFalse(ReportRules.shouldReportException(timeout))
+    }
+
+    @Test
     fun passwordResetLinkKeepsTheRecoverySession() {
         assertEquals(
             "https://scribeai.online/reset-password#access_token=a&type=recovery",

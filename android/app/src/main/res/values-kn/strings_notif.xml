@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
+    <string name="notif_notes_ready_title">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಸಿದ್ಧ</string>
+    <string name="notif_notes_ready_body">“%1$s” ಗೆ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಮತ್ತು ಸಾರಾಂಶ ಸಿದ್ಧ. ಓದಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+</resources>

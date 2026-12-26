@@ -46,8 +46,8 @@ android {
         applicationId = "com.kreativekoala.scribeai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 112
-        versionName = "58.51"
+        versionCode = 113
+        versionName = "58.52"
 
         // 16KB page size support
         ndk {
@@ -148,6 +148,7 @@ dependencies {
     // Core Android
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation("androidx.lifecycle:lifecycle-process:2.9.4") // ProcessLifecycleOwner: is the app on screen (notes-ready notice)
     implementation(libs.androidx.activity.compose)
     implementation("androidx.appcompat:appcompat:1.7.0")
 

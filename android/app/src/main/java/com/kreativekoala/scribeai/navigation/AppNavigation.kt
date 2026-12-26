@@ -136,6 +136,17 @@ fun AppNavigation(
         }
     }
 
+    // A tap on "Your notes are ready" opens that note once signed in (not over sign-up, onboarding or a recording).
+    val pendingNote by com.kreativekoala.scribeai.utils.NotesReady.pendingNote.collectAsState()
+    LaunchedEffect(pendingNote, signedInToken, currentRoute) {
+        val id = pendingNote ?: return@LaunchedEffect
+        val blocked = setOf(Screen.Onboarding.route, Screen.Login.route, Screen.SignUp.route, Screen.Recording.route)
+        if (signedInToken != null && currentRoute != null && currentRoute !in blocked) {
+            com.kreativekoala.scribeai.utils.NotesReady.consumed()
+            navController.navigate(Screen.NoteDetail.createRoute(id)) { launchSingleTop = true }
+        }
+    }
+
     // "Go to Home" and "View Note" on every "Your note is ready!" screen. Back from the note then leads to Home.
     fun goHome() { navController.popBackStack(Screen.Home.route, inclusive = false) }
     fun openCreatedNote(noteId: String?) {

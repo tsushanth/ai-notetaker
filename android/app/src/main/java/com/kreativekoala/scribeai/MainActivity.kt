@@ -75,6 +75,9 @@ class MainActivity : AppCompatActivity() {
         // a link in the Intent that started us is read once, never again after a rotation or from Recents.
         IncomingYouTubeLink.restore(applicationContext)
         if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
+            com.kreativekoala.scribeai.utils.NotesReady.onLaunchIntent(applicationContext, intent)
+        }
+        if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
             handleSharedText(intent)
         }
 
@@ -151,6 +154,7 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        com.kreativekoala.scribeai.utils.NotesReady.onLaunchIntent(applicationContext, intent)
         handleSharedText(intent)
     }
 

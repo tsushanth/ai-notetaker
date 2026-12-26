@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
+    <string name="notif_notes_ready_title">ບັນທຶກຂອງທ່ານພ້ອມແລ້ວ</string>
+    <string name="notif_notes_ready_body">“%1$s” ມີບົດຖອດຂໍ້ຄວາມ ແລະ ບົດສະຫຼຸບແລ້ວ. ແຕະເພື່ອອ່ານ.</string>
+</resources>

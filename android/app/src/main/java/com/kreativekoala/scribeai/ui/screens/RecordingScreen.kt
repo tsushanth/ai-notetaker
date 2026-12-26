@@ -135,6 +135,11 @@ fun RecordingScreen(
         hasPermission = granted
     }
 
+    // Notification permission (Android 13+) is asked once, when the first recording stops: the notes-ready notice needs it.
+    val notifPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> com.kreativekoala.scribeai.utils.NotesReady.permissionResult(context, granted) }
+
     // Request permission on launch if needed
     LaunchedEffect(Unit) {
         if (!hasPermission) {
@@ -227,7 +232,13 @@ fun RecordingScreen(
                         micSilent = recording.micSilent,
                         onPause = recording::pause,
                         onResume = recording::resume,
-                        onStop = recording::stop,
+                        onStop = {
+                            recording.stop()
+                            if (com.kreativekoala.scribeai.utils.NotesReady.shouldAskPermission(context)) {
+                                com.kreativekoala.scribeai.utils.NotesReady.markAsked(context)
+                                notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            }
+                        },
                         onDiscard = { confirmDelete = recording.audioFile }
                     )
                 }

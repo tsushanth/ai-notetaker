@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
+    <string name="notif_notes_ready_title">ਤੁਹਾਡੇ ਨੋਟਸ ਤਿਆਰ ਹਨ</string>
+    <string name="notif_notes_ready_body">“%1$s” ਦਾ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਅਤੇ ਸਾਰ ਤਿਆਰ ਹੈ। ਪੜ੍ਹਨ ਲਈ ਟੈਪ ਕਰੋ।</string>
+</resources>

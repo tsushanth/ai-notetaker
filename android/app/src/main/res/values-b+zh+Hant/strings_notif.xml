@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notes-ready notification (owner-approved wording 2026-12-25). -->
+    <string name="notif_notes_ready_title">你的筆記已完成</string>
+    <string name="notif_notes_ready_body">「%1$s」已有逐字稿和摘要。輕觸即可閱讀。</string>
+</resources>

@@ -3,6 +3,12 @@
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
 
+## 2026-12-26 ~04:05 UTC Backend v106: POST /api/uploads/example-video, the "Try this video" example note (PR #310, main 388c01a)
+- Image `registry.fly.io/ai-notetaker-backend:deployment-01MAR7WEA0G60232X8K4V4KW2C`, release v106, `flyctl deploy --remote-only` from a clean detached checkout of origin/main 388c01a (backend changes since v105 are #310 only). Parity: hash of all files under `ai-notetaker-backend/src` on the machine = origin/main (`bf048ec6`). /health 200; the route answers 401 without a login.
+- Copies a note written in advance (NASA "Ozone 101" captions + notes; 5 quiz questions and 10 flashcards in `ai_content`) into the caller's notes. No captions fetch, no model call, no allowance slot, one copy per user per example key. Nothing calls it yet: the ScribeAI app button is held for the owner's wording OK and video pick (`src/data/exampleVideo.js`; `ready: false` turns it off).
+- Tests: backend 1233 pass, 0 fail.
+- Rollback: `flyctl releases rollback 105 -a ai-notetaker-backend` (image `deployment-01MAQC52RED21VYBR5ZGM7Z4AG`). No schema change.
+
 ## 2026-12-26 ~00:10 UTC Android 58.52 (113): "Your notes are ready" notice, Play production 100% (PR #308, main 1aaf212)
 - Play production 58.52 (113), completed 100%, edit 01370674617658033141 (read back: production = 113 only). Built from the #308 branch tip a556576; `android/` tree c9408738 = origin/main 1aaf212. Release notes "Improvements and fixes.".
 - POST_NOTIFICATIONS declared and asked once, at the first recording Stop (never at launch). When processing finishes while the app is off screen and the permission is granted, the app requests the summary (`generateAIContent` "summary", medium, preferred language) and then posts "Your notes are ready" / "\"{recording title}\" has a transcript and summary. Tap to read." (owner-approved). No summary means no notice. Tap reopens the app (note detail, or the recording's done screen when that is still open). Events notif_shown / notif_opened / notif_permission (Firebase Analytics, no content). No in-app switch (no settings screen); the system channel "notes_ready" can be turned off.
